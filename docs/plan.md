@@ -206,14 +206,21 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   503, "Optim. Démarr." Max: 00:45 → 01:00 must read 4 and 04:00 must read 16, then back to
   00:45, no write from the bus). In 1.x nothing changes in the definitions; the notice carries a
   known limit (`docs/release-readme.md`).
-- *2.0.0 published as a pre-release (owner's choice C, 2026-11-29; see below for the state at publication):* `SwitchOnRuntime` scaled to minutes
-  (`bab724b` on `weishaupt`: factor 15, CSV divisor `-15`, range `0-240:15`), record
-  `evidence/switchonruntime-quarter-hours.md` (its section "Display test of the owner" holds a
-  placeholder for the figures read at setting 503), fixtures decode 45 / 30 / 150, changelog and
-  notice turned into 2.0.0, archives built under `out/release/`. Before publication: the
-  owner's figures into the record; `ha-weishaupt` and `weishaupt2mqtt` accept definitions below
-  2.0 only and do not handle a negative divisor (changelog 2.0.0, "Breaking"; contract,
-  "divisor"); README points to `weishaupt-2.0.0`, to be pushed with the release.
+- *2.0.0 published as a pre-release (owner's choice C, 2026-11-29, ~22 h):* `SwitchOnRuntime`
+  scaled to minutes (`bab724b` on `weishaupt`: factor 15, CSV divisor `-15`, range `0-240:15`),
+  record `evidence/switchonruntime-quarter-hours.md`, fixtures decode 45 / 30 / 150, changelog and
+  notice turned into 2.0.0. Pushed: `weishaupt` (`cece980..bab724b`) and the annotated tag
+  `weishaupt-2.0.0` on the fork `aghulas/ebusd-configuration`; release
+  [weishaupt-2.0.0](https://github.com/aghulas/ebusd-configuration/releases/tag/weishaupt-2.0.0)
+  created `--prerelease --latest=false` (1.6.0 stays Latest), notice as its body, five assets;
+  re-downloaded, checksums identical to the build, both archives loaded by the stock
+  `john30/ebusd:v26.1` with 1 104 messages, `SwitchOnRuntime` `UIN,-15,0-240:15,min`, metadata
+  file 2.0.0 (schema 1). The owner stated the factor proved on the display but gave no figures: the
+  record says so. **Before promoting it to Latest:** `ha-weishaupt` and `weishaupt2mqtt` accept
+  definitions below 2.0 only, compute a write as value x divisor (45 gives -675) and divide
+  only by a divisor above 1 (a read-back of raw 3 shows 3); to change in both, with their own
+  releases (changelog 2.0.0 "Breaking"; contract "divisor"). The bridge still bundles 1.3.1 and
+  the companion is unchanged on the installation: nothing deployed changes.
 - *Adapter, looked at remotely (2026-11-29 evening, read only):* the watchdog (120 s, action 0 =
   restart of the eBUS I/O only) fires 16 to 19 times an hour, always on its 120 s grid, one to
   three ticks apart and never more than six minutes, still at 21:09; each time the host
