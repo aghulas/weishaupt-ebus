@@ -206,7 +206,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   503, "Optim. Démarr." Max: 00:45 → 01:00 must read 4 and 04:00 must read 16, then back to
   00:45, no write from the bus). In 1.x nothing changes in the definitions; the notice carries a
   known limit (`docs/release-readme.md`).
-- *2.0.0 prepared locally (2026-11-29, not published):* `SwitchOnRuntime` scaled to minutes
+- *2.0.0 published as a pre-release (owner's choice C, 2026-11-29; see below for the state at publication):* `SwitchOnRuntime` scaled to minutes
   (`bab724b` on `weishaupt`: factor 15, CSV divisor `-15`, range `0-240:15`), record
   `evidence/switchonruntime-quarter-hours.md` (its section "Display test of the owner" holds a
   placeholder for the figures read at setting 503), fixtures decode 45 / 30 / 150, changelog and

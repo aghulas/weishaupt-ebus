@@ -33,10 +33,14 @@ raw value (raw 3 reads 45). The read and the write telegram bytes do not change.
 
 ## Display test of the owner
 
-PLACEHOLDER, to be filled by the session that holds the figures: the figures the owner read on
-the room-unit display at setting 503 (maximum optimisation lead time), the raw value read on the
-bus at the same moment, the date and which unit. Nothing is entered here until the owner has
-given them.
+On 2026-11-29 the owner stated in the session that the factor 15 was proved on the display of the
+room unit (setting 503, maximum optimisation lead time). He did not give the figures he read: the
+values shown and the raw values read on the bus at those moments are **not recorded**, and the
+bus holds no trace of the test: the bridge's hourly reads of `SwitchOnRuntime` (21:20 and 21:47
+the same evening, `fs1`, `fs2`, `fs3`) all give raw 3, the value of the setting after the test and
+before it. This record therefore rests on the vendor service tool (raw 3 shown as 45 min on two
+units and two dates) and on the display range 00:15 to 04:00; the owner's statement is added to
+them and weighs no more than its stated result.
 
 ## Offline check of the write direction (2026-11-29)
 
@@ -88,8 +92,8 @@ decoding of raw 0, 1, 3, 10 and 16. Still resting on the installation and its ow
 - The upper bound 16: from the display range only; 11 to 19 were never written to a unit. ebusd
   would send 240 (raw 16); whether the unit takes it is not known.
 - The factor itself rests on one value (raw 3 = 45 min) on two units and two dates, plus the
-  display range; no other raw value was read against a screen. The owner's display test (above)
-  is to add one.
+  display range; no other raw value was read against a screen. The owner's statement (above) gives
+  no figure, so it adds none.
 - Whether the unit accepts raw 0 (the published minimum) as "no lead time", and whether the
   display's "--" is that state.
 - How the regulation uses the value; only the unit of the register is established.

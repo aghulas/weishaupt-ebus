@@ -6,6 +6,12 @@ the heating modules (WCM-EM) and the room units (WCM-FS). These devices identify
 the bus as manufacturer `Kromschroeder`. Unofficial: not made or endorsed by Weishaupt or
 Kromschröder.
 
+**Pre-release.** 2.0.0 is a pre-release. The Home Assistant integration ha-weishaupt and the
+MQTT bridge Weishaupt2MQTT accept definitions below 2.0 only, and compute a write as the value times
+the divisor, so they refuse its metadata file and can neither write nor read back `SwitchOnRuntime`
+in minutes. With them, stay on 1.6.0 until they are updated. This release is for plain ebusd use
+and for testing; "Changes in 2.0.0" below says what changes.
+
 **Checked on one installation:** two Weishaupt WTC-GB 250 condensing boilers in cascade
 (automat software 11.04), a WCM-KA 3.0 system manager, two WCM-EM heating modules and two WCM-FS
 room units, one of them addressed for heating circuits 1 and 2; three heating circuits. Other

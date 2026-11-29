@@ -3,9 +3,10 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## 2.0.0 (prepared 2026-11-29, not published)
+## 2.0.0 (pre-release, 2026-11-29)
 
-Breaking on top of 1.6.0, in one place. Same 1 104 messages and 692 in metadata; no name, type or
+Published as a **pre-release**: the Home Assistant integration and the MQTT bridge do not read it
+yet (see below), so 1.6.0 stays the release to use with them. Breaking on top of 1.6.0, in one place. Same 1 104 messages and 692 in metadata; no name, type or
 ID change; the metadata schema stays 1.
 
 ### Breaking
@@ -16,8 +17,9 @@ ID change; the metadata schema stays 1.
   [record](evidence/switchonruntime-quarter-hours.md)). Until 1.6.0 the field published the raw
   value with the unit minute and the range 0 to 10; it now publishes minutes: factor 15 (CSV
   divisor `-15`), range 0 to 240, step 15. For whom: anyone who reads the field (3 reads 45, was 3),
-  writes it (write 45 to set raw 3; a 3 written as before now asks for 3 min, not a multiple of
-  15, and does not set raw 3) or stores it. The telegrams on the bus do not change. A consumer that computes `raw = value x
+  writes it (write 45 to set raw 3; a 3 written as before asks for 3 min, which is not a multiple of
+  15: ebusd does not refuse it, it rounds to the nearest quarter hour, so 3 sets raw 0 and 50 sets
+  raw 3; a client must keep to the step of the metadata) or stores it. The telegrams on the bus do not change. A consumer that computes `raw = value x
   divisor` must handle the negative divisor (a multiplier). A client that accepts only definitions
   below 2.0 refuses this release by design. Raw 0 stays in the range as published (the display
   starts at 15 min).
