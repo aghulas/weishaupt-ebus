@@ -167,7 +167,7 @@ controllers to accept the write, so the two write topics below can be cut withou
   a stock ebusd.
 - 89 numeric settings of the system manager, the room units and the heating modules, with ranges
   where the manuals give integer bounds: 66 of the regular settings, the holiday dates of the room
-  units (day, month and a third register whose meaning is not established, named so), their control
+  units (day, month and the year on two digits, whose meaning was established on 2026-11-29; the message names still say `Third`), their control
   variation (parameter 315; values 0 and 1 named in the comment) and the two modulation limits of
   the cascade (parameters 535, 536); five choices with value lists; the date and time broadcast as a
   write.

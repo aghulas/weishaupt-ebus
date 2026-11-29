@@ -46,6 +46,12 @@ name, type or ID changes; the CSV changes in comments only):
   2 s and P32 the low nibble of `0x1d`, not exposed; data byte 7 of the fifth parameter block is
   a checksum. Comments and their French translation only. `SwitchOnRuntime` (quarter hours, not
   minutes) is **not** changed: see `docs/discoveries.md`.
+- **Holiday dates: the third register is the year.** The two registers `HolidayStartThird` /
+  `HolidayEndThird` are labelled "Holiday start year" / "Holiday end year" (« Année de début /
+  de fin des vacances ») instead of "third register", and their write conditions no longer carry
+  `open = ["meaning"]`: a period over two years read 26 and 27 and the vendor tool shows them as
+  the year; 0 = no period. Metadata only; names unchanged. An interface that warned on `meaning`
+  for these two settings stops doing so.
 - Workbench: record `evidence/on-site-displays-2026-11-29.md`; `evidence/vendor-codes.md`,
   "Codes of the display pass" and "Left open"; correction in `evidence/heat-demand.md`.
 

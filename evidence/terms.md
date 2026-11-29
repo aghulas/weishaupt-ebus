@@ -627,3 +627,12 @@ Manuals of the device types of the test installation: two WTC-GB condensing boil
 cascade, system manager WCM-KA, room units WCM-FS and heating modules WCM-EM. 2026-11-17;
 labels of the value-list entries and loading priority, 2026-11-18 (FS p. 59 and FS-en p. 55
 read again that day).
+
+## Labels of the holiday year registers
+
+On 2026-11-29 the owner agreed (in the session, « Oui, corrige ») to relabel the two registers
+`HolidayStartThird` and `HolidayEndThird`, once their meaning was established as the year on two
+digits (`on-site-displays-2026-11-29.md`, section 8): "Holiday start year" / « Année de début des
+vacances », "Holiday end year" / « Année de fin des vacances ». They replace "…, third register" /
+« …, troisième registre ». The message names keep `Third` (names are frozen). The write conditions
+no longer carry `open = ["meaning"]`.

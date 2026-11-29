@@ -166,7 +166,7 @@ Two contiguous registers of a boiler:
 / 04  78 00 58 02                0x000c = 0x0078, 0x000d = 0x0258
 ```
 
-A holiday date (day, month, third register) of a room unit reads in one telegram:
+A holiday date (day, month, year) of a room unit reads in one telegram:
 `35 50 22 07 d9 1b 01 1c 01 1d 01`.
 
 **Limit of ebusd definitions**: `ebusd --checkconfig` (stock 26.1) loads every definition but
@@ -383,9 +383,10 @@ Bus load measured on 2026-11-20: about 13 % of the bus time; ebusd takes 2 to 3 
    and the upstream write lots is a decision still to take.
 2. **The boiler automats**: whether they check the checksum and take `09 03` (the operator
    recalls: yes and no); not tested, and the project does not write to them.
-3. **The third register of the holiday dates**: reads 0 on the three room units for dates in
-   October and November. The operator thinks it is the year, coded otherwise than in clear. To
-   test on site: a holiday period of another year entered on a room unit's display, then read.
+3. *Settled 2026-11-29.* **The third register of the holiday dates** is the year on two digits
+   (26 and 27 read for a period from 24 December 2026 to 1 January 2027 entered on a room unit's
+   display; 0 = no period). It read 0 for dates in October and November because no period had been
+   entered on the display. Record: `evidence/on-site-displays-2026-11-29.md`, section 8.
 4. **Why some registers take `31`**: known register by register, no general rule.
 5. **More than 8 registers** on the boilers: not tried. (Every WCM device, 15, 35, 75, f5, 51
    and 52, stops at 4.)

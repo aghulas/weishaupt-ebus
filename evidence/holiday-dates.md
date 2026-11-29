@@ -78,6 +78,8 @@ then the read and its answer.
 
 ## What the third register is
 
+*Settled on 2026-11-29: it is the year on two digits, 0 = no period (read 26 and 27 for a period over two years, and shown as the year by the vendor service tool; `on-site-displays-2026-11-29.md`, section 8). What follows is the state of 2026-11-19.*
+
 Not settled. Both third registers took 24 (`18 00`) and 0 and read them back on the three
 units, with the dates of a period in the past. Nothing seen tells a year, a year offset or any
 other unit apart: the values 0 and 24 are all that was written. The operator's log of

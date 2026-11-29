@@ -195,7 +195,9 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   (a correction of a published unit: write-up and recommendation in `docs/discoveries.md`, for
   the owner), the nibbles of P32 / P49 as fields, new vendor codes (none of sections 5 to 15
   shows a numbered screen that is not covered), the metadata labels "third register" of the
-  holiday year and their `open = ["meaning"]` (labels and write notes left as published).
+  holiday year and their `open = ["meaning"]`: *done afterwards, on the owner's yes (2026-11-29),
+  in one more commit of `weishaupt`: the marker is removed and the labels read "Holiday start year" /
+  "Holiday end year" (« Année de début / de fin des vacances »).*
 - *Adapter, looked at remotely (2026-11-29 evening, read only):* the watchdog (120 s, action 0 =
   restart of the eBUS I/O only) fires 16 to 19 times an hour, always on its 120 s grid, one to
   three ticks apart and never more than six minutes, still at 21:09; each time the host
