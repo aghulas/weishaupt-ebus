@@ -3,6 +3,40 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## Unreleased (draft, on `weishaupt`, not published)
+
+Compatible on top of 1.6.0 (no breaking changes; same 1 104 messages and 692 in metadata; no
+name, type or ID changes; the CSV changes in comments only):
+
+- **Metadata, vendor codes read on the displays (2026-11-29).** 27 codes whose number was read
+  in the title line of a screen of the installation, each compared with the bus where the
+  screen shows a value. Room units and modules (`wcm-fs-2`): slope and summer / winter
+  changeover (`P117`, `P119` on `fs1`; `P124`, `P125` on `fs2` and `em2`), heating circuit type
+  `P313` / `P314`, control type `P316` on `fs2`, minimum flow temperature `P421` (`fs1`, `fs3`,
+  `em3`), maximum `P422` and hot-water priority `P423` (unit for circuit 3), boost `P424` /
+  `P464`, mixer parameter `P425` / `P465`, flow setpoint `P526` (`fs1`) / `P527` (`fs2`).
+  `P337` on `ka/HeatDemandTemp`, which now carries two codes (602 of `wcm-ka-3` and `P337`).
+  `513` on `ka/ConfigStatus`. `i23` on the field `fanspeedactual` of `FanOperation` (`bc1`,
+  `bc2`). A room unit numbers its own circuit P421–P430 and the second circuit of a unit for
+  two circuits P461–P470.
+- **`P124` / `P125` follow the display, not the manual**: the unit (software 327.26) shows the
+  second circuit's slope as 124 and its changeover as 125; the manual 83277504 (3/2012-10,
+  p. 32) prints P123 and P124. The `source` of the two codes says so.
+- **`open.vendor_codes`: 53 → 24 messages.** Left: 14 settings whose screen was not opened
+  (P461–P463 are inferred from 464, 465, 470 and not published), the flow values of the
+  modules, `OperatingMode` (its screen has no number), `ka/DHWLoadingPriority`. The
+  `HeatDemandTemp` of the three room units has no number and leaves the list.
+- **`FanOperation` (`bc1`, `bc2`): the actual fan speed is in revolutions per second.** Info
+  value i23 of the boiler display shows six times the bus value (138 with 23, 210 with 35; the
+  manual gives i23 in 1/min × 10). Comments and their French translation; no unit on the field.
+- **`H1Status` (`em2`, `em3`): on while the contact is closed.** With the function of H1 set to
+  standby, the closed contact put both circuits of the room unit in standby at the frost
+  setpoint. **Room-unit `PowerDemand` status**: `0xbb` while the unit asks for heat (setback
+  included), `0x55` in standby; the earlier reading of `0x55` as setback is withdrawn.
+  Comments only.
+- Workbench: record `evidence/on-site-displays-2026-11-29.md`; `evidence/vendor-codes.md`,
+  "Codes of the display pass" and "Left open"; correction in `evidence/heat-demand.md`.
+
 ## 1.6.0 (2026-11-28)
 
 Compatible release on top of 1.5.0 (no breaking changes; same 1 104 messages and 692 in

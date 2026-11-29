@@ -30,6 +30,10 @@ section "Codes of lot 2":
 | room units | `fs1`, `fs2`, `fs3` | 14 each | 14 each | — |
 | heating modules | `em2`, `em3` | 2 each | 2 each | — |
 
+Display pass (2026-11-29): **24 more messages**, a second code on `ka/HeatDemandTemp` and 1 field
+on each boiler, **27 codes**, read on the displays of the installation, in section "Codes of the
+display pass"; 24 messages stay open.
+
 Lot 3 (fault codes, prepared 2026-11-28): two code lists, `wtc-gb-faults` (44 numbers) and
 `wcm-faults` (36), on 17 fields of 17 messages, in section "Codes of lot 3 (fault codes)".
 
@@ -345,6 +349,10 @@ shows them once, so `fs2` takes the same number as `fs1` (unlike the circuit pai
 
 ### Still open after lot 2
 
+State of 2026-11-27. The display pass of 2026-11-29 settled `SupplyHCSetTemp` of `fs1` and `fs2`,
+`HeatDemandTemp` of the room units (no number), `FanOperation` and `ConfigStatus`: "Codes of the
+display pass" and "Left open" below give the current state.
+
 | Circuits | Message | Reason | Why |
 |---|---|---|---|
 | `fs1`, `fs2`, `fs3` | SupplyHCSetTemp | circuit-pair | *Temp. Consigne* of P526 (circuit 1) or P527 (circuit 2), p. 39: one number per heating circuit, settled with the 34 pairs at the display of the unit for circuits 1 and 2 |
@@ -534,30 +542,105 @@ version 2.x, 30 boiler sensor, 31 flue gas sensor, 33 outside sensor, 34 hot-wat
 another sensor in each generation. A WTC-A boiler needs its own scheme and list, per automat
 generation; `wtc-gb-faults` must not be shown for it.
 
+## Codes of the display pass (2026-11-29)
+
+Numbers read by the operator in the title line of the screens of the two room units (software
+327.26), of the system manager and of one boiler, with the bus value of the same minute where
+the screen shows a value: [on-site-displays-2026-11-29.md](on-site-displays-2026-11-29.md),
+sections 1 to 4. The first codes of this record that come from a display and not from a
+document. A number is given only where a screen showed it; a number that follows from the rule
+below without having been seen stays open.
+
+**Rule read from the screens.** A room unit numbers the installer settings of its own circuit
+P421–P430 and those of the second circuit of a unit for two circuits P461–P470 (seen: 421 on
+both units, 422–425 and 430 on the unit for circuit 3, 464, 465 and 470 on the unit for circuits
+1 and 2). The manual prints the same split (83277504, p. 37 *Réglage#X*, p. 38 *Réglage #2 (pour
+WCM-FS#1+2)*). A module has no display and takes the number the room unit shows for its circuit
+(conflict 5 above): `em2` those of circuit 2, `em3` those of the unit for circuit 3.
+
+| Circuits | Message | Code | Screen (unit) | Compared with the bus |
+|---|---|---|---|---|
+| `fs1` | GradientCurve | P117 | 117 *Pente*, circuit 1 (unit for circuits 1 and 2) | — |
+| `fs2`, `em2` | GradientCurve | P124 | 124 *Pente*, circuit 2 (same unit) | — |
+| `fs1` | SummerWinterChangeOverTemp | P119 | 119 *Commut. Été/hiver*, circuit 1 | — |
+| `fs2`, `em2` | SummerWinterChangeOverTemp | P125 | 125 *Commut. Été/hiver*, circuit 2 | — |
+| `fs1` | HeatingCircuitType | P313 | 313 *Ty chauf* #1 | text *Radiateur60* |
+| `fs2` | HeatingCircuitType | P314 | 314 *Ty chauf* #2 | text *Radiateur70* |
+| `fs2` | ControlVariation | P316 | 316 *Ty régul* #2 | text *Extérieur* |
+| `fs1` | SupplyMinTemp | P421 | 421 *min départ*, *Réglage #1* (unit for circuits 1 and 2) | — |
+| `fs3`, `em3` | SupplyMinTemp | P421 | 421 *min départ* (unit for circuit 3) | — |
+| `fs3`, `em3` | SupplyMaxTemp | P422 | 422 *Max départ* (unit for circuit 3) | — |
+| `fs3` | DHWLoadingPriority | P423 | 423 *Service ECS* (unit for circuit 3) | text *Parall* |
+| `fs3`, `em3` | BoilerMCBoostTemp | P424 | 424 *Elév. Circ mélan* (unit for circuit 3) | 2.0 K = `HeatDemandTemp` − `SupplyHCSetTemp` of `fs3` |
+| `fs2`, `em2` | BoilerMCBoostTemp | P464 | 464 *Elév. Circ mélan*, *Réglage #2* | 2.0 K = the same difference on `fs2` |
+| `em3` | MixerParameter | P425 | 425 *Param mélang.* (unit for circuit 3) | — |
+| `em2` | MixerParameter | P465 | 465 *Param mélang.*, *Réglage #2* | — |
+| `fs1` | SupplyHCSetTemp | P526 | 526 *Cons. circ.chauff#1*, line *Temp. Consigne* | 16.9 = `fs1/SupplyHCSetTemp` (and `HeatDemandTemp`: does not separate) |
+| `fs2` | SupplyHCSetTemp | P527 | 527 *Cons. circ.chauff#2*, line *Temp. Consigne* | 17.0 = `fs2/SupplyHCSetTemp`; `HeatDemandTemp` read 19.0 |
+| `ka` | HeatDemandTemp | P337 | 337 *Temp Cons syst* (both room units; also the third line of 526 / 527) | 46.0 against 45.9 and 45.7; the status broadcast carried 46 |
+| `ka` | ConfigStatus | 513 | 513 *Conf WCM-KA* (system manager) | 76 before and after; the screen lists *Echan. à plaq* and *ECS KA* |
+
+| Circuits | Message | Field | Code | Screen | Compared with the bus |
+|---|---|---|---|---|---|
+| `bc1`, `bc2` | FanOperation | fanspeedactual | i23 | i 23, menu *Info* of the boiler (code 11) | 138 with 23 and 210 with 35 on the bus: six times the actual speed, so the bus value is in 1/s; the set speed (34) and the PWM (47) do not fit 210 |
+
+Confirmed without a new code: P331 (*Extérieur*: *Actuel*, *Pondéré*, *Mélangé* equal
+`OutsideTemp`, `OutsideWeightedTemp`, `OutsideMixedTemp` to the tenth on both units), P522
+(`fs1/RoomTemp`), P341 (372.03 = `em3` `VersionMajor` 372, `VersionMinor` 3).
+
+Notes on these codes:
+
+1. **The display and the manual differ for the second circuit at user level.** The manual
+   (83277504, 3/2012-10, p. 32, *Réglage#2*) prints P123 *Pente* and P124 *Commut. Eté/hiver*;
+   the unit (327.26) shows the slope as 124 and the changeover as 125. The codes follow the
+   screen. So P124 is the changeover in the manual and the slope on this display: the `source`
+   of the two codes says so, and a consumer that matches a number taken from the manual finds
+   the neighbouring setting. Which software version moved the numbers is not known.
+2. **P337 sits on `ka/HeatDemandTemp`**, beside its 602 of scheme `wcm-ka-3`: the room unit's
+   *Temp Cons syst* is the system setpoint of the manager, not the unit's own
+   `HeatDemandTemp` (16.9 and 19.0 at that time). First value with two codes. The three
+   `HeatDemandTemp` of the room units therefore have no number (the candidate of lot 2 is
+   settled against them) and leave the open list.
+3. **i23 on both boilers** from the display of one; the two automats run the same software
+   (1104). The scale rests on two exact pairs.
+4. **513 is the screen of the value, not its decoding**: which bit of 76 is which option is not
+   established (one configuration seen).
+5. `em2` takes the circuit-2 numbers and `em3` those of the unit for circuit 3 by conflict 5;
+   the screens show the room unit's copy of a setting (`fs2`, `fs3`), which may hold another
+   value than the module's (`docs/discoveries.md`, 2026-11-17).
+
 ## Left open
 
 `open.vendor_codes` of the metadata lists the messages a manual menu covers but whose code is
-not established. No code may sit on them (the check fails).
+not established. No code may sit on them (the check fails). After the display pass of
+2026-11-29: **24 messages** (53 before it).
 
-- **Circuit pairs (34 messages, owner's decision 3).** The form and the manual give two
-  numbers per register, one per heating circuit (P117 / P123 slope, P119 / P124 summer/winter,
-  P421–P425 / P461–P465 flow limits, hot-water priority, boost and mixer, P313 / P314,
-  P315 / P316). The manual (83277504, pp. 32, 36–38) gives the second number to circuit 2 of a
-  unit that drives circuits 1 and 2 (*Réglage #2 (pour WCM-FS#1+2)*). One look at the display
-  of that unit settles which applies where: `fs1/HeatingCircuitType`, `fs1/DHWLoadingPriority`, `fs1/GradientCurve`, `fs1/SummerWinterChangeOverTemp`, `fs1/SupplyMaxTemp`, `fs1/SupplyMinTemp`, `fs1/BoilerMCBoostTemp`, `em2/BoilerMCBoostTemp`, `em2/MixerParameter`, `em2/GradientCurve`, `em2/SummerWinterChangeOverTemp`, `em2/SupplyMaxTemp`, `em2/SupplyMinTemp`, `em3/GradientCurve`, `em3/SummerWinterChangeOverTemp`, `em3/SupplyMaxTemp`, `em3/SupplyMinTemp`, `em3/BoilerMCBoostTemp`, `em3/MixerParameter`, `fs2/HeatingCircuitType`, `fs2/DHWLoadingPriority`, `fs2/GradientCurve`, `fs2/SummerWinterChangeOverTemp`, `fs2/SupplyMaxTemp`, `fs2/SupplyMinTemp`, `fs2/BoilerMCBoostTemp`, `fs2/ControlVariation`, `fs3/HeatingCircuitType`, `fs3/DHWLoadingPriority`, `fs3/GradientCurve`, `fs3/SummerWinterChangeOverTemp`, `fs3/SupplyMaxTemp`, `fs3/SupplyMinTemp`, `fs3/BoilerMCBoostTemp`.
-- **After lot 2 (14 messages)**: 3 more circuit pairs (`fs1`, `fs2`, `fs3` `SupplyHCSetTemp`,
-  P526 / P527), 10 messages whose candidate number only the display can confirm (reason
-  `display`) and 1 whose manual number means another setting (`mismatch`), each with its
-  reason in "Still open after lot 2" above: `bc1/FanOperation`, `ka/ConfigStatus`,
-  `ka/DHWLoadingPriority`, `bc2/FanOperation`, `fs1/HeatDemandTemp`, `fs1/SupplyHCSetTemp`,
-  `em2/SupplyHCSetTemp`, `em2/SupplyHCTemp`, `em3/SupplyHCSetTemp`, `em3/SupplyHCTemp`,
-  `fs2/HeatDemandTemp`, `fs2/SupplyHCSetTemp`, `fs3/HeatDemandTemp`, `fs3/SupplyHCSetTemp`.
+- **Settings of a circuit whose screen was not opened (14 messages, reason `display`).** The
+  rule of the display pass gives the expected number; none is published until a screen shows
+  it.
+  - `fs1/DHWLoadingPriority`, `fs1/SupplyMaxTemp`, `fs1/BoilerMCBoostTemp`: P423, P422, P424
+    expected; not opened on the unit for circuits 1 and 2.
+  - `fs2/DHWLoadingPriority`, `fs2/SupplyMaxTemp`, `fs2/SupplyMinTemp`, `em2/SupplyMaxTemp`,
+    `em2/SupplyMinTemp`: P463, P462, P461 expected, inferred from 464, 465 and 470.
+  - `fs3/HeatingCircuitType`, `fs3/GradientCurve`, `fs3/SummerWinterChangeOverTemp`,
+    `fs3/SupplyHCSetTemp`, `em3/GradientCurve`, `em3/SummerWinterChangeOverTemp`: P313, P117,
+    P119, P526 expected; the user level, *Mise en service* and 526 were not opened on the unit
+    for circuit 3.
+- **Other display candidates (9 messages, reason `display`).** `em2/SupplyHCSetTemp`,
+  `em3/SupplyHCSetTemp` (the module's copy of the flow setpoint was not compared with 526 /
+  527), `em2/SupplyHCTemp`, `em3/SupplyHCTemp` (523 *Départ#2* read 26.3 between two bus reads
+  of `em2`, 26.7 and 26.2, five minutes apart: bracketed, not matched; not read for circuit 3),
+  and `OperatingMode` of `fs1`, `fs2`, `fs3`, `em2`, `em3` (candidate P111: the operating mode
+  screen of the unit has no number in its title line, and the register was not read during the
+  pass).
+- **Mismatch (1).** `ka/DHWLoadingPriority`, conflict 1 of lot 2.
 - Not open, no vendor code (27): status broadcasts, the standard heat demand `05 07`, the
   boiler status telegrams of the manager, the mode bit fields, the fault-log pointers and the
   clock registers of `em1`: `bc1/PowerDemand`, `bc1/FaultHistoryPointer`, `ka/Boiler1Status`, `ka/Boiler1Power`, `ka/Boiler2Status`, `ka/Boiler2Power`, `bc2/PowerDemand`, `bc2/FaultHistoryPointer`, `fs1/PowerDemand`, `fs1/ErrorId`, `em1/HcMode`, `em1/SystemWeekday`, `em1/SystemDay`, `em1/SystemMonth`, `em1/SystemYear`, `em1/SystemHour`, `em1/SystemMinute`, `em1/SystemSecond`, `em1/ErrorId`, `em2/HcMode`, `em3/HcMode`, `fs2/PowerDemand`, `fs2/ErrorId`, `fs3/PowerDemand`, `fs3/ErrorId`, `broadcast/KaStatus`, `broadcast/Datetime`. Program slots, fault counters and fault history
   are outside lots 1 and 2 (fault numbers are another numbering; lot 3 gives the fault
   numbers their code lists, not vendor codes). Lot 2 adds 16 messages
-  with no number in any menu ("No number in any menu" above), 43 in all.
+  with no number in any menu ("No number in any menu" above) and the display pass the three
+  `HeatDemandTemp` of the room units (note 2 of "Codes of the display pass"), 46 in all.
 
 ## Left out
 
@@ -574,17 +657,19 @@ room-unit addresses). The codes come from documents and the service tool's form,
 bus read; the bus reads that established each message are in the records of the last column.
 Manual pages read 2026-11-27; for lot 3, 83251704 pp. 83–87, 83258404 pp. 31, 33, 110, 119,
 83277504 pp. 53, 106–108 and the addenda 83172004 (1/2006 and 1/2012, pp. 3–4), read
-2026-11-28.
+2026-11-28. Display pass: 2026-11-29, equipment and versions in
+`on-site-displays-2026-11-29.md`; 83277504 pp. 32 and 36–39 read again the same day.
 
 ## Not verified
 
 - Lot 3: no coded fault value was read through ebusd; the codes 80, 181, 191 and 192 were seen
   only through the vendor tool. Which `ErrorDevice` value means which device is not known.
 
-- Which of the two numbers of a circuit pair a unit for circuits 1 and 2 shows (open, above).
-- The ten `display` messages of lot 2: which candidate number the display shows for them
-  (`HeatDemandTemp` of the room units, the flow values of the modules, i23 against
-  `FanOperation`, 513 against `ka/ConfigStatus`).
+- Display pass: the numbers of the 14 settings whose screen was not opened (P461–P463 among
+  them, inferred), the flow values of the modules against 523 and 526 / 527, and P111 against
+  `OperatingMode` ("Left open"). One installation and one software version of each device
+  (room units 327.26); the user-level numbers of the second circuit differ from the manual
+  there. i23 was read on one boiler, two exact pairs.
 - Lot 2 reads the manuals only: no display was looked at and no bus was read for it. The fit
   of each code rests on the meaning, range and factory value printed in the manual against
   the definition and its record.

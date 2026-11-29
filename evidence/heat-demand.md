@@ -208,6 +208,11 @@ units 1 and 2, 18:00 to 02:00 on unit 3) and with a low requested flow temperatu
 6.9 °C against 42.5 °C with `bb`), but 6 244 of the 47 230 `55` telegrams carry more than
 20 °C: setback is likely, not established.
 
+Correction, 2026-11-29 ([on-site-displays-2026-11-29.md](on-site-displays-2026-11-29.md),
+section 5): `55` is standby, not setback. Two room-unit addresses went from `bb` to `55` within
+15 s of the H1 input of their module closing (function of H1: standby), and kept `bb` in
+setback. The `55` and "setback" readings above are to be read as standby.
+
 Other bytes over the same ten days: bytes 5–6 `00 80` in every telegram; byte 2 from the
 manager `03` in a steady third of the telegrams and `05` or `06` in the others, `06` more
 often from 06:00 to 09:00, `05` in the evening, `04` 60 times, from the room units always

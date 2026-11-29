@@ -269,7 +269,11 @@ for this equipment put it in their value names.
   its two parts. A code is not a key: map
   `(scheme, code)` to a list of messages and fields.
 - `vendor_codes` is a list: one value may have codes in several schemes or menus; in 1.4.0 and
-  1.4.1 each coded value has one.
+  1.4.1 each coded value has one. After 1.6.0, `ka/HeatDemandTemp` has two (602 on the system
+  manager, P337 on a room unit), and some codes come from a display, not from a manual page:
+  their `source` names the screen. Where the display and the manual differ (P124 / P125,
+  slope and changeover of the second circuit; the manual prints P123 / P124), the code is the
+  display's and the `source` gives the manual's.
 - The evidence record of the codes (`vendor-codes`) is added to the message's `evidence`.
 - Numberings known only from a third party (a vendor gateway, another boiler series) are not
   published.
