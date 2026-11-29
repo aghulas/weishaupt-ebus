@@ -206,21 +206,22 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   503, "Optim. Démarr." Max: 00:45 → 01:00 must read 4 and 04:00 must read 16, then back to
   00:45, no write from the bus). In 1.x nothing changes in the definitions; the notice carries a
   known limit (`docs/release-readme.md`).
-- *2.0.0 published as a pre-release (owner's choice C, 2026-11-29, ~22 h):* `SwitchOnRuntime`
-  scaled to minutes (`bab724b` on `weishaupt`: factor 15, CSV divisor `-15`, range `0-240:15`),
-  record `evidence/switchonruntime-quarter-hours.md`, fixtures decode 45 / 30 / 150, changelog and
-  notice turned into 2.0.0. Pushed: `weishaupt` (`cece980..bab724b`) and the annotated tag
-  `weishaupt-2.0.0` on the fork `aghulas/ebusd-configuration`; release
-  [weishaupt-2.0.0](https://github.com/aghulas/ebusd-configuration/releases/tag/weishaupt-2.0.0)
-  created `--prerelease --latest=false` (1.6.0 stays Latest), notice as its body, five assets;
-  re-downloaded, checksums identical to the build, both archives loaded by the stock
-  `john30/ebusd:v26.1` with 1 104 messages, `SwitchOnRuntime` `UIN,-15,0-240:15,min`, metadata
-  file 2.0.0 (schema 1). The owner stated the factor proved on the display but gave no figures: the
-  record says so. **Before promoting it to Latest:** `ha-weishaupt` and `weishaupt2mqtt` accept
-  definitions below 2.0 only, compute a write as value x divisor (45 gives -675) and divide
-  only by a divisor above 1 (a read-back of raw 3 shows 3); to change in both, with their own
-  releases (changelog 2.0.0 "Breaking"; contract "divisor"). The bridge still bundles 1.3.1 and
-  the companion is unchanged on the installation: nothing deployed changes.
+- *2.0 published (2026-11-29, evening):* `weishaupt-2.0.0` as a pre-release (owner's choice C), then the
+  clients: **weishaupt2mqtt 0.1.5** (`v0.1.5`, Latest, `main` of the bridge: negative divisor as a
+  multiplier, `invalid_step`, accepted range up to 2.x, Dockerfile checks the metadata file of the
+  `DEFS_VERSION` it is given; default still 1.3.1) and **ha-weishaupt 1.6.0** (`v1.6.0`, Latest: same
+  handling, 370 tests with the real 2.0.0 metadata), then **`weishaupt-2.0.1`** as Latest: the 2.0.0
+  definitions with a notice that names the client versions instead of the pre-release banner (the
+  archives differ from 2.0.0 by that notice and the version in the file names and in the metadata).
+  2.0.0 stays a pre-release. Fork: `weishaupt` pushed (`cece980..bab724b`), annotated tags `weishaupt-2.0.0`
+  and `weishaupt-2.0.1` on `bab724b`; checks as for every release (checksums, stock ebusd 26.1,
+  1 104 messages, `SwitchOnRuntime` `UIN,-15,0-240:15,min`). The owner stated the factor proved on the
+  display but gave no figures (the record says so). **Not done, owner's call:** the Home Assistant add-on
+  of the bridge (`aghulas/ha-addons`, branch `weishaupt`) is at 0.1.4 and bundles definitions 1.3.1: a bump
+  to 0.1.5 would show an update on the installation and goes through the deployment session; nothing
+  deployed changed. **Not verified:** a real write of `SwitchOnRuntime` in minutes through the real
+  ebusd (the bridge expects `-15` in the divisor column of ebusd's `find -f`; otherwise the setting stays
+  read-only): one test on the installation, 15 and 45 minutes at the installer level.
 - *Adapter, looked at remotely (2026-11-29 evening, read only):* the watchdog (120 s, action 0 =
   restart of the eBUS I/O only) fires 16 to 19 times an hour, always on its 120 s grid, one to
   three ticks apart and never more than six minutes, still at 21:09; each time the host

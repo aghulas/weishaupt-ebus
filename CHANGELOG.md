@@ -3,6 +3,14 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## 2.0.1 (2026-11-29)
+
+Notice only; the definitions are those of 2.0.0 (same CSV, same 1 104 messages, same metadata schema):
+the version in the names of the files and in `weishaupt-metadata-2.0.1.json` is the only difference. The
+2.0.0 pre-release said to stay on 1.6.0 with the Home Assistant integration and the MQTT bridge; their
+releases that read the 2.x definitions are published, **ha-weishaupt 1.6.0** and **weishaupt2mqtt 0.1.5**,
+and the notice now says so. 2.0.0 stays published, as a pre-release, for the record.
+
 ## 2.0.0 (pre-release, 2026-11-29)
 
 Published as a **pre-release**: the Home Assistant integration and the MQTT bridge do not read it
