@@ -186,13 +186,35 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   [record](../evidence/service-tool-pass-2026-11-29.md); candidates and what stays ambiguous
   are in its "Result". Its remark on the boiler parameters is superseded by section 13 of the
   on-site record.
-- *Next, on `weishaupt` (own session; release on the owner's word):* comments of
-  `OperatingMode`, of the status of `PowerDemand` (release bits rather than "standby"), of
-  `KaStatus` (hot-water load bit), of the holiday third register; i 13, i 42 and the three
-  parameter bytes; `SwitchOnRuntime` in quarter hours (a correction of a published unit).
-- *Adapter, to look at remotely:* its log shows `watch: restarting eBUS` thirty times between
-  17:34 and 19:14, on a 120 s grid, each closing the host connection for about five seconds.
-  Cause and age unknown; whether the outage of 2026-11-27 is related is not established.
+- *Landed on `weishaupt`, local, not pushed (2026-11-29, own session; release on the owner's
+  word):* six more commits on the three of the first part, comments and translation keys only,
+  `scripts/integrate.sh` green: `OperatingMode` (selected mode, not state), `PowerDemand` status
+  (releases), `KaStatus` last status bit (hot-water load; the name `DHWPump` stays), the holiday
+  third register (year, two digits), i 13 and i 42, P41 / P49 / P32 and the checksum byte. Fixture
+  of the three first parameter blocks of boiler 2. Not done: `SwitchOnRuntime` in quarter hours
+  (a correction of a published unit: write-up and recommendation in `docs/discoveries.md`, for
+  the owner), the nibbles of P32 / P49 as fields, new vendor codes (none of sections 5 to 15
+  shows a numbered screen that is not covered), the metadata labels "third register" of the
+  holiday year and their `open = ["meaning"]` (labels and write notes left as published).
+- *Adapter, looked at remotely (2026-11-29 evening, read only):* the watchdog (120 s, action 0 =
+  restart of the eBUS I/O only) fires 16 to 19 times an hour, always on its 120 s grid, one to
+  three ticks apart and never more than six minutes, still at 21:09; each time the host
+  connection is closed for about five seconds and ebusd reconnects. The firmware logs no cause,
+  the console has no command to show it, the public firmware repository does not publish that
+  code, and the bus errors seen by ebusd do not separate the ticks that fire from those that
+  do not (14.4 against 13.4 per window). Build 20261109 is the latest (`ota -t`). Not changed:
+  action 1 would reboot the whole adapter every few minutes while the cause stays unknown, and
+  the reason the watchdog was set (2026-10-28) is not recorded here. A report on that build
+  with Ethernet (john30/ebusd-esp32#226: adapter unreachable every 4–5 days, the watchdog set to
+  a hardware restart does not recover it) resembles the outage of 2026-11-27 without being
+  proof of it. One other network event: at 20:55:37 the host connection ended with `errno 113`
+  (no route to host) once. Wi-Fi at that time: −65 to −71 dBm.
+- *Adapter, test in progress (owner's yes, 2026-11-29 21:17):* watchdog interval 120 s → 300 s,
+  action unchanged (0); to compare with the 16–19 restarts an hour of the 120 s setting (a rate
+  of about 12 would follow the interval). Revert: 120. Its internal log restarts empty at every
+  boot, so a syslog receiver (small local Home Assistant add-on, `~/dev/adapter-syslog`, being
+  built offline) is the way to keep it; the adapter's console command is
+  `syslog -h <host> -l 3 -s`, which the connector refuses (owner types it). Nothing installed.
 - *Still open:* the `50 03` probe on the automats and the unknown registers of `35` (the
   bridge's ebusd runs without `hex` and with definitions 1.3.1; reads of defined messages
   and `grab result all` are possible on the host); item 5 of the checklist (order of the four

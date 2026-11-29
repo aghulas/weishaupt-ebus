@@ -34,6 +34,18 @@ name, type or ID changes; the CSV changes in comments only):
   setpoint. **Room-unit `PowerDemand` status**: `0xbb` while the unit asks for heat (setback
   included), `0x55` in standby; the earlier reading of `0x55` as setback is withdrawn.
   Comments only.
+- **Comments, second part of the visit (2026-11-29).** `OperatingMode` (`12 01`) holds the mode
+  selected on the unit, not the state of the circuit: 11 in setback and in standby by H1. The
+  status byte of a room unit's `PowerDemand` is a release of heating and hot water (the vendor
+  tool shows 85 as "Release HC" unchecked, 187 as checked), not a standby as such; its
+  modulation field is the boiler's info value i13 while the boiler is driven by the manager.
+  The last status bit of `KaStatus` (`DHWPump`) is the hot-water load. The third register of a
+  holiday date is the year on two digits, 0 = no period (`HolidayStartThird`, `HolidayEndThird`;
+  names and labels unchanged). Boiler info value i42 is the start counter divided by 1024. Boiler
+  parameters: P41 is EEPROM `0x38` (`PumpRunOnHeating`), P49 the low nibble of `0x33` in steps of
+  2 s and P32 the low nibble of `0x1d`, not exposed; data byte 7 of the fifth parameter block is
+  a checksum. Comments and their French translation only. `SwitchOnRuntime` (quarter hours, not
+  minutes) is **not** changed: see `docs/discoveries.md`.
 - Workbench: record `evidence/on-site-displays-2026-11-29.md`; `evidence/vendor-codes.md`,
   "Codes of the display pass" and "Left open"; correction in `evidence/heat-demand.md`.
 

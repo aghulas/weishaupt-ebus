@@ -209,7 +209,8 @@ itself, without sending anything: the attribute `run_time_checksum` of its write
   the minute it carries: a late broadcast sets the installation late until the next one.
 - **Settings to treat with care:** `ControlVariation` of the room units (while 0 was set on site,
   the heating modules raised their flow setpoint, on one circuit to its maximum); the third
-  holiday registers `HolidayStartThird` and `HolidayEndThird`, whose meaning is not established;
+  holiday registers `HolidayStartThird` and `HolidayEndThird` (the year on two digits, 0 = no
+  period; the write was proven before the meaning was known);
   the settings of `15.w.ka`, which act on the whole cascade.
 - **Write sparingly.** The devices keep their settings over a power cut; how many writes their
   memory bears is not known.
