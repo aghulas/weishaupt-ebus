@@ -318,6 +318,12 @@ above, or gets no file, is worth a report: it is how the definitions reach anoth
   (`fs`) copy, while changing the heating-module (`em`) copy does not move the flow setpoint.
 - **Room-unit hot-water and circulation programs** are stored only: on the test installation hot
   water follows the system manager's program (`50.w.em1`).
+- **`SwitchOnRuntime` (`10 01`): the unit says minutes, the value counts quarter hours.** The
+  three messages are published in minutes, 0 to 10. On the test installation the room-unit
+  display gives that setting 00:15 to 04:00 and the vendor service tool shows the value 3 as
+  45 min, so the value is a number of quarter hours and the real range is 1 to 16 (11 to 16 were
+  never written here). Read the value as quarter hours until the field is corrected, which
+  scales it to minutes and therefore waits for a next major version.
 - **`OperatingMode` (`12 01`), read only:** the value list is the one the vendor's eBUS /
   Modbus gateway manual gives for the operating mode (83272304, p. 46). That it is the list of
   this register rests on the value 11 (heating program 1), seen on the bus; the other values

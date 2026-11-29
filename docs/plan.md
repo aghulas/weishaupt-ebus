@@ -198,6 +198,14 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   holiday year and their `open = ["meaning"]`: *done afterwards, on the owner's yes (2026-11-29),
   in one more commit of `weishaupt`: the marker is removed and the labels read "Holiday start year" /
   "Holiday end year" (« Année de début / de fin des vacances »).*
+- *Owner's decisions (2026-11-29):* the second circuit's slope and changeover stay published as
+  P124 / P125, the numbers the unit displays (the manual's P123 / P124 in the `source`);
+  `SwitchOnRuntime` is to be scaled to minutes (value x15, so 3 becomes 45), which changes the
+  values read and written and therefore waits for a next major version (2.0), to batch with any
+  other breaking change; before it ships the factor is to be proved on the display (setting
+  503, "Optim. Démarr." Max: 00:45 → 01:00 must read 4 and 04:00 must read 16, then back to
+  00:45, no write from the bus). In 1.x nothing changes in the definitions; the notice carries a
+  known limit (`docs/release-readme.md`).
 - *Adapter, looked at remotely (2026-11-29 evening, read only):* the watchdog (120 s, action 0 =
   restart of the eBUS I/O only) fires 16 to 19 times an hour, always on its 120 s grid, one to
   three ticks apart and never more than six minutes, still at 21:09; each time the host

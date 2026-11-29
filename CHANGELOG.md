@@ -52,6 +52,9 @@ name, type or ID changes; the CSV changes in comments only):
   `open = ["meaning"]`: a period over two years read 26 and 27 and the vendor tool shows them as
   the year; 0 = no period. Metadata only; names unchanged. An interface that warned on `meaning`
   for these two settings stops doing so.
+- **Known limit in the notice: `SwitchOnRuntime` counts quarter hours.** The unit stays minutes
+  and the range 0 to 10 in the 1.x definitions; the correction (scale to minutes) is a breaking
+  change queued for a next major version, after the factor is proved on the room-unit display.
 - Workbench: record `evidence/on-site-displays-2026-11-29.md`; `evidence/vendor-codes.md`,
   "Codes of the display pass" and "Left open"; correction in `evidence/heat-demand.md`.
 

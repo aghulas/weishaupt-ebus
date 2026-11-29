@@ -595,7 +595,8 @@ Notes on these codes:
    the unit (327.26) shows the slope as 124 and the changeover as 125. The codes follow the
    screen. So P124 is the changeover in the manual and the slope on this display: the `source`
    of the two codes says so, and a consumer that matches a number taken from the manual finds
-   the neighbouring setting. Which software version moved the numbers is not known.
+   the neighbouring setting. Which software version moved the numbers is not known. Kept as
+   published, by the owner's decision of 2026-11-29.
 2. **P337 sits on `ka/HeatDemandTemp`**, beside its 602 of scheme `wcm-ka-3`: the room unit's
    *Temp Cons syst* is the system setpoint of the manager, not the unit's own
    `HeatDemandTemp` (16.9 and 19.0 at that time). First value with two codes. The three
