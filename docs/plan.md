@@ -206,6 +206,14 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   503, "Optim. Démarr." Max: 00:45 → 01:00 must read 4 and 04:00 must read 16, then back to
   00:45, no write from the bus). In 1.x nothing changes in the definitions; the notice carries a
   known limit (`docs/release-readme.md`).
+- *2.0.0 prepared locally (2026-11-29, not published):* `SwitchOnRuntime` scaled to minutes
+  (`bab724b` on `weishaupt`: factor 15, CSV divisor `-15`, range `0-240:15`), record
+  `evidence/switchonruntime-quarter-hours.md` (its section "Display test of the owner" holds a
+  placeholder for the figures read at setting 503), fixtures decode 45 / 30 / 150, changelog and
+  notice turned into 2.0.0, archives built under `out/release/`. Before publication: the
+  owner's figures into the record; `ha-weishaupt` and `weishaupt2mqtt` accept definitions below
+  2.0 only and do not handle a negative divisor (changelog 2.0.0, "Breaking"; contract,
+  "divisor"); README points to `weishaupt-2.0.0`, to be pushed with the release.
 - *Adapter, looked at remotely (2026-11-29 evening, read only):* the watchdog (120 s, action 0 =
   restart of the eBUS I/O only) fires 16 to 19 times an hour, always on its 120 s grid, one to
   three ticks apart and never more than six minutes, still at 21:09; each time the host

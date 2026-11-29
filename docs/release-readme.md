@@ -272,7 +272,7 @@ the workbench.
 | fs1, fs2, fs3 | `HolidayStartMonth` | 1 to 12 | 1 |  | `ff` |
 | fs1, fs2, fs3 | `HolidayStartThird` | none |  |  | `ff` |
 | fs1, fs2, fs3 | `HolidayTempLevel` | Antifreeze, Setback |  |  | `ff` |
-| fs1, fs2, fs3 | `SwitchOnRuntime` | 0 to 10 | 1 | min | `ff` |
+| fs1, fs2, fs3 | `SwitchOnRuntime` | 0 to 240 | 15 | min | `ff` |
 <!-- SETTINGS-TABLE-END -->
 
 ### Report a problem
@@ -318,12 +318,10 @@ above, or gets no file, is worth a report: it is how the definitions reach anoth
   (`fs`) copy, while changing the heating-module (`em`) copy does not move the flow setpoint.
 - **Room-unit hot-water and circulation programs** are stored only: on the test installation hot
   water follows the system manager's program (`50.w.em1`).
-- **`SwitchOnRuntime` (`10 01`): the unit says minutes, the value counts quarter hours.** The
-  three messages are published in minutes, 0 to 10. On the test installation the room-unit
-  display gives that setting 00:15 to 04:00 and the vendor service tool shows the value 3 as
-  45 min, so the value is a number of quarter hours and the real range is 1 to 16 (11 to 16 were
-  never written here). Read the value as quarter hours until the field is corrected, which
-  scales it to minutes and therefore waits for a next major version.
+- **`SwitchOnRuntime` (`10 01`):** published in minutes, 0 to 240 in steps of 15; the register
+  counts quarter hours. Raw 0 is in the range as before although the room-unit display starts at
+  15 min; raw values above 10 (150 min) were never written on the test installation, so the upper
+  limit 240 rests on the display range and not on a write test.
 - **`OperatingMode` (`12 01`), read only:** the value list is the one the vendor's eBUS /
   Modbus gateway manual gives for the operating mode (83272304, p. 46). That it is the list of
   this register rests on the value 11 (heating program 1), seen on the bus; the other values
@@ -415,15 +413,17 @@ one.@PROVISIONAL_SENTENCE@ Wolf messages and the general files keep their Englis
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
-- Compatible release on top of `1.5.0`, no breaking change (@COUNT@ messages, @META_COUNT@ in
-  metadata; definitions and CSV unchanged, only the metadata file).
-- **Fault codes in the metadata.** A field that reads a fault number now names the code list
-  its value is looked up in, and the list gives the code the manual prints with a label in
-  English and French: the WTC-GB boiler's warning and fault codes `W` / `F` 11 to 89, and the
-  codes 130 to 202 of the system manager, room units and heating modules. Used on the six
-  fault-history slots of each boiler and on `ErrorCode` / `ErrorStatus` of `ka`, `em1` and
-  `fs1`–`fs3`. Not for a WTC 15-A … 32-A, whose codes partly differ. ebusd shows the plain
-  number as before.
+- **Breaking, in one place: `SwitchOnRuntime` (`10 01`, `fs1`–`fs3`) is now in minutes.** The
+  register counts quarter hours (3 shows as 45 min on the room-unit display and the vendor tool).
+  Until 1.6.0 the value read and written was the raw one (3, unit minute, range 0 to 10); it is
+  now multiplied by 15 (CSV divisor `-15`): 3 reads 45, range 0 to 240, step 15. The telegrams on
+  the bus do not change. A reader or writer of this one field must change; a client that
+  accepts only definitions below 2.0 refuses this release.
+- **Everything else is compatible with 1.6.0** (@COUNT@ messages, @META_COUNT@ in metadata; no
+  name, type or ID change; the metadata structure is the same): comments of the room units and
+  the boiler broadcast corrected after the on-site visit of 2026-11-29, 27 vendor codes read on
+  the displays, the holiday year labelled as such, and a French translation of the new comments.
+  The full list is in the changelog.
 
 Source: branch `weishaupt` of https://github.com/aghulas/ebusd-configuration at @COMMIT@
 (TypeSpec, `src/wolf`). How each definition was established:

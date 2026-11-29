@@ -117,6 +117,15 @@ Each field has `name`, `type` and, when the CSV has them, `divisor`, `unit`, `va
 value list, raw value to ebusd name), `value_labels` (see below), `min`, `max`, `step`,
 `description`. Fields of type `IGN` are left out.
 
+`divisor` is the CSV's divisor column as a number. A **negative** divisor is a multiplier: ebusd
+shows the raw register value times its absolute value and writes the value divided by it. From
+definitions 2.0.0 the three `SwitchOnRuntime` fields carry `divisor: -15` with `min` 0, `max` 240
+and `step` 15 (the register counts quarter hours; the field is in minutes). Before 2.0.0 only
+read-only fields had a negative divisor (`serviceinterval`, -100). A consumer that turns a
+value into a register value as `round(value x divisor)` must use `round(value / -divisor)` for a
+negative one, and read back with `raw x -divisor`. The schema number stays 1; a client states
+the definitions versions it reads (the first number changes with a breaking change).
+
 - A message with one field is one value: its label is the message's.
 - A message with several fields has per field a `label` and a `kind`, or `skip: true` for a
   bit without a known meaning or a field the devices of the entry never fill (they always

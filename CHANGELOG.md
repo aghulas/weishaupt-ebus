@@ -3,10 +3,28 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## Unreleased (draft, on `weishaupt`, not published)
+## 2.0.0 (prepared 2026-11-29, not published)
 
-Compatible on top of 1.6.0 (no breaking changes; same 1 104 messages and 692 in metadata; no
-name, type or ID changes; the CSV changes in comments only):
+Breaking on top of 1.6.0, in one place. Same 1 104 messages and 692 in metadata; no name, type or
+ID change; the metadata schema stays 1.
+
+### Breaking
+
+- **`SwitchOnRuntime` (`10 01`, `fs1`, `fs2`, `fs3`): the value read or written is multiplied by
+  15.** The register counts quarter hours (raw 3 is 45 min on the vendor service tool and on the
+  room-unit display, whose range for the setting is 00:15 to 04:00, raw 1 to 16;
+  [record](evidence/switchonruntime-quarter-hours.md)). Until 1.6.0 the field published the raw
+  value with the unit minute and the range 0 to 10; it now publishes minutes: factor 15 (CSV
+  divisor `-15`), range 0 to 240, step 15. For whom: anyone who reads the field (3 reads 45, was 3),
+  writes it (write 45 to set raw 3; a 3 written as before now asks for 3 min, not a multiple of
+  15, and does not set raw 3) or stores it. The telegrams on the bus do not change. A consumer that computes `raw = value x
+  divisor` must handle the negative divisor (a multiplier). A client that accepts only definitions
+  below 2.0 refuses this release by design. Raw 0 stays in the range as published (the display
+  starts at 15 min).
+- **Everything else is compatible:** the other messages, names, types, IDs, the metadata
+  structure and schema are as in 1.6.0.
+
+### Compatible changes since 1.6.0
 
 - **Metadata, vendor codes read on the displays (2026-11-29).** 27 codes whose number was read
   in the title line of a screen of the installation, each compared with the bus where the
@@ -44,17 +62,13 @@ name, type or ID changes; the CSV changes in comments only):
   names and labels unchanged). Boiler info value i42 is the start counter divided by 1024. Boiler
   parameters: P41 is EEPROM `0x38` (`PumpRunOnHeating`), P49 the low nibble of `0x33` in steps of
   2 s and P32 the low nibble of `0x1d`, not exposed; data byte 7 of the fifth parameter block is
-  a checksum. Comments and their French translation only. `SwitchOnRuntime` (quarter hours, not
-  minutes) is **not** changed: see `docs/discoveries.md`.
+  a checksum. Comments and their French translation only.
 - **Holiday dates: the third register is the year.** The two registers `HolidayStartThird` /
   `HolidayEndThird` are labelled "Holiday start year" / "Holiday end year" (« Année de début /
   de fin des vacances ») instead of "third register", and their write conditions no longer carry
   `open = ["meaning"]`: a period over two years read 26 and 27 and the vendor tool shows them as
   the year; 0 = no period. Metadata only; names unchanged. An interface that warned on `meaning`
   for these two settings stops doing so.
-- **Known limit in the notice: `SwitchOnRuntime` counts quarter hours.** The unit stays minutes
-  and the range 0 to 10 in the 1.x definitions; the correction (scale to minutes) is a breaking
-  change queued for a next major version, after the factor is proved on the room-unit display.
 - Workbench: record `evidence/on-site-displays-2026-11-29.md`; `evidence/vendor-codes.md`,
   "Codes of the display pass" and "Left open"; correction in `evidence/heat-demand.md`.
 
