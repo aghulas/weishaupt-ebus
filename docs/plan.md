@@ -139,6 +139,86 @@ deployed: the bridge is not rebuilt for three comment lines. What is left is abo
    (2026-11-28).* Left open: what `ErrorDevice` and `ErrorType` mean (one fault on
    the bus), the phase byte of the status broadcast. Left: task 2.
 
+### On-site display pass (2026-11-29)
+
+The adapter was back at 17:06 after a power cycle by the owner (off the network since
+2026-11-27 04:20 while powered: lost the wireless link and did not rejoin; its watchdog,
+action 0, does not cover that). Display readings against the bus, nothing written:
+[record](../evidence/on-site-displays-2026-11-29.md).
+
+- *Closed:* checklist items 7 (circuit pairs: 42x–430 own circuit, 46x–470 second circuit),
+  10 (i 23 = actual fan speed, bus value in 1/s), 11 (`ConfigStatus` 76), 8 for circuits 1 and 2
+  ("Temp. Consigne" is `SupplyHCSetTemp`), and the two states of `H1Status` with their effect.
+- *Not on the displays:* 312 "Adresse FS" is not shown and 335 "Config. FS" is empty on both
+  units, so they do not explain the refusal of `fs2`; the operating mode screen carries no
+  number (item 12, display side).
+- *Landed on `weishaupt`, local, not pushed (2026-11-29; release on the owner's word):* three
+  commits, `scripts/integrate.sh` green (1 104 messages, 692 in metadata, 1 034 fixture
+  readings). (1) Metadata: 27 vendor codes read on the displays, `open.vendor_codes` 53 → 24
+  ([record](../evidence/vendor-codes.md), "Codes of the display pass"). (2) `FanOperation`:
+  the actual speed is in 1/s, i23 shows six times it (comments, `src/fr.yaml`). (3) `H1Status`
+  on while the contact is closed, and room-unit `PowerDemand` status `0x55` = standby
+  (comments). Draft entry in `CHANGELOG.md` ("Unreleased").
+- *For the owner before the release:* the second circuit's slope and changeover are published
+  as P124 / P125, as the unit (327.26) shows them; the manual prints P123 / P124. P337 sits on
+  `ka/HeatDemandTemp` (second code beside 602). Both are in the record's notes 1 and 2.
+- *Left for a next look at the displays (14 settings, expected numbers in the record's "Left
+  open"):* 422–424 on the unit for circuits 1 and 2, 461–463, the user level, 313 and 526 on
+  the unit for circuit 3; 523 against `em2/SupplyHCTemp` at the same instant.
+- *Later the same evening (record, sections 8 to 15; not in the definitions yet):* checklist
+  items 3 (a period entered on the display reads at `75` and `35`: `fs2` stores programs,
+  only the bus write is refused), 4 (the third register of a holiday date is the year, two
+  digits; 0 = no period) and 12 (`12 01` = 11 in setback and in standby by H1: the selected
+  mode, not the state; the vendor tool numbers it 111). Boilers: Info menu of both read
+  against the bus (i 13 = modulation demand in cascade, i 42 = starts / 1024, i 32, i 31,
+  i 35, i 37), and on boiler 2 three parameters changed by one step and set back by the
+  owner: P 41 = EEPROM `0x38`, P 49 = low nibble of `0x33` in steps of 2 s, P 32 = low nibble
+  of `0x1d`; data byte 7 of the fifth block is a checksum of the parameters. One-time
+  hot-water load started on the manager's display: a local function, no telegram to imitate;
+  the hot-water setpoint of its `05 07` goes from the reduced to the normal value, and the
+  last status bit of `KaStatus` is the hot-water load (task 2 of
+  `docs/vendor-documentation.md`). Room-unit `PowerDemand` status: the vendor tool shows it
+  as "Release HC" / "Release DHW" (85: heating not released; 187: both). Reset key of a
+  boiler in standby: nothing on the bus. Boiler 2 off for 2.5 min: no fault raised by the
+  manager, back in 2 s. Whole installation off for 50 s: every device back within 20 s of
+  the signal, clock kept.
+- *Vendor tool pass (18:27–18:50, display only):* about 150 registers paired with its tabs,
+  [record](../evidence/service-tool-pass-2026-11-29.md); candidates and what stays ambiguous
+  are in its "Result". Its remark on the boiler parameters is superseded by section 13 of the
+  on-site record.
+- *Next, on `weishaupt` (own session; release on the owner's word):* comments of
+  `OperatingMode`, of the status of `PowerDemand` (release bits rather than "standby"), of
+  `KaStatus` (hot-water load bit), of the holiday third register; i 13, i 42 and the three
+  parameter bytes; `SwitchOnRuntime` in quarter hours (a correction of a published unit).
+- *Adapter, to look at remotely:* its log shows `watch: restarting eBUS` thirty times between
+  17:34 and 19:14, on a 120 s grid, each closing the host connection for about five seconds.
+  Cause and age unknown; whether the outage of 2026-11-27 is related is not established.
+- *Still open:* the `50 03` probe on the automats and the unknown registers of `35` (the
+  bridge's ebusd runs without `hex` and with definitions 1.3.1; reads of defined messages
+  and `grab result all` are possible on the host); item 5 of the checklist (order of the four
+  control types); `DeCoupleMaxTemp` below 78.0; `12 01` with another mode selected.
+
+### Needs from the Home Assistant forum (2026-11-28)
+
+Review of past Weishaupt and eBUS discussions on `community.home-assistant.io` (topics `352824`,
+`132124`, `997400`, `358281`, `436823`, `1036365`, `1033012`, `597693`) against what exists:
+
+- **Answered by the current stack:** local no-cloud control on eBUS (`132124`), day/night and
+  holiday setpoints (`352824`), weekly program UI (`1033012`), human-readable fault and status
+  labels (`597693`, `1.6.0`), and turnkey bridge + HA entities without manual YAML or SSH
+  `ebusctl` (`352824`).
+- **Open needs that feed the backlog above:**
+  - *WTC 15-A / 25-A and other non-`1104` boiler automats* (`1036365` / `ebus2mqtt`, item 3).
+    `weishaupt2mqtt` keeps its own `weishaupt/…` topic contract and does not mirror `WcmToMqtt`.
+  - *One-shot DHW push / PV-surplus hot-water boost* (`997400`, `436823`, `ha-weishaupt#1`,
+    items 1 and 3): needs bus capture and a verified write method.
+  - *Turnkey newcomer onboarding* (`352824`, item 2): `weishaupt2mqtt` release, bridge README,
+    and MQTT path in `release-readme.md` and `README.md`.
+- **Out of scope (non-eBUS Weishaupt hardware):** WTC-B / `WEM-SG` (CAN bus and local
+  `CanApiJson.json`, `997400`, `373792`), older WTG boilers with Siemens/Landis & Gyr `QAA70` /
+  `RVP330` (BSB/LPB/PPS, `358281`), and Biblock / WWP heat pumps (Modbus TCP or pCOWeb,
+  `436823`, `611316`, `457410`, `787809`).
+
 ## Direction
 
 Two tracks (`AGENTS.md`, "Goal"):
