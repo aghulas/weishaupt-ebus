@@ -98,7 +98,7 @@ type = "write"
 qq = "ff"
 where = "row"
 readings = [
-  { message = "SwitchOnRuntime", master = "d8 10 01 03 00", slave = "", expect = { value = 3 } },
+  { message = "SwitchOnRuntime", master = "d8 10 01 03 00", slave = "", expect = { value = 45 } },
   { message = "FrostProtectionLimitTemp", master = "a4 be 02 00 00", slave = "", expect = { value = 0.0 } },
   { message = "BoilerMCBoostTemp", master = "a8 11 01 14 00", slave = "", expect = { value = 2.0 } },
 ]
@@ -140,7 +140,7 @@ date = "2026-11-16"
 circuit = "fs1"
 where = "row"
 readings = [
-  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "03 00", expect = { value = 3 } },
+  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "03 00", expect = { value = 45 } },
   { message = "FrostProtectionLimitTemp", master = "b2 be 02", slave = "00 00", expect = { value = 0.0 } },
   { message = "BoilerMCBoostTemp", master = "ed 11 01", slave = "14 00", expect = { value = 2.0 } },
 ]
@@ -212,8 +212,8 @@ readings = [
   { message = "SupplyMaxTemp", master = "66 28 00 ee 02", slave = "", expect = { value = 75.0 } },
   { message = "SupplyMinTemp", master = "00 2b 01 55 00", slave = "", expect = { value = 8.5 } },
   { message = "SupplyMinTemp", master = "70 2b 01 50 00", slave = "", expect = { value = 8.0 } },
-  { message = "SwitchOnRuntime", master = "84 10 01 02 00", slave = "", expect = { value = 2 } },
-  { message = "SwitchOnRuntime", master = "d8 10 01 03 00", slave = "", expect = { value = 3 } },
+  { message = "SwitchOnRuntime", master = "84 10 01 02 00", slave = "", expect = { value = 30 } },
+  { message = "SwitchOnRuntime", master = "d8 10 01 03 00", slave = "", expect = { value = 45 } },
   { message = "FrostProtectionLimitTemp", master = "e3 be 02 fb ff", slave = "", expect = { value = -0.5 } },
   { message = "FrostProtectionLimitTemp", master = "a4 be 02 00 00", slave = "", expect = { value = 0.0 } },
   { message = "DHWSetpoint", master = "bd 13 00 ef 01", slave = "", expect = { value = 49.5 } },
@@ -243,8 +243,8 @@ readings = [
   { message = "SupplyMaxTemp", master = "64 28 00", slave = "ee 02", expect = { value = 75.0 } },
   { message = "SupplyMinTemp", master = "81 2b 01", slave = "55 00", expect = { value = 8.5 } },
   { message = "SupplyMinTemp", master = "81 2b 01", slave = "50 00", expect = { value = 8.0 } },
-  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "02 00", expect = { value = 2 } },
-  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "03 00", expect = { value = 3 } },
+  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "02 00", expect = { value = 30 } },
+  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "03 00", expect = { value = 45 } },
   { message = "FrostProtectionLimitTemp", master = "b2 be 02", slave = "fb ff", expect = { value = -0.5 } },
   { message = "FrostProtectionLimitTemp", master = "b2 be 02", slave = "00 00", expect = { value = 0.0 } },
   { message = "DHWSetpoint", master = "54 13 00", slave = "ef 01", expect = { value = 49.5 } },
@@ -276,8 +276,8 @@ readings = [
   { message = "SupplyMaxTemp", master = "66 28 00 ee 02", slave = "", expect = { value = 75.0 } },
   { message = "SupplyMinTemp", master = "00 2b 01 55 00", slave = "", expect = { value = 8.5 } },
   { message = "SupplyMinTemp", master = "70 2b 01 50 00", slave = "", expect = { value = 8.0 } },
-  { message = "SwitchOnRuntime", master = "84 10 01 02 00", slave = "", expect = { value = 2 } },
-  { message = "SwitchOnRuntime", master = "d8 10 01 03 00", slave = "", expect = { value = 3 } },
+  { message = "SwitchOnRuntime", master = "84 10 01 02 00", slave = "", expect = { value = 30 } },
+  { message = "SwitchOnRuntime", master = "d8 10 01 03 00", slave = "", expect = { value = 45 } },
   { message = "FrostProtectionLimitTemp", master = "e3 be 02 fb ff", slave = "", expect = { value = -0.5 } },
   { message = "FrostProtectionLimitTemp", master = "a4 be 02 00 00", slave = "", expect = { value = 0.0 } },
   { message = "DHWSetpoint", master = "bd 13 00 ef 01", slave = "", expect = { value = 49.5 } },
@@ -307,8 +307,8 @@ readings = [
   { message = "SupplyMaxTemp", master = "64 28 00", slave = "ee 02", expect = { value = 75.0 } },
   { message = "SupplyMinTemp", master = "81 2b 01", slave = "55 00", expect = { value = 8.5 } },
   { message = "SupplyMinTemp", master = "81 2b 01", slave = "50 00", expect = { value = 8.0 } },
-  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "02 00", expect = { value = 2 } },
-  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "03 00", expect = { value = 3 } },
+  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "02 00", expect = { value = 30 } },
+  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "03 00", expect = { value = 45 } },
   { message = "FrostProtectionLimitTemp", master = "b2 be 02", slave = "fb ff", expect = { value = -0.5 } },
   { message = "FrostProtectionLimitTemp", master = "b2 be 02", slave = "00 00", expect = { value = 0.0 } },
   { message = "DHWSetpoint", master = "54 13 00", slave = "ef 01", expect = { value = 49.5 } },
@@ -1032,7 +1032,7 @@ readings = [
   { message = "SummerWinterChangeOverTemp", master = "25 16 01", slave = "96 00", expect = { value = 15.0 } },
   { message = "SupplyMaxTemp", master = "64 28 00", slave = "ee 02", expect = { value = 75.0 } },
   { message = "SupplyMinTemp", master = "81 2b 01", slave = "50 00", expect = { value = 8.0 } },
-  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "03 00", expect = { value = 3 } },
+  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "03 00", expect = { value = 45 } },
   { message = "FrostProtectionLimitTemp", master = "b2 be 02", slave = "00 00", expect = { value = 0.0 } },
 ]
 
@@ -1077,7 +1077,7 @@ readings = [
   { message = "SummerWinterChangeOverTemp", master = "25 16 01", slave = "96 00", expect = { value = 15.0 } },
   { message = "SupplyMaxTemp", master = "64 28 00", slave = "ee 02", expect = { value = 75.0 } },
   { message = "SupplyMinTemp", master = "81 2b 01", slave = "50 00", expect = { value = 8.0 } },
-  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "03 00", expect = { value = 3 } },
+  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "03 00", expect = { value = 45 } },
   { message = "FrostProtectionLimitTemp", master = "b2 be 02", slave = "00 00", expect = { value = 0.0 } },
 ]
 
@@ -1100,7 +1100,7 @@ readings = [
   { message = "SummerWinterChangeOverTemp", master = "25 16 01", slave = "96 00", expect = { value = 15.0 } },
   { message = "SupplyMaxTemp", master = "64 28 00", slave = "ee 02", expect = { value = 75.0 } },
   { message = "SupplyMinTemp", master = "81 2b 01", slave = "50 00", expect = { value = 8.0 } },
-  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "03 00", expect = { value = 3 } },
+  { message = "SwitchOnRuntime", master = "b1 10 01", slave = "03 00", expect = { value = 45 } },
   { message = "FrostProtectionLimitTemp", master = "b2 be 02", slave = "00 00", expect = { value = 0.0 } },
 ]
 
