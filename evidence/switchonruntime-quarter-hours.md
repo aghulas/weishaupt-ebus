@@ -38,6 +38,37 @@ the room-unit display at setting 503 (maximum optimisation lead time), the raw v
 bus at the same moment, the date and which unit. Nothing is entered here until the owner has
 given them.
 
+## Offline check of the write direction (2026-11-29)
+
+No bus, no device. The ebusd of `scripts/check.sh` (v26.1-weishaupt.2, Linux aarch64, run in a
+container) loaded the files of the archive `weishaupt-ebusd-config-2.0.0` (1 104 messages), with
+source address `ff` and a fake adapter of the workbench's own making: a TCP server that sends SYN,
+echoes every byte it receives and never answers. ebusd therefore sent each telegram whole and
+gave up waiting for the slave; the bytes it sent are in its log (`send message:`). Command:
+`write -c fs1 SwitchOnRuntime <minutes>`, data bytes after the length byte `05`:
+
+| Written (min) | Bytes sent (`QQ ZZ PB SB NN` data) | Raw register | Remark |
+|---|---|---|---|
+| 45 | `ff 35 50 23 05 d8 10 01 03 00` | 3 | the check byte `d8` and the data are the telegram recorded on 2026-11-15 for the value 3 |
+| 30 | `ff 35 50 23 05 84 10 01 02 00` | 2 | the telegram recorded on 2026-11-18 for the value 2 |
+| 240 | `ff 35 50 23 05 8c 10 01 10 00` | 16 | not recorded on a device |
+| 0 | `ff 35 50 23 05 3c 10 01 00 00` | 0 | not recorded on a device |
+| 50 | `ff 35 50 23 05 d8 10 01 03 00` | 3 | not a multiple of 15: sent without error, rounded to the nearest raw (3.33 to 3, 45 min) |
+| 3, 7 | `ff 35 50 23 05 3c 10 01 00 00` | 0 | the value of 1.6.0 written to 2.0.0 sets raw 0: rounded (0.2 and 0.47), no error |
+| 255 | nothing sent | | `ERR: argument value out of valid range` (above 240) |
+| 45 on `fs2`, `fs3` | `ff 75 50 23 05 d8 10 01 03 00`, `ff f5 50 23 05 d8 10 01 03 00` | 3 | same data, the address of the unit |
+
+The check byte is the one the CSV asks ebusd to compute over the register and the value; where the
+telegram was recorded on a device (raw 3 and 2) it is the same byte.
+
+Read direction, canned answers injected into the same ebusd (`--inject`, no adapter), request
+`50 22` `b1 10 01`: raw 3 reads 45, raw 1 reads 15, raw 16 reads 240, raw 0 reads 0, raw 10 reads
+150, on `fs1`, `fs2` and `fs3` alike.
+
+What follows for a client: the range 0 to 240 is enforced by ebusd, the step 15 is not (a value off
+the step is rounded to the nearest quarter hour, so a client must check it itself); a client that
+still writes raw values, as with 1.6.0, sets a number of minutes below 15 as raw 0.
+
 ## Equipment
 
 Two WCM-FS room units (software 327.26): one for circuits 1 and 2 (`35`, `75`), one for circuit 3
@@ -51,10 +82,16 @@ tool), 2026-11-29 (display ranges).
 
 ## Not verified
 
-- The upper bound 16: from the display range only; 11 to 19 were never written.
+Checked offline above: the encoding of the write for 0, 30, 45, 240 and the refusal of 255, and the
+decoding of raw 0, 1, 3, 10 and 16. Still resting on the installation and its owner:
+
+- The upper bound 16: from the display range only; 11 to 19 were never written to a unit. ebusd
+  would send 240 (raw 16); whether the unit takes it is not known.
 - The factor itself rests on one value (raw 3 = 45 min) on two units and two dates, plus the
   display range; no other raw value was read against a screen. The owner's display test (above)
   is to add one.
 - Whether the unit accepts raw 0 (the published minimum) as "no lead time", and whether the
   display's "--" is that state.
 - How the regulation uses the value; only the unit of the register is established.
+- The fake adapter never answers, so the acknowledgement of a write by a unit is not exercised
+  here; the earlier writes of 2026-11-15 and 2026-11-18 are the evidence of that.
