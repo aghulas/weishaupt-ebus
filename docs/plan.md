@@ -222,6 +222,19 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   deployed changed. **Not verified:** a real write of `SwitchOnRuntime` in minutes through the real
   ebusd (the bridge expects `-15` in the divisor column of ebusd's `find -f`; otherwise the setting stays
   read-only): one test on the installation, 15 and 45 minutes at the installer level.
+- *2.x deployed on the installation (2026-11-30, deployment session, each step on the owner's yes in its
+  window):* companion `ha-weishaupt` 1.5.0 → 1.6.0, then the bridge add-on `weishaupt2mqtt` 0.1.5 → 0.1.6
+  (same bridge code, bundles definitions 2.0.1 + metadata; `bridge/info` reports `definitions_version 2.0.1`,
+  ten circuits, online), then the metadata file of 2.0.1 (`weishaupt-metadata-2.0.1.json` with its
+  `sha256sums-2.0.1.txt`) placed beside the configuration and the config entry reloaded, no core restart.
+  Verified: the three room-unit `SwitchOnRuntime` settings now carry the 2.0 scale (min 0, max 240, step 15,
+  `bounds_from: definitions`) — the bundled 1.6.0 metadata would give max 10 with no step, so the file is the
+  one in use; the whole entity set is unchanged (715 entities, 299 enabled, no unique_id changed); no repair,
+  the write guard stays off. The field-by-field diff of the 1.6.0 and 2.0.1 metadata confirms exactly three
+  scale changes, all three `SwitchOnRuntime`. **Read in minutes proved end to end** on the installation: an
+  on-demand refresh (read only, no write) made the three read **45 min** (3 quarter-hours × 15), the factor
+  the owner had stated on the display. **Still not verified:** a real write of `SwitchOnRuntime` in minutes
+  (as line above). Record in `out/ha-deploy-log.md`.
 - *Adapter, looked at remotely (2026-11-29 evening, read only):* the watchdog (120 s, action 0 =
   restart of the eBUS I/O only) fires 16 to 19 times an hour, always on its 120 s grid, one to
   three ticks apart and never more than six minutes, still at 21:09; each time the host
