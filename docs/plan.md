@@ -233,8 +233,13 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   the write guard stays off. The field-by-field diff of the 1.6.0 and 2.0.1 metadata confirms exactly three
   scale changes, all three `SwitchOnRuntime`. **Read in minutes proved end to end** on the installation: an
   on-demand refresh (read only, no write) made the three read **45 min** (3 quarter-hours × 15), the factor
-  the owner had stated on the display. **Still not verified:** a real write of `SwitchOnRuntime` in minutes
-  (as line above). Record in `out/ha-deploy-log.md`.
+  the owner had stated on the display. **Write in minutes verified** (2026-11-30, owner on site, service tool
+  unplugged): on `fs1` through the bridge's installer path (guard enabled for the test, then set back off),
+  `SwitchOnRuntime` written 45 → 60 (read back 60) and restored 60 → 45 (read back 45), step 15, source `ff`,
+  through ebusd 26.1 with the run-time checksum; two bus writes, nothing on a boiler automat, health and bus
+  signal unchanged, both write switches `false` again at the end. The bridge holds the three `SwitchOnRuntime`
+  writable at installer level (the earlier `mqtt_ebusd` snapshot that showed them read-only was a boot-time
+  capture, stale). Record in `out/ha-deploy-log.md`.
 - *Adapter, looked at remotely (2026-11-29 evening, read only):* the watchdog (120 s, action 0 =
   restart of the eBUS I/O only) fires 16 to 19 times an hour, always on its 120 s grid, one to
   three ticks apart and never more than six minutes, still at 21:09; each time the host
