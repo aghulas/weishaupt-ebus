@@ -73,6 +73,18 @@ What follows for a client: the range 0 to 240 is enforced by ebusd, the step 15 
 the step is rounded to the nearest quarter hour, so a client must check it itself); a client that
 still writes raw values, as with 1.6.0, sets a number of minutes below 15 as raw 0.
 
+## Write through the real ebusd (2026-11-30)
+
+On the installation, with definitions 2.0.1 in the bridge (installer route, source `ff`, ebusd 26.1 with the run-time
+checksum, the vendor service tool disconnected), one WCM-FS room unit, with the owner present:
+
+- 45 -> 60 minutes: the write was taken and the entity read back 60 (range 0 to 240, step 15);
+- 60 -> 45 minutes: restored, read back 45.
+
+Two writes in all. No write reached a boiler controller. The write switches were off again at the end. This settles that
+ebusd sends the factor correctly (`-15` in its divisor column) and that the unit takes and returns the value in
+minutes, for 45 and 60. It adds no new raw value against a screen: the factor itself still rests on raw 3 = 45 minutes.
+
 ## Equipment
 
 Two WCM-FS room units (software 327.26): one for circuits 1 and 2 (`35`, `75`), one for circuit 3
@@ -82,14 +94,15 @@ with ebusd 26.1 listening.
 ## Date
 
 2026-11-15 (write tests), 2026-11-18 (writes on `fs2`, `fs3`), 2026-11-19 and 2026-11-29 (service
-tool), 2026-11-29 (display ranges).
+tool), 2026-11-29 (display ranges), 2026-11-30 (write
+through the real ebusd).
 
 ## Not verified
 
 Checked offline above: the encoding of the write for 0, 30, 45, 240 and the refusal of 255, and the
 decoding of raw 0, 1, 3, 10 and 16. Still resting on the installation and its owner:
 
-- The upper bound 16: from the display range only; 11 to 19 were never written to a unit. ebusd
+- The upper bound 16 (writes on the installation went up to 60 minutes, raw 4, only): from the display range only; 11 to 19 were never written to a unit. ebusd
   would send 240 (raw 16); whether the unit takes it is not known.
 - The factor itself rests on one value (raw 3 = 45 min) on two units and two dates, plus the
   display range; no other raw value was read against a screen. The owner's statement (above) gives
@@ -97,5 +110,5 @@ decoding of raw 0, 1, 3, 10 and 16. Still resting on the installation and its ow
 - Whether the unit accepts raw 0 (the published minimum) as "no lead time", and whether the
   display's "--" is that state.
 - How the regulation uses the value; only the unit of the register is established.
-- The fake adapter never answers, so the acknowledgement of a write by a unit is not exercised
-  here; the earlier writes of 2026-11-15 and 2026-11-18 are the evidence of that.
+- The offline check with the fake adapter, which never answers, does not exercise the acknowledgement of a write
+  by a unit; the writes of 2026-11-15, 2026-11-18 and 2026-11-30 are the evidence of that.
