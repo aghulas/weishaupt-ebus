@@ -9,6 +9,21 @@ Draft, prepared locally on 2026-12-01 (`866fc29` on `weishaupt`, not pushed). Co
 of 2.1.0: same 1 119 messages and 707 in metadata; no name, type, ID, range, step or factor
 change; the CSV changes in the comment of two lines.
 
+- **Breaking, so a major version: `ControlVariation` (`fs1`, `fs2`, `fs3`) is a value list.**
+  Prepared locally on 2026-12-01 on the owner's decision, above the commits named in the
+  paragraph before this list; it ends the "compatible" of that paragraph for the release that
+  carries it. The field was a number (0 to 3, two of them named in the comment); it is now the
+  list `ConstantFlow` (0), `Outside` (1), `OutsideAndRoom` (2), `Room` (3). ebusd returns the
+  name and a write takes the name: a client that read or wrote 0 or 1 must use `ConstantFlow` or
+  `Outside`. Register `41 01`, check bytes and telegram bytes do not change. 2 and 3 were set
+  with the vendor service tool on the room unit of circuit 3 and read back on 2026-12-01
+  ([record](evidence/service-tool-control-variation-decouple-max.md)); the tool lists the four
+  entries in the order of the values, the manual lists room before outside and room. Metadata:
+  four value labels (proposed, [terms](evidence/terms.md), last section), the evidence list
+  names the record, the write conditions no longer carry `open = ["meaning"]`. Fixtures: the
+  twelve readings of 2026-11-19 expect the names. Not verified: the names against the room-unit
+  display with 2 or 3 set; what tells 2 from 3 in regulation. To do at release: the notice
+  (`docs/release-readme.md`) still says the values have no established meaning.
 - **`InstallerParameters5` (`bc1`, `bc2`): the byte at EEPROM `0x51` is the check byte of the
   parameter block.** The comment of the message, English and French, now says that the seventh
   data byte of its answer is computed from the 54 bytes `0x1b` to `0x50` that

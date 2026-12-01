@@ -323,8 +323,15 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   `f5`: 2 is "outside and room", 3 is "room" (the tool's list is in the order of the values;
   each set in the tool, returned by the unit, then 1 restored and read). `DeCoupleMaxTemp`: 77.5
   taken and returned, 78.0 restored and read, so 78.0 is the upper bound. No definition changed.
-  Waits for the owner: (a) a value list 0 to 3 for `ControlVariation` on the three room units,
-  a change of type and so a major version, or the two names in the comment only (compatible);
+  *Decided by the owner the same day: (a) value list 0 to 3 for `ControlVariation`. Done
+  locally, not pushed, not released: `d418984` on `weishaupt` (`ConstantFlow`, `Outside`,
+  `OutsideAndRoom`, `Room` on `fs1`–`fs3`; metadata labels, `open = ["meaning"]` dropped;
+  fixtures expect the names), `scripts/integrate.sh` green, draft under "Unreleased" in
+  `CHANGELOG.md`. A change of type: the release that carries it is a major version. Waits for
+  the owner: the four labels (`evidence/terms.md`, last section), version, push and release
+  from the main session; then the notice (three passages name `ControlVariation`), the bridge
+  and the companion (which left the setting out for lack of a meaning) by their own sessions.*
+  Still open:
   (b) `DeCoupleMaxTemp` writable with maximum 78.0, after one `50 23` write from `ff` at or below
   78.0 (owner's test, tool disconnected) and a lower bound from the manual. Seen in passing: the
   tool's "Write" on the room-unit tab rewrites the whole tab and left `3b 01` (start optimisation
