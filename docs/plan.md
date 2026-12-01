@@ -297,7 +297,8 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   main session.
 - *Open on the bus (read only):* `12 01` with another mode
   selected, now readable since the bridge bundles 2.0.1; the order of the four control types
-  (checklist item 5, display); `DeCoupleMaxTemp` below 78.0 (a write, owner's test);
+  (checklist item 5, display; *settled the same day, see below*); `DeCoupleMaxTemp` below 78.0
+  (a write, owner's test; *done the same day, see below*);
   `ErrorDevice` / `ErrorType` (need a fault on the bus); the `KaStatus` names and its phase byte.
 - *Reads through the bridge (2026-12-01, 09:39 to 10:35, no write, no raw read;
   [record](../evidence/bridge-reads-2026-12-01.md)):* `OperatingMode` reads 11 on `fs1`–`fs3`
@@ -317,6 +318,17 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   the same morning ([raw-probe-2026-12-01.md](../evidence/raw-probe-2026-12-01.md)). No
   definition changed. Seen in passing: `counters[].count` is `null` in `bc1/faults` and
   `bc2/faults` while `FaultCounters1`–`7` hold the counts (for the bridge's session).
+- *Service-tool tests on site (2026-12-01, 11:26 to 11:37;
+  [record](../evidence/service-tool-control-variation-decouple-max.md)):* `ControlVariation` on
+  `f5`: 2 is "outside and room", 3 is "room" (the tool's list is in the order of the values;
+  each set in the tool, returned by the unit, then 1 restored and read). `DeCoupleMaxTemp`: 77.5
+  taken and returned, 78.0 restored and read, so 78.0 is the upper bound. No definition changed.
+  Waits for the owner: (a) a value list 0 to 3 for `ControlVariation` on the three room units,
+  a change of type and so a major version, or the two names in the comment only (compatible);
+  (b) `DeCoupleMaxTemp` writable with maximum 78.0, after one `50 23` write from `ff` at or below
+  78.0 (owner's test, tool disconnected) and a lower bound from the manual. Seen in passing: the
+  tool's "Write" on the room-unit tab rewrites the whole tab and left `3b 01` (start optimisation
+  in effect) at `ff ff` on `f5`; open whether and when the unit computes it again.
 - *Adapter:* the owner switched its watchdog off on 2026-11-29 at about 22:35 (it restarted the
   eBUS side every few minutes with no cause logged); its log goes to a syslog receiver on the
   host since the same evening. Open: the cause of the outage of 2026-11-27, and whether the bus

@@ -66,6 +66,8 @@ factory setting), room ("Ambiance") and outside and room ("Exté./Amb."). The sa
 - **2 and 3**: room, and outside and room, in an order not established. The client's table of
   the operator has 2 = outside and room, 3 = room, the manual's list the reverse order. Test:
   [open-findings-batch.md](open-findings-batch.md), step C.
+  *Settled on 2026-12-01 with the vendor service tool: 2 = outside and room, 3 = room
+  ([service-tool-control-variation-decouple-max.md](service-tool-control-variation-decouple-max.md)).*
 
 From 0.5.13 the comment of the message names 0 and 1; the field stays a number until 2 and 3
 are known, so that the value list, a change of type, comes once.
