@@ -3,6 +3,22 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## Unreleased
+
+Draft; version and release on the owner's word. Compatible on top of 2.0.1: same 1 104 messages
+and 692 in metadata; no name, type, ID, range, step or factor change; the CSV changes in the
+comment of three lines.
+
+- **`SwitchOnRuntime` (`10 01`, `fs1`, `fs2`, `fs3`): 0 switches the start optimisation off.**
+  The installation manual of the room unit (83277504, p. 80, P503) gives the settings as off or
+  00:15 to 04:00; raw 0 chosen in the vendor service tool on 2026-12-01 was taken and returned by a
+  room unit, and the owner states that 0 and the manual's off are the same setting
+  ([record](evidence/switchonruntime-quarter-hours.md)). The room-unit display was not read with 0
+  set. The comment now reads "lead time of the optimised switch-on, in minutes (steps of 15);
+  0 = off", in French "durée d'anticipation de l'optimisation au démarrage, en minutes (par pas de
+  15) ; 0 = arrêt"; the metadata carries it as the `description` of the three messages. Labels,
+  evidence lists and fixtures are unchanged.
+
 ## 2.0.1 (2026-11-29)
 
 Notice only; the definitions are those of 2.0.0 (same CSV, same 1 104 messages, same metadata schema):

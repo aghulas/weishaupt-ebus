@@ -8,7 +8,8 @@ the repository is right: correct this file. Release history is in `CHANGELOG.md`
 *State on 2026-12-01 (this paragraph replaces the one of 2026-11-27; the numbered items below keep
 their history):* published and deployed are the same versions: definitions `weishaupt-2.0.1`, bridge
 `weishaupt2mqtt` `v0.1.5` (add-on 0.1.6, which bundles the definitions 2.0.1), companion
-`ha-weishaupt` `v1.6.0`. Nothing is waiting to be pushed or released. What is open is listed under
+`ha-weishaupt` `v1.6.0`. One local commit waits on `weishaupt` (`SwitchOnRuntime`, 0 = off in the
+comment; not pushed, not released). What is open is listed under
 "State on 2026-12-01" below. What is left is about other people, in this order:
 
 1. *Done (2026-11-27):* **Answer the two outside issues.** `aghulas/ha-weishaupt#1` (a WTC-OB with
@@ -272,11 +273,15 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   vendor tool read raw 6 and 16, so the factor 15 holds at three more points; raw 0 chosen in the
   tool is taken and returned by the single-circuit unit, then restored to 45. The manual gives
   "Arrêt" below 00:15 (83277504 p. 80, P503) and the owner states that 0 and "Arrêt" are the same
-  setting. [Record](../evidence/switchonruntime-quarter-hours.md). No definition changed:
-  `weishaupt` stays at `bab724b`, the commit of 2.0.1.
-- *Proposed, not done (owner's word; compatible, metadata and comments only):* say in the comment
-  of `SwitchOnRuntime` and in its metadata that 0 switches the start optimisation off. The range
-  0–240 already takes it.
+  setting. [Record](../evidence/switchonruntime-quarter-hours.md). No definition changed by the
+  session itself.
+- *Done locally (2026-12-01), not pushed, not released:* the comment of `SwitchOnRuntime` on
+  `fs1`, `fs2`, `fs3` and its French translation end with "0 = off" / "0 = arrêt" (`bf8da53` on
+  `weishaupt`, one commit above `bab724b`, the commit of 2.0.1). Comment only: the CSV changes in
+  three comment lines, the metadata in the `description` of the three messages; no entry of
+  `metadata/weishaupt.toml` changed (the evidence lists already name the record), no fixture
+  added. `scripts/integrate.sh` green. Draft under "Unreleased" in `CHANGELOG.md`. Waits for the
+  owner: the wording, then push, version and release from the main session.
 - *Open on the bus (read only):* the `50 03` probe on both automats and the unknown registers of
   `35` (need a raw read, which the bridge's ebusd does not give); `12 01` with another mode
   selected, now readable since the bridge bundles 2.0.1; the order of the four control types
