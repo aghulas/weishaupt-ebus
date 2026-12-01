@@ -328,7 +328,8 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   `OutsideAndRoom`, `Room` on `fs1`–`fs3`; metadata labels, `open = ["meaning"]` dropped;
   fixtures expect the names), `scripts/integrate.sh` green, draft under "Unreleased" in
   `CHANGELOG.md`. A change of type: the release that carries it is a major version. Waits for
-  the owner: the four labels (`evidence/terms.md`, last section), version, push and release
+  the owner: version, push and release (the four labels were accepted on 2026-12-01,
+  `evidence/terms.md`)
   from the main session; then the notice (three passages name `ControlVariation`), the bridge
   and the companion (which left the setting out for lack of a meaning) by their own sessions.*
   Still open:
@@ -412,8 +413,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   289, 295, 296 left out. Metadata entries (diagnostic, menu `info`), French comments, 15
   fixtures from the second pass of the record. `scripts/integrate.sh` green: 1 119 messages,
   707 in metadata, 1 052 fixture readings. Draft under "Unreleased" in `CHANGELOG.md`. Waits for
-  the owner: the French comments proposed in `evidence/terms.md` (last section; the five labels
-  were accepted on 2026-12-01), then push,
+  the owner (labels and comments accepted on 2026-12-01, `evidence/terms.md`): push,
   version and release from the main session.
 
 - *Released as `weishaupt-2.1.0` (2026-12-01, Latest, on the owner's word):* the clock of the

@@ -680,17 +680,17 @@ use for a checksum; the rule is not a sum, hence the proposal.
 
 ## Value labels of the control variation (2026-12-01)
 
-Proposed, not yet accepted (to tick): the four entries of the value list of `ControlVariation`
+Accepted by the owner on 2026-12-01 (ticked below): the four entries of the value list of `ControlVariation`
 ([service-tool-control-variation-decouple-max.md](service-tool-control-variation-decouple-max.md)).
 The French terms are those of the room-unit display and manual (83277504, p. 36: "Const. Dép",
 "Extérieur", "Ambiance", "Exté./Amb."), written out.
 
 | | ebusd name | English label | French label |
 |---|---|---|---|
-| ☐ | `ConstantFlow` | Constant flow temperature | Départ constant |
-| ☐ | `Outside` | Outside temperature | Extérieur |
-| ☐ | `OutsideAndRoom` | Outside and room temperature | Extérieur et ambiance |
-| ☐ | `Room` | Room temperature | Ambiance |
+| ☑ | `ConstantFlow` | Constant flow temperature | Départ constant |
+| ☑ | `Outside` | Outside temperature | Extérieur |
+| ☑ | `OutsideAndRoom` | Outside and room temperature | Extérieur et ambiance |
+| ☑ | `Room` | Room temperature | Ambiance |
 
 ## Comments and labels of the two status bits that follow the demand (2026-12-01)
 
