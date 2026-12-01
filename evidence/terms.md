@@ -694,23 +694,22 @@ The French terms are those of the room-unit display and manual (83277504, p. 36:
 
 ## Comments and labels of the two status bits that follow the demand (2026-12-01)
 
-Proposed, not yet read by the owner
-([boiler-status-demand-bits.md](boiler-status-demand-bits.md)). The two comments are on
-`weishaupt` (`bdec4cd`, local) with this wording; the two labels are **not** in the metadata,
-which keeps "Burner" / « Brûleur » and "Fan" / « Ventilateur » until the owner has chosen.
+The two comments and the two labels were accepted by the owner on 2026-12-01 (ticked below;
+[boiler-status-demand-bits.md](boiler-status-demand-bits.md)). The comments are on `weishaupt`
+since `bdec4cd`, the labels since `f8d9a57`, where they replace "Burner" / « Brûleur » and
+"Fan" / « Ventilateur ».
 "manager de cascade" and "post-ventilation" are terms already accepted; "demande de puissance"
 is new here, next to the accepted "demande de chaleur" of `PowerDemand`: the bits follow the
-power request of that telegram (its status byte), not the temperature it asks for. Tick a line
-when the owner has accepted it.
+power request of that telegram (its status byte), not the temperature it asks for.
 
 | | English | French proposal | Used for |
 |---|---|---|---|
-| ☐ | follows the power request of the cascade manager, not the burner: on from the request to its end, also with the burner off (the name is historical) | suit la demande de puissance du manager de cascade, pas le brûleur : actif de la demande à sa fin, même brûleur arrêté (le nom est historique) | comment of `burnerstatus` |
-| ☐ | follows the power request of the cascade manager, not the fan: on before the burner starts, off in post-purge (the name is historical) | suit la demande de puissance du manager de cascade, pas le ventilateur : actif avant le démarrage du brûleur, inactif en post-ventilation (le nom est historique) | comment of `fan` |
-| ☐ | Power request taken | Demande de puissance prise en compte | label of `burnerstatus`, in place of "Burner" / « Brûleur » |
-| ☐ | Power requested | Puissance demandée | label of `fan`, in place of "Fan" / « Ventilateur » |
+| ☑ | follows the power request of the cascade manager, not the burner: on from the request to its end, also with the burner off (the name is historical) | suit la demande de puissance du manager de cascade, pas le brûleur : actif de la demande à sa fin, même brûleur arrêté (le nom est historique) | comment of `burnerstatus` |
+| ☑ | follows the power request of the cascade manager, not the fan: on before the burner starts, off in post-purge (the name is historical) | suit la demande de puissance du manager de cascade, pas le ventilateur : actif avant le démarrage du brûleur, inactif en post-ventilation (le nom est historique) | comment of `fan` |
+| ☑ | Power request taken | Demande de puissance prise en compte | label of `burnerstatus`, in place of "Burner" / « Brûleur » |
+| ☑ | Power requested | Puissance demandée | label of `fan`, in place of "Fan" / « Ventilateur » |
 
-Alternative for the labels, since what tells the two bits apart is not established: one
+Alternative not taken for the labels, since what tells the two bits apart is not established: one
 neutral pair, "Power request (1)" / « Demande de puissance (1) » and "Power request (2)" /
 « Demande de puissance (2) ». Or keep the present labels until a next major version renames
 the fields.

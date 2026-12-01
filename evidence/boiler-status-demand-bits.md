@@ -176,8 +176,9 @@ Computed 2026-12-01 from telegrams of 2026-11-09 to 2026-11-19.
 ## Proposals
 
 Prepared locally on 2026-12-01 on the owner's word, not released: proposal 1 (the two comments,
-`bdec4cd` on `weishaupt`) and proposal 3 (known limit in `docs/release-readme.md`). Proposal 2
-is put to the owner in `evidence/terms.md` and not applied: a label goes to the owner first.
+`bdec4cd` on `weishaupt`) and proposal 3 (known limit in `docs/release-readme.md`). Proposal 2,
+the labels, was accepted by the owner the same day and is in the metadata (`f8d9a57`): "Power
+request taken" for `burnerstatus`, "Power requested" for `fan`.
 
 1. **Comments.** Say in the comment of the two fields of the `Status` model what was seen: "on
    while the cascade manager requests power from the boiler, whatever the burner does" for

@@ -384,9 +384,11 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   `18d9250` on `weishaupt`, around `d418984` of the service-tool session; comment only, three
   CSV lines; the three metadata entries name the record) and a known limit in
   `docs/release-readme.md`. `scripts/integrate.sh` green on `18d9250`. Draft under "Unreleased"
-  in `CHANGELOG.md`. Waits for the owner: the wording of the two comments and the choice of
-  labels in place of "Burner" / "Fan" ([terms](../evidence/terms.md), last section; the labels
-  are not applied), then push, version and release from the main session. Open, read only:
+  in `CHANGELOG.md`. Comments and labels accepted by the owner on 2026-12-01
+  ([terms](../evidence/terms.md), last section); the labels "Power request taken" / "Power
+  requested" replace "Burner" / "Fan" in the metadata (`f8d9a57`, `scripts/integrate.sh` green).
+  Waits for the owner: push, version and release from the main session; whether `18d9250` is
+  folded into `bdec4cd` before the push. Open, read only:
   `FanOperation` across one stop against bit `20`.
 - *Open outside:* the three upstream pull requests (no review); `aghulas/ha-weishaupt#1` and
   `aghulas/weishaupt-ebus#1` (no activity since 2026-11-27; the second was to be closed after a

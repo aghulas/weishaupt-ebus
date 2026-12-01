@@ -5,7 +5,7 @@ Release history of the Weishaupt / Kromschröder ebusd definitions published fro
 
 ## Unreleased
 
-Draft, prepared locally on 2026-12-01 (`weishaupt` at `18d9250`, not pushed). On top of 2.1.0:
+Draft, prepared locally on 2026-12-01 (`weishaupt` at `f8d9a57`, not pushed). On top of 2.1.0:
 same 1 119 messages and 707 in metadata. One item changes the type of a field (`ControlVariation`,
 below) and makes this a major version; the other items change comments only, with no name,
 type, ID, range, step or factor change.
@@ -47,8 +47,11 @@ type, ID, range, step or factor change.
   comments, English and French. No name, type, ID or field changes. Established on ten days of
   telegrams, 647 starts and 648 stops ([record](evidence/boiler-status-demand-bits.md)): equal
   to the request in 57 095 and 57 109 of 57 119 status telegrams. What each bit is exactly is
-  not established. Metadata: the three entries name the record; the labels "Burner" and "Fan"
-  are unchanged, a replacement is put to the owner ([terms](evidence/terms.md), last section).
+  not established. Metadata: the three entries name the record, and the labels of the two fields
+  change from "Burner" / "Fan" to "Power request taken" / "Power requested" (« Demande de
+  puissance prise en compte » / « Puissance demandée », `f8d9a57`); comments and labels accepted
+  by the owner on 2026-12-01 ([terms](evidence/terms.md), last section). A consumer that shows
+  the labels shows other words for the same two values.
   The notice carries a known limit.
 
 ## 2.1.0 (2026-12-01)
