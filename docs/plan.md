@@ -332,6 +332,13 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   with its read-only test in the page: byte 2 and byte 9 of the manager's `05 07`, the phase as
   fault number, `50 09` from the room units, register `09 01`. Next: records for the check byte
   and for the two status bits, then the owner decides what enters `weishaupt`.
+- *Record for the check byte of the boilers' parameter block (2026-12-01, offline, no definition
+  changed; [record](../evidence/bc-parameter-block-check-byte.md)):* EEPROM `0x51` follows from
+  `0x1b`–`0x50` by the rule written in the record, in all 13 recorded reads of the block (5
+  different contents); only the start `0x1b` and the constant `0x21` fit. Not verified: other
+  software, what the automat does with a wrong byte, any write. Waits for the owner: a comment
+  on `InstallerParameters5` and a recomputation of the byte in `scripts/fixtures.py`, both
+  proposed at the end of the record.
 - *Open outside:* the three upstream pull requests (no review); `aghulas/ha-weishaupt#1` and
   `aghulas/weishaupt-ebus#1` (no activity since 2026-11-27; the second was to be closed after a
   few days, on the owner's word).
