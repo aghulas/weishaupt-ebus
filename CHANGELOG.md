@@ -3,9 +3,9 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## Unreleased
+## 2.1.0 (2026-12-01)
 
-Draft, local only (`51348c1` on `weishaupt`, one commit above 2.0.2). Compatible on top of 2.0.2:
+Compatible on top of 2.0.2:
 1 119 messages (15 more) and 707 in metadata (15 more); no existing name, type, ID, range, step
 or factor changes; the metadata schema stays 1.
 
@@ -17,7 +17,7 @@ or factor changes; the metadata schema stays 1.
   ([record](evidence/raw-probe-2026-12-01.md)). The order of day, month, year and hour rests on
   their values against the date of the read. Registers 288, 289, 295 and 296 are not defined;
   whether the clock can be written was not looked at. Metadata: kind `diagnostic`, menu `info`,
-  labels "Clock, day of the month" / "Horloge, jour du mois" and so on, proposed to the owner
+  labels "Clock, day of the month" / "Horloge, jour du mois" and so on, accepted by the owner
   ([terms](evidence/terms.md), last section); 15 fixtures.
 
 ## 2.0.2 (2026-12-01)

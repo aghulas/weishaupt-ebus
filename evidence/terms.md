@@ -639,8 +639,7 @@ no longer carry `open = ["meaning"]`.
 
 ## Labels and comments of the room-unit clock (2026-12-01)
 
-The five labels were accepted by the owner on 2026-12-01 (ticked below); the five comments
-are proposed and not yet accepted. The five clock registers of the room units (`SystemDay`,
+The five labels and the five comments were accepted by the owner on 2026-12-01 (ticked below). The five clock registers of the room units (`SystemDay`,
 `SystemMonth`, `SystemYear`, `SystemHour`, `SystemMinute` on `fs1`, `fs2`, `fs3`;
 [raw-probe-2026-12-01.md](raw-probe-2026-12-01.md)). No manual was read for a vendor term of the
 clock of the room unit; "jour du mois", "mois", "année", "heure", "minute" are the accepted
@@ -655,11 +654,11 @@ info", where a bare "Hour" would not say which hour. Tick a line when the owner 
 | ☑ | Clock, year | Horloge, année | label of `SystemYear` |
 | ☑ | Clock, hour | Horloge, heure | label of `SystemHour` |
 | ☑ | Clock, minute | Horloge, minute | label of `SystemMinute` |
-| ☐ | clock of the room unit, day of the month | horloge de la commande à distance, jour du mois | comment of `SystemDay` |
-| ☐ | clock of the room unit, month | horloge de la commande à distance, mois | comment of `SystemMonth` |
-| ☐ | clock of the room unit, year on two digits | horloge de la commande à distance, année sur deux chiffres | comment of `SystemYear` |
-| ☐ | clock of the room unit, hour | horloge de la commande à distance, heure | comment of `SystemHour` |
-| ☐ | clock of the room unit, minute | horloge de la commande à distance, minute | comment of `SystemMinute` |
+| ☑ | clock of the room unit, day of the month | horloge de la commande à distance, jour du mois | comment of `SystemDay` |
+| ☑ | clock of the room unit, month | horloge de la commande à distance, mois | comment of `SystemMonth` |
+| ☑ | clock of the room unit, year on two digits | horloge de la commande à distance, année sur deux chiffres | comment of `SystemYear` |
+| ☑ | clock of the room unit, hour | horloge de la commande à distance, heure | comment of `SystemHour` |
+| ☑ | clock of the room unit, minute | horloge de la commande à distance, minute | comment of `SystemMinute` |
 
 Alternative for the labels: the manager's own ("Day of the month" / « Jour du mois », "Month",
 "Year", "Hour", "Minute"), already accepted, without "Clock".

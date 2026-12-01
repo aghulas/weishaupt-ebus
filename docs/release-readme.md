@@ -422,7 +422,12 @@ one.@PROVISIONAL_SENTENCE@ Wolf messages and the general files keep their Englis
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
-- **New in 2.0.2, compatible with 2.0.1:** the comment of `SwitchOnRuntime` says that 0 switches
+- **New in 2.1.0, compatible with 2.0.2:** the clock of the room units, read only. Five
+  messages on each of `fs1`, `fs2`, `fs3`: `SystemDay`, `SystemMonth`, `SystemYear` (two
+  digits), `SystemHour`, `SystemMinute` (registers `22 01` to `26 01`). Read on the three units
+  of the test installation, the minute following the real time; whether they can be written was
+  not looked at. 15 messages more; no existing message changes.
+- **Since 2.0.2, compatible with 2.0.1:** the comment of `SwitchOnRuntime` says that 0 switches
   the start optimisation off (English "0 = off", French "0 = arrêt"), and the metadata carries
   it as the description of the three messages. The CSV changes in the comment of three lines;
   no name, type, ID, range, step or factor change.
