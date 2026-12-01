@@ -1896,8 +1896,8 @@ type = "write"
 qq = "ff"
 where = "row"
 readings = [
-  { message = "ControlVariation", master = "0c 41 01 00 00", slave = "", expect = { value = "ConstantFlow" } },
-  { message = "ControlVariation", master = "50 41 01 01 00", slave = "", expect = { value = "Outside" } },
+  { message = "ControlVariation", master = "0c 41 01 00 00", slave = "", expect = { value = 0 } },
+  { message = "ControlVariation", master = "50 41 01 01 00", slave = "", expect = { value = 1 } },
 ]
 
 # room-units-control-variation, batch B: the reads of fs1
@@ -1907,8 +1907,8 @@ date = "2026-11-19"
 circuit = "fs1"
 where = "row"
 readings = [
-  { message = "ControlVariation", master = "25 41 01", slave = "00 00", expect = { value = "ConstantFlow" } },
-  { message = "ControlVariation", master = "25 41 01", slave = "01 00", expect = { value = "Outside" } },
+  { message = "ControlVariation", master = "25 41 01", slave = "00 00", expect = { value = 0 } },
+  { message = "ControlVariation", master = "25 41 01", slave = "01 00", expect = { value = 1 } },
 ]
 
 # room-units-control-variation, batch B: control variation of fs2, written from ff
@@ -1920,8 +1920,8 @@ type = "write"
 qq = "ff"
 where = "row"
 readings = [
-  { message = "ControlVariation", master = "0c 41 01 00 00", slave = "", expect = { value = "ConstantFlow" } },
-  { message = "ControlVariation", master = "50 41 01 01 00", slave = "", expect = { value = "Outside" } },
+  { message = "ControlVariation", master = "0c 41 01 00 00", slave = "", expect = { value = 0 } },
+  { message = "ControlVariation", master = "50 41 01 01 00", slave = "", expect = { value = 1 } },
 ]
 
 # room-units-control-variation, batch B: the reads of fs2
@@ -1931,8 +1931,8 @@ date = "2026-11-19"
 circuit = "fs2"
 where = "row"
 readings = [
-  { message = "ControlVariation", master = "25 41 01", slave = "00 00", expect = { value = "ConstantFlow" } },
-  { message = "ControlVariation", master = "25 41 01", slave = "01 00", expect = { value = "Outside" } },
+  { message = "ControlVariation", master = "25 41 01", slave = "00 00", expect = { value = 0 } },
+  { message = "ControlVariation", master = "25 41 01", slave = "01 00", expect = { value = 1 } },
 ]
 
 # room-units-control-variation, batch B: control variation of fs3, written from ff
@@ -1944,8 +1944,8 @@ type = "write"
 qq = "ff"
 where = "row"
 readings = [
-  { message = "ControlVariation", master = "0c 41 01 00 00", slave = "", expect = { value = "ConstantFlow" } },
-  { message = "ControlVariation", master = "50 41 01 01 00", slave = "", expect = { value = "Outside" } },
+  { message = "ControlVariation", master = "0c 41 01 00 00", slave = "", expect = { value = 0 } },
+  { message = "ControlVariation", master = "50 41 01 01 00", slave = "", expect = { value = 1 } },
 ]
 
 # room-units-control-variation, batch B: the reads of fs3
@@ -1955,8 +1955,8 @@ date = "2026-11-19"
 circuit = "fs3"
 where = "row"
 readings = [
-  { message = "ControlVariation", master = "25 41 01", slave = "00 00", expect = { value = "ConstantFlow" } },
-  { message = "ControlVariation", master = "25 41 01", slave = "01 00", expect = { value = "Outside" } },
+  { message = "ControlVariation", master = "25 41 01", slave = "00 00", expect = { value = 0 } },
+  { message = "ControlVariation", master = "25 41 01", slave = "01 00", expect = { value = 1 } },
 ]
 
 # ka-modulation-limits, batch F: written from ff

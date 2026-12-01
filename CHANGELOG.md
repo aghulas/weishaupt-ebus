@@ -3,17 +3,14 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## Unreleased
+## Unreleased (3.0.0 proposed)
 
-Draft, prepared locally on 2026-12-01 (`weishaupt` at `f8d9a57`, not pushed). On top of 2.1.0:
-same 1 119 messages and 707 in metadata. One item changes the type of a field (`ControlVariation`,
-below) and makes this a major version; the other items change comments only, with no name,
-type, ID, range, step or factor change.
+Draft, not pushed. Waits for releases of the Home Assistant integration and of the MQTT bridge
+that accept definitions 3.x.
 
 - **Breaking, so a major version: `ControlVariation` (`fs1`, `fs2`, `fs3`) is a value list.**
-  Prepared locally on 2026-12-01 on the owner's decision, above the commits named in the
-  paragraph before this list; it ends the "compatible" of that paragraph for the release that
-  carries it. The field was a number (0 to 3, two of them named in the comment); it is now the
+  Prepared locally on 2026-12-01 on the owner's decision (branch `next-300` of the local clone,
+  one commit above 2.1.1). The field was a number (0 to 3, two of them named in the comment); it is now the
   list `ConstantFlow` (0), `Outside` (1), `OutsideAndRoom` (2), `Room` (3). ebusd returns the
   name and a write takes the name: a client that read or wrote 0 or 1 must use `ConstantFlow` or
   `Outside`. Register `41 01`, check bytes and telegram bytes do not change. 2 and 3 were set
@@ -25,6 +22,12 @@ type, ID, range, step or factor change.
   twelve readings of 2026-11-19 expect the names. Not verified: the names against the room-unit
   display with 2 or 3 set; what tells 2 from 3 in regulation. To do at release: the notice
   (`docs/release-readme.md`) still says the values have no established meaning.
+
+## 2.1.1 (2026-12-01)
+
+Compatible on top of 2.1.0: same 1 119 messages and 707 in metadata; no name, type, ID, range,
+step or factor change. The CSV changes in comments; the metadata changes two labels.
+
 - **`InstallerParameters5` (`bc1`, `bc2`): the byte at EEPROM `0x51` is the check byte of the
   parameter block.** The comment of the message, English and French, now says that the seventh
   data byte of its answer is computed from the 54 bytes `0x1b` to `0x50` that
@@ -41,7 +44,7 @@ type, ID, range, step or factor change.
   file of a release.
 
 - **Boiler status (`Boiler1Status`, `Boiler2Status`, `KaStatus`): `burnerstatus` and `fan` follow
-  the manager's power request.** Comment only (`bdec4cd` and `18d9250` on `weishaupt`, local):
+  the manager's power request.** Comment and labels:
   the two fields now say that they are on from the request of the cascade manager to its end,
   also with the burner off, and off in post-purge; three CSV lines change in two field
   comments, English and French. No name, type, ID or field changes. Established on ten days of
@@ -49,7 +52,7 @@ type, ID, range, step or factor change.
   to the request in 57 095 and 57 109 of 57 119 status telegrams. What each bit is exactly is
   not established. Metadata: the three entries name the record, and the labels of the two fields
   change from "Burner" / "Fan" to "Power request taken" / "Power requested" (« Demande de
-  puissance prise en compte » / « Puissance demandée », `f8d9a57`); comments and labels accepted
+  puissance prise en compte » / « Puissance demandée »); comments and labels accepted
   by the owner on 2026-12-01 ([terms](evidence/terms.md), last section). A consumer that shows
   the labels shows other words for the same two values.
   The notice carries a known limit.

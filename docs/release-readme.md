@@ -428,7 +428,12 @@ one.@PROVISIONAL_SENTENCE@ Wolf messages and the general files keep their Englis
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
-- **New in 2.1.0, compatible with 2.0.2:** the clock of the room units, read only. Five
+- **New in 2.1.1, compatible with 2.1.0:** comments and two labels, no message or field
+  changes. `burnerstatus` and `fan` of the boiler status say that they follow the power request
+  of the system manager, not the burner or the fan (see "Known limits"); their metadata labels
+  become "Power request taken" and "Power requested". The comment of `InstallerParameters5`
+  says that its seventh data byte is the check byte of the parameter block.
+- **Since 2.1.0, compatible with 2.0.2:** the clock of the room units, read only. Five
   messages on each of `fs1`, `fs2`, `fs3`: `SystemDay`, `SystemMonth`, `SystemYear` (two
   digits), `SystemHour`, `SystemMinute` (registers `22 01` to `26 01`). Read on the three units
   of the test installation, the minute following the real time; whether they can be written was
