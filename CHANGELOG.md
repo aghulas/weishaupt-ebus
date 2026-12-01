@@ -20,7 +20,7 @@ type, ID, range, step or factor change.
   with the vendor service tool on the room unit of circuit 3 and read back on 2026-12-01
   ([record](evidence/service-tool-control-variation-decouple-max.md)); the tool lists the four
   entries in the order of the values, the manual lists room before outside and room. Metadata:
-  four value labels (proposed, [terms](evidence/terms.md), last section), the evidence list
+  four value labels (accepted by the owner on 2026-12-01, [terms](evidence/terms.md)), the evidence list
   names the record, the write conditions no longer carry `open = ["meaning"]`. Fixtures: the
   twelve readings of 2026-11-19 expect the names. Not verified: the names against the room-unit
   display with 2 or 3 set; what tells 2 from 3 in regulation. To do at release: the notice
