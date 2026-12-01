@@ -335,7 +335,8 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   289, 295, 296 left out. Metadata entries (diagnostic, menu `info`), French comments, 15
   fixtures from the second pass of the record. `scripts/integrate.sh` green: 1 119 messages,
   707 in metadata, 1 052 fixture readings. Draft under "Unreleased" in `CHANGELOG.md`. Waits for
-  the owner: the labels and comments proposed in `evidence/terms.md` (last section), then push,
+  the owner: the French comments proposed in `evidence/terms.md` (last section; the five labels
+  were accepted on 2026-12-01), then push,
   version and release from the main session.
 
 ### Needs from the Home Assistant forum (2026-11-28)

@@ -637,9 +637,10 @@ vacances », "Holiday end year" / « Année de fin des vacances ». They replace
 « …, troisième registre ». The message names keep `Third` (names are frozen). The write conditions
 no longer carry `open = ["meaning"]`.
 
-## Labels and comments of the room-unit clock (proposed, 2026-12-01)
+## Labels and comments of the room-unit clock (2026-12-01)
 
-Proposed, not yet put to the owner: the five clock registers of the room units (`SystemDay`,
+The five labels were accepted by the owner on 2026-12-01 (ticked below); the five comments
+are proposed and not yet accepted. The five clock registers of the room units (`SystemDay`,
 `SystemMonth`, `SystemYear`, `SystemHour`, `SystemMinute` on `fs1`, `fs2`, `fs3`;
 [raw-probe-2026-12-01.md](raw-probe-2026-12-01.md)). No manual was read for a vendor term of the
 clock of the room unit; "jour du mois", "mois", "année", "heure", "minute" are the accepted
@@ -649,11 +650,11 @@ info", where a bare "Hour" would not say which hour. Tick a line when the owner 
 
 | | English | French proposal | Used for |
 |---|---|---|---|
-| ☐ | Clock, day of the month | Horloge, jour du mois | label of `SystemDay` |
-| ☐ | Clock, month | Horloge, mois | label of `SystemMonth` |
-| ☐ | Clock, year | Horloge, année | label of `SystemYear` |
-| ☐ | Clock, hour | Horloge, heure | label of `SystemHour` |
-| ☐ | Clock, minute | Horloge, minute | label of `SystemMinute` |
+| ☑ | Clock, day of the month | Horloge, jour du mois | label of `SystemDay` |
+| ☑ | Clock, month | Horloge, mois | label of `SystemMonth` |
+| ☑ | Clock, year | Horloge, année | label of `SystemYear` |
+| ☑ | Clock, hour | Horloge, heure | label of `SystemHour` |
+| ☑ | Clock, minute | Horloge, minute | label of `SystemMinute` |
 | ☐ | clock of the room unit, day of the month | horloge de la commande à distance, jour du mois | comment of `SystemDay` |
 | ☐ | clock of the room unit, month | horloge de la commande à distance, mois | comment of `SystemMonth` |
 | ☐ | clock of the room unit, year on two digits | horloge de la commande à distance, année sur deux chiffres | comment of `SystemYear` |
