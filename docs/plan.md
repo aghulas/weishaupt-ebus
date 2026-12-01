@@ -378,6 +378,15 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   established. Waits for the owner: comments on the two fields, the metadata labels "Burner" /
   "Fan", a known limit in the notice, and one read of `FanOperation` across a stop, all proposed
   at the end of the record.
+- *Prepared locally (2026-12-01), not pushed, not released:* the comments of `burnerstatus` and
+  `fan` in the `Status` model and their French translation (`bdec4cd` and the format commit
+  `18d9250` on `weishaupt`, around `d418984` of the service-tool session; comment only, three
+  CSV lines; the three metadata entries name the record) and a known limit in
+  `docs/release-readme.md`. `scripts/integrate.sh` green on `18d9250`. Draft under "Unreleased"
+  in `CHANGELOG.md`. Waits for the owner: the wording of the two comments and the choice of
+  labels in place of "Burner" / "Fan" ([terms](../evidence/terms.md), last section; the labels
+  are not applied), then push, version and release from the main session. Open, read only:
+  `FanOperation` across one stop against bit `20`.
 - *Open outside:* the three upstream pull requests (no review); `aghulas/ha-weishaupt#1` and
   `aghulas/weishaupt-ebus#1` (no activity since 2026-11-27; the second was to be closed after a
   few days, on the owner's word).

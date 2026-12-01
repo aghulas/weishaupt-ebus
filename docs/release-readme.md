@@ -326,6 +326,12 @@ above, or gets no file, is worth a report: it is how the definitions reach anoth
   (`fs`) copy, while changing the heating-module (`em`) copy does not move the flow setpoint.
 - **Room-unit hot-water and circulation programs** are stored only: on the test installation hot
   water follows the system manager's program (`50.w.em1`).
+- **Boiler status: `burnerstatus` and `fan` do not show the burner or the fan.** In
+  `Boiler1Status`, `Boiler2Status` and `KaStatus` the two values follow the power request the
+  system manager sends to the boiler: on from the request to its end, also with the burner off,
+  and off during post-purge (ten days of telegrams on the test installation, two WTC-GB under a
+  system manager). The names are kept. For the burner, read `operatingphase` (6 = burner in
+  operation) and `flame`; for the fan, `FanOperation` of `bc1` / `bc2`.
 - **`SwitchOnRuntime` (`10 01`):** published in minutes, 0 to 240 in steps of 15; the register
   counts quarter hours. 0 switches the start optimisation off (the manual's "off" below 00:15;
   a room unit took and returned 0, but its display was not read with 0 set). The upper limit:

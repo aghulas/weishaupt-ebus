@@ -173,7 +173,11 @@ Computed 2026-12-01 from telegrams of 2026-11-09 to 2026-11-19.
 - The export is outside the repository; the counts above cannot be recomputed from this record
   alone, only the start and stop printed.
 
-## Proposals (nothing done)
+## Proposals
+
+Prepared locally on 2026-12-01 on the owner's word, not released: proposal 1 (the two comments,
+`bdec4cd` on `weishaupt`) and proposal 3 (known limit in `docs/release-readme.md`). Proposal 2
+is put to the owner in `evidence/terms.md` and not applied: a label goes to the owner first.
 
 1. **Comments.** Say in the comment of the two fields of the `Status` model what was seen: "on
    while the cascade manager requests power from the boiler, whatever the burner does" for
