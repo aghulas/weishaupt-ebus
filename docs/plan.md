@@ -243,6 +243,18 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   signal unchanged, both write switches `false` again at the end. The bridge holds the three `SwitchOnRuntime`
   writable at installer level (the earlier `mqtt_ebusd` snapshot that showed them read-only was a boot-time
   capture, stale). Record in `out/ha-deploy-log.md`.
+- *2.1.0 deployed on the installation (2026-12-01, deployment session, each step on the owner's yes in its
+  window):* `weishaupt-2.1.0` (Latest) adds the room-unit clock, 15 read-only messages (`System{Day,Month,Year,
+  Hour,Minute}` on `fs1`–`fs3`); nothing existing changes (field-by-field diff 2.0.1 → 2.1.0: +15 messages, none
+  removed, none changed). Bridge add-on bumped to `0.1.7` (`DEFS_VERSION=2.1.0`, definitions and metadata checked
+  by SHA-256; bridge code unchanged, it already accepts `<3.0`): committed and pushed to `aghulas/ha-addons`
+  (`weishaupt`), the add-on updated through the store (backup taken first), `bridge/info` now reports
+  `definitions_version 2.1.0`, ten circuits, online. Companion: the `2.1.0` metadata file placed beside the
+  configuration (the `2.0.1` pair removed), config entry reloaded, no core restart — a second reload was needed
+  because the first fell while the bridge was still rescanning `fs1`–`fs3`. Entity set: 730 (= 715 + the 15 new
+  clock sensors `room_unit_1/2/3_clock_*`, diagnostic, disabled by default); 299 enabled unchanged, none removed,
+  no unique_id changed. The fifteen clock values were read once against real time (read-only refresh): `fs1`–`fs3`
+  = 1 December 26, 11:15, matching. Write guards stayed off throughout. Record in `out/ha-deploy-log.md`.
 - *Adapter, looked at remotely (2026-11-29 evening, read only):* the watchdog (120 s, action 0 =
   restart of the eBUS I/O only) fires 16 to 19 times an hour, always on its 120 s grid, one to
   three ticks apart and never more than six minutes, still at 21:09; each time the host
