@@ -2361,3 +2361,41 @@ readings = [
   { message = "InstallerParameters2", master = "e3 b2 27", slave = "00 19 e0 78 78 01 21 17 17 64 32 32 64", expect = { firstbyte = 0, fluegassafetytemp = 120, loadmin = 23, loadmaxheating = 100, pumploadmin = 50, pumploadmax = 100 } },
   { message = "InstallerParameters3", master = "f7 b2 33", slave = "00 62 25 14 28 19 01 3c 1e 50 0a 17 17", expect = { firstbyte = 0, pumprunonheating = 1 } },
 ]
+
+# raw-probe-2026-12-01, second pass (10:40:07 to 10:40:19): the five clock registers of the three
+# room units; pass 2 of the table, where the fifteen reads answered
+[[block]]
+evidence = "raw-probe-2026-12-01"
+date = "2026-12-01"
+circuit = "fs1"
+readings = [
+  { message = "SystemDay", master = "85 22 01", slave = "01 00", expect = { value = 1 } },
+  { message = "SystemMonth", master = "d9 23 01", slave = "0c 00", expect = { value = "December" } },
+  { message = "SystemYear", master = "11 24 01", slave = "1a 00", expect = { value = 26 } },
+  { message = "SystemHour", master = "4d 25 01", slave = "0a 00", expect = { value = 10 } },
+  { message = "SystemMinute", master = "a9 26 01", slave = "28 00", expect = { value = 40 } },
+]
+
+[[block]]
+evidence = "raw-probe-2026-12-01"
+date = "2026-12-01"
+circuit = "fs2"
+readings = [
+  { message = "SystemDay", master = "85 22 01", slave = "01 00", expect = { value = 1 } },
+  { message = "SystemMonth", master = "d9 23 01", slave = "0c 00", expect = { value = "December" } },
+  { message = "SystemYear", master = "11 24 01", slave = "1a 00", expect = { value = 26 } },
+  { message = "SystemHour", master = "4d 25 01", slave = "0a 00", expect = { value = 10 } },
+  { message = "SystemMinute", master = "a9 26 01", slave = "28 00", expect = { value = 40 } },
+]
+
+[[block]]
+evidence = "raw-probe-2026-12-01"
+date = "2026-12-01"
+circuit = "fs3"
+readings = [
+  { message = "SystemDay", master = "85 22 01", slave = "01 00", expect = { value = 1 } },
+  { message = "SystemMonth", master = "d9 23 01", slave = "0c 00", expect = { value = "December" } },
+  { message = "SystemYear", master = "11 24 01", slave = "1a 00", expect = { value = 26 } },
+  { message = "SystemHour", master = "4d 25 01", slave = "0a 00", expect = { value = 10 } },
+  { message = "SystemMinute", master = "a9 26 01", slave = "28 00", expect = { value = 40 } },
+]

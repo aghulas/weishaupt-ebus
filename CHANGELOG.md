@@ -3,6 +3,23 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## Unreleased
+
+Draft, local only (`51348c1` on `weishaupt`, one commit above 2.0.2). Compatible on top of 2.0.2:
+1 119 messages (15 more) and 707 in metadata (15 more); no existing name, type, ID, range, step
+or factor changes; the metadata schema stays 1.
+
+- **Clock of the room units, read only (`fs1`, `fs2`, `fs3`).** Five new messages per unit:
+  `SystemDay` (`22 01`), `SystemMonth` (`23 01`, month list), `SystemYear` (`24 01`, two digits),
+  `SystemHour` (`25 01`), `SystemMinute` (`26 01`), the same registers and check bytes as the
+  clock of the system manager. Read with raw telegrams on 2026-12-01 on the three units, the
+  minute following the clock of the reading host over two passes
+  ([record](evidence/raw-probe-2026-12-01.md)). The order of day, month, year and hour rests on
+  their values against the date of the read. Registers 288, 289, 295 and 296 are not defined;
+  whether the clock can be written was not looked at. Metadata: kind `diagnostic`, menu `info`,
+  labels "Clock, day of the month" / "Horloge, jour du mois" and so on, proposed to the owner
+  ([terms](evidence/terms.md), last section); 15 fixtures.
+
 ## 2.0.2 (2026-12-01)
 
 Compatible on top of 2.0.1: same 1 104 messages and 692 in metadata; no name, type, ID, range,

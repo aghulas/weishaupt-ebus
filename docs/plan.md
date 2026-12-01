@@ -328,6 +328,16 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   changed. Candidates for a compatible release, on the owner's word: the five clock registers
   of the room units, read only.
 
+- *Room-unit clock defined locally (2026-12-01), not pushed, not released:* `SystemDay`,
+  `SystemMonth`, `SystemYear`, `SystemHour`, `SystemMinute` on `fs1`, `fs2`, `fs3`, read only
+  (`51348c1` on `weishaupt`, one commit above `bf8da53` = 2.0.2), named as the manager's clock,
+  whose registers and check bytes they share; month with the month list, the rest `UIN`; 288,
+  289, 295, 296 left out. Metadata entries (diagnostic, menu `info`), French comments, 15
+  fixtures from the second pass of the record. `scripts/integrate.sh` green: 1 119 messages,
+  707 in metadata, 1 052 fixture readings. Draft under "Unreleased" in `CHANGELOG.md`. Waits for
+  the owner: the labels and comments proposed in `evidence/terms.md` (last section), then push,
+  version and release from the main session.
+
 ### Needs from the Home Assistant forum (2026-11-28)
 
 Review of past Weishaupt and eBUS discussions on `community.home-assistant.io` (topics `352824`,
