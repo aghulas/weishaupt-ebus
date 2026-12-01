@@ -310,6 +310,17 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   eBUS side every few minutes with no cause logged); its log goes to a syslog receiver on the
   host since the same evening. Open: the cause of the outage of 2026-11-27, and whether the bus
   side hangs for good now that nothing restarts it. Read the syslog first after any outage.
+- *Earlier hand-written CSV files compared (2026-12-01, no bus read, no definition changed;
+  [old-csv-hypotheses.md](old-csv-hypotheses.md)):* of 268 registers they name, 194 are defined
+  and 63 of the other 74 are already vendor candidates; `50 10` (`FsStatus`) is not on this bus.
+  Settled with data already here: the check byte of the boilers' parameter block (EEPROM `0x51`)
+  follows the rule of the old catalogue in 13 recorded blocks; "primary / secondary" for the
+  status `66` / `ee` of `05 07` and the fuel-type list of its byte 9 are refuted. Found on the
+  way, in the ten-day export: bits `02` and `20` of the third status byte of `50 0a`
+  (`burnerstatus`, `fan`) follow the manager's demand, not the burner or the fan. Open, each
+  with its read-only test in the page: byte 2 and byte 9 of the manager's `05 07`, the phase as
+  fault number, `50 09` from the room units, register `09 01`. Next: records for the check byte
+  and for the two status bits, then the owner decides what enters `weishaupt`.
 - *Open outside:* the three upstream pull requests (no review); `aghulas/ha-weishaupt#1` and
   `aghulas/weishaupt-ebus#1` (no activity since 2026-11-27; the second was to be closed after a
   few days, on the owner's word).
