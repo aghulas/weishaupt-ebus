@@ -446,6 +446,12 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   companion that accept definitions 3.x first, as 2.0 did. Collection of `KaStatus` samples
   stopped on the owner's word: settled by `evidence/boiler-status-demand-bits.md`.
 
+- *Outside (2026-12-01, owner's word):* a comment on the closed `aghulas/weishaupt-ebus#1` tells
+  the author of `ebus2mqtt` what the probe and the tests of the day mean for his project
+  (`50 03` refused by the WTC-GB, the room-unit clock, 503 in quarter hours, the values of 315,
+  the check byte of the parameter block, the status bits that follow the request), and asks for
+  a log across burner starts on his installation without a system manager. No answer needed.
+
 ### Needs from the Home Assistant forum (2026-11-28)
 
 Review of past Weishaupt and eBUS discussions on `community.home-assistant.io` (topics `352824`,
