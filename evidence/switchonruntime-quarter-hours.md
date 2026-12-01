@@ -131,9 +131,11 @@ through the real ebusd), 2026-12-01 (90 min and 4 h in the service tool).
 Checked offline above: the encoding of the write for 0, 30, 45, 240 and the refusal of 255, and the
 decoding of raw 0, 1, 3, 10 and 16. Still resting on the installation and its owner:
 
-- Raw 0: the owner states that it means no lead time (2026-12-01), without naming the source (display, tool or
-  manual); the effect on a morning start was not observed, and the room-unit display was not looked at while the
-  value was 0 ("--" is expected).
+- Raw 0: the installation manual of the room unit (83277504, 3/2012-10, p. 80, P503) gives the possible settings as
+  "Arrêt" (off) or 00:15 to 04:00 h, and its screen shows the range "--;00:15 - 04:00"; the owner reads raw 0 as
+  that "off", no lead time (2026-12-01). That raw 0 is the manual's "Arrêt" is an inference: it is the only value
+  below 15 min and the unit takes it; the room-unit display was not looked at while the value was 0, and the effect
+  on a morning start was not observed.
 - Raw 5 and 7 to 15 were never read against a screen; the tool's list and the three values above stand for them.
 - How the regulation uses the value; only the unit of the register is established.
 - The offline check with the fake adapter, which never answers, does not exercise the acknowledgement of a write
