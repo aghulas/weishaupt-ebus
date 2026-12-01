@@ -284,8 +284,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   added. `scripts/integrate.sh` green. Draft under "Unreleased" in `CHANGELOG.md`. Wording
   accepted by the owner on 2026-12-01. Waits for the owner: push, version and release from the
   main session.
-- *Open on the bus (read only):* the `50 03` probe on both automats and the unknown registers of
-  `35` (need a raw read, which the bridge's ebusd does not give); `12 01` with another mode
+- *Open on the bus (read only):* `12 01` with another mode
   selected, now readable since the bridge bundles 2.0.1; the order of the four control types
   (checklist item 5, display); `DeCoupleMaxTemp` below 78.0 (a write, owner's test);
   `ErrorDevice` / `ErrorType` (need a fault on the bus); the `KaStatus` names and its phase byte.
@@ -302,6 +301,14 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   checksums of the downloaded assets verified, stock ebusd 26.1 `--checkconfig` finds 1 104
   messages in both archives. Not deployed: the add-on of the bridge keeps 2.0.1, a comment does
   not justify a rebuild.
+
+- *Raw read probe done (2026-12-01, 10:35, owner's word):* the bridge add-on stopped for 44 s, a
+  stock ebusd with `hex` from the workbench host, reads only
+  ([record](../evidence/raw-probe-2026-12-01.md)). `50 03` is refused (NAK) by both automats:
+  closed, not a service of the WTC-GB. The room unit holds its own date and time in registers
+  290 to 294; 306 (`32 01`) reads 1; 81, 373, 466, 1497 hold no value here. No definition
+  changed. Candidates for a compatible release, on the owner's word: the five clock registers
+  of the room units, read only.
 
 ### Needs from the Home Assistant forum (2026-11-28)
 
