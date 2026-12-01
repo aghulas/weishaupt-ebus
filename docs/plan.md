@@ -288,6 +288,24 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   selected, now readable since the bridge bundles 2.0.1; the order of the four control types
   (checklist item 5, display); `DeCoupleMaxTemp` below 78.0 (a write, owner's test);
   `ErrorDevice` / `ErrorType` (need a fault on the bus); the `KaStatus` names and its phase byte.
+- *Reads through the bridge (2026-12-01, 09:39 to 10:35, no write, no raw read;
+  [record](../evidence/bridge-reads-2026-12-01.md)):* `OperatingMode` reads 11 on `fs1`–`fs3`
+  and 12 on `em2`, `em3` (10:00), as recorded, and `em3` is refreshed again; no other value, so
+  the tie to the gateway's mode register still rests on 11. `KaStatus` from `f1` is the
+  manager's status here, not a boiler's: phase 0 and load not available with boiler 1 firing,
+  temperatures = de-coupling sensor, tank and system demand; its last bit is the manager's
+  hot-water load (on 10:15:26 at 45.0, off 10:29:06 at 50.0, setpoint 50.0, difference −5.0).
+  `burnerstatus` is off on the idle boiler and on on the firing one (the doubt of the second
+  installation is not reproduced); `burnerstatus` / `fan` / `circpump` are not separated: that
+  needs a burner start or stop, so a log read in the evening (starts mostly 18:00 to 02:00).
+  Fault logs: the bridge gives entry 0 only (code 0 everywhere, nothing new since 2026-11-20);
+  191 and 181 sit behind the selector write, so `ErrorDevice` / `ErrorType` stay open, with a
+  candidate reading by origin (type 3 room unit, 9 manager, 10 boiler; device 0 manager, 1
+  boiler). Raw read: not possible through the bridge; the smallest way (bridge stopped ten minutes,
+  stock ebusd with `--enablehex` from the workbench) is described in the record and was used
+  the same morning ([raw-probe-2026-12-01.md](../evidence/raw-probe-2026-12-01.md)). No
+  definition changed. Seen in passing: `counters[].count` is `null` in `bc1/faults` and
+  `bc2/faults` while `FaultCounters1`–`7` hold the counts (for the bridge's session).
 - *Adapter:* the owner switched its watchdog off on 2026-11-29 at about 22:35 (it restarted the
   eBUS side every few minutes with no cause logged); its log goes to a syslog receiver on the
   host since the same evening. Open: the cause of the outage of 2026-11-27, and whether the bus
