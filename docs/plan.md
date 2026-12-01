@@ -5,9 +5,11 @@ the repository is right: correct this file. Release history is in `CHANGELOG.md`
 
 ## Roadmap (2026-11-27)
 
-Everything deployed is green (definitions `weishaupt-1.3.1` inside the bridge `weishaupt2mqtt`
-`v0.1.3`, companion `ha-weishaupt` `v1.4.1`). `weishaupt-1.3.2` (wording only) is published and not
-deployed: the bridge is not rebuilt for three comment lines. What is left is about other people, in this order:
+*State on 2026-12-01 (this paragraph replaces the one of 2026-11-27; the numbered items below keep
+their history):* published and deployed are the same versions: definitions `weishaupt-2.0.1`, bridge
+`weishaupt2mqtt` `v0.1.5` (add-on 0.1.6, which bundles the definitions 2.0.1), companion
+`ha-weishaupt` `v1.6.0`. Nothing is waiting to be pushed or released. What is open is listed under
+"State on 2026-12-01" below. What is left is about other people, in this order:
 
 1. *Done (2026-11-27):* **Answer the two outside issues.** `aghulas/ha-weishaupt#1` (a WTC-OB with
    a WCM-FS 2.0, room-unit software `2726`, asking how to trigger the hot-water push: its `05 07`
@@ -264,6 +266,30 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   and `grab result all` are possible on the host); item 5 of the checklist (order of the four
   control types); `DeCoupleMaxTemp` below 78.0; `12 01` with another mode selected.
 
+### State on 2026-12-01
+
+- *Service-tool session on site (2026-12-01), `SwitchOnRuntime`:* 90 min and 4 h set in the
+  vendor tool read raw 6 and 16, so the factor 15 holds at three more points; raw 0 chosen in the
+  tool is taken and returned by the single-circuit unit, then restored to 45. The manual gives
+  "Arrêt" below 00:15 (83277504 p. 80, P503) and the owner states that 0 and "Arrêt" are the same
+  setting. [Record](../evidence/switchonruntime-quarter-hours.md). No definition changed:
+  `weishaupt` stays at `bab724b`, the commit of 2.0.1.
+- *Proposed, not done (owner's word; compatible, metadata and comments only):* say in the comment
+  of `SwitchOnRuntime` and in its metadata that 0 switches the start optimisation off. The range
+  0–240 already takes it.
+- *Open on the bus (read only):* the `50 03` probe on both automats and the unknown registers of
+  `35` (need a raw read, which the bridge's ebusd does not give); `12 01` with another mode
+  selected, now readable since the bridge bundles 2.0.1; the order of the four control types
+  (checklist item 5, display); `DeCoupleMaxTemp` below 78.0 (a write, owner's test);
+  `ErrorDevice` / `ErrorType` (need a fault on the bus); the `KaStatus` names and its phase byte.
+- *Adapter:* the owner switched its watchdog off on 2026-11-29 at about 22:35 (it restarted the
+  eBUS side every few minutes with no cause logged); its log goes to a syslog receiver on the
+  host since the same evening. Open: the cause of the outage of 2026-11-27, and whether the bus
+  side hangs for good now that nothing restarts it. Read the syslog first after any outage.
+- *Open outside:* the three upstream pull requests (no review); `aghulas/ha-weishaupt#1` and
+  `aghulas/weishaupt-ebus#1` (no activity since 2026-11-27; the second was to be closed after a
+  few days, on the owner's word).
+
 ### Needs from the Home Assistant forum (2026-11-28)
 
 Review of past Weishaupt and eBUS discussions on `community.home-assistant.io` (topics `352824`,
@@ -476,13 +502,15 @@ to `weishaupt-1.3.0` on the test installation (`out/ha-deploy-log.md`):
 
 ### Repositories and releases
 
+Checked on 2026-12-01 against the repositories and their releases.
+
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (tip `cece980`; released `weishaupt-1.6.0`, Latest, 1 104 messages) | 140 commits on `upstream/master` (`9c3ed3a`): unified `src/wolf/` definitions (`src/main.tsp`) — 1 099 messages (including 10 composite-read carriers with 7-byte IDs that load on both stock `ebusd 26.1` and `v26.1-weishaupt.2`: `HolidayStart` / `HolidayEnd` on `fs1`–`fs3`, `InfoTemperatures` / `FanOperation` on `bc1`–`bc2`); 687 in metadata (210 entries, `copy-in-use` cleared), 92 writable settings, 252 writable program slots; `src/fr.yaml`, `metadata/weishaupt.toml` (with linked bounds `write.below`/`write.above`, `stored_only` on room-unit DHW/circulation programs, `pointer` on `fault_history`, `specialist` menu for `InstallerParameters1`–`5`, and `shared_with` on all five `fs2` program stores), library pin on `v0.31.0-weishaupt.2`. On the test installation at `1.3.1`, bundled in the `weishaupt2mqtt` add-on (`out/ha-deploy-log.md`) |
+| `aghulas/ebusd-configuration` | `weishaupt` (tip `bab724b`, 159 commits on `upstream/master` `9c3ed3a`); released `weishaupt-2.0.1` (Latest, 2026-11-29), `weishaupt-2.0.0` kept as a pre-release, `weishaupt-1.6.0` the last 1.x | Unified `src/wolf/` definitions (`src/main.tsp`): 1 104 messages, 692 in metadata; `src/fr.yaml`, `metadata/weishaupt.toml` (linked bounds, `stored_only`, fault-history `pointer`, `specialist` menu, `shared_with`, vendor codes, fault code lists), library pin on `v0.31.0-weishaupt.2`. Breaking in 2.0: `SwitchOnRuntime` in minutes. On the test installation at `2.0.1`, bundled in the `weishaupt2mqtt` add-on 0.1.6 (`out/ha-deploy-log.md`) |
 | `aghulas/ebus-typespec` | `typespec-ext` (`v0.31.0-weishaupt.2`, pre-release); `wcrc-decorator` `75c7d58` (`v0.31.0-weishaupt.1`) | `@crc`, `@wcrc`, and `@fills` + message-level attributes (the `crc`/`fills` columns) |
 | `aghulas/ebusd` | `v26.1-weishaupt.2` (extension: computed checksum `crc`, composite reads `fills`, IDs > 7 bytes); `crc` `492867d9` (`v26.1-weishaupt.1`) | Run-time `[WCRC]` register checksum + the extension |
-| `aghulas/weishaupt2mqtt` | `main` (tagged `v0.1.3`, 2026-11-25; no GitHub release yet, see Roadmap item 2) | All-in-one functional MQTT bridge (pure Python 3.11+, bundles ebusd with CRC and definitions 1.3.1, guarded level-1/level-2 writes under Option B, program diffs, hourly on-demand settings/counters poll, native clock sync, HA Supervisor MQTT auto-auth). Deployed on the test installation as add-on `09e0ce7c_weishaupt2mqtt` |
-| `aghulas/ha-weishaupt` | `v1.4.1` (Latest, 2026-11-25: fix of the clock-offset sensor in MQTT mode; on the test installation, 319 tests pass). `v1.4.0` (MQTT transport mode consuming `weishaupt2mqtt` over HA MQTT with guarded Level 1/Level 2 writes and seamless migration from ebusd TCP; deployed and write-verified on site), `v1.3.0` (opt-in **Allow writes on a stock ebusd**), `v1.2.0` (definitions 1.3.0), `v1.1.0` (UI), `v1.0.0`, `v0.13.0` kept | Home Assistant companion (consumes `weishaupt2mqtt` MQTT or `ebusd` TCP + `weishaupt-metadata-<version>.json`) |
+| `aghulas/weishaupt2mqtt` | `v0.1.5` (Latest, 2026-11-29: reads the 2.x definitions); `v0.1.4-rc1` kept as a pre-release | All-in-one functional MQTT bridge (pure Python 3.11+, bundles ebusd with CRC and the definitions, guarded level-1/level-2 writes, program diffs, hourly on-demand settings/counters poll, native clock sync, HA Supervisor MQTT auto-auth). Deployed on the test installation as add-on 0.1.6 (`aghulas/ha-addons`, branch `weishaupt`), same bridge code as `v0.1.5` with definitions 2.0.1 |
+| `aghulas/ha-weishaupt` | `v1.6.0` (Latest, 2026-11-29: definitions 2.0 supported); `v1.5.0` (2026-11-28: set-up with the bridge alone, vendor parameter codes, fault code labels); earlier versions kept | Home Assistant companion (consumes `weishaupt2mqtt` MQTT or `ebusd` TCP + `weishaupt-metadata-<version>.json`). Deployed on the test installation at `v1.6.0` with the metadata file of 2.0.1 |
 
 ### Open pull requests
 
@@ -492,7 +520,8 @@ to `weishaupt-1.3.0` on the test installation (`out/ha-deploy-log.md`):
 | [john30/ebusd#1825](https://github.com/john30/ebusd/pull/1825) | `aghulas:crc` `492867d9` | Open, mergeable, no review yet |
 | [john30/ebus-typespec#8](https://github.com/john30/ebus-typespec/pull/8) | `aghulas:wcrc-decorator` `75c7d58` | Open, mergeable, no review yet |
 
-Checked 2026-11-27: no review on any of the three, last activity 2026-11-17/18.
+Checked 2026-12-01: no review on any of the three; last activity on #717 is our comment of
+2026-11-27, on the two others 2026-11-17.
 
 Also posted: john30/ebusd#1814 (arbitration data point) and john30/ebusd-configuration#616
 (coordination with another contributor converting `J0EK3R/ebusd-configuration-weishaupt`).
