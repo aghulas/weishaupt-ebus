@@ -300,7 +300,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   (checklist item 5, display; *settled the same day, see below*); `DeCoupleMaxTemp` below 78.0
   (a write, owner's test; *done the same day, see below*);
   `ErrorDevice` / `ErrorType` (need a fault on the bus); the `KaStatus` names and its phase byte.
-- *Reads through the bridge (2026-12-01, 09:39 to 10:35, no write, no raw read;
+- *Reads through the bridge (2026-12-01, 09:39 to 10:35 and 11:11 to 12:30, no write, no raw read;
   [record](../evidence/bridge-reads-2026-12-01.md)):* `OperatingMode` reads 11 on `fs1`–`fs3`
   and 12 on `em2`, `em3` (10:00), as recorded, and `em3` is refreshed again; no other value, so
   the tie to the gateway's mode register still rests on 11. `KaStatus` from `f1` is the
@@ -308,8 +308,9 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   temperatures = de-coupling sensor, tank and system demand; its last bit is the manager's
   hot-water load (on 10:15:26 at 45.0, off 10:29:06 at 50.0, setpoint 50.0, difference −5.0).
   `burnerstatus` is off on the idle boiler and on on the firing one (the doubt of the second
-  installation is not reproduced); `burnerstatus` / `fan` / `circpump` are not separated: that
-  needs a burner start or stop, so a log read in the evening (starts mostly 18:00 to 02:00).
+  installation is not reproduced); `burnerstatus` / `fan` / `circpump` are not separated by
+  these reads (no burner start or stop in either window; collection stopped on the owner's
+  word): settled by [boiler-status-demand-bits.md](../evidence/boiler-status-demand-bits.md).
   Fault logs: the bridge gives entry 0 only (code 0 everywhere, nothing new since 2026-11-20);
   191 and 181 sit behind the selector write, so `ErrorDevice` / `ErrorType` stay open, with a
   candidate reading by origin (type 3 room unit, 9 manager, 10 boiler; device 0 manager, 1

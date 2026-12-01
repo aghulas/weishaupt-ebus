@@ -158,6 +158,22 @@ pump run-on, a pause with the demand kept). On 2026-11-30 the starts came mostly
 between 18:00 and 02:00 (11, 14, 0, 9, 5, 6, 6, 5 starts of boiler 1 per hour from 18:00, none
 from 05:00 to 10:00): one log read of 31 minutes in an evening holds several.
 
+### Second window, 11:11 to 12:30, and where the bit names are settled
+
+After the add-on was updated and restarted (11:11, definitions 2.1.0), the log was read four
+more times with the same filters (11:17, 11:41, 12:06, 12:30; each read overlaps the one
+before). Not one line of `KaStatus`, `Boiler1Status` or `Boiler2Status` differs from the three
+patterns of the table above: boiler 1 firing (51 to 54 % at the reads), boiler 2 off, no burner
+start or stop on either boiler. The collection was stopped there on the owner's word.
+
+So this record separates nothing between `burnerstatus`, `fan` and `circpump`. The question is
+settled elsewhere, from ten days of telegrams with their starts and stops:
+[boiler-status-demand-bits.md](boiler-status-demand-bits.md) shows that bits `02` and `20` of
+the third status byte of the boilers' own telegrams follow the manager's demand, not the burner
+and the fan, and that bit `40` stays on through the pump run-on. Today's steady patterns fit
+it: both bits on for the boiler the manager asks (`bc1 PowerDemand` status 102), both off for
+the one it does not (`bc2 PowerDemand` status 0).
+
 ## 3. Fault logs
 
 Read by the bridge on 2026-12-01 (log, 10:00:03 to 10:00:35), entry 0 of each device (the
@@ -241,16 +257,17 @@ a raw-read command in the bridge limited to a list of read services (a change in
 
 ## Date
 
-2026-12-01, 09:39 to 10:35 (bridge host time).
+2026-12-01, 09:39 to 10:35 and 11:11 to 12:30 (bridge host time).
 
 ## Not verified
 
 - `OperatingMode` with a value other than 11 (units) and 12 (modules); its poll period.
 - Everything about `KaStatus` that needs a transition: `burnerstatus` against `fan` and
   `circpump`, `pump`, the bit `flame` of the broadcast with boiler 2 firing alone or with no
-  burner on, the phase byte under a fault. The window is 56 minutes of one steady state plus
-  one hot-water load, not the few hours asked for: the log keeps 31 minutes and the add-on
-  was stopped at 10:35.
+  burner on, the phase byte under a fault. The two windows (56 and 79 minutes) hold one steady state and
+  one hot-water load, no burner start or stop. For bits `02`, `20` and `40` of the boilers'
+  telegrams see [boiler-status-demand-bits.md](boiler-status-demand-bits.md); the bits of the
+  manager's broadcast (`flame`, `pump`) are not covered there.
 - The candidate reading of `ErrorType` / `ErrorDevice`: no entry with a code was read through
   the definitions; which of WTC 1 / WTC 2 device 1 is; any other value.
 - The raw reads of section 4 are not in this record: they were sent the same morning, on the
