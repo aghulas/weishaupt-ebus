@@ -361,6 +361,16 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   `scripts/integrate.sh` green, 64 unit tests pass. Draft under "Unreleased" in `CHANGELOG.md`.
   Wording accepted by the owner on 2026-12-01 ([terms](../evidence/terms.md), last section).
   Waits for the owner: push, version and release from the main session.
+- *Record for the two status bits of the boilers (2026-12-01, offline, no definition changed;
+  [record](../evidence/boiler-status-demand-bits.md)):* bits `02` (`burnerstatus`) and `20`
+  (`fan`) of the third status byte of `Boiler1Status` / `Boiler2Status` equal the manager's
+  demand in 57 095 and 57 109 of 57 119 telegrams of ten days; the 24 exceptions are 22 sent
+  within a second of a change and 2 after a gap in the log. Both are on with the burner off
+  before a start and off in 296 post-purge telegrams and 165 firing ones. This answers "the
+  `KaStatus` names" of the open list above for these two bits; what each bit is exactly is not
+  established. Waits for the owner: comments on the two fields, the metadata labels "Burner" /
+  "Fan", a known limit in the notice, and one read of `FanOperation` across a stop, all proposed
+  at the end of the record.
 - *Open outside:* the three upstream pull requests (no review); `aghulas/ha-weishaupt#1` and
   `aghulas/weishaupt-ebus#1` (no activity since 2026-11-27; the second was to be closed after a
   few days, on the owner's word).
