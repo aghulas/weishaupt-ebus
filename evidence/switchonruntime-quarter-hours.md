@@ -85,6 +85,30 @@ Two writes in all. No write reached a boiler controller. The write switches were
 ebusd sends the factor correctly (`-15` in its divisor column) and that the unit takes and returns the value in
 minutes, for 45 and 60. It adds no new raw value against a screen: the factor itself still rests on raw 3 = 45 minutes.
 
+## Second and third value against the service tool (2026-12-01)
+
+The operator changed the setting in the vendor service tool on the single-circuit room unit (`f5`), window of the
+room unit, tab "Engineer HC", line "383 On Opti Max". The tool offers a list, not a free entry: 15 min, 30 min,
+45 min, 1 h, 1 h 15 min, 1 h 30 min, 1 h 45 min, 2 h and further by quarter hours (screenshot of the open list, kept
+outside the repository); 15 min is the first entry, so the tool offers no "0" and no "--". The bridge's ebusd
+listened; the telegrams are in its log (source `ff`, the tool's own services `09 03` write and `09 02` read):
+
+| Time | Chosen in the tool | Write `ff f5 09 03 04 10 01 ..` | Read back `ff f5 09 02 03 10 01 02` |
+|---|---|---|---|
+| 09:39:32 | (before) 45 min | | `03 00` |
+| 09:40:04 | 1 h 30 min | `06 00`, acknowledged | `06 00` |
+| 09:40:22 | 4 h | `10 00`, acknowledged | `10 00` |
+| 09:40:56 | 45 min | `03 00`, acknowledged | `03 00` |
+
+So 90 min is raw 6 and 240 min is raw 16: with 45 min = raw 3, three values give the factor 15, and the unit takes
+and returns the upper bound 16. At 09:41:33 ebusd read 45 on the three units (`fs1`, `fs2`, `fs3`). Nothing was
+written from ebusd during the test.
+
+With each change the tool also wrote four other registers of the tab with constant filler values (`af 06` `00 00`,
+`3b 01` `ff ff`, `28 01` `00 80`, `71 09` `ff 00`), all acknowledged. `3b 01` and `28 01` read afterwards `15 00`
+and `01 00`, not the filler; `af 06` and `71 09` read `00 80`, as on 2026-11-29
+([service-tool-pass-2026-11-29.md](service-tool-pass-2026-11-29.md)). None of the four took the filler.
+
 ## Equipment
 
 Two WCM-FS room units (software 327.26): one for circuits 1 and 2 (`35`, `75`), one for circuit 3
@@ -95,20 +119,16 @@ with ebusd 26.1 listening.
 
 2026-11-15 (write tests), 2026-11-18 (writes on `fs2`, `fs3`), 2026-11-19 and 2026-11-29 (service
 tool), 2026-11-29 (display ranges), 2026-11-30 (write
-through the real ebusd).
+through the real ebusd), 2026-12-01 (90 min and 4 h in the service tool).
 
 ## Not verified
 
 Checked offline above: the encoding of the write for 0, 30, 45, 240 and the refusal of 255, and the
 decoding of raw 0, 1, 3, 10 and 16. Still resting on the installation and its owner:
 
-- The upper bound 16 (writes on the installation went up to 60 minutes, raw 4, only): from the display range only; 11 to 19 were never written to a unit. ebusd
-  would send 240 (raw 16); whether the unit takes it is not known.
-- The factor itself rests on one value (raw 3 = 45 min) on two units and two dates, plus the
-  display range; no other raw value was read against a screen. The owner's statement (above) gives
-  no figure, so it adds none.
 - Whether the unit accepts raw 0 (the published minimum) as "no lead time", and whether the
-  display's "--" is that state.
+  display's "--" is that state: the tool's list starts at 15 min and does not offer it.
+- Raw 5 and 7 to 15 were never read against a screen; the tool's list and the three values above stand for them.
 - How the regulation uses the value; only the unit of the register is established.
 - The offline check with the fake adapter, which never answers, does not exercise the acknowledgement of a write
   by a unit; the writes of 2026-11-15, 2026-11-18 and 2026-11-30 are the evidence of that.
