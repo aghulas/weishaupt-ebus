@@ -432,6 +432,20 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   11:15 at 11:15, checked from the main session); 15 new entities, disabled by default, the
   others unchanged; write guards off. Log in `out/ha-deploy-log.md`.
 
+- *Released as `weishaupt-2.1.1` (2026-12-01, Latest, on the owner's word):* the comments and
+  labels of `burnerstatus` / `fan` and the check-byte comment of `InstallerParameters5`. The
+  local commits of the fork were reordered before the push so that the breaking one comes
+  last: `weishaupt` pushed as `51348c1..9d2b100` (three commits, the formatter fix folded into
+  the commit it corrected), annotated tag on `9d2b100`; checksums of the downloaded assets
+  verified, stock ebusd 26.1 finds 1 119 messages in both archives. Not deployed (the
+  installation runs 2.1.0).
+- *Waiting, local only:* `ControlVariation` as a value list (breaking, 3.0.0 proposed) is the
+  one commit of the local branch `next-300` of the configuration clone, on top of `9d2b100`;
+  the fixtures of the workbench expect the numbers again until it lands (the twelve expectations
+  of `390c2b2` are to be re-applied with it). It needs releases of the bridge and of the
+  companion that accept definitions 3.x first, as 2.0 did. Collection of `KaStatus` samples
+  stopped on the owner's word: settled by `evidence/boiler-status-demand-bits.md`.
+
 ### Needs from the Home Assistant forum (2026-11-28)
 
 Review of past Weishaupt and eBUS discussions on `community.home-assistant.io` (topics `352824`,
@@ -648,7 +662,7 @@ Checked on 2026-12-01 against the repositories and their releases.
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (tip `51348c1`, 161 commits on `upstream/master` `9c3ed3a`); released `weishaupt-2.1.0` (Latest, 2026-12-01: clock of the room units, read only, 1 119 messages, 707 in metadata), `weishaupt-2.0.2` (2026-12-01: `SwitchOnRuntime`, 0 = off in the comment), `weishaupt-2.0.1` (2026-11-29, the one deployed), `weishaupt-2.0.0` kept as a pre-release, `weishaupt-1.6.0` the last 1.x | Unified `src/wolf/` definitions (`src/main.tsp`): 1 104 messages, 692 in metadata; `src/fr.yaml`, `metadata/weishaupt.toml` (linked bounds, `stored_only`, fault-history `pointer`, `specialist` menu, `shared_with`, vendor codes, fault code lists), library pin on `v0.31.0-weishaupt.2`. Breaking in 2.0: `SwitchOnRuntime` in minutes. On the test installation at `2.1.0`, bundled in the `weishaupt2mqtt` add-on 0.1.7 (`out/ha-deploy-log.md`) |
+| `aghulas/ebusd-configuration` | `weishaupt` (tip `9d2b100`, 164 commits on `upstream/master` `9c3ed3a`); released `weishaupt-2.1.1` (Latest, 2026-12-01: comments of the boiler status bits and of the check byte, two labels), `weishaupt-2.1.0` (2026-12-01: clock of the room units, read only, 1 119 messages, 707 in metadata; the one deployed), `weishaupt-2.0.2` (2026-12-01: `SwitchOnRuntime`, 0 = off in the comment), `weishaupt-2.0.1` (2026-11-29, the one deployed), `weishaupt-2.0.0` kept as a pre-release, `weishaupt-1.6.0` the last 1.x | Unified `src/wolf/` definitions (`src/main.tsp`): 1 104 messages, 692 in metadata; `src/fr.yaml`, `metadata/weishaupt.toml` (linked bounds, `stored_only`, fault-history `pointer`, `specialist` menu, `shared_with`, vendor codes, fault code lists), library pin on `v0.31.0-weishaupt.2`. Breaking in 2.0: `SwitchOnRuntime` in minutes. On the test installation at `2.1.0`, bundled in the `weishaupt2mqtt` add-on 0.1.7 (`out/ha-deploy-log.md`) |
 | `aghulas/ebus-typespec` | `typespec-ext` (`v0.31.0-weishaupt.2`, pre-release); `wcrc-decorator` `75c7d58` (`v0.31.0-weishaupt.1`) | `@crc`, `@wcrc`, and `@fills` + message-level attributes (the `crc`/`fills` columns) |
 | `aghulas/ebusd` | `v26.1-weishaupt.2` (extension: computed checksum `crc`, composite reads `fills`, IDs > 7 bytes); `crc` `492867d9` (`v26.1-weishaupt.1`) | Run-time `[WCRC]` register checksum + the extension |
 | `aghulas/weishaupt2mqtt` | `v0.1.5` (Latest, 2026-11-29: reads the 2.x definitions); `v0.1.4-rc1` kept as a pre-release | All-in-one functional MQTT bridge (pure Python 3.11+, bundles ebusd with CRC and the definitions, guarded level-1/level-2 writes, program diffs, hourly on-demand settings/counters poll, native clock sync, HA Supervisor MQTT auto-auth). Deployed on the test installation as add-on 0.1.7 (`aghulas/ha-addons`, branch `weishaupt`), same bridge code as `v0.1.5` with definitions 2.1.0 |
