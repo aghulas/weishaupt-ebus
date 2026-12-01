@@ -10,9 +10,9 @@ Kromschröder.
 [ha-weishaupt](https://github.com/aghulas/ha-weishaupt) reads the 2.x definitions (and their metadata
 file) from its version **1.6.0**, and the code of the MQTT bridge
 [weishaupt2mqtt](https://github.com/aghulas/weishaupt2mqtt) from **0.1.5**; earlier versions accept
-definitions below 2.0 only and refuse the metadata file. The Home Assistant add-on of the bridge still
-bundles definitions 1.3.1, so its users are not affected. 2.0 changes one value, `SwitchOnRuntime`
-(minutes instead of quarter hours): "Changes in 2.0.0" below says what changes.
+definitions below 2.0 only and refuse the metadata file. The Home Assistant add-on of the bridge bundles
+the 2.x definitions from its version 0.1.6. 2.0 changes one value, `SwitchOnRuntime`
+(minutes instead of quarter hours): "Changes" at the end of this notice says what changes.
 
 **Checked on one installation:** two Weishaupt WTC-GB 250 condensing boilers in cascade
 (automat software 11.04), a WCM-KA 3.0 system manager, two WCM-EM heating modules and two WCM-FS
@@ -327,9 +327,10 @@ above, or gets no file, is worth a report: it is how the definitions reach anoth
 - **Room-unit hot-water and circulation programs** are stored only: on the test installation hot
   water follows the system manager's program (`50.w.em1`).
 - **`SwitchOnRuntime` (`10 01`):** published in minutes, 0 to 240 in steps of 15; the register
-  counts quarter hours. Raw 0 is in the range as before although the room-unit display starts at
-  15 min; raw values above 10 (150 min) were never written on the test installation, so the upper
-  limit 240 rests on the display range and not on a write test.
+  counts quarter hours. 0 switches the start optimisation off (the manual's "off" below 00:15;
+  a room unit took and returned 0, but its display was not read with 0 set). The upper limit:
+  4 h set in the vendor service tool read raw 16 (240 min); through ebusd, raw values above 10 (150 min)
+  were not written on the test installation.
 - **`OperatingMode` (`12 01`), read only:** the value list is the one the vendor's eBUS /
   Modbus gateway manual gives for the operating mode (83272304, p. 46). That it is the list of
   this register rests on the value 11 (heating program 1), seen on the bus; the other values
@@ -421,7 +422,11 @@ one.@PROVISIONAL_SENTENCE@ Wolf messages and the general files keep their Englis
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
-- **Breaking, in one place: `SwitchOnRuntime` (`10 01`, `fs1`–`fs3`) is now in minutes.** The
+- **New in 2.0.2, compatible with 2.0.1:** the comment of `SwitchOnRuntime` says that 0 switches
+  the start optimisation off (English "0 = off", French "0 = arrêt"), and the metadata carries
+  it as the description of the three messages. The CSV changes in the comment of three lines;
+  no name, type, ID, range, step or factor change.
+- **Breaking since 2.0.0, in one place: `SwitchOnRuntime` (`10 01`, `fs1`–`fs3`) is in minutes.** The
   register counts quarter hours (3 shows as 45 min on the room-unit display and the vendor tool).
   Until 1.6.0 the value read and written was the raw one (3, unit minute, range 0 to 10); it is
   now multiplied by 15 (CSV divisor `-15`): 3 reads 45, range 0 to 240, step 15. The telegrams on

@@ -3,11 +3,10 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## Unreleased
+## 2.0.2 (2026-12-01)
 
-Draft; version and release on the owner's word. Compatible on top of 2.0.1: same 1 104 messages
-and 692 in metadata; no name, type, ID, range, step or factor change; the CSV changes in the
-comment of three lines.
+Compatible on top of 2.0.1: same 1 104 messages and 692 in metadata; no name, type, ID, range,
+step or factor change; the CSV changes in the comment of three lines.
 
 - **`SwitchOnRuntime` (`10 01`, `fs1`, `fs2`, `fs3`): 0 switches the start optimisation off.**
   The installation manual of the room unit (83277504, p. 80, P503) gives the settings as off or
