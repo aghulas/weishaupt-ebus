@@ -17,8 +17,8 @@ change; the CSV changes in the comment of two lines.
   reads of the block (five different contents, both boilers, software 11.04). The byte stays
   inside the ignored field: no field is added. What the automat does with a wrong byte is not
   known, and nothing was written. Metadata: the description of the message follows the comment
-  and its evidence list names the record. The wording waits for the owner
-  ([terms](evidence/terms.md), last section).
+  and its evidence list names the record. The wording was accepted by the owner on
+  2026-12-01 ([terms](evidence/terms.md), last section).
 - **Fixtures: the check byte is recomputed.** `scripts/fixtures.py` rebuilds the block from the
   five recorded answers of each boiler and fails when the byte at `0x51` is not the one the rule
   gives, so a transcription error in any of the 54 bytes is caught. No change to the fixtures

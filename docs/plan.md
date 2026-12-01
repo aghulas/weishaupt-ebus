@@ -347,8 +347,8 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   recomputes the byte from the five recorded answers of each boiler and fails on a mismatch
   (2 blocks checked today), with unit tests for a good, a corrupted and an incomplete block.
   `scripts/integrate.sh` green, 64 unit tests pass. Draft under "Unreleased" in `CHANGELOG.md`.
-  Waits for the owner: the English and French wording ([terms](../evidence/terms.md), last
-  section), then push, version and release from the main session.
+  Wording accepted by the owner on 2026-12-01 ([terms](../evidence/terms.md), last section).
+  Waits for the owner: push, version and release from the main session.
 - *Open outside:* the three upstream pull requests (no review); `aghulas/ha-weishaupt#1` and
   `aghulas/weishaupt-ebus#1` (no activity since 2026-11-27; the second was to be closed after a
   few days, on the owner's word).

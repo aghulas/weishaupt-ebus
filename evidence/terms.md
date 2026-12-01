@@ -665,16 +665,15 @@ Alternative for the labels: the manager's own ("Day of the month" / « Jour du m
 
 ## Comment of the check byte of the boilers' parameter block (2026-12-01)
 
-Proposed, not yet read by the owner: the comment of `InstallerParameters5` on `bc1` and `bc2`
+Accepted by the owner on 2026-12-01 (ticked below): the comment of `InstallerParameters5` on `bc1` and `bc2`
 says that the byte at EEPROM `0x51` is the check byte of the block
 ([bc-parameter-block-check-byte.md](bc-parameter-block-check-byte.md)). No manual names this
 byte. "octet de contrôle" is ordinary computing vocabulary for a check byte; "bloc" and
-"non décodé" likewise; "niveau chauffagiste" and "cascade" are terms already accepted. Tick the
-line when the owner has accepted it.
+"non décodé" likewise; "niveau chauffagiste" and "cascade" are terms already accepted.
 
 | | English | French proposal | Used for |
 |---|---|---|---|
-| ☐ | heating-specialist parameters: address of the boiler in the cascade; the byte at EEPROM 0x51 (seventh data byte, not decoded) is the check byte of the block 0x1b to 0x50 | paramètres du niveau chauffagiste : adresse de la chaudière dans la cascade ; l'octet en EEPROM 0x51 (septième octet de données, non décodé) est l'octet de contrôle du bloc 0x1b à 0x50 | comment of `InstallerParameters5` |
+| ☑ | heating-specialist parameters: address of the boiler in the cascade; the byte at EEPROM 0x51 (seventh data byte, not decoded) is the check byte of the block 0x1b to 0x50 | paramètres du niveau chauffagiste : adresse de la chaudière dans la cascade ; l'octet en EEPROM 0x51 (septième octet de données, non décodé) est l'octet de contrôle du bloc 0x1b à 0x50 | comment of `InstallerParameters5` |
 
 Alternative for "octet de contrôle": « somme de contrôle », the word the French glossary would
 use for a checksum; the rule is not a sum, hence the proposal.
