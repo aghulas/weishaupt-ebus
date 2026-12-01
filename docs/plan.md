@@ -280,8 +280,9 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   `weishaupt`, one commit above `bab724b`, the commit of 2.0.1). Comment only: the CSV changes in
   three comment lines, the metadata in the `description` of the three messages; no entry of
   `metadata/weishaupt.toml` changed (the evidence lists already name the record), no fixture
-  added. `scripts/integrate.sh` green. Draft under "Unreleased" in `CHANGELOG.md`. Waits for the
-  owner: the wording, then push, version and release from the main session.
+  added. `scripts/integrate.sh` green. Draft under "Unreleased" in `CHANGELOG.md`. Wording
+  accepted by the owner on 2026-12-01. Waits for the owner: push, version and release from the
+  main session.
 - *Open on the bus (read only):* the `50 03` probe on both automats and the unknown registers of
   `35` (need a raw read, which the bridge's ebusd does not give); `12 01` with another mode
   selected, now readable since the bridge bundles 2.0.1; the order of the four control types
