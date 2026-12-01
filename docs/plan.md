@@ -255,6 +255,14 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   clock sensors `room_unit_1/2/3_clock_*`, diagnostic, disabled by default); 299 enabled unchanged, none removed,
   no unique_id changed. The fifteen clock values were read once against real time (read-only refresh): `fs1`–`fs3`
   = 1 December 26, 11:15, matching. Write guards stayed off throughout. Record in `out/ha-deploy-log.md`.
+- *2.1.1 deployed on the installation (2026-12-01, deployment session, owner's yes in the window):* the
+  installation moves to `weishaupt-2.1.1`, a documentation patch (diff 2.1.0 → 2.1.1: two descriptions only,
+  `bc1`/`bc2` `InstallerParameters5`; no message, scale or entity change). Bridge add-on bumped to `0.1.8`
+  (`DEFS_VERSION=2.1.1`, definitions and metadata checked by SHA-256; bridge code unchanged), committed and pushed
+  to `aghulas/ha-addons` (`weishaupt`), the add-on updated through the store (backup taken first, no core restart).
+  `bridge/info` reports `definitions_version 2.1.1`, `health.ok` true, ten circuits, `run_time_checksum: present`;
+  integration loaded, no repair; write guards left off. The companion metadata file was left at 2.1.0 (the two
+  changed descriptions have no entity effect). Record in `out/ha-deploy-log.md`.
 - *Adapter, looked at remotely (2026-11-29 evening, read only):* the watchdog (120 s, action 0 =
   restart of the eBUS I/O only) fires 16 to 19 times an hour, always on its 120 s grid, one to
   three ticks apart and never more than six minutes, still at 21:09; each time the host
