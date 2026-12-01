@@ -18,6 +18,9 @@ check fails (exit 1) when a reading
   - has a request that is not the ID of the definition (read), is not to the register of the
     definition (write), or does not come from the source the definition names (passive);
   - is not recognised by ebusd as this message, or decodes to another value than `expect`;
+  - belongs to a complete parameter block of a boiler (InstallerParameters1 to 5 of one circuit
+    in one block of the source) whose check byte, EEPROM 0x51, is not the one the 54 bytes
+    before it give (evidence/bc-parameter-block-check-byte.md);
   - carries `error` (ebusd refuses the telegram with the definitions as they are, a known
     defect) and ebusd decodes it, or refuses it for another reason.
 
@@ -173,6 +176,58 @@ def structure(readings, msgs):
                 item[k] = r[k]
         items.append(item)
     return items, bad
+
+
+PARAMETER_BLOCK = [f"InstallerParameters{n}" for n in range(1, 6)]
+
+
+def check_byte(block):
+    """Check byte of the boilers' parameter block (evidence/bc-parameter-block-check-byte.md).
+
+    block: the 54 bytes at EEPROM 0x1b to 0x50, in address order; returns the byte stored at 0x51.
+    """
+    v = 0
+    for b in block:
+        v *= 2
+        if v > 0xFF:
+            v = (v - 0x100) ^ 0x21
+        v ^= b
+    return 0xFF - v
+
+
+def parameter_blocks(readings):
+    """Recomputes the check byte of every complete parameter block of the source.
+
+    A block is the five answers InstallerParameters1 to 5 of one circuit in one block of the
+    source: 4 x 12 bytes from EEPROM 0x1b, then the 7 bytes 0x4b to 0x51, each after the first
+    answer byte. Returns the number of blocks checked and the problems.
+    """
+    groups = {}
+    for r in readings:
+        if r.get("message") in PARAMETER_BLOCK and r.get("type", "read") == "read" and "error" not in r:
+            groups.setdefault((r["block"], r.get("circuit")), {})[r["message"]] = r.get("slave") or ""
+    done, bad = 0, []
+    for (b, circuit), got in sorted(groups.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
+        if len(got) < len(PARAMETER_BLOCK):
+            continue  # a single answer says nothing about the block
+        where = f"parameter block of {circuit} (block {b})"
+        data, short = [], False
+        for n, name in enumerate(PARAMETER_BLOCK):
+            if not HEXRE.fullmatch(got[name]):
+                short = True; break
+            part = [int(x, 16) for x in got[name].split()][1:]
+            want = 7 if n == 4 else 12
+            if len(part) < want:
+                short = True; break
+            data += part[:want]
+        if short:
+            bad.append(f"{where}: an answer is too short to rebuild EEPROM 0x1b to 0x51"); continue
+        done += 1
+        want = check_byte(data[:-1])
+        if want != data[-1]:
+            bad.append(f"{where}: the byte at EEPROM 0x51 reads {data[-1]:02x}, the 54 bytes before it give "
+                       f"{want:02x}: a transcription error, or a bad read")
+    return done, bad
 
 
 def typed(text, field):
@@ -359,7 +414,10 @@ def main():
         sys.exit(__doc__)
     name = os.path.relpath(os.path.abspath(pos[1]), ROOT)
     msgs, _, _ = md.read_tree(pos[2])
-    items, bad = structure(load(pos[1]), msgs)
+    readings = load(pos[1])
+    items, bad = structure(readings, msgs)
+    blocks, pbad = parameter_blocks(readings)
+    bad += pbad
     binary = opt.get("ebusd", [None])[0]
     how = ""
     if not bad:
@@ -392,6 +450,8 @@ def main():
     if resolved:
         for title, table in (("kind", cov["by_kind"]), ("device", cov["by_device"])):
             print(f"  by {title}: " + ", ".join(f"{k} {v['covered']}/{v['messages']}" for k, v in table.items()))
+    if blocks:
+        print(f"  parameter blocks: check byte recomputed in {blocks}")
     if cov["refused_by_ebusd"]:
         print(f"  KNOWN DEFECT, ebusd refuses every recorded telegram of: {', '.join(cov['refused_by_ebusd'])}")
     if cov["not_covered"]:

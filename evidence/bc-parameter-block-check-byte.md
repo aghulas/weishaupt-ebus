@@ -124,7 +124,10 @@ Computed 2026-12-01 from reads of 2026-11-22 and 2026-11-29.
 - The eleven raw reads of 2026-11-29 are not in the repository; rows 4 to 13 are rebuilt from
   the reference block and the differences the record of that day prints.
 
-## Proposals (nothing done)
+## Proposals
+
+Proposals 1 and 2 were accepted by the owner on 2026-12-01 and are done locally: the comment on
+`weishaupt` (`866fc29`, not released), the recomputation in `scripts/fixtures.py` with unit tests.
 
 1. **Comment.** Say in the comment of `InstallerParameters5` that its seventh data byte is the
    check byte of the block `0x1b`–`0x50`. A comment only: the CSV text of two messages and the

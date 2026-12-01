@@ -339,6 +339,16 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   software, what the automat does with a wrong byte, any write. Waits for the owner: a comment
   on `InstallerParameters5` and a recomputation of the byte in `scripts/fixtures.py`, both
   proposed at the end of the record.
+- *Done locally (2026-12-01), not pushed, not released:* both proposals of that record, accepted
+  by the owner. The comment of `InstallerParameters5` on `bc1` and `bc2` and its French
+  translation say that the byte at EEPROM `0x51` is the check byte of the block `0x1b` to `0x50`
+  (`866fc29` on `weishaupt`, one commit above `51348c1`, the commit of 2.1.0; comment only, the
+  ignored field is unchanged, the metadata entry names the record). `scripts/fixtures.py`
+  recomputes the byte from the five recorded answers of each boiler and fails on a mismatch
+  (2 blocks checked today), with unit tests for a good, a corrupted and an incomplete block.
+  `scripts/integrate.sh` green, 64 unit tests pass. Draft under "Unreleased" in `CHANGELOG.md`.
+  Waits for the owner: the English and French wording ([terms](../evidence/terms.md), last
+  section), then push, version and release from the main session.
 - *Open outside:* the three upstream pull requests (no review); `aghulas/ha-weishaupt#1` and
   `aghulas/weishaupt-ebus#1` (no activity since 2026-11-27; the second was to be closed after a
   few days, on the owner's word).

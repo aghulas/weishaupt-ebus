@@ -193,6 +193,45 @@ class TestMetadata(unittest.TestCase):
 
 
 class TestFixtures(unittest.TestCase):
+    BLOCK_BC2 = {
+        "InstallerParameters1": "00 50 08 44 00 0c 0a 02 3c 00 28 5c 25",
+        "InstallerParameters2": "00 19 e0 78 78 01 21 17 17 64 32 32 64",
+        "InstallerParameters3": "00 62 25 14 28 19 01 3c 1e 50 0a 17 17",
+        "InstallerParameters4": "00 64 64 03 09 08 0d 21 a1 41 22 a7 19",
+        "InstallerParameters5": "00 c2 02 15 45 0c 4b c8 0d 19",
+    }
+
+    def _block(self, **changed):
+        answers = dict(self.BLOCK_BC2, **changed)
+        return [{"block": 1, "circuit": "bc2", "message": m, "slave": s} for m, s in answers.items()]
+
+    def test_check_byte_of_the_recorded_blocks(self):
+        data = [int(x, 16) for m in sorted(self.BLOCK_BC2) for x in self.BLOCK_BC2[m].split()[1:]][:55]
+        self.assertEqual(fx.check_byte(data[:54]), 0xC8)
+        data[0x38 - 0x1B] = 0x02  # P41 changed by one step on the display, 2026-11-29
+        self.assertEqual(fx.check_byte(data[:54]), 0x51)
+
+    def test_parameter_block_good(self):
+        self.assertEqual(fx.parameter_blocks(self._block()), (1, []))
+
+    def test_parameter_block_corrupted(self):
+        # one bit wrong in the third answer (EEPROM 0x38: 01 -> 03)
+        done, bad = fx.parameter_blocks(
+            self._block(InstallerParameters3="00 62 25 14 28 19 03 3c 1e 50 0a 17 17"))
+        self.assertEqual(done, 1)
+        self.assertEqual(len(bad), 1)
+        self.assertIn("reads c8", bad[0])
+        # the check byte itself wrong
+        _, bad = fx.parameter_blocks(self._block(InstallerParameters5="00 c2 02 15 45 0c 4b c9 0d 19"))
+        self.assertEqual(len(bad), 1)
+
+    def test_parameter_block_incomplete_or_short(self):
+        four = [r for r in self._block() if r["message"] != "InstallerParameters2"]
+        self.assertEqual(fx.parameter_blocks(four), (0, []))
+        done, bad = fx.parameter_blocks(self._block(InstallerParameters5="00 c2 02 15"))
+        self.assertEqual(done, 0)
+        self.assertEqual(len(bad), 1)
+
     def test_holds_respects_hex_boundaries(self):
         self.assertTrue(fx.holds("req 25 00 ans 01 00", "25 00"))
         self.assertTrue(fx.holds("req 2500 ans 0100", "25 00"))

@@ -3,6 +3,27 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## Unreleased
+
+Draft, prepared locally on 2026-12-01 (`866fc29` on `weishaupt`, not pushed). Compatible on top
+of 2.1.0: same 1 119 messages and 707 in metadata; no name, type, ID, range, step or factor
+change; the CSV changes in the comment of two lines.
+
+- **`InstallerParameters5` (`bc1`, `bc2`): the byte at EEPROM `0x51` is the check byte of the
+  parameter block.** The comment of the message, English and French, now says that the seventh
+  data byte of its answer is computed from the 54 bytes `0x1b` to `0x50` that
+  `InstallerParameters1` to `5` read. The rule is written in the
+  [record](evidence/bc-parameter-block-check-byte.md) and reproduces the byte of all 13 recorded
+  reads of the block (five different contents, both boilers, software 11.04). The byte stays
+  inside the ignored field: no field is added. What the automat does with a wrong byte is not
+  known, and nothing was written. Metadata: the description of the message follows the comment
+  and its evidence list names the record. The wording waits for the owner
+  ([terms](evidence/terms.md), last section).
+- **Fixtures: the check byte is recomputed.** `scripts/fixtures.py` rebuilds the block from the
+  five recorded answers of each boiler and fails when the byte at `0x51` is not the one the rule
+  gives, so a transcription error in any of the 54 bytes is caught. No change to the fixtures
+  file of a release.
+
 ## 2.1.0 (2026-12-01)
 
 Compatible on top of 2.0.2:
