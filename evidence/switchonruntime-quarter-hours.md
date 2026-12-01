@@ -90,7 +90,7 @@ minutes, for 45 and 60. It adds no new raw value against a screen: the factor it
 The operator changed the setting in the vendor service tool on the single-circuit room unit (`f5`), window of the
 room unit, tab "Engineer HC", line "383 On Opti Max". The tool offers a list, not a free entry: 15 min, 30 min,
 45 min, 1 h, 1 h 15 min, 1 h 30 min, 1 h 45 min, 2 h and further by quarter hours (screenshot of the open list, kept
-outside the repository); 15 min is the first entry, so the tool offers no "0" and no "--". The bridge's ebusd
+outside the repository); 15 min is the first entry visible on that screenshot; the operator later chose "0" in the tool (below), so the tool does offer it. The bridge's ebusd
 listened; the telegrams are in its log (source `ff`, the tool's own services `09 03` write and `09 02` read):
 
 | Time | Chosen in the tool | Write `ff f5 09 03 04 10 01 ..` | Read back `ff f5 09 02 03 10 01 02` |
@@ -99,6 +99,11 @@ listened; the telegrams are in its log (source `ff`, the tool's own services `09
 | 09:40:04 | 1 h 30 min | `06 00`, acknowledged | `06 00` |
 | 09:40:22 | 4 h | `10 00`, acknowledged | `10 00` |
 | 09:40:56 | 45 min | `03 00`, acknowledged | `03 00` |
+| 09:50:14 | 0 | `00 00`, acknowledged | `00 00` (09:50:20) |
+| 09:51:03 | 45 min | `03 00`, acknowledged | `03 00` (09:51:07) |
+
+Between the two last lines ebusd read 0 on `fs3` and 45 on `fs1` and `fs2`; after the last one, 45 on the three.
+The unit takes and returns raw 0, the published minimum; it stayed under a minute. The times are those of the bridge's log (UTC).
 
 So 90 min is raw 6 and 240 min is raw 16: with 45 min = raw 3, three values give the factor 15, and the unit takes
 and returns the upper bound 16. At 09:41:33 ebusd read 45 on the three units (`fs1`, `fs2`, `fs3`). Nothing was
@@ -126,8 +131,8 @@ through the real ebusd), 2026-12-01 (90 min and 4 h in the service tool).
 Checked offline above: the encoding of the write for 0, 30, 45, 240 and the refusal of 255, and the
 decoding of raw 0, 1, 3, 10 and 16. Still resting on the installation and its owner:
 
-- Whether the unit accepts raw 0 (the published minimum) as "no lead time", and whether the
-  display's "--" is that state: the tool's list starts at 15 min and does not offer it.
+- What raw 0 means for the regulation (no lead time is assumed), and what the room-unit display shows for it
+  ("--" is expected, the display was not looked at while the value was 0).
 - Raw 5 and 7 to 15 were never read against a screen; the tool's list and the three values above stand for them.
 - How the regulation uses the value; only the unit of the register is established.
 - The offline check with the fake adapter, which never answers, does not exercise the acknowledgement of a write
