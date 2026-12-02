@@ -3,6 +3,34 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## Unreleased (2.2.0 proposed)
+
+Draft, not released: branch `boiler-units` of the configuration fork, one commit on top of 2.1.1,
+proposed by pull request; the version and the release are the owner's. Compatible on top of
+2.1.1: same 1 119 messages and 707 in metadata; no name, type, ID, divisor, range or decoded
+value changes. The CSV changes in the unit column of six lines, English and French. A minor
+version and not a patch, because consumers compare that column (below). The 3.0.0 draft
+(`next-300`) is to be rebased on top of this change.
+
+- **Units on six boiler fields (`bc1`, `bc2`).** `Operation.ionisation` is in `µA`;
+  `FanOperation.fanspeedset` and `FanOperation.fanspeedactual` are in `1/s`. The ionisation
+  rests on info value i 32 of the boiler display (205 where the field reads 20.5) and on the
+  manual (83251704, p. 44: i 32 in µA, expected ranges that hold every reading); the actual
+  speed on i 23 (six times the field in four exact pairs, the manual giving i 23 in
+  1/min × 10); the set speed, which no display shows, on its equality with the actual speed
+  at three steady speeds and on the vendor tool's channel table (same type and gain)
+  ([record](evidence/bc-live-value-units.md)). Decision of the owner on 2026-12-02. `1/s` is
+  written as the comments, the records and the manual (`1/min`) write speeds; the unit of the
+  fault-history slots' `Ionisation` is left open. Metadata: the two entries name the record.
+- **For whom.** A consumer that compares, field by field, the units of its metadata with what
+  ebusd loaded marks `Operation` and `FanOperation` of both boilers as differing when the two
+  are of different releases (metadata 2.1.1 with the CSV 2.2.0, or the reverse), and drops
+  their six values (burner load, pump speed and fan PWM included): the Home Assistant
+  integration in ebusd mode does. Take the CSV and the metadata of the same release. The
+  MQTT bridge does not compare, and its build bundles both of one release (`DEFS_VERSION`);
+  its descriptor takes the unit from its metadata. The values are the same numbers as
+  before, now with a unit.
+
 ## Unreleased (3.0.0 proposed)
 
 Draft, not pushed. Waits for releases of the Home Assistant integration and of the MQTT bridge

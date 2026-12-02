@@ -169,3 +169,10 @@ Live `ebusd` reads (`read -f`) captured in the grab buffer (`ebusd` `v26.1-weish
   (`firstbyte=0`, `fanspeedset=0`, `fanspeedactual=0`, `fanpwm=0`).
 - `bc2` (`18`, firing): `31 18 50 00 07 56 03 de 01 77 01 7e / 04 00 25 25 33` → `FanOperation` = `0;37;37;51`
   (`firstbyte=0`, `fanspeedset=37`, `fanspeedactual=37`, `fanpwm=51`).
+
+## Follow-up (2026-12-02)
+
+The fan speed unit left open above is settled in [bc-live-value-units](bc-live-value-units.md):
+the actual speed is in 1/s (display i 23 against the bus, 2026-11-29), and the set speed is
+taken on the same scale from the closed-loop equality seen here (23 = 23) and later (37 = 37,
+58 = 58). `FanSpeedSet` and `FanSpeedActual` carry the unit `1/s`; the PWM stays a percentage.

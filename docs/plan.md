@@ -289,6 +289,15 @@ action 0, does not cover that). Display readings against the bus, nothing writte
 
 ### State on 2026-12-01
 
+- *Prepared 2026-12-02, by pull request, not released (owner's decision of the day):* units on
+  six boiler fields, `µA` on `Operation.ionisation`, `1/s` on `FanOperation.fanspeedset` and
+  `fanspeedactual`, `bc1` and `bc2` (branch `boiler-units` of the configuration fork, one
+  commit on `weishaupt`; [record](../evidence/bc-live-value-units.md)). Unit column only: no
+  divisor, type or value changes. `scripts/integrate.sh` green. Draft under "Unreleased
+  (2.2.0 proposed)" in `CHANGELOG.md`. Then, by their own sessions: the bridge add-on
+  (`DEFS_VERSION`) and the companion's metadata file move together with the CSV (a unit
+  that differs between them drops both messages); `next-300` is rebased on top. Open: the
+  set speed against a display, the unit of the fault-history slots' `Ionisation`.
 - *Service-tool session on site (2026-12-01), `SwitchOnRuntime`:* 90 min and 4 h set in the
   vendor tool read raw 6 and 16, so the factor 15 holds at three more points; raw 0 chosen in the
   tool is taken and returned by the single-circuit unit, then restored to 45. The manual gives

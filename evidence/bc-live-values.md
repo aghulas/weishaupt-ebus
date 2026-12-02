@@ -172,3 +172,10 @@ Channels of the same data logger that did not reach this standard:
 
 The operating phase has no channel in the data logger. RAM `70` reads 13 while firing and 32
 when idle, which is not the phase of the status telegram (6 and 0).
+
+## Follow-up (2026-12-02)
+
+The unit of the ionisation signal is µA: [bc-live-value-units](bc-live-value-units.md) (display
+i 32 against the bus, ranges of the boiler manual). From that record the field `ionisation` of
+`Operation` carries the unit `µA`, and the two fan speeds of `FanOperation` carry `1/s`; the
+codecs above do not change.
