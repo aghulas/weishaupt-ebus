@@ -40,6 +40,25 @@ jobs:
 
       - name: Commit hygiene
         run: |
-          EXPECT_NAME="$(git log -1 --format=%an)" \
-          EXPECT_EMAIL="$(git log -1 --format=%ae)" \
+          # On a pull request the checkout is the merge commit GitHub builds to test it. GitHub
+          # is its committer and it never lands: merges here are fast-forwards. Its first parent
+          # is the tip of the base branch, its second the head of the pull request. Judge the
+          # head: every commit of base..head, added lines included, and its last 20 commits,
+          # against the identity of the tip of the base branch. A range cut short by the fetch
+          # depth fails: the commits that were not fetched would go unchecked.
+          expect=HEAD
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            base="$(git rev-parse -q --verify 'HEAD^1^{commit}')" &&
+              head="$(git rev-parse -q --verify 'HEAD^2^{commit}')" ||
+              { echo "HEAD is not the merge commit of a pull request"; exit 1; }
+            if [ -f .git/shallow ] && git rev-list "$base..$head" | grep -qxFf .git/shallow; then
+              echo "the pull request reaches the fetch depth: raise fetch-depth of the checkout"
+              exit 1
+            fi
+            git update-ref refs/remotes/origin/main "$base"
+            git checkout -q --detach "$head"
+            expect="$base"
+          fi
+          EXPECT_NAME="$(git log -1 --format=%an "$expect")" \
+          EXPECT_EMAIL="$(git log -1 --format=%ae "$expect")" \
           WORKBENCH_ONLY=1 scripts/check.sh hygiene
