@@ -6,9 +6,9 @@ the repository is right: correct this file. Release history is in `CHANGELOG.md`
 ## Roadmap (2026-11-27)
 
 *State on 2026-12-01 (this paragraph replaces the one of 2026-11-27; the numbered items below keep
-their history):* published and deployed are the same versions: definitions `weishaupt-2.1.1`, bridge
-`weishaupt2mqtt` `v0.1.5` (add-on 0.1.8, which bundles the definitions 2.1.1), companion
-`ha-weishaupt` `v1.6.0`. One local commit waits on `weishaupt` (`SwitchOnRuntime`, 0 = off in the
+their history):* deployed are the definitions `weishaupt-2.1.1`, bridge `weishaupt2mqtt` `v0.1.5`
+(add-on 0.1.8, which bundles the definitions 2.1.1), companion `ha-weishaupt` `v1.6.0`. Published
+since, not deployed: the definitions `weishaupt-2.2.0` (2026-12-02, units on six boiler fields). One local commit waits on `weishaupt` (`SwitchOnRuntime`, 0 = off in the
 comment; not pushed, not released). What is open is listed under
 "State on 2026-12-01" below. What is left is about other people, in this order:
 
@@ -298,6 +298,11 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   (`DEFS_VERSION`) and the companion's metadata file move together with the CSV (a unit
   that differs between them drops both messages); `next-300` is rebased on top. Open: the
   set speed against a display, the unit of the fault-history slots' `Ionisation`.
+- *Released as `weishaupt-2.2.0` (2026-12-02, Latest, on the owner's word):* the six units
+  above. Annotated tag on `27749ea` (`weishaupt` unchanged since the pull request); checksums of
+  the downloaded assets verified; the metadata differs from 2.1.1 in the six `unit`, four
+  `evidence` lists and its header only. Not deployed (the installation runs 2.1.1, add-on
+  0.1.8).
 - *Service-tool session on site (2026-12-01), `SwitchOnRuntime`:* 90 min and 4 h set in the
   vendor tool read raw 6 and 16, so the factor 15 holds at three more points; raw 0 chosen in the
   tool is taken and returned by the single-circuit unit, then restored to 45. The manual gives
@@ -691,7 +696,7 @@ Checked on 2026-12-01 against the repositories and their releases.
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (tip `9d2b100`, 164 commits on `upstream/master` `9c3ed3a`); released `weishaupt-2.1.1` (Latest, 2026-12-01: comments of the boiler status bits and of the check byte, two labels), `weishaupt-2.1.0` (2026-12-01: clock of the room units, read only, 1 119 messages, 707 in metadata), `weishaupt-2.0.2` (2026-12-01: `SwitchOnRuntime`, 0 = off in the comment), `weishaupt-2.0.1` (2026-11-29, the one deployed), `weishaupt-2.0.0` kept as a pre-release, `weishaupt-1.6.0` the last 1.x | Unified `src/wolf/` definitions (`src/main.tsp`): 1 104 messages, 692 in metadata; `src/fr.yaml`, `metadata/weishaupt.toml` (linked bounds, `stored_only`, fault-history `pointer`, `specialist` menu, `shared_with`, vendor codes, fault code lists), library pin on `v0.31.0-weishaupt.2`. Breaking in 2.0: `SwitchOnRuntime` in minutes. On the test installation at `2.1.1`, bundled in the `weishaupt2mqtt` add-on 0.1.8 (`out/ha-deploy-log.md`) |
+| `aghulas/ebusd-configuration` | `weishaupt` (tip `27749ea`, 165 commits on `upstream/master` `9c3ed3a`); released `weishaupt-2.2.0` (Latest, 2026-12-02: units on six boiler fields), `weishaupt-2.1.1` (2026-12-01: comments of the boiler status bits and of the check byte, two labels), `weishaupt-2.1.0` (2026-12-01: clock of the room units, read only, 1 119 messages, 707 in metadata), `weishaupt-2.0.2` (2026-12-01: `SwitchOnRuntime`, 0 = off in the comment), `weishaupt-2.0.1` (2026-11-29, the one deployed), `weishaupt-2.0.0` kept as a pre-release, `weishaupt-1.6.0` the last 1.x | Unified `src/wolf/` definitions (`src/main.tsp`): 1 104 messages, 692 in metadata; `src/fr.yaml`, `metadata/weishaupt.toml` (linked bounds, `stored_only`, fault-history `pointer`, `specialist` menu, `shared_with`, vendor codes, fault code lists), library pin on `v0.31.0-weishaupt.2`. Breaking in 2.0: `SwitchOnRuntime` in minutes. On the test installation at `2.1.1`, bundled in the `weishaupt2mqtt` add-on 0.1.8 (`out/ha-deploy-log.md`) |
 | `aghulas/ebus-typespec` | `typespec-ext` (`v0.31.0-weishaupt.2`, pre-release); `wcrc-decorator` `75c7d58` (`v0.31.0-weishaupt.1`) | `@crc`, `@wcrc`, and `@fills` + message-level attributes (the `crc`/`fills` columns) |
 | `aghulas/ebusd` | `v26.1-weishaupt.2` (extension: computed checksum `crc`, composite reads `fills`, IDs > 7 bytes); `crc` `492867d9` (`v26.1-weishaupt.1`) | Run-time `[WCRC]` register checksum + the extension |
 | `aghulas/weishaupt2mqtt` | `v0.1.5` (Latest, 2026-11-29: reads the 2.x definitions) | All-in-one functional MQTT bridge (pure Python 3.11+, bundles ebusd with CRC and the definitions, guarded level-1/level-2 writes, program diffs, hourly on-demand settings/counters poll, native clock sync, HA Supervisor MQTT auto-auth). Deployed on the test installation as add-on 0.1.8 (`aghulas/ha-addons`, branch `weishaupt`), same bridge code as `v0.1.5` with definitions 2.1.1 |
