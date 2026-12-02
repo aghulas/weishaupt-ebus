@@ -428,7 +428,14 @@ one.@PROVISIONAL_SENTENCE@ Wolf messages and the general files keep their Englis
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
-- **New in 2.1.1, compatible with 2.1.0:** comments and two labels, no message or field
+- **New in 2.2.0, compatible with 2.1.1:** units on six boiler fields of `bc1` and `bc2`, no
+  message, name, type, divisor or value changes. `Operation.ionisation` is in `µA`;
+  `FanOperation.fanspeedset` and `FanOperation.fanspeedactual` are in `1/s`. The set speed rests
+  on its equality with the actual speed and on the vendor tool, not on a display. Take the CSV
+  and the metadata file of the same release: a client that compares the unit of each field with
+  what ebusd loaded (the Home Assistant integration in ebusd mode) drops `Operation` and
+  `FanOperation` of both boilers when they come from different releases.
+- **Since 2.1.1, compatible with 2.1.0:** comments and two labels, no message or field
   changes. `burnerstatus` and `fan` of the boiler status say that they follow the power request
   of the system manager, not the burner or the fan (see "Known limits"); their metadata labels
   become "Power request taken" and "Power requested". The comment of `InstallerParameters5`
