@@ -121,3 +121,16 @@ Start values: slot 1 of every day `18 58` (the tool shows 06:00 to 22:00 if it t
 
 If the start is written second, as on the FS 2.0 units, the six-byte read is the odd one and h315 to h419 stand; if it is written
 first, they are probably wrong. A real answer still decides.
+
+## W5: WTC-A 03.15, read only
+
+Profile `wtc25a-0315-wrsol`, the unit at `08`. Steps 61 to 64: set R, set B, set C, set R again; the engineer tab read each time and every
+field compared. Set R is not composed: it is the block of a real WTC 25-A 03.15 (dump `0x00` to `0xdf`,
+[second-installation-ebus2mqtt.md](../evidence/second-installation-ebus2mqtt.md), section 7), check byte `dd` as recorded. B and C are the sets
+of W1.
+
+Expected for set R, written before the run (P11 and the functions as list places):
+
+| P31 | P11 | P71 | P34 | P40 | P21 | P41 | P45 | P51 | P50 | P39 | P52 | P44 | P53 | P22 | P20 | P35 | P17 | P23 | P15 | A13 | P18 | P70 | P33 | A8 | P30 | A7 | A9 | P72 | A12 | P13 | P14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 44 | 1 | 1 | 5 | 1 | 0 | 3 | 60 | -3 | 20 | 0.4 | 30 | 4 | -15 | 12.5 | -1 | 16.0 | 1 | 5 | 1 | 24 | 60 | 3000 | 120 | 82.0 | 41 | 45 | 1.0 | 0.2 | 0 | 1 | 1 |
