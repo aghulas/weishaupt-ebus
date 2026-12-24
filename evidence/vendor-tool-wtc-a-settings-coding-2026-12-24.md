@@ -137,7 +137,7 @@ recorded; sets B and C are those above. The values for the real block were writt
 | P22 | 12.5 | P41 | 3 | | | | |
 
 - Also shown for that block: P32 3, P36 32.0, P37 60.2, P38 100.0, P42 60, P43 70, A1 110, A2 2, A3 32, A10 4500, A11 32.0.
-- P20, P30, P31, P36, P37, P41, P42 and P43 agree with what the boiler's owner had read on its display.
+- P20, P30, P31, P36, P37 and P41 agree with what the boiler's owner had read on its display.
 - The tool read the block in the four requests it uses for 03.06. No check error; it wrote nothing.
 
 ## Not verified
