@@ -1,0 +1,90 @@
+# Vendor tool on the simulated bus: the settings of a WTC-A 12.00, 2026-12-24
+
+## What
+
+What the vendor's service tool shows for the block of stored settings of a WTC-A automat, software 12.00, with three
+sets of bytes. The tool read `scripts/toolsim.py`, not a boiler: this establishes the **place and coding of a setting in the
+vendor's software**, not a state or an answer of a real automat. The expected values were written down before the run
+([wtc-a-stored-settings-map.md](wtc-a-stored-settings-map.md)).
+
+## How
+
+- Profile of the WTC 45-A of [wtc45a-third-party-data.md](wtc45a-third-party-data.md) (scan `SW=1200;HW=0401`). Set A is the
+  block recorded on that boiler; B and C change every byte below; A was read again at the end and gave the same screen.
+- Bytes `0x17` to `0x3b`; the check byte `0x3c` was `c8`, `e8` and `1b`, and the tool showed no check error:
+
+```
+A: 4e 03 e5 82 83 44 44 ff 03 32 5a 60 14 ff fd 00 1e 37 04 44 0f 1c 19 00 ba 20 29 81 3c 1e 78 ba 08 2d d0 e5 44
+B: 4e 03 97 82 83 44 44 ff c5 32 5a 52 0b ff 04 00 0a 37 04 47 05 1c 09 ff ba 0b eb 1a 23 0a 50 99 14 14 f8 31 65
+C: 4e 03 f9 82 83 44 44 ff 4a 32 5a a7 1e ff 0a 00 3c 37 04 41 14 1c 50 03 ba 3e 50 53 50 32 64 e0 28 1e f0 b5 07
+```
+
+- The tool read the stored copy (EEPROM) in four requests: five bytes from `0x17` (ID `09 e3 06 f1 03 0d 06 00 42 17`, together with
+  one other byte), then `03 d8 b2 1c`, `03 ec b2 28` and `03 7c 82 34`. It wrote nothing.
+- The window had stopped with "Error during data transfer" on 2026-12-18: the simulator then left RAM bytes unanswered.
+
+## Result
+
+All 31 settings showed the expected value for all three sets.
+
+| Setting | EEPROM | Shown for A | Shown for B | Shown for C |
+|---|---|---|---|---|
+| P11 type of gas | `0x19` bits 4-5 | natural gas (E) | liquid gas (F) | natural gas with flue gas damper (EA) |
+| P71 eBUS supply | `0x19` bit 6 | 1 | 0 | 1 |
+| P34 burner lock, min | `0x19` bits 0-3 | 5 | 7 | 9 |
+| P40 continuous pump run | `0x1f` bit 7 | 0 | 1 | 0 |
+| P21 building weighting | `0x1f` bit 6 | 0 | 1 | 1 |
+| P41 pump run-on, min | `0x1f` bits 0-5 | 3 | 5 | 10 |
+| P45 pump rating, hot water, % | `0x22` bits 3-7 | 60 | 50 | 100 |
+| P51 switching difference, hot water, K | `0x22` bits 0-2 | -3 | -5 | -10 |
+| P50 flow excess, hot water, K | `0x23` | 20 | 11 | 30 |
+| P39 O2 correction | `0x25` | -0.3 | 0.4 | 1.0 |
+| P52 maximum load time, min | `0x27` | 30 | 10 | 60 |
+| P44 separator control | `0x2a` bits 0-3 | 4 | 7 | 1 |
+| P53 hot-water setback, K | `0x2b` | -15 | -5 | -20 |
+| P22 heating curve slope | `0x2d` | 12.5 | 4.5 | 40.0 |
+| P20 outside sensor correction, K | `0x2e` | 0 | -1 | 3 |
+| P35 start gas quantity, % | `0x30` | 16.0 | 5.5 | 31.0 |
+| P17 input H2 | `0x31` bits 0-2 | 1 | 3 | 0 |
+| P23 system frost protection, °C | `0x31` bits 3-7 | 5 | -3 | 10 |
+| P15 input H1 | `0x32` bits 0-2 | 1 | 2 | 3 |
+| A13 maximum spread, K | `0x32` bits 3-7 | 28 | 15 | 22 |
+| P18 special level, °C | `0x33` | 60 | 35 | 80 |
+| P70 service interval, h | `0x34` | 3000 | 1000 | 5000 |
+| P33 flue gas cut-out, °C | `0x35` | 120 | 80 | 100 |
+| A8 load at ignition, % | `0x36` | 73.0 | 60.2 | 87.9 |
+| P30 minimum flow temperature, °C | `0x37` | 8 | 20 | 40 |
+| A7 maximum spread flow/flue gas, K | `0x38` | 45 | 20 | 30 |
+| A9 flow gradient, K/s | `0x39` | 3.0 | 0.5 | 1.0 |
+| P72 O2 correction, lower limit | `0x3a` bits 4-7 | -0.2 | 0.3 | -0.5 |
+| A12 | `0x3a` bit 2 | 1 | 0 | 1 |
+| P13 output MFA | `0x3b` bits 0-3 | 4 | 5 | 7 |
+| P14 output VA | `0x3b` bits 4-7 | 4 | 6 | 0 |
+
+Bytes left as recorded in all three sets, shown as: P31 78, P32 3, P36 27.0, P37 100.0, P38 100.0, P42 50, P43 90, A1 130, A2 3, A3 32,
+A10 5580, A11 27.0. P12 showed 1 for `0x26` = `00`.
+
+**Lists** (all entries, in our words):
+
+| Setting | Entries |
+|---|---|
+| P13, P14 | 0 valve for liquid gas, 1 lockout signal, 2 feed pump before the hot-water branch, 3 feed pump after it, 4 hot-water charging pump, 5 hot-water circulation pump, 6 heating circuit pump by the programme of the remote control, 7 pump controlled by remote control 1 |
+| P15 | 0 heating circuit release, 1 heating circuit setback / normal, 2 not used, 3 standby with frost protection |
+| P17 | 0 hot-water release, 1 hot-water setback / normal, 2 heating with special level, 3 emergency stop |
+
+P16 is not on this tab. P18, P20 to P23, P38, P42 to P45, P50 to P53 and P71 were greyed: the tool decides that from other settings,
+the value shown followed the bytes all the same.
+
+## Not verified
+
+- No boiler was read or written. Of the recorded set, the owner of the boiler gives P31, P32, P34, P37, P41, P42 and A8 as panel values.
+- P60 to P62 (combi variant) were not shown on this unit; `0x2c` was not changed.
+- The scale of A10 and P36 to P38 was seen for the recorded bytes only.
+
+## Equipment
+
+The simulated bus; the tool's window of a WTC 45 with software 12.00.
+
+## Date
+
+2026-12-24.

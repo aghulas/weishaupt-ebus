@@ -29,7 +29,8 @@ Both land on the same EEPROM layout, `0x17` to `0x3b`, for the parameters the tw
 ## Parameters not read yet, with the recorded byte of the WTC 45-A
 
 Column "recorded" is that boiler's byte and what the table makes of it. The two other columns are the test values of
-[the simulator session](../docs/vendor-tool-wtc-a-fb-session.md). "Defined" marks a neighbour in the same byte.
+[the simulator session](../docs/vendor-tool-wtc-a-fb-session.md); run for 12.00 the same day, **every value as predicted**
+([record](vendor-tool-wtc-a-settings-coding-2026-12-24.md)). "Defined" marks a neighbour in the same byte.
 
 | Parameter | EEPROM | Recorded | Test B | Test C |
 |---|---|---|---|---|
