@@ -75,7 +75,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   (`InstallerParameters14`, no real byte on record). 03.15: none, the tool was not run on it. Open:
   - a release, on the owner's word (labels accepted 2026-12-24, [terms.md](../evidence/terms.md));
   - none of the seven requests was seen answered: ask an owner of a 12.00 and of a 03.06 for one read of each beside the panel;
-  - one simulator run on a 03.15 profile (bytes on record) for its 28 settings;
+  - 03.15: read the same day with the real block of a WTC 25-A, every value as predicted; its read lines are to be written;
   - `src/wolf/bits_inc.tsp` declares `BI3_5` until the next build of the library has it; then remove the file.
 - **WCM-FB** ([record](../evidence/vendor-tool-wcm-fb-simulated-2026-12-24.md)): read with `09 02` only; nine single registers confirmed
   in the tool, programme slots at the predicted places but start and end swapped in the six-byte read. Open: one real answer

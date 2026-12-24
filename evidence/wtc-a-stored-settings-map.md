@@ -97,7 +97,7 @@ that software is the coding in the tool, not a real byte.
 |---|---|---|---|---|
 | Place | shown here | shown here to `0x2e` | shown here | the register numbers |
 | A real answer | the dump (rows of eight bytes) | `0x17` to `0x2e` | the dump (`0x00` to `0xdf`) | none |
-| Coding in the tool | done | done | same table; simulator session not run | simulator session |
+| Coding in the tool | done | done | done | simulator session |
 | Still to ask an owner | one read of `0x17` to `0x3b` in the shape of our requests | the bytes `0x2f` to `0x3b` | nothing before the session | any register, read once |
 
 Not reachable this way: the state messages (`Automat...`), which need a boiler heating, making hot water and at rest;
@@ -108,7 +108,7 @@ the WRSol, which the tool does not open; the WTC-OB, for which it has no device 
 - No parameter of the table above except A8 was compared with a panel.
 - Software 03.06 and 03.15 sharing one table is confirmed only by the parameters compared on each
   ([wtc15a-sw0306-third-party-reads.md](wtc15a-sw0306-third-party-reads.md)).
-- The check byte's place is on record for 12.00 only.
+- The check byte's place is on record for 12.00 (`c8`) and 03.15 (`dd`), not for 03.06.
 
 ## Equipment
 

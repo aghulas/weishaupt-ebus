@@ -1,4 +1,4 @@
-# Vendor tool on the simulated bus: the settings of a WTC-A 12.00 and 03.06, 2026-12-24
+# Vendor tool on the simulated bus: the settings of a WTC-A 12.00, 03.06 and 03.15, 2026-12-24
 
 ## What
 
@@ -117,6 +117,29 @@ Read only, after 4.5.0. A setting a message of the same file already reads is no
 - A12 is a bit the tool names by two abbreviations only: read as 0 or 1, meaning not established. P44: the "off" of the manual was not
   shown by any set. `0x2a` has another use on a combi boiler.
 
+## Software 03.15
+
+On the profile `wtc25a-0315-wrsol`, with the whole EEPROM `0x00` to `0xdf` of the WTC 25-A of
+[second-installation-ebus2mqtt.md](second-installation-ebus2mqtt.md) (section 7): the first set is that boiler's own block, check byte `dd` as
+recorded; sets B and C are those above. The values for the real block were written down before the run
+([W5](../docs/vendor-tool-wtc-a-fb-session.md)). **All were shown as predicted**, and B and C as in the table above:
+
+| Setting | Shown | Setting | Shown | Setting | Shown | Setting | Shown |
+|---|---|---|---|---|---|---|---|
+| P11 | natural gas (E) | P23 | 5 | P44 | 4 | P72 | 0.2 |
+| P13 | 1 | P30 | 41 | P45 | 60 | A7 | 45 |
+| P14 | 1 | P31 | 44 | P50 | 20 | A8 | 82.0 |
+| P15 | 1 | P33 | 120 | P51 | -3 | A9 | 1.0 |
+| P17 | 1 | P34 | 5 | P52 | 30 | A12 | 0 |
+| P18 | 60 | P35 | 16.0 | P53 | -15 | A13 | 24 |
+| P20 | -1 | P39 | 0.4 | P70 | 3000 | | |
+| P21 | 0 | P40 | 1 | P71 | 1 | | |
+| P22 | 12.5 | P41 | 3 | | | | |
+
+- Also shown for that block: P32 3, P36 32.0, P37 60.2, P38 100.0, P42 60, P43 70, A1 110, A2 2, A3 32, A10 4500, A11 32.0.
+- P20, P30, P31, P36, P37, P41, P42 and P43 agree with what the boiler's owner had read on its display.
+- The tool read the block in the four requests it uses for 03.06. No check error; it wrote nothing.
+
 ## Not verified
 
 - No boiler was read or written. Of the recorded set, the owner of the boiler gives P31, P32, P34, P37, P41, P42 and A8 as panel values.
@@ -125,7 +148,7 @@ Read only, after 4.5.0. A setting a message of the same file already reads is no
 
 ## Equipment
 
-The simulated bus; the tool's windows of a WTC 45 with software 12.00 and of a WTC 15 with software 03.06.
+The simulated bus; the tool's windows of a WTC 45 with software 12.00 and of a WTC 15 with software 03.06 and 03.15.
 
 ## Date
 
