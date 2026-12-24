@@ -181,3 +181,10 @@ Expected temperatures, if the bytes are whole degrees, signed (`64`: 03.15 only)
 
 Step x7 also puts values in other bytes the window polls, with no prediction: `61` 21, `62` 22, `63` 23, `65` 25, `6a` 26, `6e`/`6f` `34 12`,
 `70`/`71` `78 05`, `74` 27, `77` 28.
+
+### W7, continued: one bit at a time
+
+Same run, no new start. 12.00 at `18` in steps 91 to 98, 03.15 at `08` in 101 to 108: x1 `20` `02`, x2 `21` `02`, x3 `21` `04`, x4 `21` `08`, x5
+heating release, x6 the next bit of `22`, x7 the last one, each alone; x8 no bit, second values of the other bytes. Expected at x8, from the reading
+made after x7 of the first part: error 17, flow setpoint 61, hot-water setpoint 48, hot water 43, ionisation 77, fan 3000 and 2700, gas
+signal 180.0 (03.15), PWM 50 % if `77` or 78 % if `74`.
