@@ -2926,6 +2926,21 @@ readings = [
   { message = "InstallerParameters", master = "df b2 1b", slave = "00 82 5e 51 ff 03 1e 46 60 14 ff 00 00", expect = { firstbyte = 0, pumploadmin = 30, pumploadmax = 70, dhwswitchdiff = "-3", pumploaddhw = 60, dhwboosttemp = 20, loadmaxdhw = "100", o2correction = 0.0 }, note = "P38, P39, P50 and P51 as on the panel" },
 ]
 
+# wtc25a-sw0315-third-party-reads: a third WTC 25-A (03.15) beside its panel, section 12
+[[block]]
+evidence = "wtc25a-sw0315-third-party-reads"
+date = "2026-12-24"
+circuit = "ga315"
+where = "row"
+readings = [
+  { message = "InstallerParameters0", master = "23 32 17", slave = "00 46 04 e5 6e", expect = { firstbyte = 0, supplymaxtemp = 70, supplyswitchdiff = 4, burnerblockingtime = 5, gastype = "naturalGas", ebussupply = "on" } },
+  { message = "InstallerParameters", master = "df b2 1b", slave = "00 4e 51 51 e5 03 28 46 62 14 e5 ff 00", expect = { firstbyte = 0, pumploadmin = 40, pumploadmax = 70, dhwswitchdiff = "-5", pumploaddhw = 60, dhwboosttemp = 20, loadmaxdhw = "90", o2correction = -0.1 } },
+  { message = "InstallerParameters4", master = "a7 02 1f", slave = "00 03", expect = { firstbyte = 0, pumprunonheating = 3, buildingtype = 0, pumpcontinuous = "off" } },
+  { message = "InstallerParameters5", master = "98 22 1c", slave = "00 51 51 e5", expect = { firstbyte = 0, loadmin = "32", loadmaxheating = "90" } },
+  { message = "InstallerParameters2", master = "e3 b2 27", slave = "00 32 37 04 44 0f 1c 19 00 96 20 29 60", expect = { firstbyte = 0, outsidetempcorrection = 0, gasstartamount = 16.0, frostprotectiontemp = "5" } },
+  { message = "InstallerParameters3", master = "f7 b2 33", slave = "00 3c 09 78 d1 08 2d f0 f1 14 29 3c 1e", expect = { firstbyte = 0, supplymintemp = 8, o2correctionlow = "-0.1" } },
+]
+
 # wtc25a-sw0315-third-party-reads: the two display slots of the second WTC 25-A (03.15), read
 # with one data byte, the slot (section 8); the values of its panel. Third-party data.
 [[block]]

@@ -310,7 +310,8 @@ has `value_labels`, with the same raw values as keys:
   value is named by its percentage: whole as the panel shows it, `252` → `99`, or with decimals
   where the panel does not set it, `253` → `99.2`) is labelled by that number, with a decimal
   comma in French, German and Dutch (`99,2`). The name is the value: a consumer
-  may show it as a number in the unit of the field rather than as a choice.
+  may show it as a number in the unit of the field rather than as a choice. Such a list may also hold one
+  word: `serviceinterval` of the WTC-A automats is `off` or a number of hours.
 - `open.value_labels` names the entries whose label is provisional because no source says
   what the entry is (`ForcedVenting` in 0.5.0); such a label may change in a release of the
   third number.

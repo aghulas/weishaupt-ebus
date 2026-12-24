@@ -311,6 +311,58 @@ The first boiler of this record answered `ebusctl hex 08500003dfb21b` (request `
 
 All equal. The same bytes give P42 30 %, P43 70 % and P45 60 %, which the list does not have. The answer is one day older than the list.
 
+## 12. A third WTC 25-A next to its panel (added 2026-12-24)
+
+Third-party data, `aghulas/weishaupt-ebus#21` (2026-12-24), recorded with the reporter's consent. WTC 25-A, `08` = `W`, software
+`0315`, hardware `0301`; room unit WCM-FS 2.0 at `35`, software `9622`. ebusd 26.1.weishaupt.3 with the definitions 4.4.0: the
+answers are those ebusd had cached (`find -h`), request `31 08 50 00`, the length byte of the answer left out here.
+
+| Message | Request | Answer |
+|---|---|---|
+| `InstallerParameters0` | `23 32 17` | `00 46 04 e5 6e` |
+| `InstallerParameters` | `df b2 1b` | `00 4e 51 51 e5 03 28 46 62 14 e5 ff 00` |
+| `InstallerParameters4` | `a7 02 1f` | `00 03` |
+| `InstallerParameters5` | `98 22 1c` | `00 51 51 e5` |
+| `InstallerParameters2` | `e3 b2 27` | `00 32 37 04 44 0f 1c 19 00 96 20 29 60` |
+| `InstallerParameters3` | `f7 b2 33` | `00 3c 09 78 d1 08 2d f0 f1 14 29 3c 1e` |
+| `OutsideTempCorrection` (`50 03`) | `14` | `37 00 11 15 fc fc` |
+| `SupplyMinTemp` (`50 03`) | `1e` | `36 08 17 1f 08 08` |
+
+`23 32 17`, `a7 02 1f` and `98 22 1c` had not been seen answered by a real 03.15 before.
+
+**Against the settings the reporter had recorded**, all equal: P20 0, P30 8, P31 70, P32 4, P34 5, P36 32, P37 90, P38 90, P41 3, P42 40,
+P43 70, P50 20, P51 -5, P52 50, P53 -15. First comparison of P32, P34, P52 and P53 on this software.
+
+**Against the panel.** The values were decoded from the bytes above and sent to the reporter first, who then read the installer menu
+and changed nothing:
+
+| Parameter | EEPROM | Byte | Decoded | Panel |
+|---|---|---|---|---|
+| P11 | `0x19` bits 4-5 | `e5` | 2, natural gas E | E |
+| P13 | `0x3b` bits 0-3 | `14` | 4 | 4 |
+| P14 | `0x3b` bits 4-7 | `14` | 1 | 1 |
+| P15 | `0x32` bits 0-2 | `60` | 0 | 0 |
+| P17 | `0x31` bits 0-2 | `29` | 1 | 1 |
+| P22 | `0x2d` | `19` | 12.5 | 12.5 |
+| P23 | `0x31` bits 3-7 | `29` | 5 °C | 5 |
+| P33 | `0x35` | `78` | 120 °C | 120 |
+| P35 | `0x30` | `20` | 16 % | 16.0 |
+| P39 | `0x25` | `ff` | -0.1 % | -0.1 |
+| P40 | `0x1f` bit 7 | `03` | 0 | 0 |
+| P45 | `0x22` bits 3-7 | `62` | 60 % | 60 |
+| P72 | `0x3a` bits 4-7 | `f1` | -0.1 % | -0.1 |
+| P44 | `0x2a` bits 0-3 | `44` | 4 K | not in the menu |
+| P70 | `0x34` | `09` | 900 h | `---` |
+
+- 13 of the 13 that can be compared are equal. P22 was first reported as "1AP", then corrected by the reporter to 12.5; the curve of 14.0
+  is the room unit's own.
+- **P70: raw 9 is the setting without an interval.** The vendor tool's list for this series is `---`, then 1000 to 5000 h
+  (`register-candidates.csv`), and 9 is one step below 10 (1000 h). `ServiceInterval` of the WTC-A files (`ga12`, `ga306`, `ga315`)
+  therefore names raw 9 `off`. One boiler and one value: on 12.00 and 03.06 it is carried over from the tool's common list, not read.
+- P44 not being in the menu fits the manual 83053005, which offers it with a hydraulic separator only.
+- Not compared: P18 60 °C, P21 0, P71 on.
+- Still not seen answered: `e4 b2 20` (`InstallerParameters15`) and `e8 b2 2c` (`InstallerParameters16`); asked for on the issue.
+
 ## Not verified
 
 - Nothing was read here. Addresses, versions and display values are as posted; the panel values
