@@ -505,6 +505,15 @@ class ToolBus:
             old = dev.regs.get(reg)
             dev.regs[reg] = val
             return [], f"WRITE {reg} (0x{reg:04x}) = {val} (0x{val:04x}) (09 03), was {'-' if old is None else f'{old:04x}'}"
+        # 09 03 with three values: the write form of the six-byte read, registers in a row (assumed).
+        if svc == (0x09, 0x03) and len(payload) == 8:
+            first, notes = payload[0] | payload[1] << 8, []
+            for k in range(3):
+                reg, val = first + k, payload[2 + 2 * k] | payload[3 + 2 * k] << 8
+                old = dev.regs.get(reg)
+                dev.regs[reg] = val
+                notes.append(f"{reg} (0x{reg:04x}) = {val} (0x{val:04x}), was {'-' if old is None else f'{old:04x}'}")
+            return [], "WRITE " + "; ".join(notes) + " (09 03)"
         if svc == (0x50, 0x00) and len(payload) >= 3:
             items = memory_items(payload[1:])
             if items is None:

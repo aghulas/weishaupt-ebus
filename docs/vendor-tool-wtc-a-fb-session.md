@@ -98,3 +98,26 @@ Expected: 41.5, -3.5, 21.5, 17.5, 9.5, 20.5 °C; slope 12.5; hot water 52.5 °C;
 - WTC-A 12.00: the parameters whose coding held can be proposed as definitions; the place rests on the dump.
 - WCM-FB: the hypotheses stay hypotheses until one 26.xx unit answers.
 - One grouped request to the owners concerned, its text shown to the owner of this project first.
+
+## W4: writes, on the simulated bus only
+
+Same simulated installation as W3 (WTC-A 03.06 with set A, WCM-FB 26.34). One change per Write, each between its own markers; every
+message box copied word for word. Nothing here says that a real device accepts the telegram.
+
+Start values: slot 1 of every day `18 58` (the tool shows 06:00 to 22:00 if it takes the first byte as the start), slots 2 and 3 `80 80`.
+
+| Step | Unit, change | Question |
+|---|---|---|
+| 41 | FB, read the five programmes | how `80 80` is shown |
+| 42 | FB, heating 1, Monday slot 1: on 06:00 to 07:15, Write, Read | service, one slot or a whole day, which byte is the start |
+| 43 | FB, heating 1, Monday slot 1: off 22:00 to 21:45, Write, Read | the same for the end |
+| 44 | FB, hot water, Tuesday slot 2: 12:00 to 13:00, Write, Read | an empty slot filled |
+| 45 | FB, room sensor correction -1.5 to +1.0, Write | register 265, negative values, other registers sent along |
+| 46 | FB, start of holiday 9 March to 10 March, Write | single register or the whole program |
+| 51 | WTC-A, P34 5 to 7, Write, Read | shares `0x19` with P11 and P71: are they kept; check byte; RAM copy |
+| 52 | WTC-A, P13 4 to 5, Write, Read | shares `0x3b` with P14 |
+| 53 | WTC-A, P39 -0.3 to 0.4, Write, Read | a byte of its own |
+| 54 | WTC-A, P34 7 to 5, P13 5 to 4, P39 0.4 to -0.3, one Write | several bytes in one Write; back to set A |
+
+If the start is written second, as on the FS 2.0 units, the six-byte read is the odd one and h315 to h419 stand; if it is written
+first, they are probably wrong. A real answer still decides.
