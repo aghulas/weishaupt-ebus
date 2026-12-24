@@ -1740,3 +1740,14 @@ message was the hypothesis h430; accepted by the owner on 2026-12-24.
 |---|---|---|---|---|---|---|
 | `HeatSourceLock` | Heat source lock | Blocage du générateur | Wärmeerzeugersperre | Blokkering warmteopwekker | Blokada źródła ciepła | Blocco del generatore di calore |
 | `CirculationRequest` | Circulation request | Demande de bouclage | Zirkulationsanforderung | Circulatieaanvraag | Żądanie cyrkulacji | Richiesta di ricircolo |
+
+## Batch 11, h458 to h497, and two public counters (4.6.0, labels accepted 2026-12-24)
+
+Records: [remaining-automat-memory.md](remaining-automat-memory.md), [bc-burner-hours-at-service.md](bc-burner-hours-at-service.md),
+[wtc15a-sw0306-operating-hours.md](wtc15a-sw0306-operating-hours.md). All labels of the batch, as published in 4.6.0, were accepted by
+the owner on 2026-12-24. The acceptance is of the wording: the meaning of the hypotheses stays open. The two public ones:
+
+| Where | en | fr | de | nl | pl | it |
+|---|---|---|---|---|---|---|
+| `BurnerHoursAtService` (`bc1` to `bc4`) | Burner hours at the last service | Heures du brûleur au dernier entretien | Brennerstunden bei der letzten Wartung | Branderuren bij het laatste onderhoud | Godziny pracy palnika przy ostatnim serwisie | Ore bruciatore all'ultima manutenzione |
+| `TotalOperatingHours` (`ga306`) | Total operating hours | Heures de fonctionnement cumulées | Betriebsstunden gesamt | Totaal aantal werkingsuren | Łączne godziny pracy | Ore di funzionamento totali |

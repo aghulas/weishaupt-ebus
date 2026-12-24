@@ -95,8 +95,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 [Record](../evidence/remaining-automat-memory.md). Hidden: fault counters, counters and user settings of the WTC-A 12.00 and 03.15, the
 other fault and warning counters of the WTC-OB, two blocks of the WTC-GB, two legionella check boxes. Public:
 `ga306/TotalOperatingHours` ([record](../evidence/wtc15a-sw0306-operating-hours.md)) and `BurnerHoursAtService` of `bc1` to `bc4`
-([record](../evidence/bc-burner-hours-at-service.md)). Open:
-- the owner has not read the labels of this batch, the two public ones included;
+([record](../evidence/bc-burner-hours-at-service.md)). Labels accepted by the owner on 2026-12-24. Open:
 - a panel value beside one read of each, from the owners of a 12.00, a 03.15 and a WTC-OB;
 - 5105 and 5107: a short session of the vendor tool on the simulator (both states shown and written);
 - 03.06: the same blocks, once its owner agrees to requests of another length; manufacturer settings of the WTC-A: labels and scales.
