@@ -10,3 +10,7 @@
 d957e0671c8d73764a2f160963d6a7ef824ec5ce  # aghulas/weishaupt-ebus#19, evidence and fixture for ebusd-configuration#6, reviewed 2026-12-24
 d02f4deec532d3c8c65165bd81ddabce735ae1f1  # aghulas/ebusd-configuration#5, WRSol SW2422 raw power and error bits, reviewed 2026-12-24
 5c95329ce2e27f63a3741617bd4eff8590639ac7  # aghulas/ebusd-configuration#7, WTC-A SW0306 I41 as U1L, reviewed 2026-12-24
+c24a96a572f23e5555ca7f449ccfebe93537bedc  # aghulas/ebusd-configuration#8, WTC-A SW0306 total counters I42 and I43, reviewed 2026-12-24
+95bd9933a76e019f97045869ae83d864bb3dacf2  # aghulas/weishaupt-ebus#20, evidence for ebusd-configuration#8, reviewed 2026-12-24
+d219116aff78e566d6076f1757f7f69815b964b3  # aghulas/weishaupt-ebus#20, evidence for ebusd-configuration#8, reviewed 2026-12-24
+507060f60283b3a07982869362690ecdec999128  # aghulas/weishaupt-ebus#20, fixtures for ebusd-configuration#7, reviewed 2026-12-24
