@@ -5,7 +5,8 @@
 The place, in EEPROM, of the heating-specialist parameters of the gas WTC-A automats that the definitions do not
 read yet. Desk study of 2026-12-24 from the vendor tool's field list
 ([vendor-tool-window-catalogue.toml](vendor-tool-window-catalogue.toml)) and answers already on record. Nothing was
-sent to a bus, the tool was not started, no definition changed.
+sent to a bus, the tool was not started, no definition changed. The definitions made of it later the same day are listed in
+the [coding record](vendor-tool-wtc-a-settings-coding-2026-12-24.md).
 
 ## Result
 
@@ -77,6 +78,10 @@ Column "recorded" is that boiler's byte and what the table makes of it. The two 
 On 03.06 the recorded bytes `0x17` to `0x2e` give, for the parameters not read yet: P11 1, P71 1, P40 0, P21 1, P45 60 %,
 P39 0.4, P44 4 K, P22 4.5. On 03.15 `0x1b` to `0x26` give P40 1, P21 0, P45 60 %, P39 0.4. All are inside the ranges.
 
+Correction, same day: for 03.15 the whole EEPROM `0x00` to `0xdf` of a WTC 25-A is on record
+([second-installation-ebus2mqtt.md](second-installation-ebus2mqtt.md), section 7), not `0x1b` to `0x26` only. What is missing for
+that software is the coding in the tool, not a real byte.
+
 ## Remote control WCM-FB
 
 - The tool's form covers all 120 registers of h300 to h419; 105 of them are programme slots.
@@ -90,10 +95,10 @@ P39 0.4, P44 4 K, P22 4.5. On 03.15 `0x1b` to `0x26` give P40 1, P21 0, P45 60 %
 
 | Step | WTC-A 12.00 | WTC-A 03.06 | WTC-A 03.15 | WCM-FB 26.xx |
 |---|---|---|---|---|
-| Place | shown here | shown here to `0x2e` | shown here to `0x26` | the register numbers |
-| A real answer | the dump (rows of eight bytes) | `0x17` to `0x2e` | `0x1b` to `0x26` | none |
-| Coding in the tool | simulator session | same table, simulator session | same table, simulator session | simulator session |
-| Still to ask an owner | one read of `0x17` to `0x3b` in the shape of our requests | the bytes `0x2f` to `0x3b` | the bytes outside `0x1b` to `0x26` that are not read | any register, read once |
+| Place | shown here | shown here to `0x2e` | shown here | the register numbers |
+| A real answer | the dump (rows of eight bytes) | `0x17` to `0x2e` | the dump (`0x00` to `0xdf`) | none |
+| Coding in the tool | done | done | same table; simulator session not run | simulator session |
+| Still to ask an owner | one read of `0x17` to `0x3b` in the shape of our requests | the bytes `0x2f` to `0x3b` | nothing before the session | any register, read once |
 
 Not reachable this way: the state messages (`Automat...`), which need a boiler heating, making hot water and at rest;
 the WRSol, which the tool does not open; the WTC-OB, for which it has no device file.

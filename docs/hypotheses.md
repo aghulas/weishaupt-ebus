@@ -281,6 +281,13 @@ another circuit): the hot-water and circulation programs read at the system mana
 `em1/CircProgram…` (the same device's circuit at `50`, read and written there), the same bytes on
 42 of 42 slots, evidence `modules-programs`.
 
+## Batch 9 (2026-12-24)
+
+`ga306/InstallerParameters14` (h444): sixteen stored settings of the gas automat 03.06, EEPROM `0x30` to `0x3b`
+(P13, P14, P15, P17, P18, P23, P30, P33, P35, P70, P72, A7, A8, A9, A12, A13), read in one telegram. The vendor tool gives the
+coding; no answer of this software with these bytes is on record, so the record leans on `InstallerParameters7`
+(`unread`). The same settings are public on 12.00, whose dumps hold the bytes. To compare: one read beside the panel.
+
 ## Batch 8 (2026-12-23)
 
 Three output states of the heating modules, asked by the vendor tool's process values window and

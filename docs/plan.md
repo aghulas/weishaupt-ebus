@@ -69,7 +69,14 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 ### WTC-A settings and the remote control WCM-FB: read in the vendor tool on the simulated bus (2026-12-24)
 
 - **WTC-A 03.06 and 12.00**: 31 stored settings, three sets of bytes, every value as predicted
-  ([record](../evidence/vendor-tool-wtc-a-settings-coding-2026-12-24.md)). Next: the read lines for those not yet in the definitions.
+  ([record](../evidence/vendor-tool-wtc-a-settings-coding-2026-12-24.md)).
+  **Prepared on `weishaupt`, not published**: the missing ones as read lines. 12.00: 28, public
+  (`InstallerParameters8` to `11`). 03.06: 8 public (`InstallerParameters12`, `13`) and 16 as the hypothesis h444
+  (`InstallerParameters14`, no real byte on record). 03.15: none, the tool was not run on it. Open:
+  - the owner's word on the labels ([terms.md](../evidence/terms.md)), then a release;
+  - none of the seven requests was seen answered: ask an owner of a 12.00 and of a 03.06 for one read of each beside the panel;
+  - one simulator run on a 03.15 profile (bytes on record) for its 28 settings;
+  - `src/wolf/bits_inc.tsp` declares `BI3_5` until the next build of the library has it; then remove the file.
 - **WCM-FB** ([record](../evidence/vendor-tool-wcm-fb-simulated-2026-12-24.md)): read with `09 02` only; nine single registers confirmed
   in the tool, programme slots at the predicted places but start and end swapped in the six-byte read. Open: one real answer
   (2 and 6 bytes, same day) from an owner of a 26.xx unit; h300 to h419 stay open until then.

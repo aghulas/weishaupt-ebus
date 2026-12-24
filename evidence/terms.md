@@ -1672,3 +1672,37 @@ one that answers. Accepted by the owner on 2026-12-24.
 | Where | en | fr | de | nl | pl | it |
 |---|---|---|---|---|---|---|
 | device `room4` (`fs4`) | Heating circuit 4 | Circuit de chauffage 4 | Heizkreis 4 | Stookkring 4 | Obieg grzewczy 4 | Circuito di riscaldamento 4 |
+
+## Stored settings of the WTC-A automats 12.00 and 03.06 (proposed 2026-12-24, not accepted yet)
+
+Record: [vendor-tool-wtc-a-settings-coding-2026-12-24.md](vendor-tool-wtc-a-settings-coding-2026-12-24.md). The other fields and
+values take labels accepted for the same parameter of other boilers, with the number it has here: P44 is their
+P47 (separator), P15 their P16 (input H1). The strings in `src/<lang>.yaml` are provisional.
+
+| Where | en | fr | de | nl | pl | it |
+|---|---|---|---|---|---|---|
+| value `LiquefiedGasValve` | Valve for liquefied gas | Vanne de gaz liquéfié | Flüssiggasventil | Ventiel vloeibaar gas | Zawór gazu płynnego | Valvola gas liquido |
+| value `LockoutSignal` | Lockout signal | Report de mise en sécurité | Meldung Störabschaltung | Vergrendelingsmelding | Sygnał blokady | Segnale di blocco |
+| value `FeedPumpBeforeDHW` | Feed pump before the hot-water branch | Pompe d'alimentation avant le départ ECS | Zubringerpumpe vor Warmwasserabgang | Toevoerpomp vóór de warmwateraftakking | Pompa zasilająca przed odejściem CWU | Pompa di alimentazione prima della derivazione ACS |
+| value `FeedPumpAfterDHW` | Feed pump after the hot-water branch | Pompe d'alimentation après le départ ECS | Zubringerpumpe nach Warmwasserabgang | Toevoerpomp na de warmwateraftakking | Pompa zasilająca za odejściem CWU | Pompa di alimentazione dopo la derivazione ACS |
+| value `HeatingPumpByRoomUnitProgram` | Heating pump by the program of the room unit | Circulateur de chauffage selon le programme de la commande à distance | Heizkreispumpe nach Programm der Fernbedienung | Verwarmingspomp volgens programma van de afstandsbediening | Pompa obiegu grzewczego według programu zdalnego sterowania | Pompa riscaldamento secondo il programma del comando remoto |
+| value `PumpByRoomUnit1` | Pump controlled by room unit 1 | Pompe commandée par la commande à distance 1 | Pumpe über Fernbedienung 1 | Pomp via afstandsbediening 1 | Pompa sterowana zdalnym sterowaniem 1 | Pompa comandata dal comando remoto 1 |
+| value `NotUsed` | Not used | Non utilisé | Nicht belegt | Niet gebruikt | Nieużywane | Non utilizzato |
+| value `DHWReducedNormal` | Hot water reduced / normal | ECS réduit / normal | Warmwasser Absenk / Normal | Warm water verlaagd / normaal | CWU obniżone / normalne | ACS ridotto / normale |
+| value `EmergencyStop` | Emergency stop | Arrêt d'urgence | Not-Aus | Noodstop | Zatrzymanie awaryjne | Arresto di emergenza |
+| field `gasstartamount` | Start gas quantity (P35) | Quantité de gaz au démarrage (P35) | Startgasmenge (P35) | Startgashoeveelheid (P35) | Ilość gazu startowego (P35) | Quantità di gas all'avvio (P35) |
+| field `o2correction` | O2 correction (P39) | Correction O2 (P39) | O2-Korrektur (P39) | O2-correctie (P39) | Korekta O2 (P39) | Correzione O2 (P39) |
+| field `o2correctionlow` | O2 correction, lower range (P72) | Correction O2, plage basse (P72) | O2-Korrektur, unterer Bereich (P72) | O2-correctie, onderste bereik (P72) | Korekta O2, dolny zakres (P72) | Correzione O2, campo inferiore (P72) |
+| field `functionmfa` | Function of MFA (P13) | Fonction de MFA (P13) | Funktion variabler Ausgang MFA (P13) | Functie variabele uitgang MFA (P13) | Funkcja MFA (P13) | Funzione di MFA (P13) |
+| field `functionva` | Function of VA (P14) | Fonction de VA (P14) | Funktion variabler Ausgang VA (P14) | Functie variabele uitgang VA (P14) | Funkcja VA (P14) | Funzione di VA (P14) |
+| field `flowfluegasspreadmax` | Maximum spread flow / flue gas (A7) | Écart maximal départ / fumées (A7) | Maximale Differenz Vorlauf / Abgas (A7) | Maximaal verschil vertrek / rookgas (A7) | Maksymalna różnica zasilanie / spaliny (A7) | Differenza massima mandata / fumi (A7) |
+| field `ignitionload` | Rating at ignition (A8) | Puissance à l'allumage (A8) | Leistung bei Zündung (A8) | Vermogen bij ontsteking (A8) | Moc przy zapłonie (A8) | Potenza all'accensione (A8) |
+| field `supplygradientmax` | Maximum rise of the flow temperature (A9) | Montée maximale de la température de départ (A9) | Maximaler Anstieg der Vorlauftemperatur (A9) | Maximale stijging van de vertrektemperatuur (A9) | Maksymalny wzrost temperatury zasilania (A9) | Aumento massimo della temperatura di mandata (A9) |
+| field `parametera12` | Manufacturer parameter A12 | Paramètre constructeur A12 | Herstellerparameter A12 | Fabrikantparameter A12 | Parametr producenta A12 | Parametro costruttore A12 |
+| field `sensorspreadmax` | Maximum spread eSTB / NTC (A13) | Écart maximal eSTB / NTC (A13) | Maximale Differenz eSTB / NTC (A13) | Maximaal verschil eSTB / NTC (A13) | Maksymalna różnica eSTB / NTC (A13) | Differenza massima eSTB / NTC (A13) |
+| entry `ga12/InstallerParameters8` | Pump, hot water, O2 correction, building type | Circulateur, ECS, correction O2, type de bâtiment | Pumpe, Warmwasser, O2-Korrektur, Gebäude | Pomp, warm water, O2-correctie, gebouwtype | Pompa, CWU, korekta O2, typ budynku | Pompa, ACS, correzione O2, tipo di edificio |
+| entry `ga12/InstallerParameters9` | Heating curve, frost protection, inputs H1 and H2 | Courbe de chauffe, hors-gel, entrées H1 et H2 | Heizkurve, Frostschutz, Eingänge H1 und H2 | Stookcurve, vorstbeveiliging, ingangen H1 en H2 | Krzywa grzewcza, ochrona przed zamarzaniem, wejścia H1 i H2 | Curva climatica, antigelo, ingressi H1 e H2 |
+| entry `ga12/InstallerParameters10` | Service interval, limits, outputs MFA and VA | Entretien, limites, sorties MFA et VA | Wartung, Grenzwerte, Ausgänge MFA und VA | Onderhoud, grenswaarden, uitgangen MFA en VA | Serwis, wartości graniczne, wyjścia MFA i VA | Manutenzione, limiti, uscite MFA e VA |
+| entry `ga306/InstallerParameters12` | Gas type, eBUS supply, building type, pump | Type de gaz, alimentation eBUS, type de bâtiment, circulateur | Gasart, eBUS-Speisung, Gebäude, Pumpe | Gassoort, eBus-voeding, gebouwtype, pomp | Rodzaj gazu, zasilanie eBUS, typ budynku, pompa | Tipo di gas, alimentazione eBUS, tipo di edificio, pompa |
+| entry `ga306/InstallerParameters13` | Hot-water pump, O2 correction, separator, heating curve | Pompe ECS, correction O2, bouteille, courbe de chauffe | Warmwasserpumpe, O2-Korrektur, Weiche, Heizkurve | Warmwaterpomp, O2-correctie, evenwichtsfles, stookcurve | Pompa CWU, korekta O2, sprzęgło, krzywa grzewcza | Pompa ACS, correzione O2, separatore, curva climatica |
+| entry `ga306/InstallerParameters14` | Frost protection, service interval, limits, inputs and outputs | Hors-gel, entretien, limites, entrées et sorties | Frostschutz, Wartung, Grenzwerte, Ein- und Ausgänge | Vorstbeveiliging, onderhoud, grenswaarden, in- en uitgangen | Ochrona przed zamarzaniem, serwis, wartości graniczne, wejścia i wyjścia | Antigelo, manutenzione, limiti, ingressi e uscite |

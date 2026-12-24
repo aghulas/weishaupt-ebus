@@ -86,6 +86,37 @@ the bytes left as recorded the same values too.
 - Greyed there: P18, P20 to P23, P42 to P45, P71, A12 and A13.
 - The set A is the block of the WTC 45-A, not of a 03.06 boiler: this shows the coding, not a real 03.06 block.
 
+## Definitions taken from this record
+
+Read only, after 4.5.0. A setting a message of the same file already reads is not read a second time.
+
+| Software | Already read | Added | Message, request | Level |
+|---|---|---|---|---|
+| 12.00 (`ga12`) | P11, P34, P41 | P21, P39, P40, P45, P50, P51, P52 | `InstallerParameters8`, `d8 b2 1c` | public |
+| | | P15, P17, P18, P20, P22, P23, P35, P44, P53, A13 | `InstallerParameters9`, `ec b2 28` | public |
+| | | P13, P14, P30, P33, P70, P72, A7, A8, A9, A12 | `InstallerParameters10`, `7c 82 34` | public |
+| | | P71 | `InstallerParameters11`, `a1 02 19` | public |
+| 03.06 (`ga306`, at `f6`) | P20, P34, P41, P50, P51, P52, P53 | P11, P21, P40, P71 | `InstallerParameters12`, `dd b2 19` | public |
+| | | P22, P39, P44, P45 | `InstallerParameters13`, `e6 b2 22` | public |
+| | | the other sixteen, `0x30` to `0x3b` | `InstallerParameters14`, `f4 b2 30` | hypothesis h444 |
+| 03.15 (`ga315`) | P20, P30, P41 | none | | |
+
+- **Why public**: the coding is the tool's, and real bytes of that software are on record at each address (the dumps of the
+  WTC 45-A for 12.00; `0x17` to `0x2e` of a WTC 15-A for 03.06). `0x30` to `0x3b` of a 03.06 automat are on no record.
+- **The requests**: `d8 b2 1c`, `ec b2 28` and `7c 82 34` are the tool's own to 12.00. The four others are not on
+  record from anyone; those to 03.06 keep the area and length that automat answered. **None of the seven was seen answered by a
+  real automat.** So there is no fixture: a fixture is a recorded telegram.
+- **03.15**: the tool was not run on this software, and the settings of it that were compared with a panel are defined
+  already. The bytes of the 28 others are on record
+  ([second-installation-ebus2mqtt.md](second-installation-ebus2mqtt.md), section 7); one simulator run on a 03.15 profile would settle
+  their coding. A hypothesis is not possible there: the bytes lie in blocks an established message reads, or
+  in that dump.
+- **Check of the definitions, not a reading**: ebusd was given the sets A, B and C cut to these requests, and for 03.06 the bytes of
+  its two recorded answers. Every field gave the value of the table above; A8 shows the whole percent of the panel
+  (60 and 88) where the tool shows 60.2 and 87.9, as the ratings P36 to P38 do.
+- A12 is a bit the tool names by two abbreviations only: read as 0 or 1, meaning not established. P44: the "off" of the manual was not
+  shown by any set. `0x2a` has another use on a combi boiler.
+
 ## Not verified
 
 - No boiler was read or written. Of the recorded set, the owner of the boiler gives P31, P32, P34, P37, P41, P42 and A8 as panel values.

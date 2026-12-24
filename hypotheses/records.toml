@@ -3841,3 +3841,23 @@ sources = [
 expect = { range = [0, 65535], unit = "", read_here = "not read here (no WRSol on this bus)" }
 compare = { what = "the fault shown on the display, and none when the word is 0", level = "display" }
 targets = { devices = ["WRSol solar controller, internal version 2.40"], software = ["2422"], note = "a read while the controller shows a fault settles a bit" }
+
+# --- batch 9 (2026-12-24): the stored settings of the gas automat 03.06 no answer on record holds. One
+# message for the sixteen: the reads on record for this software end at EEPROM 0x2e.
+
+[[hypothesis]]
+id = "h444"
+status = "open"
+batch = 9
+circuits = ["ga306"]
+message = "InstallerParameters14"
+memory = { area = "eeprom", address = 0x30, length = 12 }
+unread = { established = "InstallerParameters7", evidence = "wtc15a-sw0306-third-party-reads", note = "no answer of a 03.06 automat with EEPROM 0x30 to 0x3b is on record; it answers the same service, area and length in the established reads, the 50 00 reads of 12 bytes from EEPROM 0x17 and 0x23 (requests d3 b2 17 and e7 b2 23)" }
+claim = "EEPROM 0x30 to 0x3b of the gas automat 03.06 holds P35, P17 and P23, P15 and A13, P18, P70, P33, A8, P30, A7, A9, A12 and P72, P13 and P14, in the coding the vendor tool uses for this software."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-settings-coding-2026-12-24.md", note = "on a simulated 03.06 automat the tool showed the sixteen settings as predicted for three sets of bytes; it asked for them in two other requests (e8 b2 2c and f8 42 38), the bytes being those of another boiler (WTC 45-A, 12.00) or made up" },
+  { kind = "vendor-tool", ref = "evidence/wtc-a-stored-settings-map.md", note = "the place of each setting from the tool's field list, at the distance fifteen defined settings of the 03.xx automats confirm" },
+]
+expect = { range = [0, 255], unit = "", read_here = "not read here (no WTC-A on this bus); per field: P35 5 to 31 %, P23 -10 to 10 degrees C, A13 15 to 42 K, P18 and P30 a flow temperature, P70 whole hundreds of hours, P33 a flue gas temperature, A7 20 to 60 K, A9 0 to 3.5 K/s, P72 -0.5 to 0.5 %, P13 and P14 0 to 7, P15 and P17 0 to 3" }
+compare = { what = "P13, P14, P15, P17, P18, P23, P30, P33, P35, P70 and P72 on the display at the moment of the read", level = "specialist", menu = "parameters" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 03.06"], software = ["0306"], note = "one read beside the panel settles most fields; A7, A8, A9, A12 and A13 are on the manufacturer level" }
