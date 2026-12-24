@@ -373,6 +373,11 @@ and changed nothing:
 Both equal, byte for byte, what the answers of the first table hold at the same places. Every request for stored
 settings of `08.w.ga315.SW0315` has now been seen answered by a real 03.15. Its reads of live values (RAM, hypotheses) have not.
 
+**The published definitions on the same boiler** (4.6.0 with the Home Assistant integration 2.12.0, reported the same day,
+`aghulas/weishaupt-ebus#21`): the 30 settings added in 4.6.0 were enabled and every `InstallerParameters` message returned decoded
+values, `InstallerParameters15` and `16` included. P70 reads `off` where the panel shows `---`. P44 reads 4 K, the value decoded
+above; the panel has no P44 on this boiler, so it stays not compared. The reporter gave no other value and no log.
+
 ## Not verified
 
 - Nothing was read here. Addresses, versions and display values are as posted; the panel values
