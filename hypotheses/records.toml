@@ -3558,7 +3558,7 @@ note = "Read here only in the register survey of 2026-11-19, not with ebusd's ow
 
 [[hypothesis]]
 id = "h423"
-status = "open"
+status = "confirmed"
 batch = 6
 circuits = ["fs1", "fs2", "fs3", "fs4", "em2", "em3"]
 message = "DHWSwitchDiff"
@@ -3577,6 +3577,7 @@ expect = { range = [-10.0, -1.0], unit = "K", read_here = "-3.0 K on 35; -3.0 K 
 compare = { what = "the hot-water switching differential P602 on the room unit", level = "installer", menu = "room unit, installer level", code = "P602" }
 targets = { devices = ["WCM-FS room unit", "WCM-EM heating module behind a WCM-FS room unit"], software = ["any"], note = "the display of P602 beside a reading settles it; -3.0 on all five devices of the test installation" }
 note = "Read here only in the register survey of 2026-11-19, not with ebusd's own message: see each source for single or grouped. The system manager's register 320 is the established DHWSwitchDiff of ka; the room unit and the module answer the same register with the same value (-3.0 on the test installation, the factory value of P602)."
+outcome = { date = "2026-12-24", evidence = "module-hot-water-settings", by = "owner", summary = "the vendor tool on the simulator showed e2 ff as -3.0 K and wrote -4.5, -10.0 and -1.0 K as signed tenths, at the module; two real modules and three room units had answered e2 ff; no display compared, no reading of a fourth circuit" }
 
 [[hypothesis]]
 id = "h424"
@@ -3641,7 +3642,7 @@ outcome = { date = "2026-12-23", evidence = "vendor-tool-settings-coding-2026-12
 
 [[hypothesis]]
 id = "h427"
-status = "open"
+status = "confirmed"
 batch = 6
 circuits = ["em2", "em3"]
 message = "MaxDHWChargingTime"
@@ -3658,6 +3659,7 @@ expect = { range = [0, 180], unit = "min", read_here = "0 min on 51; 0 min on 52
 compare = { what = "the maximum hot-water charging time P604 on the room unit", level = "installer", menu = "room unit, installer level", code = "P604" }
 targets = { devices = ["WCM-EM heating module behind a WCM-FS room unit"], software = ["any"], note = "the unit of the value (minutes, or minutes divided by ten as the form's factor says) is open: a non-zero setting settles it" }
 note = "Read here only in the register survey of 2026-11-19, not with ebusd's own message: see each source for single or grouped. "
+outcome = { date = "2026-12-24", evidence = "module-hot-water-settings", by = "owner", summary = "the vendor tool on the simulator showed 78 00 as 120 min and wrote 60 min, 180 min and off as 3c 00, b4 00 and 00 00: whole minutes; two real modules had answered 00 00; no display compared" }
 
 [[hypothesis]]
 id = "h428"
@@ -3700,7 +3702,7 @@ note = "Read here only in the register survey of 2026-11-19, not with ebusd's ow
 
 [[hypothesis]]
 id = "h430"
-status = "open"
+status = "confirmed"
 batch = 6
 circuits = ["em2", "em3"]
 message = "InputH1Function"
@@ -3716,6 +3718,7 @@ expect = { values = { 0 = "Standby with frost protection", 1 = "Heat source lock
 compare = { what = "the function of input H1 (P402) on the room unit", level = "installer", menu = "room unit, installer level", code = "P402" }
 targets = { devices = ["WCM-EM heating module behind a WCM-FS room unit"], software = ["any"], note = "the display beside a reading settles it; 0 on both test modules (a different register from the room unit's 2651, h003)" }
 note = "Read here only in the register survey of 2026-11-19, not with ebusd's own message: see each source for single or grouped. "
+outcome = { date = "2026-12-24", evidence = "module-hot-water-settings", by = "owner", summary = "the vendor tool on the simulator showed 01 00 as heat source lock and wrote the three entries as 2, 0 and 1; two real modules had answered 00 00; no display compared" }
 
 [[hypothesis]]
 id = "h431"

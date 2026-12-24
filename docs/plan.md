@@ -166,13 +166,13 @@ messages, plus five circuits added to h021, h022, h023 and h025; all read only a
 | h420 | `FlowDifferential` (P32) | 34 | bc1, bc2 | 4.0 K, single request |
 | h421 | `ShortCycleLock` (P34) | 323 | bc1, bc2 | 0 min, single |
 | h422 | `MaxDHWLoad` (P38) | 345 | bc1, bc2 | 100.0 %, single |
-| h423 | `DHWSwitchDiff` (P602) | 320 | fs1–fs3, em2, em3 | -3.0 K, grouped |
+| h423 | `DHWSwitchDiff` (P602) | 320 | fs1–fs3, em2, em3 | -3.0 K, grouped; **confirmed 2026-12-24** ([record](../evidence/module-hot-water-settings.md)) |
 | h424 | `FrostProtectionTemp` | 2560 | em2, em3 | 5.0 °C, grouped |
 | h425 / h426 | `PumpSpeedMax` / `PumpSpeedMin` | 303 / 304 | em2, em3 | 100 % / 50 %, grouped |
-| h427 | `MaxDHWChargingTime` (P604) | 384 | em2, em3 | 0, grouped |
+| h427 | `MaxDHWChargingTime` (P604) | 384 | em2, em3 | 0, grouped; **confirmed 2026-12-24** ([record](../evidence/module-hot-water-settings.md)) |
 | h428 | `CirculationTemp` | 1257 | em2, em3 | -100.0 (no sensor), grouped |
 | h429 | `DHWTemp` | 14 | em2, em3 | -100.0 (no sensor), grouped |
-| h430 | `InputH1Function` (module, P402) | 2661 | em2, em3 | 0, grouped |
+| h430 | `InputH1Function` (module, P402) | 2661 | em2, em3 | 0, grouped; **confirmed 2026-12-24** ([record](../evidence/module-hot-water-settings.md)) |
 | h431 | `ScreedDryingDay` | 2578 | em2, em3 | 0, grouped |
 | h432 | `DHWSetpointEnable` | 2585 | fs1–fs3 | 0, grouped |
 | h433 | `DHWCircuit` (bit `0x40` of 104 only) | 104 | fs1–fs3 | bit clear, grouped |
@@ -247,8 +247,8 @@ batch 8, below).
 **Simulator session on the settings' coding, ran 2026-12-23**
 ([record](../evidence/vendor-tool-settings-coding-2026-12-23.md)): the tool showed and wrote 13 settings
 as predicted (h002 to h005, h014 to h018, h424 to h426, h431; h002's list corrected: raw 10 is 1 K) and
-showed ten display values as predicted. Not reached: h006, h007, h024, h423, h427, h428, h429, h430, h434
-(confirmed 2026-12-24), h440, h441. Owner's decision, in [hypotheses.md](hypotheses.md): the tool is sufficient evidence for
+showed ten display values as predicted. Not reached: h006, h007, h024, h428, h429, h440, h441, and h423, h427,
+h430, h434 (confirmed since, 2026-12-24). Owner's decision, in [hypotheses.md](hypotheses.md): the tool is sufficient evidence for
 the coding of a setting; real states stay to be read on an installation. Promotion batch: below.
 
 **Simulator campaign, ran 2026-12-22** ([record](../evidence/vendor-tool-simulator-2026-12-22.md)): the
