@@ -3780,7 +3780,7 @@ note = "Read here only in the register survey of 2026-11-19, not with ebusd's ow
 
 [[hypothesis]]
 id = "h434"
-status = "open"
+status = "confirmed"
 batch = 6
 circuits = ["fs1", "fs2", "fs3", "fs4"]
 message = "LegionellaStartTime"
@@ -3797,6 +3797,7 @@ expect = { range = [0.0, 24.0], unit = "h", note = "a time of day in quarter hou
 compare = { what = "the legionella start time P607 on the room unit", level = "installer", menu = "room unit, installer level", code = "P607" }
 targets = { devices = ["WCM-FS room unit"], software = ["any"], note = "the display of P607 beside a reading settles it; 22:00 on the three test units" }
 note = "Read here only in the register survey of 2026-11-19, not with ebusd's own message: see each source for single or grouped. The factory value of the system manager's P581 is 22:00 (evidence vendor-codes); the installation manual of the WCM-FS 2.0 with WCM-EM 2.1 (document 83277504, 2012-10, French) gives the room unit's P607 a factory value of 22:00 in its parameter description (page 92: 22:00, 00:00 to 23:45) and in three of its four factory tables (pages 41, 42, 100); one table (page 39, the second heating circuit's settings) prints 20:00, read here as a misprint. 88 (22:00) on the three test units agrees with the description."
+outcome = { date = "2026-12-24", evidence = "legionella-start-time-room-units", by = "owner", summary = "the vendor tool on the simulator showed 58 00 as 22:00 and wrote 08:30, 23:45 and 00:00 as quarter hours, as predicted; three real room units had answered the register with 58 00; no display of a unit compared, no reading of a fourth circuit" }
 
 [[hypothesis]]
 id = "h435"

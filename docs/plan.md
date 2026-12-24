@@ -176,7 +176,7 @@ messages, plus five circuits added to h021, h022, h023 and h025; all read only a
 | h431 | `ScreedDryingDay` | 2578 | em2, em3 | 0, grouped |
 | h432 | `DHWSetpointEnable` | 2585 | fs1–fs3 | 0, grouped |
 | h433 | `DHWCircuit` (bit `0x40` of 104 only) | 104 | fs1–fs3 | bit clear, grouped |
-| h434 | `LegionellaStartTime` (P607) | 65012 | fs1–fs3 | 88 = 22:00, single at `75`/`f5`, grouped at `35` |
+| h434 | `LegionellaStartTime` (P607) | 65012 | fs1–fs3 | 88 = 22:00, single at `75`/`f5`, grouped at `35`; **confirmed 2026-12-24** ([record](../evidence/legionella-start-time-room-units.md)) |
 | h435 | `Presence` | 109 | fs1–fs3 | 0, grouped |
 
 Owner, 2026-12-22: h435 kept (third-party trace of the vendor app as its only meaning source). Batch 6 waits for the vendor code pass, to ship with it as 4.1.0.
@@ -247,8 +247,8 @@ batch 8, below).
 **Simulator session on the settings' coding, ran 2026-12-23**
 ([record](../evidence/vendor-tool-settings-coding-2026-12-23.md)): the tool showed and wrote 13 settings
 as predicted (h002 to h005, h014 to h018, h424 to h426, h431; h002's list corrected: raw 10 is 1 K) and
-showed ten display values as predicted. Not reached: h006, h007, h024, h423, h427, h428, h429, h430, h434,
-h440, h441. Owner's decision, in [hypotheses.md](hypotheses.md): the tool is sufficient evidence for
+showed ten display values as predicted. Not reached: h006, h007, h024, h423, h427, h428, h429, h430, h434
+(confirmed 2026-12-24), h440, h441. Owner's decision, in [hypotheses.md](hypotheses.md): the tool is sufficient evidence for
 the coding of a setting; real states stay to be read on an installation. Promotion batch: below.
 
 **Simulator campaign, ran 2026-12-22** ([record](../evidence/vendor-tool-simulator-2026-12-22.md)): the
