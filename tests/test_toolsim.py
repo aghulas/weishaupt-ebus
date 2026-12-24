@@ -181,7 +181,11 @@ class Session:
         self.assertIn("no device at 26", self.log.getvalue())
 
     def test_8_manufacturer_reads_pass_the_tool_check(self):
-        # the two requests of the boiler window's Manufacturer tab, as the tool sent them
+        # the two requests of the boiler window's Manufacturer tab, as the tool sent them; the
+        # recorded check byte is taken out, so that the simulator computes it
+        dev = self.devices[0x08]
+        recorded = dev.mem.pop((2, 0x18))
+        self.addCleanup(dev.mem.__setitem__, (2, 0x18), recorded)
         a = self.tool.transact(0xFF, 0x08, 0x50, 0x00, busim.hexbytes("09 a2 0e 02 2d"))
         b = self.tool.transact(0xFF, 0x08, 0x50, 0x00, busim.hexbytes("8a 02 25 02 2e"))
         self.assertEqual(len(a), 1 + 11 + 1)
@@ -189,9 +193,10 @@ class Session:
         self.assertEqual(a[0], 0)
         self.assertEqual(b[0], 0)
         # 0x0e..0x18: the last byte is the check byte of the block 0x02..0x17, which the tool
-        # recomputes; the bytes the tool did not read stay 0 in its copy, as in the state
-        block = [0] * (0x0E - 0x02) + a[1:11]
+        # recomputes: here over the block recorded on a real boiler, whose own check byte it gives
+        block = [dev.mem[(2, i)] for i in range(0x02, 0x0E)] + a[1:11]
         self.assertEqual(a[11], toolsim.eeprom_check(block))
+        self.assertEqual(a[11], recorded)
         self.assertIn("check byte computed: 2:0018", self.log.getvalue())
 
     def test_9_boiler_memory_write_to_its_master_address(self):
@@ -286,7 +291,8 @@ class EepromCheck(unittest.TestCase):
             block = [mem[(2, a)] for a in range(0x1B, 0x51)]
             self.assertEqual(toolsim.eeprom_check(block), mem[(2, 0x51)])
             self.assertEqual(devices[slave].mem_byte(2, 0x51), (mem[(2, 0x51)], "state"))
-            self.assertEqual(devices[slave].mem_byte(2, 0x18)[1], "check")
+            block = [mem[(2, a)] for a in range(0x02, 0x18)]  # the manufacturer settings
+            self.assertEqual(devices[slave].mem_byte(2, 0x18), (toolsim.eeprom_check(block), "state"))
             self.assertEqual(devices[0x15].mem_byte(2, 0x18), (None, "unknown"))
 
 
@@ -324,7 +330,8 @@ class ProfileRuns(unittest.TestCase):
         answer, text = bus._answer(dev, 0x50, 0x00, with_wcrc([0x06, free >> 8, 0x02, free & 0xFF]))
         self.assertIsNone(answer)
         self.assertIn("unknown bytes, not answered", text)
-        # no check byte over a block the records do not hold whole (0x02..0x17 is not on record)
+        # no check byte over a block the records do not hold whole (a byte of 0x02..0x17 taken out)
+        del dev.mem[(2, 0x18)], dev.mem[(2, 0x05)]
         self.assertEqual(dev.mem_byte(2, 0x18, recorded_only=True), (None, "unknown"))
         self.assertEqual(dev.mem_byte(2, 0x51, recorded_only=True)[1], "state")
         # the default keeps answering 00, as the sessions so far ran
