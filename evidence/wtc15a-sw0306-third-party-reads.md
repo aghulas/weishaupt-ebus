@@ -85,10 +85,22 @@ given as those bytes only.
 - **Since reset.** Both are counters since a reset (the reporter's file gives 0 to 999 for I40):
   861 on 31 October and 699 on 20 December is a count that was reset or wrapped in between, not
   a contradiction of the byte places.
-- **One byte of hours.** I41 was seen at 210, 237 and 238 only. What happens above 255 (a wrap,
-  a higher byte elsewhere, or a cap) is not known.
+- **One byte of hours.** It wraps from 255 to 0 (section 3c); 255 is a value, not "missing".
 - The vendor table was not checked for area 3; the four bytes before I40 and the five after it
   are not identified.
+
+## 3c. I41 at 255 and its rollover (2026-12-24)
+
+From [`aghulas/ebusd-configuration#7`](https://github.com/aghulas/ebusd-configuration/pull/7), the same reporter and boiler. The panel
+showed 255 h while byte 7 was `ff`; ebusd's `UCH` reads that as no value, `U1L` as 255.
+
+| Time (CET) | I40 | I41 | Answer |
+|---|---|---|---|
+| earlier that day, time not given | 841 | 255 h, as on the panel | `0d 00 03 ff 35 03 03 49 ff 36 0f 00 ff 00` |
+| 13:20:45 | 863 | 255 | not given |
+| 13:29:46 | 863 | 0 | `0d 00 ff ff 36 03 03 5f 00 0a ff 00 ff 00`, cached after the rollover |
+
+The first zero came before the reporter restarted ebusd (13:33:35), so the counter wrapped by itself.
 
 ## 3b. Eight more parameters of the same two blocks (2026-12-22 and 23)
 
@@ -225,5 +237,5 @@ recorded 2026-12-20.
 
 - No read of software 03.06 was made here; the bytes are the reporter's.
 - The three-bit and six-bit masks of P51 and P41 against four bits.
-- I41 above 255; the bytes around I40 / I41 in area 3.
+- The bytes around I40 / I41 in area 3.
 - Whether a 03.06 automat answers the same memory reads at `08`.
