@@ -281,6 +281,12 @@ another circuit): the hot-water and circulation programs read at the system mana
 `em1/CircProgram…` (the same device's circuit at `50`, read and written there), the same bytes on
 42 of 42 slots, evidence `modules-programs`.
 
+## Batch 11 (2026-12-24)
+
+h458 to h497: what the vendor tool still reads in the memory of the automats WTC-A 12.00 and 03.15, WTC-OB and WTC-GB, and the two
+check boxes of registers 5105 and 5107 ([record](../evidence/remaining-automat-memory.md)). Most memory records lean on an established
+read of the same automat (`unread`); a `note` says where bytes of the place are known without their request.
+
 ## Batch 9 (2026-12-24)
 
 `ga306/InstallerParameters14` (h444): sixteen stored settings of the gas automat 03.06, EEPROM `0x30` to `0x3b`

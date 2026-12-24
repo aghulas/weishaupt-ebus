@@ -19,8 +19,8 @@ Short answer:
   defined, all nine matched one by one against the tool's developer window) and two counters the
   developer window alone shows, `EEA_WRONG_ADR` and `EEA_FCODE_NOT` (located, not defined, 0 when
   seen). The only other stored statistic is the reference behind the tool's "burner operation
-  since last service": two bytes at EEPROM `0x305` (located, not defined; the hours since service
-  are already defined as the register `BurnerServiceHours`).
+  since last service": two bytes at EEPROM `0x305` (defined in 4.6.0 as `BurnerHoursAtService`, [record](bc-burner-hours-at-service.md);
+  the hours since service are the register `BurnerServiceHours`). The two counters are the hypothesis h494.
 - **Oil automat WTC-OB (`WH04370`): the counters with a panel value are defined; most of the
   rest is located, not defined.** Not defined: four operating counters (`0x336`–`0x33d`: two
   shut-off counters, warm starts, cold starts, not on the tool's statistics tab), 51 of the 53
@@ -100,7 +100,7 @@ automat's own window; "developer window" is the tab "Statistik" of the window th
 | Wrong-address counter (by the name) | `EEA_WRONG_ADR` | `0x192`, 2 | developer window only | – | located, not defined | developer window 0 = `00 00` (A) |
 | Unknown-fault-code counter (by the name) | `EEA_FCODE_NOT` | `0x194`, 2 | developer window only | – | located, not defined | developer window 0 = `00 00` (A) |
 | Hours since the last service | (register, no symbol) | `50 22` `bc 02`, × 10 h | boiler window row "I46", but computed (see next row), shown wrongly; panel i46 | `BurnerServiceHours` | defined | 440 / 390 h against the tool's figure (2026-11-16, 2026-11-18) |
-| Burner hours at the last service (reference of "I46") | no symbol (between `EEA_MAINPARACRC` `0x304` and `EEA_TVSOLL_EPM2` `0x307`) | `0x305`, 2, high byte first | read for the boiler window's "I46", which shows its bitwise complement | – | located, not defined | `4d 27` (19 751, A) and `4c ca` (19 658, B), unchanged between 2026-11-16 and 2026-11-29; burner hours minus 19 751 = the register's service hours ([service-tool-log.md](service-tool-log.md)) |
+| Burner hours at the last service (reference of "I46") | no symbol (between `EEA_MAINPARACRC` `0x304` and `EEA_TVSOLL_EPM2` `0x307`) | `0x305`, 2, high byte first | read for the boiler window's "I46", which shows its bitwise complement | `BurnerHoursAtService` | defined | `4d 27` (19 751, A) and `4c ca` (19 658, B), unchanged between 2026-11-16 and 2026-11-29; burner hours minus 19 751 = the register's service hours ([service-tool-log.md](service-tool-log.md)) |
 | Service interval P70 (a setting, shown on the statistics tab) | `WARTUNGSINTERVALL` | `0x24`, 1, × 100 h | boiler window, below "I46" | `InstallerParameters*` (P70) | defined | 40 → 4 000 h |
 | Fault history: pointer and six entries | `EEA_F_HIST_PTR_LOW` / `_HIGH`, `EEA_F_HIST_ANF` … `_END` | `0x200`–`0x201`, 2; `0x202`–`0x231`, 6 × 8 | tab "Error history" of the boiler window | `FaultHistoryPointer`, `FaultHistorySlot1`–`6` | defined | [bc-fault-history.md](bc-fault-history.md) |
 | Burner starts / 256 | – | `50 22` `27 02` (= EEPROM `0x1ec`–`0x1ed`) | not used by the tool | – | left out | duplicate of `BurnerStarts` ([register-survey-findings.md](register-survey-findings.md)) |
@@ -524,10 +524,10 @@ One answer is a single telegram as captured: `77 01 2b` → `02 00 fd` (boiler B
    value is the screen's, not tied to bytes. Only the developer window reads them (section 4).
    A definition would meet rule 3 with value 0 only and a meaning that rests on the names.
    Needs: a read through ebusd on both; a non-zero value before the names can be trusted.
-4. **WTC-GB, burner hours at the last service** (`0x305`, 2 bytes, high byte first, stored
-   complemented): it reproduces the tool's "I46" and the register's service hours. Low value:
-   `BurnerServiceHours` already gives the hours since service. Needs: a read after a service, when
-   the reference should change.
+4. **WTC-GB, burner hours at the last service** (`0x305`, 2 bytes, high byte first; stored
+   plain, shown complemented by the tool): defined in 4.6.0 as `BurnerHoursAtService`. It reproduces the tool's "I46" and the register's service hours. Low value:
+   `BurnerServiceHours` already gives the hours since service. Still open: a read after a service,
+   when the reference should change.
 5. **WTC-OB, the counter registers 3196–3199 and 3792–3793 and register 700**: a second path to
    the EEPROM counters already defined. Needs: one third-party raw read of each next to
    `OperatingStatistics1` / `2`. Done 2026-12-22 (software 05.10, each against the panel):

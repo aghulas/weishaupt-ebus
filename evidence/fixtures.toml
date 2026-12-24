@@ -1994,6 +1994,16 @@ readings = [
   { message = "SoftwareVersionCUI", master = "a1 9a 01", slave = "11 04", expect = { value = "11 04" } },
 ]
 
+# bc-burner-hours-at-service: read by the vendor tool
+[[block]]
+evidence = "service-tool-pass-2026-11-29"
+date = "2026-11-29"
+circuit = "bc1"
+where = "row"
+readings = [
+  { message = "BurnerHoursAtService", master = "a5 06 03 12 05", slave = "00 4d 27", expect = { firstbyte = 0, value = 19751 }, note = "the vendor tool's I46 is the bitwise complement, -19752" },
+]
+
 # bc-counters: the counters as written, and the hours since the last service
 [[block]]
 evidence = "bc-counters"

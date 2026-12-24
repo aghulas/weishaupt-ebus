@@ -4204,3 +4204,657 @@ sources = [
 expect = { range = [0, 255], unit = "" }
 compare = { what = "the fan PWM in the vendor tool, in percent of 255", level = "display" }
 targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "its bytes and the panel value at the same moment, from the owner of such an automat, settle it; reports through the add-on's GitHub report" }
+
+# --- batch 11 (2026-12-24): what the vendor tool still reads in the memory of the automats, and
+# two check boxes of the hot-water tab.
+
+[[hypothesis]]
+id = "h458"
+status = "open"
+batch = 11
+circuits = ["ga12"]
+message = "FaultCounters1"
+memory = { area = "eeprom", address = 0xa2, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
+claim = "EEPROM 0xa2 to 0xab of the gas automat 12.xx holds the fault counters of the codes 66, 65, 64, 62, 61, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+
+[[hypothesis]]
+id = "h459"
+status = "open"
+batch = 11
+circuits = ["ga12"]
+message = "FaultCounters2"
+memory = { area = "eeprom", address = 0xac, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
+claim = "EEPROM 0xac to 0xb5 of the gas automat 12.xx holds the fault counters of the codes 53, 52, 51, 44, 43, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+
+[[hypothesis]]
+id = "h460"
+status = "open"
+batch = 11
+circuits = ["ga12"]
+message = "FaultCounters3"
+memory = { area = "eeprom", address = 0xb6, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
+claim = "EEPROM 0xb6 to 0xbf of the gas automat 12.xx holds the fault counters of the codes 42, 41, 39, 38, 36, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+
+[[hypothesis]]
+id = "h461"
+status = "open"
+batch = 11
+circuits = ["ga12"]
+message = "FaultCounters4"
+memory = { area = "eeprom", address = 0xc0, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
+claim = "EEPROM 0xc0 to 0xc9 of the gas automat 12.xx holds the fault counters of the codes 35, 34, 33, 31, 30, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+
+[[hypothesis]]
+id = "h462"
+status = "open"
+batch = 11
+circuits = ["ga12"]
+message = "FaultCounters5"
+memory = { area = "eeprom", address = 0xca, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
+claim = "EEPROM 0xca to 0xd3 of the gas automat 12.xx holds the fault counters of the codes 24, 23, 22, 21, 18, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+
+[[hypothesis]]
+id = "h463"
+status = "open"
+batch = 11
+circuits = ["ga12"]
+message = "FaultCounters6"
+memory = { area = "eeprom", address = 0xd4, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
+claim = "EEPROM 0xd4 to 0xdd of the gas automat 12.xx holds the fault counters of the codes 16, 15, 14, 13, 12, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+
+[[hypothesis]]
+id = "h464"
+status = "open"
+batch = 11
+circuits = ["ga12"]
+message = "FaultCounters7"
+memory = { area = "eeprom", address = 0xde, length = 2 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
+claim = "EEPROM 0xde to 0xdf of the gas automat 12.xx holds the fault counters of the codes 11, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+
+[[hypothesis]]
+id = "h465"
+status = "open"
+batch = 11
+circuits = ["ga12"]
+message = "AutomatServiceHours"
+memory = { area = "eeprom", address = 0x9c, length = 2 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
+claim = "EEPROM 0x9c to 0x9d of the gas automat 12.xx holds the burner hours since the last service, low byte first (vendor symbol eea_WartInthBOn)."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+]
+expect = { range = [0, 65534], unit = "h" }
+compare = { what = "the time since the last service on the panel; the word may instead hold the burner hours at that service, as on the WTC-GB", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+
+[[hypothesis]]
+id = "h466"
+status = "open"
+batch = 11
+circuits = ["ga12"]
+message = "AutomatEventCounters"
+memory = { area = "eeprom", address = 0xe0, length = 4 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
+claim = "EEPROM 0xe0 to 0xe3 of the gas automat 12.xx holds burner hours of the day, ignitions of the day in steps of 4, and mains switch-ons (two bytes, low byte first)."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the counters in the vendor tool, before and after a mains switch-on", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+
+[[hypothesis]]
+id = "h467"
+status = "open"
+batch = 11
+circuits = ["ga12"]
+message = "TotalCounters"
+memory = { area = "eeprom", address = 0xeb, length = 8 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
+claim = "EEPROM 0xeb to 0xf2 of the gas automat 12.xx holds operating hours (three bytes), burner hours (two) and burner starts (three), low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+]
+expect = { range = [0, 16777214], unit = "" }
+compare = { what = "total burner starts (I42, in steps of 1024) and hours (I43, in steps of 100) on the panel", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+note = "Bytes on record without their request: a WTC 45-A holds 9a a7 00 / c9 29 / 67 a5 00: 42 906 h, 10 697 h, 42 343 starts; the hours and the starts each went up by one between two dumps of the same boiler; no panel value."
+
+[[hypothesis]]
+id = "h468"
+status = "open"
+batch = 11
+circuits = ["ga12"]
+message = "UserSettings"
+memory = { area = "eeprom", address = 0x3d, length = 7 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "the source of the WTC 45-A dumps quotes this request with a sample answer, 00 3c 1e 14 32 13 0f 18, not a captured telegram; the automat answers the service in the established read" }
+claim = "EEPROM 0x3d to 0x43 of the gas automat 12.xx holds flow setpoint normal and setback, summer/winter changeover (low five bits; top bit 0 winter, 1 summer operation), hot-water setpoint, room setpoint normal and setback, then the check byte."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+]
+expect = { range = [0, 90], unit = "°C" }
+compare = { what = "the user settings of the boiler panel, each beside its byte", level = "user" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+note = "Bytes of the dump, equal to the sample answer: a WTC 45-A holds 3c 1e 14 32 13 0f and the check byte 18, which fits the six bytes; no panel value beside them."
+
+[[hypothesis]]
+id = "h469"
+status = "open"
+batch = 11
+circuits = ["ga315"]
+message = "FaultCounters1"
+memory = { area = "eeprom", address = 0xa2, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
+claim = "EEPROM 0xa2 to 0xab of the gas automat 03.xx holds the fault counters of the codes 66, 65, 64, 62, 61, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+note = "Bytes on record without their request: the dump of a WTC 25-A holds small numbers here (most of them 0), as fault counters would; no panel value."
+
+[[hypothesis]]
+id = "h470"
+status = "open"
+batch = 11
+circuits = ["ga315"]
+message = "FaultCounters2"
+memory = { area = "eeprom", address = 0xac, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
+claim = "EEPROM 0xac to 0xb5 of the gas automat 03.xx holds the fault counters of the codes 53, 52, 51, 44, 43, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+note = "Bytes on record without their request: the dump of a WTC 25-A holds small numbers here (most of them 0), as fault counters would; no panel value."
+
+[[hypothesis]]
+id = "h471"
+status = "open"
+batch = 11
+circuits = ["ga315"]
+message = "FaultCounters3"
+memory = { area = "eeprom", address = 0xb6, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
+claim = "EEPROM 0xb6 to 0xbf of the gas automat 03.xx holds the fault counters of the codes 42, 41, 39, 38, 36, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+note = "Bytes on record without their request: the dump of a WTC 25-A holds small numbers here (most of them 0), as fault counters would; no panel value."
+
+[[hypothesis]]
+id = "h472"
+status = "open"
+batch = 11
+circuits = ["ga315"]
+message = "FaultCounters4"
+memory = { area = "eeprom", address = 0xc0, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
+claim = "EEPROM 0xc0 to 0xc9 of the gas automat 03.xx holds the fault counters of the codes 35, 34, 33, 31, 30, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+note = "Bytes on record without their request: the dump of a WTC 25-A holds small numbers here (most of them 0), as fault counters would; no panel value."
+
+[[hypothesis]]
+id = "h473"
+status = "open"
+batch = 11
+circuits = ["ga315"]
+message = "FaultCounters5"
+memory = { area = "eeprom", address = 0xca, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
+claim = "EEPROM 0xca to 0xd3 of the gas automat 03.xx holds the fault counters of the codes 24, 23, 22, 21, 18, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+note = "Bytes on record without their request: the dump of a WTC 25-A holds small numbers here (most of them 0), as fault counters would; no panel value."
+
+[[hypothesis]]
+id = "h474"
+status = "open"
+batch = 11
+circuits = ["ga315"]
+message = "FaultCounters6"
+memory = { area = "eeprom", address = 0xd4, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
+claim = "EEPROM 0xd4 to 0xdd of the gas automat 03.xx holds the fault counters of the codes 16, 15, 14, 13, 12, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+note = "Bytes on record without their request: the dump of a WTC 25-A holds small numbers here (most of them 0), as fault counters would; no panel value."
+
+[[hypothesis]]
+id = "h475"
+status = "open"
+batch = 11
+circuits = ["ga315"]
+message = "FaultCounters7"
+memory = { area = "eeprom", address = 0xde, length = 2 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
+claim = "EEPROM 0xde to 0xdf of the gas automat 03.xx holds the fault counters of the codes 11, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters on the statistics tab of the vendor tool, or how often a fault of the panel's memory came", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+note = "Bytes on record without their request: the dump of a WTC 25-A holds small numbers here (most of them 0), as fault counters would; no panel value."
+
+[[hypothesis]]
+id = "h476"
+status = "open"
+batch = 11
+circuits = ["ga315"]
+message = "AutomatServiceHours"
+memory = { area = "eeprom", address = 0x9c, length = 2 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
+claim = "EEPROM 0x9c to 0x9d of the gas automat 03.xx holds the burner hours since the last service, low byte first (vendor symbol eea_WartInthBOn)."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+]
+expect = { range = [0, 65534], unit = "h" }
+compare = { what = "the time since the last service on the panel; the word may instead hold the burner hours at that service, as on the WTC-GB", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+note = "Bytes on record without their request: a WTC 25-A holds f5 06 = 1 781 h; no panel value."
+
+[[hypothesis]]
+id = "h477"
+status = "open"
+batch = 11
+circuits = ["ga315"]
+message = "AutomatEventCounters"
+memory = { area = "eeprom", address = 0xe0, length = 4 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
+claim = "EEPROM 0xe0 to 0xe3 of the gas automat 03.xx holds burner hours of the day, ignitions of the day in steps of 4, and mains switch-ons (two bytes, low byte first)."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the counters in the vendor tool, before and after a mains switch-on", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+
+[[hypothesis]]
+id = "h478"
+status = "open"
+batch = 11
+circuits = ["ga315"]
+message = "TotalCounters"
+memory = { area = "eeprom", address = 0xeb, length = 8 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
+claim = "EEPROM 0xeb to 0xf2 of the gas automat 03.xx holds operating hours (three bytes), burner hours (two) and burner starts (three), low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+]
+expect = { range = [0, 16777214], unit = "" }
+compare = { what = "total burner starts (I42, in steps of 1024) and hours (I43, in steps of 100) on the panel", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+
+[[hypothesis]]
+id = "h479"
+status = "open"
+batch = 11
+circuits = ["ga315"]
+message = "UserSettings"
+memory = { area = "eeprom", address = 0x3d, length = 7 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
+claim = "EEPROM 0x3d to 0x43 of the gas automat 03.xx holds flow setpoint normal and setback, summer/winter changeover (low five bits; top bit 0 winter, 1 summer operation), hot-water setpoint, room setpoint normal and setback, then the check byte."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+]
+expect = { range = [0, 90], unit = "°C" }
+compare = { what = "the user settings of the boiler panel, each beside its byte", level = "user" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+note = "Bytes on record without their request: a WTC 25-A holds 29 29 14 32 16 0f and the check byte e3, which fits the six bytes; no panel value beside them."
+
+[[hypothesis]]
+id = "h480"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "FaultCounterGroup1"
+memory = { area = "eeprom", address = 0x352, length = 2 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x352 to 0x353 of the oil automat holds the counters of F11, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-history-statistics.md", note = "statistics tab of the oil form and symbol table WH04370 (software 04.xx): one counter of two bytes per number" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the fault memory of the panel: a counter is at least the number of its entries there", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read after a known fault or warning settles its counter" }
+
+[[hypothesis]]
+id = "h481"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "FaultCounterGroup2"
+memory = { area = "eeprom", address = 0x358, length = 10 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x358 to 0x361 of the oil automat holds the counters of F13, W14, F15, W15, F16, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-history-statistics.md", note = "statistics tab of the oil form and symbol table WH04370 (software 04.xx): one counter of two bytes per number" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the fault memory of the panel: a counter is at least the number of its entries there", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read after a known fault or warning settles its counter" }
+
+[[hypothesis]]
+id = "h482"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "FaultCounterGroup3"
+memory = { area = "eeprom", address = 0x362, length = 10 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x362 to 0x36b of the oil automat holds the counters of W16, F17, W17, F19, W19, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-history-statistics.md", note = "statistics tab of the oil form and symbol table WH04370 (software 04.xx): one counter of two bytes per number" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the fault memory of the panel: a counter is at least the number of its entries there", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read after a known fault or warning settles its counter" }
+
+[[hypothesis]]
+id = "h483"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "FaultCounterGroup4"
+memory = { area = "eeprom", address = 0x36c, length = 10 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x36c to 0x375 of the oil automat holds the counters of W43, F21, W21, F22, W22, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-history-statistics.md", note = "statistics tab of the oil form and symbol table WH04370 (software 04.xx): one counter of two bytes per number" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the fault memory of the panel: a counter is at least the number of its entries there", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read after a known fault or warning settles its counter" }
+
+[[hypothesis]]
+id = "h484"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "FaultCounterGroup5"
+memory = { area = "eeprom", address = 0x376, length = 10 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x376 to 0x37f of the oil automat holds the counters of F23, W24, W25, W27, W28, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-history-statistics.md", note = "statistics tab of the oil form and symbol table WH04370 (software 04.xx): one counter of two bytes per number" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the fault memory of the panel: a counter is at least the number of its entries there", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read after a known fault or warning settles its counter" }
+
+[[hypothesis]]
+id = "h485"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "FaultCounterGroup6"
+memory = { area = "eeprom", address = 0x380, length = 10 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x380 to 0x389 of the oil automat holds the counters of F29, F30, F31, F32, W33, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-history-statistics.md", note = "statistics tab of the oil form and symbol table WH04370 (software 04.xx): one counter of two bytes per number" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the fault memory of the panel: a counter is at least the number of its entries there", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read after a known fault or warning settles its counter" }
+
+[[hypothesis]]
+id = "h486"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "FaultCounterGroup7"
+memory = { area = "eeprom", address = 0x38a, length = 10 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x38a to 0x393 of the oil automat holds the counters of W34, W35, F36, W36, F37, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-history-statistics.md", note = "statistics tab of the oil form and symbol table WH04370 (software 04.xx): one counter of two bytes per number" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the fault memory of the panel: a counter is at least the number of its entries there", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read after a known fault or warning settles its counter" }
+
+[[hypothesis]]
+id = "h487"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "FaultCounterGroup8"
+memory = { area = "eeprom", address = 0x394, length = 10 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x394 to 0x39d of the oil automat holds the counters of F38, F39, F41, W42, F43, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-history-statistics.md", note = "statistics tab of the oil form and symbol table WH04370 (software 04.xx): one counter of two bytes per number" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the fault memory of the panel: a counter is at least the number of its entries there", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read after a known fault or warning settles its counter" }
+
+[[hypothesis]]
+id = "h488"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "FaultCounterGroup9"
+memory = { area = "eeprom", address = 0x39e, length = 10 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x39e to 0x3a7 of the oil automat holds the counters of F44, F45, F47, F48, F50, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-history-statistics.md", note = "statistics tab of the oil form and symbol table WH04370 (software 04.xx): one counter of two bytes per number" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the fault memory of the panel: a counter is at least the number of its entries there", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read after a known fault or warning settles its counter" }
+
+[[hypothesis]]
+id = "h489"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "FaultCounterGroup10"
+memory = { area = "eeprom", address = 0x3a8, length = 10 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x3a8 to 0x3b1 of the oil automat holds the counters of F51, F52, F53, F54, F55, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-history-statistics.md", note = "statistics tab of the oil form and symbol table WH04370 (software 04.xx): one counter of two bytes per number" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the fault memory of the panel: a counter is at least the number of its entries there", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read after a known fault or warning settles its counter" }
+
+[[hypothesis]]
+id = "h490"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "FaultCounterGroup11"
+memory = { area = "eeprom", address = 0x3b2, length = 6 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x3b2 to 0x3b7 of the oil automat holds the counters of F56, F57, F58, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-history-statistics.md", note = "statistics tab of the oil form and symbol table WH04370 (software 04.xx): one counter of two bytes per number" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the fault memory of the panel: a counter is at least the number of its entries there", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read after a known fault or warning settles its counter" }
+
+[[hypothesis]]
+id = "h491"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "FaultCounterGroup12"
+memory = { area = "eeprom", address = 0x3c6, length = 4 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x3c6 to 0x3c9 of the oil automat holds the counters of F70, F71, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-history-statistics.md", note = "statistics tab of the oil form and symbol table WH04370 (software 04.xx): one counter of two bytes per number" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the fault memory of the panel: a counter is at least the number of its entries there", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read after a known fault or warning settles its counter" }
+
+[[hypothesis]]
+id = "h492"
+status = "open"
+batch = 11
+circuits = ["ob"]
+message = "StartStatistics"
+memory = { area = "eeprom", address = 0x336, length = 8 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
+claim = "EEPROM 0x336 to 0x33d of the oil automat holds two shut-off counters, then the warm starts and the cold starts, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/automat-statistics-inventory.md", note = "symbol table WH04370 (software 04.xx), names only; not on the form of the tool" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "no panel value is known; the cold starts should go up by one after a mains switch-on", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "two reads, before and after a mains switch-on, settle the cold starts" }
+
+[[hypothesis]]
+id = "h493"
+status = "open"
+batch = 11
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "UserSettings"
+memory = { area = "eeprom", address = 0x300, length = 5 }
+claim = "EEPROM 0x300 to 0x303 of a boiler automat (WTC-GB) holds the flow setpoints for normal and setback operation, the hot-water setpoint and a summer/winter byte; 0x304 is their check byte."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-write-tests-2026-12-19.md", note = "end-user tab of the boiler window, fields read in the code; the tab never builds its fields for this automat, so none was seen on a screen" },
+  { kind = "bus-read", ref = "evidence/wtc-eeprom-0300-2026-12-19.md", note = "08 answered 3d 40 32 00 73 to this very request, 15 times and more; the check byte fits" },
+]
+expect = { range = [0, 90], unit = "°C", read_here = "61, 64 and 50 °C, byte 0, on 08" }
+compare = { what = "the user settings of the boiler panel, each beside its byte", level = "user" }
+targets = { devices = ["WTC-GB boiler automat"], software = ["1104"], note = "one user setting changed on the panel, then read, settles its byte" }
+
+[[hypothesis]]
+id = "h494"
+status = "open"
+batch = 11
+circuits = ["bc1", "bc2", "bc3", "bc4"]
+message = "ErrorEventCounters"
+memory = { area = "eeprom", address = 0x192, length = 4 }
+unread = { established = "EventCounters", evidence = "survey-reads", note = "the bytes were read inside a longer request; not with this very one" }
+claim = "EEPROM 0x192 and 0x194 of a boiler automat (WTC-GB) hold the number of wrong addresses and of unknown fault codes, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/automat-statistics-inventory.md", note = "developer window of the tool: both shown 0 for the bytes 00 00 of a real boiler, in a longer read; meaning by the symbol names only" },
+]
+expect = { range = [0, 65534], unit = "" }
+compare = { what = "the two counters in the developer window of the vendor tool, once one of them is not 0", level = "manufacturer" }
+targets = { devices = ["WTC-GB boiler automat"], software = ["1104"], note = "a value other than 0 settles the scale, not the meaning" }
+
+[[hypothesis]]
+id = "h495"
+status = "open"
+batch = 11
+circuits = ["fs1", "fs2", "fs3", "fs4"]
+message = "LegionellaSolar"
+register = 5105
+claim = "Register 5105 of a room unit holds the solar recovery during the legionella protection (P605): 0 off, 1 on."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit form: 5105, solar use for the legionella function, a check box" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: grouped read 35 50 22 09 4b f0 13 f1 13 f2 13 f3 13 of 4 registers, this register is number 2; not the message's own request; answer bytes 00 00 = off" },
+]
+expect = { values = { 0 = "off", 1 = "on" }, read_here = "0 (off) on 35" }
+compare = { what = "the check box on the hot-water tab of the vendor tool, set and cleared", level = "installer" }
+targets = { devices = ["WCM-FS room unit"], software = ["any"], note = "the tool on the simulator, showing and writing both states, would settle the coding" }
+
+[[hypothesis]]
+id = "h496"
+status = "open"
+batch = 11
+circuits = ["fs1", "fs2", "fs3", "fs4"]
+message = "CircWithLegionella"
+register = 5107
+claim = "Register 5107 of a room unit holds the circulation during the legionella protection (P608): 0 off, 1 on."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit form: 5107, circulation during the legionella function, a check box" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: grouped read 35 50 22 09 4b f0 13 f1 13 f2 13 f3 13 of 4 registers, this register is number 4; not the message's own request; answer bytes 00 00 = off" },
+]
+expect = { values = { 0 = "off", 1 = "on" }, read_here = "0 (off) on 35" }
+compare = { what = "the check box on the hot-water tab of the vendor tool, set and cleared", level = "installer" }
+targets = { devices = ["WCM-FS room unit"], software = ["any"], note = "the tool on the simulator, showing and writing both states, would settle the coding" }
+
+[[hypothesis]]
+id = "h497"
+status = "open"
+batch = 11
+circuits = ["ka"]
+message = "LegionellaSolar"
+register = 5105
+claim = "Register 5105 of the system manager holds the solar recovery during the legionella protection: 0 off, 1 on."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/service-tool-ui-exploration.md", note = "check box of the manager's hot-water tab, tied to 5105 by elimination" },
+  { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "15 answered 00 00 three times to 09 02" },
+]
+expect = { values = { 0 = "off", 1 = "on" }, read_here = "0 (off) on 15" }
+compare = { what = "the check box on the hot-water tab of the vendor tool, set and cleared", level = "installer" }
+targets = { devices = ["WCM-KA system manager"], software = ["any"], note = "the tool on the simulator, showing and writing both states, would settle the coding" }
