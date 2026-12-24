@@ -299,6 +299,9 @@ class ToolBus:
         # behind the handshake the tool talks to an active adapter, which may acknowledge the
         # slave's answer itself: then the tool's own ACK is optional
         self.adapter_acks = False
+        self.mm_try = False  # try another form of answer at each repeat of a memory write
+        self.mm_last = (None, 0.0, 0)  # last memory write: telegram, when, form tried
+        self.mm_found = None
         self.trace = False
         self.answered = False
         self.cyclic = []  # [due (monotonic), period, wire symbols, label]
@@ -424,8 +427,8 @@ class ToolBus:
             if (pb, sb) == (0x50, 0x01):
                 text = self._mem_write(target, payload)
                 if text.startswith("MEM WRITE"):
-                    self._out([ACK])
-                    self.note(f"{head}  ACK  {text}")
+                    how = self._mm_answer(data) if self.mm_try else self._out([ACK]) or "ACK"
+                    self.note(f"{head}  {how}  {text}")
                 else:
                     self.note(f"{head}  {text}: no ACK")
             else:
@@ -445,6 +448,31 @@ class ToolBus:
         self._put(self.answer)
         self.answered = True
         self.phase = "done" if self.adapter_acks else "await_ack"
+
+    MM_FORMS = ("empty answer", "answer 00", "late ACK", "SYN only")
+
+    def _mm_answer(self, data):
+        """What follows a memory write is not known: with ACK alone the vendor tool repeats it, four
+        sends in all. Another form at each repeat; the form after which the tool goes on to another
+        write is kept. For finding out what the tool waits for: not what an automat does."""
+        last, when, form = self.mm_last
+        now = time.monotonic()
+        if self.mm_found is None and last is not None and now - when < 1.5 and last != data:
+            self.mm_found = form
+            self.note(f"--- memory write: the tool went on after form {form} ({self.MM_FORMS[form]})")
+        if self.mm_found is not None:
+            form = self.mm_found
+        else:
+            form = (form + 1) % len(self.MM_FORMS) if last == data and now - when < 5 else 0
+        if form == 2:
+            time.sleep(0.1)
+        if form < 3:
+            self._out([ACK])
+        if form < 2:
+            self._put(part([[0], [1, 0]][form]))
+            self.answered = True
+        self.mm_last = (data, time.monotonic(), form)
+        return f"form {form} ({self.MM_FORMS[form]})"
 
     # the services ----------------------------------------------------------------------------
 
@@ -939,6 +967,8 @@ def main():
                     help="memory bytes no record holds: answered 00 (default), or the request not answered "
                          "(a profile run: nothing shown that is not on record)")
     ap.add_argument("--no-echo", action="store_true", help="do not echo the tool's bytes")
+    ap.add_argument("--mm-try", action="store_true",
+                    help="answer each repeat of a memory write (50 01) in another form, and keep the one that works")
     ap.add_argument("--trace", action="store_true", help="log every chunk received from the tool, before parsing")
     ap.add_argument("--log", help="append the log to this file too")
     ap.add_argument("--state", help="JSON file: loaded at start if present, saved at quit and on `save`")
@@ -971,6 +1001,7 @@ def main():
 
     bus = ToolBus(devices, Tee(a.log), a.unknown, not a.no_echo, a.unknown_mem)
     bus.trace = a.trace
+    bus.mm_try = a.mm_try
     bus.note(f"profile {profile.name}: " + ", ".join(
         f"{s:02x} ({d.seeded['reg']} reg, {d.seeded['mem']} mem)" for s, d in sorted(devices.items())))
     if a.tree and not a.no_cyclic:

@@ -134,3 +134,9 @@ Expected for set R, written before the run (P11 and the functions as list places
 | P31 | P11 | P71 | P34 | P40 | P21 | P41 | P45 | P51 | P50 | P39 | P52 | P44 | P53 | P22 | P20 | P35 | P17 | P23 | P15 | A13 | P18 | P70 | P33 | A8 | P30 | A7 | A9 | P72 | A12 | P13 | P14 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 44 | 1 | 1 | 5 | 1 | 0 | 3 | 60 | -3 | 20 | 0.4 | 30 | 4 | -15 | 12.5 | -1 | 16.0 | 1 | 5 | 1 | 24 | 60 | 3000 | 120 | 82.0 | 41 | 45 | 1.0 | 0.2 | 0 | 1 | 1 |
+
+## W6: the rest of the WTC-A writes, on the simulated bus only
+
+Same installation as W4, simulator started with `--mm-try`: each repeat of a `50 01` gets another form of answer (empty answer, one byte
+`00`, late acknowledgement, SYN only), and the form after which the tool goes on is kept. That tells what the tool accepts, not what an
+automat sends. Then steps 51 to 54 of W4, one Write each. If none of the four works, stop after step 51.

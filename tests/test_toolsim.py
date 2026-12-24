@@ -257,6 +257,18 @@ class ToolReadings(unittest.TestCase):
 
 
 class EepromCheck(unittest.TestCase):
+    def test_forms_of_answer_to_a_repeated_memory_write(self):
+        bus = toolsim.ToolBus({}, io.StringIO())
+        sent = []
+        bus.write = lambda b: sent.append(bytes(b))
+        first, second = [0xFF, 0x03, 0x50, 0x01, 1], [0xFF, 0x03, 0x50, 0x01, 2]
+        self.assertTrue(bus._mm_answer(first).startswith("form 0"))
+        self.assertEqual(b"".join(sent), bytes([0x00, 0x00, 0x00]))  # ACK, no data, CRC
+        self.assertTrue(bus._mm_answer(first).startswith("form 1"))
+        self.assertTrue(bus._mm_answer(second).startswith("form 1"))  # the tool went on: kept
+        self.assertEqual(bus.mm_found, 1)
+        self.assertTrue(bus._mm_answer(second).startswith("form 1"))
+
     def test_check_byte_of_a_wtc_a_block(self):
         # wtc45a-third-party-data, the dump "vorher": 0x17..0x3b, stored check byte 0x3c = c8
         block = bytes.fromhex("4e03e582834444ff03325a6014fffd001e3704440f1c1900ba2029813c1e78ba082dd0e544")
