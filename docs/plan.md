@@ -87,8 +87,8 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   ([record](../evidence/vendor-tool-write-acknowledge-2026-12-24.md)), and h315 to h419 now have the start in the first byte. Open: one real
   answer (2 and 6 bytes, same day) from an owner of a 26.xx unit; h300 to h419 stay open until then. An empty slot `ff ff` gives an
   error in ebusd (`TTQ` has no code for it): choose another type if a real unit answers so.
-- **Writes of the WTC-A**: the tool waits for `50 02` from the automat (same record); the simulator now sends it. Session W8 of
-  [the plan](vendor-tool-wtc-a-fb-session.md) tries it on the `b` build.
+- **Writes of the WTC-A** ([record](../evidence/vendor-tool-simulated-writes-2026-12-24.md)): with `50 02` from the simulated automat the tool
+  writes, in the order read in its code. Open: a `50 02` of a real automat; no definition writes these settings.
 
 ### Three messages by DanielKnoop: WCM-FB room sensor correction, WRSol 2.40 power and error words (2026-12-24, in 4.4.0)
 

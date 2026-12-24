@@ -58,6 +58,26 @@ guesses on the simulator would not. Steps 52 to 54 were not run.
 - That a real unit accepts these telegrams, and the order in which a WCM-FB stores a slot.
 - What an automat sends after `50 01`; when the check byte and the RAM copy follow.
 
+## Third run (W8): the writes of the WTC-A go through
+
+The simulator now answers each `50 01` with `03 ff 50 02 01 00 53`, the telegram the program waits for
+([record](vendor-tool-write-acknowledge-2026-12-24.md)). WTC-A 03.06, the `b` build, one Write per step, a Read after each. No message box, no
+transfer error, no check error; each telegram sent once; every value shown as set.
+
+| Step | Change | Telegrams (`ff 03 50 01` …), in order |
+|---|---|---|
+| 61 | P34 5 to 7 | `04 77 02 19 e7`; `04 b7 02 3c 6b`; `07 f3 01 82 e7 01 a5 6b` |
+| 62 | P13 4 to 5 | `05 7e 12 3b 45 6a`; `05 5e 11 a4 45 6a` |
+| 63 | P39 -0.3 to 0.4 | `04 6c 02 25 04`; `04 23 02 3c ff`; `07 f3 01 8e 04 01 a5 ff` |
+| 64 | all three back, one Write | `04 75 02 19 e5`; `04 95 02 25 fd`; `05 80 12 3b 44 c8`; `07 f5 01 82 e5 01 8e fd`; `05 a0 11 a4 44 c8` |
+
+- Bytes, order (EEPROM ascending, check byte `3c` last, then the RAM copies at address + `0x69`) and values as predicted from the code.
+- Not predicted: neighbouring bytes share one group (`12 3b 45 6a` writes `3b` and `3c`), so the copies may take two telegrams.
+- Settings that share a byte are kept: P11 and P71 with P34 (`0x19`), P14 with P13 (`0x3b`).
+- After step 64 the block and its copy are byte for byte as at the start.
+
+What a real automat puts in `50 02`, and whether it takes these writes, stays unknown.
+
 ## Date
 
 2026-12-24.

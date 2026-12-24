@@ -111,8 +111,8 @@ that contradicts the code read here. The row of the system manager is right for 
 
 ## Not verified
 
-- The answer `50 02` has not been tried on the tool, and no `50 02` telegram of a real automat is on record.
-- Whether the `b` build waits for the same answer: its four telegrams about 2 s apart agree with it.
+- No `50 02` telegram of a real automat is on record. On the simulated bus the `b` build takes the answer above and sends what result 1b
+  says ([third run](vendor-tool-simulated-writes-2026-12-24.md)). A refusal (first data byte not `00`) was not tried.
 - Result 1b was read for the 03.xx window only; other WTC-A software has other windows.
 - Whether a manager with other software than 266.xx really stores the start in the low byte.
 
