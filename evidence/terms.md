@@ -1673,11 +1673,11 @@ one that answers. Accepted by the owner on 2026-12-24.
 |---|---|---|---|---|---|---|
 | device `room4` (`fs4`) | Heating circuit 4 | Circuit de chauffage 4 | Heizkreis 4 | Stookkring 4 | Obieg grzewczy 4 | Circuito di riscaldamento 4 |
 
-## Stored settings of the WTC-A automats 12.00 and 03.06 (proposed 2026-12-24, not accepted yet)
+## Stored settings of the WTC-A automats 12.00 and 03.06 (labels accepted 2026-12-24)
 
 Record: [vendor-tool-wtc-a-settings-coding-2026-12-24.md](vendor-tool-wtc-a-settings-coding-2026-12-24.md). The other fields and
 values take labels accepted for the same parameter of other boilers, with the number it has here: P44 is their
-P47 (separator), P15 their P16 (input H1). The strings in `src/<lang>.yaml` are provisional.
+P47 (separator), P15 their P16 (input H1). The labels below were proposed and accepted by the owner the same day. The strings in `src/<lang>.yaml` are provisional.
 
 | Where | en | fr | de | nl | pl | it |
 |---|---|---|---|---|---|---|

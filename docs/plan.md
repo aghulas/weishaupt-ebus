@@ -73,7 +73,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   **Prepared on `weishaupt`, not published**: the missing ones as read lines. 12.00: 28, public
   (`InstallerParameters8` to `11`). 03.06: 8 public (`InstallerParameters12`, `13`) and 16 as the hypothesis h444
   (`InstallerParameters14`, no real byte on record). 03.15: none, the tool was not run on it. Open:
-  - the owner's word on the labels ([terms.md](../evidence/terms.md)), then a release;
+  - a release, on the owner's word (labels accepted 2026-12-24, [terms.md](../evidence/terms.md));
   - none of the seven requests was seen answered: ask an owner of a 12.00 and of a 03.06 for one read of each beside the panel;
   - one simulator run on a 03.15 profile (bytes on record) for its 28 settings;
   - `src/wolf/bits_inc.tsp` declares `BI3_5` until the next build of the library has it; then remove the file.
