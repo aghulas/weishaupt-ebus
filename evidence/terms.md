@@ -1730,3 +1730,13 @@ other fields keep theirs, and the two entries take the label of the former hypot
 | Where | en | fr | de | nl | pl | it |
 |---|---|---|---|---|---|---|
 | `noairpressureswitch` | S42 no air pressure switch | S42 sans pressostat d'air | S42 ohne Luftdruckwächter | S42 zonder luchtdrukschakelaar | S42 bez presostatu powietrza | S42 senza pressostato aria |
+
+## Input H1 of a heating module, two entries of its value list (labels accepted 2026-12-24)
+
+Record: [module-hot-water-settings.md](module-hot-water-settings.md), `InputH1Function` of `em2` and `em3`. Provisional while the
+message was the hypothesis h430; accepted by the owner on 2026-12-24.
+
+| Entry | en | fr | de | nl | pl | it |
+|---|---|---|---|---|---|---|
+| `HeatSourceLock` | Heat source lock | Blocage du générateur | Wärmeerzeugersperre | Blokkering warmteopwekker | Blokada źródła ciepła | Blocco del generatore di calore |
+| `CirculationRequest` | Circulation request | Demande de bouclage | Zirkulationsanforderung | Circulatieaanvraag | Żądanie cyrkulacji | Richiesta di ricircolo |
