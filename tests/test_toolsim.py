@@ -257,17 +257,17 @@ class ToolReadings(unittest.TestCase):
 
 
 class EepromCheck(unittest.TestCase):
-    def test_forms_of_answer_to_a_repeated_memory_write(self):
-        bus = toolsim.ToolBus({}, io.StringIO())
-        sent = []
-        bus.write = lambda b: sent.append(bytes(b))
-        first, second = [0xFF, 0x03, 0x50, 0x01, 1], [0xFF, 0x03, 0x50, 0x01, 2]
-        self.assertTrue(bus._mm_answer(first).startswith("form 0"))
-        self.assertEqual(b"".join(sent), bytes([0x00, 0x00, 0x00]))  # ACK, no data, CRC
-        self.assertTrue(bus._mm_answer(first).startswith("form 1"))
-        self.assertTrue(bus._mm_answer(second).startswith("form 1"))  # the tool went on: kept
-        self.assertEqual(bus.mm_found, 1)
-        self.assertTrue(bus._mm_answer(second).startswith("form 1"))
+    def test_answer_to_a_memory_write_is_a_telegram_of_the_automat(self):
+        # vendor-tool-write-acknowledge-2026-12-24: 03 ff 50 02 01 00, CRC 53; 52 for a refusal;
+        # after a SYN, and acknowledged by the adapter
+        dev = type("Dev", (), {"slave": 0x08})()
+        bus = toolsim.ToolBus({0x08: dev}, io.StringIO())
+        for status, want in ((0x00, "00 aa 03 ff 50 02 01 00 53 00"), (0x01, "00 aa 03 ff 50 02 01 01 52 00")):
+            sent = []
+            bus.write = lambda b, sent=sent: sent.append(bytes(b))
+            bus.mm_status = status
+            bus._mm_answer(dev, 0xFF)
+            self.assertEqual(b"".join(sent), bytes.fromhex(want))
 
     def test_check_byte_of_a_wtc_a_block(self):
         # wtc45a-third-party-data, the dump "vorher": 0x17..0x3b, stored check byte 0x3c = c8

@@ -10,8 +10,9 @@ moment its name suggests.
 
 - A simulated 03.15 at `08` and a 12.00 at `18`, scanned together (a pair never seen). The process values refresh by themselves.
 - Steps and expected values: W7 of [the session plan](../docs/vendor-tool-wtc-a-fb-session.md), written before the run. 17 bits, each with its
-  own on/off pattern over five steps, so an indicator names its bit. Two values for each temperature, one negative outside.
-- The tool read all these bytes in all 14 steps and wrote nothing.
+  own on/off pattern over five steps, so an indicator names its bit. Two values for each temperature, one negative outside. Then
+  16 steps with the seven state bits one at a time.
+- The tool read all these bytes in all 14 steps of the first part and wrote nothing.
 
 ## Result
 
@@ -36,33 +37,46 @@ moment its name suggests.
 | `68` | flow (I30) | 64, 71 | h043, h055 |
 | `5b` | hydraulic separator (I39) | 5, -3 | h038, h051 |
 
-**Not settled.** No indicator followed `20` `02` (standby), `21` `04` (summer) or `21` `08` alone. The rest feeds two texts, and more than one
-combination of bits fits:
+**States, one bit at a time** (second part of the run, every other bit clear):
 
-- Release, hot water: on 03.15 it followed `22` `40`. On 12.00 it was on whenever `22` `04` was off, also with every bit clear.
-- Type of heating operation: frost protection (03.15) or sweep (12.00) in the steps where `22` `80` (03.15) or `22` `40` (12.00) was set, else summer.
-- Type of hot-water operation: 03.15 loading with `22` `40`, else standby; 12.00 loading except with `21` `02`.
-
-So of the 25 hypotheses, 19 have every bit or value confirmed in the tool; h033 and h046 one bit of three; h031, h032, h044 and h045 none.
-
-## Seen without a prediction
-
-One step put values in other bytes; the reading below was made afterwards, from **one value each**:
-
-| RAM | Set | Shown | Reading |
+| Bit | 03.15 shows | 12.00 shows | Hypotheses |
 |---|---|---|---|
-| `65` | 25 | error 25 | error number |
-| `6e`, `6f` | `34`, `12` | flow setpoint 52, hot-water setpoint 18 | whole degrees |
-| `6a` | 26 | hot water (I34) 26 | whole degrees |
-| `61` | 21 | ionisation, actual 21 | raw |
-| `70`, `71` | `78`, `05` | fan speed, set 3600, actual 150 | times 30 |
-| `62`, `63` | 22, 23 | gas signal 1131.0, 03.15 only | high byte first, divided by 5 |
-| `77` or `74` | 28, 27 | fan PWM 11 % | per 255; the two are not told apart |
+| none | heating: summer; hot water: standby | heating: summer; hot water: loading | |
+| `20` `02` | heating: standby | the same | h031, h044 |
+| `21` `02` | hot water: loading, release on | hot water: "DHW" | h032, h045 |
+| `21` `04` | heating: winter | the same | h032, h045 |
+| `21` `08` | heating: chimney sweep | the same | h032, h045: the meaning was not known |
+| `22` `08` (03.15), `22` `04` (12.00) | release, flow | the same | h033, h046 |
+| `22` `40`, `80` (03.15), `22` `20`, `40` (12.00) | heating: frost protection, for each of the two | heating: "sweep", for each of the two | h033, h046 |
+
+So all 25 hypotheses have the place and coding they claim in the tool. Left open there:
+
+- The two last bits give the same text, so the tool does not tell the heating one from the hot-water one.
+- Release, hot water, on 12.00: on in every step without `20` `02` and without `21` `08`, off in the others. On 03.15: on with `21` `02`, and in one
+  step without it, where both frost bits were set among others; one of these alone does not turn it on.
+
+## Other values
+
+One step put values in other bytes; the reading was made afterwards, written down, then tried with a second value in the second part:
+
+| RAM | First: set, shown | Second: set, shown | Reading |
+|---|---|---|---|
+| `65` | 25: error 25 | 17: error 17 | error number |
+| `6e` | 52: 52 | 61: 61 | flow setpoint, whole degrees |
+| `6f` | 18: 18 | 48: 48 | hot-water setpoint, whole degrees |
+| `6a` | 26: 26 | 43: 43 | hot water (I34), whole degrees |
+| `61` | 21: 21 | 77: 77 | ionisation, actual (I32), raw |
+| `70` | 120: 3600 | 100: 3000 | fan speed, set, times 30 |
+| `71` | 5: 150 | 90: 2700 | fan speed, actual, times 30 |
+| `62`, `63` | `16 17`: 1131.0 | `03 84`: 180.0 | gas signal, 03.15 only, high byte first, divided by 5 |
+| `77` | 28: 11 % | 128: 51 % | fan PWM, per 255; 50 % was expected, so the tool seems to round up. Not `74`, which would have given 78 % |
+
+All as expected but the rounding of the PWM. On 12.00 the gas signal stayed 0.0: the window does not read `62` and `63` there.
 
 ## Not verified
 
 - No real automat gave these bytes beside its own display. The bits need a boiler heating, making hot water and at rest.
-- The table above needs a second value before it backs a hypothesis.
+- The other values are in no definition yet.
 
 ## Date
 

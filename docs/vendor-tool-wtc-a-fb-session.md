@@ -137,7 +137,7 @@ Expected for set R, written before the run (P11 and the functions as list places
 
 ## W6: the rest of the WTC-A writes, on the simulated bus only
 
-Same installation as W4, simulator started with `--mm-try`: each repeat of a `50 01` gets another form of answer (empty answer, one byte
+Same installation as W4, simulator started with an option `--mm-try` (removed since: the answer was found in the code): each repeat of a `50 01` gets another form of answer (empty answer, one byte
 `00`, late acknowledgement, SYN only), and the form after which the tool goes on is kept. That tells what the tool accepts, not what an
 automat sends. Then steps 51 to 54 of W4, one Write each. If none of the four works, stop after step 51.
 
@@ -188,3 +188,21 @@ Same run, no new start. 12.00 at `18` in steps 91 to 98, 03.15 at `08` in 101 to
 heating release, x6 the next bit of `22`, x7 the last one, each alone; x8 no bit, second values of the other bytes. Expected at x8, from the reading
 made after x7 of the first part: error 17, flow setpoint 61, hot-water setpoint 48, hot water 43, ionisation 77, fan 3000 and 2700, gas
 signal 180.0 (03.15), PWM 50 % if `77` or 78 % if `74`.
+
+## W8: writes of the WTC-A with the answer the program waits for, on the simulated bus only
+
+Same installation and start values as W4 (WTC-A 03.06, set A). After each `50 01` the simulator now sends `03 ff 50 02 01 00 53` as the
+automat ([record](../evidence/vendor-tool-write-acknowledge-2026-12-24.md)). Question: does the `b` build go on, and does it then send what the
+code of 5.5.19 says: the changed EEPROM bytes in ascending order, the check byte `0x3c`, then the RAM copies (address + `0x69`)
+with the copy of the check byte, no read-back. Expected:
+
+| Step | Change, then Write | EEPROM | then `3c` | then RAM |
+|---|---|---|---|---|
+| 61 | P34 5 to 7 | `19` e5 to e7 | `6b` | `82` = e7, `a5` = 6b |
+| 62 | P13 4 to 5 | `3b` 44 to 45 | `6a` | `a4` = 45, `a5` = 6a |
+| 63 | P39 -0.3 to 0.4 | `25` fd to 04 | `ff` | `8e` = 04, `a5` = ff |
+| 64 | all three back, one Write | `19` e7 to e5, `25` 04 to fd, `3b` 45 to 44 | `c8` | `82` = e5, `8e` = fd, `a4` = 44, `a5` = c8 |
+
+First step in full: `ff 03 50 01 04 77 02 19 e7`, `ff 03 50 01 04 b7 02 3c 6b`, `ff 03 50 01 07 f3 01 82 e7 01 a5 6b`. Each telegram once;
+`17` to `3c` and its copy back to set A after step 64. If step 61 still ends in a transfer error, stop. Nothing here says that a real
+boiler accepts these telegrams.

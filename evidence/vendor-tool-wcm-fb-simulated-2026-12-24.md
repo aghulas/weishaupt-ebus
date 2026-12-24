@@ -59,6 +59,11 @@ first (`48 1a` = 06:30 to 18:00, [room-units-programs.md](room-units-programs.md
 
 The simulated bus; the tool's window of a remote control with software 26.34.
 
+## Later the same day
+
+The program does this on purpose ([record](vendor-tool-write-acknowledge-2026-12-24.md)). h315 to h419 now have the start in the first
+byte. Checked in ebusd: `18 58` gives 06:00 to 22:00; `ff ff` gives "argument value out of valid range". No remote control has answered.
+
 ## Date
 
 2026-12-24.

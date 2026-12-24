@@ -26,7 +26,7 @@ the bench profile. Each slave keeps a **state**, not a list of recorded answers:
 - memory, by area and address: `50 00` reads (items `<n><area> <low>`, `06 <high>`) answer
   from it; `50 01` writes (groups `<n><area> <low> <values>`, `05 <high>`), which the boiler
   window sends master to master to the boiler's own master address (slave address - 5), change
-  it and are acknowledged without answer data. The tool checks some EEPROM blocks of a boiler automat against a check byte
+  it; the automat then sends the tool `50 02`, first data byte `00`, as the tool expects. The tool checks some EEPROM blocks of a boiler automat against a check byte
   (`EEPROM_BLOCKS`); where the state lacks that byte, it is computed from the block as the
   state holds it, so that the tool accepts the block.
 
@@ -299,9 +299,7 @@ class ToolBus:
         # behind the handshake the tool talks to an active adapter, which may acknowledge the
         # slave's answer itself: then the tool's own ACK is optional
         self.adapter_acks = False
-        self.mm_try = False  # try another form of answer at each repeat of a memory write
-        self.mm_last = (None, 0.0, 0)  # last memory write: telegram, when, form tried
-        self.mm_found = None
+        self.mm_status = 0x00  # first data byte of the 50 02 after a memory write; 00 = accepted
         self.trace = False
         self.answered = False
         self.cyclic = []  # [due (monotonic), period, wire symbols, label]
@@ -423,12 +421,12 @@ class ToolBus:
         dev = self.devices.get(zz)
         if dev is None and target is not None:
             # master to master: the slave's own master address (slave - 5); only the memory
-            # write of a boiler window is simulated, acknowledged without answer data
+            # write of a boiler window is simulated, answered by a telegram of the automat
             if (pb, sb) == (0x50, 0x01):
                 text = self._mem_write(target, payload)
                 if text.startswith("MEM WRITE"):
-                    how = self._mm_answer(data) if self.mm_try else self._out([ACK]) or "ACK"
-                    self.note(f"{head}  {how}  {text}")
+                    self.note(f"{head}  ACK  {text}")
+                    self._mm_answer(target, qq)
                 else:
                     self.note(f"{head}  {text}: no ACK")
             else:
@@ -449,30 +447,16 @@ class ToolBus:
         self.answered = True
         self.phase = "done" if self.adapter_acks else "await_ack"
 
-    MM_FORMS = ("empty answer", "answer 00", "late ACK", "SYN only")
-
-    def _mm_answer(self, data):
-        """What follows a memory write is not known: with ACK alone the vendor tool repeats it, four
-        sends in all. Another form at each repeat; the form after which the tool goes on to another
-        write is kept. For finding out what the tool waits for: not what an automat does."""
-        last, when, form = self.mm_last
-        now = time.monotonic()
-        if self.mm_found is None and last is not None and now - when < 1.5 and last != data:
-            self.mm_found = form
-            self.note(f"--- memory write: the tool went on after form {form} ({self.MM_FORMS[form]})")
-        if self.mm_found is not None:
-            form = self.mm_found
-        else:
-            form = (form + 1) % len(self.MM_FORMS) if last == data and now - when < 5 else 0
-        if form == 2:
-            time.sleep(0.1)
-        if form < 3:
-            self._out([ACK])
-        if form < 2:
-            self._put(part([[0], [1, 0]][form]))
-            self.answered = True
-        self.mm_last = (data, time.monotonic(), form)
-        return f"form {form} ({self.MM_FORMS[form]})"
+    def _mm_answer(self, dev, tool):
+        """What the vendor tool waits for after a memory write: within 2 s, a telegram 50 02 that the
+        automat sends it as a master, first data byte 00 = accepted (read in the tool's program,
+        evidence vendor-tool-write-acknowledge-2026-12-24; no 50 02 of a real automat is on
+        record). It must follow a SYN; the adapter acknowledges it."""
+        tel = [(dev.slave - 5) & 0xFF, tool, 0x50, 0x02, 0x01, self.mm_status]
+        self.note(f"{tel[0]:02x} {tool:02x} 5002 01 {self.mm_status:02x}  the automat's answer to the memory write")
+        self._out([ACK, SYN])
+        self._put(part(tel))
+        self._out([ACK])
 
     # the services ----------------------------------------------------------------------------
 
@@ -967,8 +951,8 @@ def main():
                     help="memory bytes no record holds: answered 00 (default), or the request not answered "
                          "(a profile run: nothing shown that is not on record)")
     ap.add_argument("--no-echo", action="store_true", help="do not echo the tool's bytes")
-    ap.add_argument("--mm-try", action="store_true",
-                    help="answer each repeat of a memory write (50 01) in another form, and keep the one that works")
+    ap.add_argument("--mm-refuse", action="store_true",
+                    help="answer a memory write (50 01) with 50 02 01 01, a refusal, instead of 50 02 01 00")
     ap.add_argument("--trace", action="store_true", help="log every chunk received from the tool, before parsing")
     ap.add_argument("--log", help="append the log to this file too")
     ap.add_argument("--state", help="JSON file: loaded at start if present, saved at quit and on `save`")
@@ -1001,7 +985,7 @@ def main():
 
     bus = ToolBus(devices, Tee(a.log), a.unknown, not a.no_echo, a.unknown_mem)
     bus.trace = a.trace
-    bus.mm_try = a.mm_try
+    bus.mm_status = 0x01 if a.mm_refuse else 0x00
     bus.note(f"profile {profile.name}: " + ", ".join(
         f"{s:02x} ({d.seeded['reg']} reg, {d.seeded['mem']} mem)" for s, d in sorted(devices.items())))
     if a.tree and not a.no_cyclic:
