@@ -76,7 +76,6 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   (28 of the 31, P32 and P38): 22 at the end of the five messages it had, 8 in `InstallerParameters15` and `16`. Open:
   - a release, on the owner's word (labels accepted 2026-12-24, [terms.md](../evidence/terms.md));
   - none of the seven requests was seen answered: ask an owner of a 12.00 and of a 03.06 for one read of each beside the panel;
-  - the owner's word on the seven entry labels of 03.15 ([terms.md](../evidence/terms.md), last section);
   - 03.15: `23 32 17`, `a7 02 1f`, `e4 b2 20` and `e8 b2 2c` not seen answered: one read of each from an owner;
   - `src/wolf/bits_inc.tsp` declares `BI3_5` until the next build of the library has it; then remove the file.
 - **WCM-FB** ([record](../evidence/vendor-tool-wcm-fb-simulated-2026-12-24.md)): read with `09 02` only; nine single registers confirmed

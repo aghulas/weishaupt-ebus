@@ -1707,7 +1707,7 @@ P47 (separator), P15 their P16 (input H1). The labels below were proposed and ac
 | entry `ga306/InstallerParameters13` | Hot-water pump, O2 correction, separator, heating curve | Pompe ECS, correction O2, bouteille, courbe de chauffe | Warmwasserpumpe, O2-Korrektur, Weiche, Heizkurve | Warmwaterpomp, O2-correctie, evenwichtsfles, stookcurve | Pompa CWU, korekta O2, sprzęgło, krzywa grzewcza | Pompa ACS, correzione O2, separatore, curva climatica |
 | entry `ga306/InstallerParameters14` | Frost protection, service interval, limits, inputs and outputs | Hors-gel, entretien, limites, entrées et sorties | Frostschutz, Wartung, Grenzwerte, Ein- und Ausgänge | Vorstbeveiliging, onderhoud, grenswaarden, in- en uitgangen | Ochrona przed zamarzaniem, serwis, wartości graniczne, wejścia i wyjścia | Antigelo, manutenzione, limiti, ingressi e uscite |
 
-## Entries of the WTC-A 03.15 with more settings (proposed 2026-12-24, not accepted yet)
+## Entries of the WTC-A 03.15 with more settings (labels accepted 2026-12-24)
 
 Record: [vendor-tool-wtc-a-settings-coding-2026-12-24.md](vendor-tool-wtc-a-settings-coding-2026-12-24.md). Every field and value takes
 the label accepted for 12.00 or 03.06. The first five entries exist and get a new label, their old one naming one setting of several.
