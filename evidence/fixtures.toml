@@ -3508,3 +3508,27 @@ qq = "17"
 readings = [
   { message = "PowerDemand", master = "bb ff 70 02 00 80 ff ff ff", expect = { heatdemandtemp = 39.0 } },
 ]
+
+# boiler-manufacturer-settings: the two requests of the vendor tool's manufacturer tab
+[[block]]
+evidence = "boiler-manufacturer-settings"
+date = "2026-12-18"
+circuit = "bc1"
+qq = "31"
+where = "row"
+readings = [
+  { message = "ManufacturerSettings1", master = "c6 b2 02", slave = "00 47 32 23 50 64 2c 28 c2 60 78 69 5f", expect = { firstbyte = 0, restart = "on", noairpressureswitch = "off", gaspressureswitch = "on", prepurgetime = 50, safetytime = 35, postpurgetime = 80, stabilisationtimemax = 100, fanconfig = 194, stbcutouttemp = 105, twcutouttemp = 95 } },
+  { message = "ManufacturerSettings2", master = "09 a2 0e 02 2d", slave = "00 1e 14 28 05 05 60 03 01 05 15 a9 17", expect = { firstbyte = 0, ionisationon = 30, ionisationoff = 20, ionisationstabilisationend = 40, lpgload = 96, startattemptsmax = 5, minload = 21 } },
+]
+
+# boiler-manufacturer-settings: the two requests of the vendor tool's manufacturer tab
+[[block]]
+evidence = "boiler-manufacturer-settings"
+date = "2026-12-18"
+circuit = "bc2"
+qq = "31"
+where = "row"
+readings = [
+  { message = "ManufacturerSettings1", master = "c6 b2 02", slave = "00 47 32 23 50 64 2c 28 c2 60 78 69 5f", expect = { firstbyte = 0, restart = "on", noairpressureswitch = "off", gaspressureswitch = "on", prepurgetime = 50, safetytime = 35, postpurgetime = 80, stabilisationtimemax = 100, fanconfig = 194, stbcutouttemp = 105, twcutouttemp = 95 } },
+  { message = "ManufacturerSettings2", master = "09 a2 0e 02 2d", slave = "00 1e 14 28 05 05 60 03 01 05 15 a9 17", expect = { firstbyte = 0, ionisationon = 30, ionisationoff = 20, ionisationstabilisationend = 40, lpgload = 96, startattemptsmax = 5, minload = 21 } },
+]

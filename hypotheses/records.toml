@@ -527,7 +527,7 @@ targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note 
 
 [[hypothesis]]
 id = "h030"
-status = "open"
+status = "confirmed"
 batch = 3
 circuits = ["bc1", "bc2", "bc3", "bc4"]
 message = "ManufacturerSettings"
@@ -540,6 +540,7 @@ sources = [
 expect = { range = [0, 255], unit = "", read_here = "S12 = 105 and S13 = 95 as raw bytes, S34 = 5, S55 = 2, the same on 08 and 18" }
 compare = { what = "the S codes of the manufacturer level on the boiler display, where it shows them; the same fields read from RAM 0x2f to 0x44 in the vendor tool", level = "manufacturer" }
 targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note = "symbol file WH11928; the units and scales of the raw bytes are not given by the tool's record" }
+outcome = { date = "2026-12-24", evidence = "boiler-manufacturer-settings", by = "owner", summary = "the vendor tool's developer window named the bytes of a real boiler one by one, equal to the bytes both boilers answered (one set of values, raw; units and scales open); published as ManufacturerSettings1 and ManufacturerSettings2, with the two requests that were answered; bit 4 of the first byte means no air pressure switch" }
 
 # --- batch 4 (2026-12-20): RAM of the older WTC gas automats 03.xx (board 362, file ga315) and
 # 12.xx (board 366, file ga12), the 45 items of the candidate catalogue, one record per byte.

@@ -89,6 +89,12 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 - **Writes of the WTC-A** ([record](../evidence/vendor-tool-simulated-writes-2026-12-24.md)): with `50 02` from the simulated automat the tool
   writes, in the order read in its code. Open: a `50 02` of a real automat; no definition writes these settings.
 
+### WTC-GB: manufacturer settings (S codes), h030 confirmed (2026-12-24)
+
+`ManufacturerSettings1` and `ManufacturerSettings2`, read only, raw values
+([record](../evidence/boiler-manufacturer-settings.md)); the hidden `ManufacturerSettings` is gone. Open: units and scales.
+At the next release: say so in `CHANGELOG.md`; the integration's `metadata.json` still names the old message.
+
 ### Three messages by DanielKnoop: WCM-FB room sensor correction, WRSol 2.40 power and error words (2026-12-24, in 4.4.0)
 
 `fs1/RoomSensorCorrection` is public; its scale rests on the vendor tool's list

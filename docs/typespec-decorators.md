@@ -180,7 +180,7 @@ groups found by their type column, since a message may carry an empty or a `crc8
 its fields) finds none that misses a unit: the 63 uses
 sit on the shared scalars (`temp10`, `seconds`, `pressure10` …), which carry the unit to every
 field. What remains has no unit by nature: time-of-day fields (`TTQ`, `BTI`), status bits, counts
-(`PowerOnCount`), the `ManufacturerSettings` hypotheses of the boilers (S11 to S64, each
+(`PowerOnCount`), the `ManufacturerSettings1` and `ManufacturerSettings2` of the boilers (S11 to S64, each
 documented "raw": times, temperatures and loads whose scale is not established), and `FanSpeedStage1`/`2` of the oil
 automat, a code (2700 or 3500 + 20 × value, in 1/min) that ebusd cannot scale (no offset): a unit
 on the raw value would mislead.
