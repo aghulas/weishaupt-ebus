@@ -83,6 +83,10 @@ AREAS = {1: "RAM", 2: "EEPROM", 3: "XRAM"}
 # automat's symbol table (WH11928, every software 11.xx): EEA_CONST_ANF / EEA_CONST_CRC,
 # EEAEPKANF / EEAEPKCRC, EEAEPKANF2 / EEAEPKCRC2 (evidence/vendor-software-analysis.md).
 EEPROM_BLOCKS = {0x11: [(0x02, 0x18), (0x1B, 0x51), (0x53, 0x89)]}
+# The WTC-A automats keep their settings in one block (first byte P31, check byte at 0x3c): recorded
+# for software 12.00 (evidence/wtc45a-third-party-data.md); no other software has its check byte on
+# record. By the software byte of the identification.
+EEPROM_BLOCKS_WTC_A = {0x12: [(0x17, 0x3C)]}
 
 # Cyclic telegrams: (fixture circuit/message, circuit a device of the profile must have, period
 # in s, first after the start in s). 05 07 every 20 s is recorded (evidence/heat-demand.md);
@@ -201,7 +205,8 @@ class SimDevice:
         self.mem = {}  # (area, address) -> byte
         self.seeded = {"reg": 0, "mem": 0}
         ident = dev.ident or []
-        self.blocks = EEPROM_BLOCKS.get(ident[6], []) if len(ident) > 7 and ident[2] == 0xFA else []
+        table = EEPROM_BLOCKS if len(ident) > 7 and ident[2] == 0xFA else EEPROM_BLOCKS_WTC_A
+        self.blocks = table.get(ident[6], []) if len(ident) > 7 and ident[1] == 0x57 else []
 
     def mem_byte(self, area, addr, recorded_only=False):
         """(byte, how): the state's byte, a computed check byte, or None when unknown. With

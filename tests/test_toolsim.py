@@ -251,6 +251,15 @@ class ToolReadings(unittest.TestCase):
 
 
 class EepromCheck(unittest.TestCase):
+    def test_check_byte_of_a_wtc_a_block(self):
+        # wtc45a-third-party-data, the dump "vorher": 0x17..0x3b, stored check byte 0x3c = c8
+        block = bytes.fromhex("4e03e582834444ff03325a6014fffd001e3704440f1c1900ba2029813c1e78ba082dd0e544")
+        dev = type("Dev", (), {"slave": 0x08, "ident": list(bytes.fromhex("50572d002d3112000401"))})()
+        sim = toolsim.SimDevice(dev)
+        for i, b in enumerate(block):
+            sim.mem[(2, 0x17 + i)] = b
+        self.assertEqual(sim.mem_byte(2, 0x3C), (0xC8, "check"))
+
     def test_check_byte_of_recorded_blocks(self):
         # the tool's check, over the recorded bytes 0x1b..0x50, gives the recorded byte at 0x51
         _, devices = toolsim.build(PROFILE, FIXTURES)

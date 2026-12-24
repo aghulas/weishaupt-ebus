@@ -66,6 +66,13 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### WTC-A settings and the remote control WCM-FB: study done, simulator session prepared (2026-12-24)
+
+Where every stored setting of the WTC-A automats 03.xx and 12.00 is
+([wtc-a-stored-settings-map.md](../evidence/wtc-a-stored-settings-map.md)), from the vendor tool's field list and answers on
+record. Next: the read-only [simulator session](vendor-tool-wtc-a-fb-session.md) for the coding, then one grouped
+request to the owners concerned. Its W1.1 tests whether the boiler window opens once its RAM bytes are answered.
+
 ### Three messages by DanielKnoop: WCM-FB room sensor correction, WRSol 2.40 power and error words (2026-12-24, in 4.4.0)
 
 `fs1/RoomSensorCorrection` is public; its scale rests on the vendor tool's list
