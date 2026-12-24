@@ -480,6 +480,18 @@ class ToolBus:
             v, n = self._reg(dev, reg)
             text = "; ".join(x for x in (f"read {reg} (09 02)", n) if x)
             return (None if v is None else [v & 0xFF, v >> 8]), text
+        # 09 02 with 6: the three programme slots of one day, registers in a row (`03 10 14 06`, the
+        # remote control's window). The order of the answer is assumed, no real unit's is on record.
+        if svc == (0x09, 0x02) and payload[2:] == [6]:
+            first = payload[0] | payload[1] << 8
+            out, notes = [], [f"read {first}-{first + 2} (09 02)"]
+            for reg in range(first, first + 3):
+                v, n = self._reg(dev, reg)
+                if v is None:
+                    return None, "; ".join(x for x in notes + [n] if x)
+                notes.append(n)
+                out += [v & 0xFF, v >> 8]
+            return out, "; ".join(x for x in notes if x)
         if svc == (0x50, 0x23) and len(payload) >= 5 and (len(payload) - 1) % 4 == 0:
             reg, val = payload[-4] | payload[-3] << 8, payload[-2] | payload[-1] << 8
             old = dev.regs.get(reg)

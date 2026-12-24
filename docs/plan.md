@@ -66,12 +66,13 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
-### WTC-A settings and the remote control WCM-FB: study done, simulator session prepared (2026-12-24)
+### WTC-A settings and the remote control WCM-FB: read in the vendor tool on the simulated bus (2026-12-24)
 
-Where every stored setting of the WTC-A automats 03.xx and 12.00 is
-([wtc-a-stored-settings-map.md](../evidence/wtc-a-stored-settings-map.md)), from the vendor tool's field list and answers on
-record. Next: the read-only [simulator session](vendor-tool-wtc-a-fb-session.md) for the coding, then one grouped
-request to the owners concerned. Its W1.1 tests whether the boiler window opens once its RAM bytes are answered.
+- **WTC-A 03.06 and 12.00**: 31 stored settings, three sets of bytes, every value as predicted
+  ([record](../evidence/vendor-tool-wtc-a-settings-coding-2026-12-24.md)). Next: the read lines for those not yet in the definitions.
+- **WCM-FB** ([record](../evidence/vendor-tool-wcm-fb-simulated-2026-12-24.md)): read with `09 02` only; nine single registers confirmed
+  in the tool, programme slots at the predicted places but start and end swapped in the six-byte read. Open: one real answer
+  (2 and 6 bytes, same day) from an owner of a 26.xx unit; h300 to h419 stay open until then.
 
 ### Three messages by DanielKnoop: WCM-FB room sensor correction, WRSol 2.40 power and error words (2026-12-24, in 4.4.0)
 

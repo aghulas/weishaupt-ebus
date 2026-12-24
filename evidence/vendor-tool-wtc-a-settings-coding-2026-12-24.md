@@ -1,4 +1,4 @@
-# Vendor tool on the simulated bus: the settings of a WTC-A 12.00, 2026-12-24
+# Vendor tool on the simulated bus: the settings of a WTC-A 12.00 and 03.06, 2026-12-24
 
 ## What
 
@@ -75,6 +75,17 @@ A10 5580, A11 27.0. P12 showed 1 for `0x26` = `00`.
 P16 is not on this tab. P18, P20 to P23, P38, P42 to P45, P50 to P53 and P71 were greyed: the tool decides that from other settings,
 the value shown followed the bytes all the same.
 
+## Software 03.06
+
+The same three sets, in the same bytes, on a simulated unit that identifies itself as a WTC 15 with software 03.06 (the profile
+`wtc15a-0306`, its block of settings replaced by the test sets): all 31 settings showed the same values as in the table above, and
+the bytes left as recorded the same values too.
+
+- The tool read the block at the same place in four other requests: `05 6f 03 27 82 17` (nine bytes from `0x17`, with one other byte),
+  `03 e4 b2 20`, `03 e8 b2 2c`, `03 f8 42 38`. No check error with the same check bytes.
+- Greyed there: P18, P20 to P23, P42 to P45, P71, A12 and A13.
+- The set A is the block of the WTC 45-A, not of a 03.06 boiler: this shows the coding, not a real 03.06 block.
+
 ## Not verified
 
 - No boiler was read or written. Of the recorded set, the owner of the boiler gives P31, P32, P34, P37, P41, P42 and A8 as panel values.
@@ -83,7 +94,7 @@ the value shown followed the bytes all the same.
 
 ## Equipment
 
-The simulated bus; the tool's window of a WTC 45 with software 12.00.
+The simulated bus; the tool's windows of a WTC 45 with software 12.00 and of a WTC 15 with software 03.06.
 
 ## Date
 
