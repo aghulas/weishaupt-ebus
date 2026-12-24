@@ -2888,7 +2888,7 @@ date = "2026-11-27"
 circuit = "ga315"
 where = "text"
 readings = [
-  { message = "InstallerParameters", master = "df b2 1b", slave = "00 82 51 51 99 83 3c 46 60 14 ff 04 00", expect = { firstbyte = 0, pumploadmin = 60, pumploadmax = 70 }, note = "P42 60 % and P43 70 %, as on the display" },
+  { message = "InstallerParameters", master = "df b2 1b", slave = "00 82 51 51 99 83 3c 46 60 14 ff 04 00", expect = { firstbyte = 0, pumploadmin = 60, pumploadmax = 70, dhwswitchdiff = "-3", pumploaddhw = 60, dhwboosttemp = 20, loadmaxdhw = "100", o2correction = 0.4 }, note = "P42 60 % and P43 70 %, as on the display" },
 ]
 
 [[block]]

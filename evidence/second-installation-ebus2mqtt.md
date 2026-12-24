@@ -424,6 +424,10 @@ divisors (read from 3.7.0, below).
 No fixture for `InstallerParameters0` or `InstallerParameters4`: no answer to their requests
 exists.
 
+**The other settings of the block (after 4.5.0).** The vendor tool, given this dump on a simulated bus, showed each as predicted
+([vendor-tool-wtc-a-settings-coding-2026-12-24.md](vendor-tool-wtc-a-settings-coding-2026-12-24.md), which lists the messages). The
+display values stay those above.
+
 **P36 and P37 (3.7.0).** Read by `InstallerParameters5`, request `98 22 1c` (three bytes from
 `0x1c`, check byte by [ebus-protocol.md](../docs/ebus-protocol.md), section 3), a message of its
 own so that `InstallerParameters` keeps its fields; `0x1d` (A11 by the vendor table) is left
