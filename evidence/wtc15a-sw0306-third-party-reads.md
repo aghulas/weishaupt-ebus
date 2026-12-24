@@ -85,22 +85,9 @@ given as those bytes only.
 - **Since reset.** Both are counters since a reset (the reporter's file gives 0 to 999 for I40):
   861 on 31 October and 699 on 20 December is a count that was reset or wrapped in between, not
   a contradiction of the byte places.
-- **One byte of hours.** It wraps from 255 to 0 (section 3c); 255 is a value, not "missing".
+- **One byte of hours.** It wraps from 255 to 0 (section 3d); 255 is a value, not "missing".
 - The vendor table was not checked for area 3; the four bytes before I40 and the five after it
   are not identified.
-
-## 3c. I41 at 255 and its rollover (2026-12-24)
-
-From [`aghulas/ebusd-configuration#7`](https://github.com/aghulas/ebusd-configuration/pull/7), the same reporter and boiler. The panel
-showed 255 h while byte 7 was `ff`; ebusd's `UCH` reads that as no value, `U1L` as 255.
-
-| Time (CET) | I40 | I41 | Answer |
-|---|---|---|---|
-| earlier that day, time not given | 841 | 255 h, as on the panel | `0d 00 03 ff 35 03 03 49 ff 36 0f 00 ff 00` |
-| 13:20:45 | 863 | 255 | not given |
-| 13:29:46 | 863 | 0 | `0d 00 ff ff 36 03 03 5f 00 0a ff 00 ff 00`, cached after the rollover |
-
-The first zero came before the reporter restarted ebusd (13:33:35), so the counter wrapped by itself.
 
 ## 3b. Eight more parameters of the same two blocks (2026-12-22 and 23)
 
@@ -170,6 +157,19 @@ Reading: `03` / `04` is circulation request off / on, for the daily program and 
 legionella charge, also from a room unit without a manager. No circulation pump is fitted there, so
 the request pattern is established, not a relay. The comment on `Ukn2` in `wtc_inc.tsp` says so since
 2026-12-24; whether a cascade manager also sends `04` with its daily program is still open.
+
+## 3d. I41 at 255 and its rollover (2026-12-24)
+
+From [`aghulas/ebusd-configuration#7`](https://github.com/aghulas/ebusd-configuration/pull/7), the same reporter and boiler. The panel
+showed 255 h while byte 7 was `ff`; ebusd's `UCH` reads that as no value, `U1L` as 255.
+
+| Time (CET) | I40 | I41 | Answer |
+|---|---|---|---|
+| earlier that day, time not given | 841 | 255 h, as on the panel | `0d 00 03 ff 35 03 03 49 ff 36 0f 00 ff 00` |
+| 13:20:45 | 863 | 255 | not given |
+| 13:29:46 | 863 | 0 | `0d 00 ff ff 36 03 03 5f 00 0a ff 00 ff 00`, cached after the rollover |
+
+The first zero came before the reporter restarted ebusd (13:33:35), so the counter wrapped by itself.
 
 ## 4. What the definitions take (4.0.0-rc.3)
 
