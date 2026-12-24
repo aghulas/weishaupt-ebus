@@ -140,3 +140,44 @@ Expected for set R, written before the run (P11 and the functions as list places
 Same installation as W4, simulator started with `--mm-try`: each repeat of a `50 01` gets another form of answer (empty answer, one byte
 `00`, late acknowledgement, SYN only), and the form after which the tool goes on is kept. That tells what the tool accepts, not what an
 automat sends. Then steps 51 to 54 of W4, one Write each. If none of the four works, stop after step 51.
+
+## W7: live values of the WTC-A, 03.15 and 12.00, read only
+
+For h031 to h055. Simulated: a 03.15 at `08` (steps 71 to 77) and a 12.00 at `18` (81 to 87), a pair never seen; the second one is only
+there to save a second start. Nothing is written; the window polls these RAM bytes by itself.
+
+Every bit has its own on/off pattern over the steps x2 to x6; in x1 and x7 all are off. So an indicator of the tool names its bit.
+
+| Meaning (hypothesis) | 03.15 | 12.00 | x2 | x3 | x4 | x5 | x6 |
+|---|---|---|---|---|---|---|---|
+| standby | `20` `02` | `20` `02` | on | - | - | - | - |
+| hot-water demand | `21` `02` | `21` `02` | - | on | - | - | - |
+| winter/summer | `21` `04` | `21` `04` | on | on | - | - | - |
+| TKKB flag | `21` `08` | `21` `08` | - | - | on | - | - |
+| heating release | `22` `08` | `22` `04` | on | - | on | - | - |
+| heating thermostat/frost flag | `22` `40` | `22` `20` | - | on | on | - | - |
+| hot-water thermostat/frost flag | `22` `80` | `22` `40` | on | on | on | - | - |
+| input H1 | `27` `01` | `27` `01` | - | - | - | on | - |
+| input H2 | `27` `02` | `27` `02` | on | - | - | on | - |
+| flame | `27` `08` | `27` `08` | - | on | - | on | - |
+| PUWWANF flag | `28` `08` | `28` `08` | on | on | - | on | - |
+| gas valve 1 | `2b` `01` | `2b` `01` | - | - | on | on | - |
+| gas valve 2 | `2b` `02` | `2b` `02` | on | - | on | on | - |
+| output MFA | `2b` `04` | `2b` `04` | - | on | on | on | - |
+| output VA | `2b` `08` | `2b` `08` | on | on | on | on | - |
+| pump | `2b` `40` | `2b` `40` | - | - | - | - | on |
+| ignition | `2c` `20` | `2c` `20` | on | - | - | - | on |
+
+Expected temperatures, if the bytes are whole degrees, signed (`64`: 03.15 only):
+
+| RAM | Meaning | x1 and x7 | x2 to x6 |
+|---|---|---|---|
+| `5f` | outside, B1 | -7 | 12 |
+| `60` | flue gas | 55 | 83 |
+| `64` | flow, B12 | 61 | 37 |
+| `66` | buffer, B10 | 46 | 29 |
+| `68` | flow, eSTB | 64 | 71 |
+| `5b` | separator, raw | 5 | -3 |
+
+Step x7 also puts values in other bytes the window polls, with no prediction: `61` 21, `62` 22, `63` 23, `65` 25, `6a` 26, `6e`/`6f` `34 12`,
+`70`/`71` `78 05`, `74` 27, `77` 28.
