@@ -1721,3 +1721,12 @@ the label accepted for 12.00 or 03.06. The first five entries exist and get a ne
 | entry `ga315/InstallerParameters3` | Minimum flow temperature, limits, outputs MFA and VA | Température de départ minimale, limites, sorties MFA et VA | Minimale Vorlauftemperatur, Grenzwerte, Ausgänge MFA und VA | Minimale vertrektemperatuur, grenswaarden, uitgangen MFA en VA | Minimalna temperatura zasilania, wartości graniczne, wyjścia MFA i VA | Temperatura di mandata minima, limiti, uscite MFA e VA |
 | entry `ga315/InstallerParameters15` | Hot-water load time and setback, separator | Durée de charge et abaissement ECS, bouteille | Warmwasser-Ladezeit und -Absenkung, Weiche | Warmwater-laadtijd en -verlaging, evenwichtsfles | Czas ładowania i obniżenie CWU, sprzęgło | Tempo di carica e riduzione ACS, separatore |
 | entry `ga315/InstallerParameters16` | Heating curve, special level, service interval, flue gas | Courbe de chauffe, niveau spécial, entretien, fumées | Heizkurve, Sonderniveau, Wartung, Abgas | Stookcurve, speciaal niveau, onderhoud, rookgas | Krzywa grzewcza, poziom specjalny, serwis, spaliny | Curva climatica, livello speciale, manutenzione, fumi |
+
+## Manufacturer settings of the WTC-GB, `ManufacturerSettings1` and `2` of `bc1` to `bc4` (label accepted 2026-12-24)
+
+Record: [boiler-manufacturer-settings.md](boiler-manufacturer-settings.md). One label is new, accepted by the owner on 2026-12-24; the
+other fields keep theirs, and the two entries take the label of the former hypothesis with "1/2" and "2/2".
+
+| Where | en | fr | de | nl | pl | it |
+|---|---|---|---|---|---|---|
+| `noairpressureswitch` | S42 no air pressure switch | S42 sans pressostat d'air | S42 ohne Luftdruckwächter | S42 zonder luchtdrukschakelaar | S42 bez presostatu powietrza | S42 senza pressostato aria |
