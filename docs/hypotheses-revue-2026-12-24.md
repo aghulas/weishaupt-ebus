@@ -16,6 +16,11 @@ a montré et envoyé les octets prévus pour les quatre réglages, et de vrais a
 compte devient A 5, B 161. Réserves : aucune lecture réelle pour `fs4` (h423, h434) ; pour h423, l'outil n'a lu le
 registre 320 qu'au module, jamais à la télécommande. Les tableaux ci-dessous restent dans l'état d'avant la séance.
 
+**Depuis, le même jour :** h030, h423, h427, h430 et h434 sont confirmées
+([réglages du module](../evidence/module-hot-water-settings.md),
+[heure anti-légionelles](../evidence/legionella-start-time-room-units.md),
+[réglages constructeur](../evidence/boiler-manufacturer-settings.md)).
+
 ## A. Confirmables maintenant
 
 | Id | Message | Preuve | Fichier |

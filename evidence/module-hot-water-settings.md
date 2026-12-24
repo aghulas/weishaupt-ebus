@@ -24,6 +24,8 @@ service `50 22`, several registers in one request:
 
 ## Coding, from the vendor's tool on the simulator
 
+Full session record: [vendor-tool-dhw-settings-coding-2026-12-24.md](vendor-tool-dhw-settings-coding-2026-12-24.md).
+
 WCM-Diagnose 5.5.19 against `scripts/toolsim.py`, 2026-12-24, in the window of a hot-water module opened from the tool's own simulation
 menu. All bytes were simulated; no real device was connected. The tool read and wrote the registers at the simulated module (`05`),
 with `09 02` and `09 03`.
