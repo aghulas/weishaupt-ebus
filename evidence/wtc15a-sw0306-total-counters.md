@@ -82,3 +82,14 @@ The sampling intervals leave the exact time of the I43 increment open.
 
 This mapping is specific to SW0306. Only the two recorded block requests
 are covered. No write operation is involved.
+
+## How the two requests were found, and how often they ran
+
+From the same reporter, on `aghulas/ebusd-configuration#8` (2026-12-24, 15:39 UTC):
+
+- Both blocks are part of the page 2 captures of 31 October. The counters were found by comparing the saved blocks with the panel and with
+  I40 / I41, not by trying requests. For area 2 the check byte is the low address byte XOR `c4` (`e4` gives `20`, `f0` gives `34`).
+- 31 October, 09:29 to 09:51: six captures with complete replies to both. One earlier `34 b2 f0` timed out; the reporter puts it down to the
+  serial port then in use, which lost other reads as well. The restart of the automat came with a separate read of page 0.
+- 24 December, 12:17 to 16:36: six reads of `TotalBurnerStarts` and five of `TotalBurnerHours`, about one an hour, all with status `00`; no odd
+  reply and no restart. A short observation on one boiler.
