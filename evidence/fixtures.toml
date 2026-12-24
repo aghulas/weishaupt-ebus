@@ -2939,6 +2939,8 @@ readings = [
   { message = "InstallerParameters5", master = "98 22 1c", slave = "00 51 51 e5", expect = { firstbyte = 0, loadmin = "32", loadmaxheating = "90" } },
   { message = "InstallerParameters2", master = "e3 b2 27", slave = "00 32 37 04 44 0f 1c 19 00 96 20 29 60", expect = { firstbyte = 0, outsidetempcorrection = 0, gasstartamount = 16.0, frostprotectiontemp = "5" } },
   { message = "InstallerParameters3", master = "f7 b2 33", slave = "00 3c 09 78 d1 08 2d f0 f1 14 29 3c 1e", expect = { firstbyte = 0, supplymintemp = 8, o2correctionlow = "-0.1" } },
+  { message = "InstallerParameters15", master = "e4 b2 20", slave = "00 28 46 62 14 e5 ff 00 32 37 04 44 0f", expect = { firstbyte = 0, dhwloadtimemax = 50, separatorcontroldiff = 4, dhwsetbackreduction = "-15" } },
+  { message = "InstallerParameters16", master = "e8 b2 2c", slave = "00 1c 19 00 96 20 29 60 3c 09 78 d1 08", expect = { firstbyte = 0, gradientcurve = 12.5, specialleveltemp = 60, serviceinterval = "off", fluegassafetytemp = 120 } },
 ]
 
 # wtc25a-sw0315-third-party-reads: the two display slots of the second WTC 25-A (03.15), read

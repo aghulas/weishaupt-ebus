@@ -361,7 +361,17 @@ and changed nothing:
   therefore names raw 9 `off`. One boiler and one value: on 12.00 and 03.06 it is carried over from the tool's common list, not read.
 - P44 not being in the menu fits the manual 83053005, which offers it with a hydraulic separator only.
 - Not compared: P18 60 °C, P21 0, P71 on.
-- Still not seen answered: `e4 b2 20` (`InstallerParameters15`) and `e8 b2 2c` (`InstallerParameters16`); asked for on the issue.
+
+**The last two requests**, sent by the reporter the same day with `ebusctl hex` on this project's request, and posted as printed
+(length byte left out here):
+
+| Message | Request | Answer |
+|---|---|---|
+| `InstallerParameters15` | `e4 b2 20` | `00 28 46 62 14 e5 ff 00 32 37 04 44 0f` |
+| `InstallerParameters16` | `e8 b2 2c` | `00 1c 19 00 96 20 29 60 3c 09 78 d1 08` |
+
+Both equal, byte for byte, what the answers of the first table hold at the same places. Every request for stored
+settings of `08.w.ga315.SW0315` has now been seen answered by a real 03.15. Its reads of live values (RAM, hypotheses) have not.
 
 ## Not verified
 

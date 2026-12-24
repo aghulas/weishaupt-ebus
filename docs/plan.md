@@ -76,7 +76,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   (28 of the 31, P32 and P38): 22 at the end of the five messages it had, 8 in `InstallerParameters15` and `16`. Open:
   - a release, on the owner's word (labels accepted 2026-12-24, [terms.md](../evidence/terms.md));
   - none of the seven requests was seen answered: ask an owner of a 12.00 and of a 03.06 for one read of each beside the panel;
-  - 03.15: `e4 b2 20` and `e8 b2 2c` not seen answered, asked for on `aghulas/weishaupt-ebus#21`. A third 25-A matched its panel and
+  - 03.15: every request for stored settings has been seen answered, no live value (RAM) yet (`aghulas/weishaupt-ebus#21`). A third 25-A matched its panel and
     its recorded settings ([record](../evidence/wtc25a-sw0315-third-party-reads.md), section 12); P70 raw 9 is `off` (`---`);
   - P70 of the WTC-GB and the WTC-OB: how `---` is stored there is not known, the fields stay numbers;
   - `src/wolf/bits_inc.tsp` declares `BI3_5` until the next build of the library has it; then remove the file.
