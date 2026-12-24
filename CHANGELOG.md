@@ -3,6 +3,41 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## 4.6.0 (2026-12-24)
+
+4.6.0: nothing public is renamed or removed; every read and write that worked with 4.5.0 still works, and no
+write is added. Most of the stored settings of the gas boilers WTC-A can now be read, and the hot-water settings
+of the heating modules and room units. 37 public read lines are new or no longer hidden.
+
+- **WTC-A, stored settings, read only**, coded as the vendor tool shows them
+  ([record](evidence/vendor-tool-wtc-a-settings-coding-2026-12-24.md)). Software 12.00 (`ga12`): 28 more, in
+  `InstallerParameters8` to `11`. Software 03.15 (`ga315`): 30 more, 22 at the end of `InstallerParameters0`,
+  `InstallerParameters` and `2` to `4`, whose earlier fields keep their position, the others in
+  `InstallerParameters15` and `16`. Software 03.06 (`ga306`): 8 more, in `InstallerParameters12` and `13`; 16
+  others are the hypothesis h444. On 03.15 every request for stored settings has been answered by a real boiler, and
+  BoomWizardry compared 21 of the 30 with the panel or the recorded settings ([record](evidence/wtc25a-sw0315-third-party-reads.md)); on 12.00 and
+  03.06 the new requests for settings have not been seen answered. The service interval P70 reads `off` where the panel shows `---`.
+- **WTC-A 03.06: total counters**, contributed by DanielKnoop
+  ([pull request 7](https://github.com/aghulas/ebusd-configuration/pull/7),
+  [pull request 8](https://github.com/aghulas/ebusd-configuration/pull/8),
+  [record](evidence/wtc15a-sw0306-total-counters.md)): `TotalBurnerStarts` (I42) and `TotalBurnerHours` (I43), and
+  the burner hours since the reset (I41) now read 255 instead of no value. `TotalOperatingHours`, the hours with the
+  mains on: its place is proven by the same answers, its own request has not been seen answered
+  ([record](evidence/wtc15a-sw0306-operating-hours.md)).
+- **WTC-GB (`bc1` to `bc4`), read only**: `ManufacturerSettings1` and `2`, the S codes as raw values
+  ([record](evidence/boiler-manufacturer-settings.md)), and `BurnerHoursAtService`, the burner hours at the last
+  service ([record](evidence/bc-burner-hours-at-service.md)). The hidden `ManufacturerSettings` is gone.
+- **Hot-water settings, read only** ([record](evidence/module-hot-water-settings.md)): `DHWSwitchDiff` (P602) on
+  the modules `em2`, `em3` and the room units `fs1` to `fs4`, `MaxDHWChargingTime` (P604) and `InputH1Function`
+  (P402) on `em2` and `em3`, `LegionellaStartTime` (P607) on `fs1` to `fs4`
+  ([record](evidence/legionella-start-time-room-units.md)). They were hypotheses.
+- **Hidden hypotheses** (level `NOT_YET_CONFIRMED`): live values of the WTC-A 12.00 and 03.15 (h445 to h457);
+  fault counters, counters and user settings of the same automats, the other fault and warning counters of the
+  WTC-OB, two blocks of the WTC-GB, two legionella check boxes (h458 to h497,
+  [record](evidence/remaining-automat-memory.md)). `AutomatPumpFlag` is now `AutomatChangeoverValve`, the
+  field `tkkb` of `AutomatDemandBits` is `chimneysweep`, and the 105 programme slots of the remote control
+  WCM-FB give the start before the end. Only a client granted the level sees these names.
+
 ## 4.5.0 (2026-12-24)
 
 4.5.0: nothing public is renamed or removed; every read and write that worked with 4.4.0 still works, and no

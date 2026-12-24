@@ -451,17 +451,21 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   memory dumps of one WTC 45-A taken around changes on its panel; the request itself was never
   seen answered by a 1200 automat. After 3.6.0 it also reads P34 (changed with the panel in the
   same dumps), P11 and P43 (placed by the vendor tool's table, one unchanged value each), with a
-  request never seen answered by a 1200 automat either. The 0315 file reads P42 and P43 from memory, compared with
+  request never seen answered by a 1200 automat either; from 4.6.0 the other 28 settings, coded as the vendor
+  tool shows them on a simulated automat, with requests not seen answered. The 0315 file reads P42 and P43 from memory, compared with
   the display of one WTC 25-A; P30 and P20 through the display, compared with the displays of
   two WTC 25-A (from 3.2.3; before, the two reads sent a wrong request and showed a wrong value);
   and, from 3.5.0, P20 and P30 from memory too, compared with the display of one WTC 25-A; from
-  3.6.0 also P31 and P41 from memory, compared with the same display (the requests for P31 and
-  P41 have not been seen answered yet). The flue gas byte of the broadcast is not established on these boilers.
+  3.6.0 also P31 and P41 from memory, compared with the same display; from 4.6.0 30 more settings, coded
+  as the vendor tool shows them: a third WTC 25-A answered every request for stored settings, and 21 of the 30
+  were compared with its panel or recorded settings (not P18, P21, P44, P71, A7, A8, A9, A12 and A13). The flue gas byte of the broadcast is not established on these boilers.
 - **Gas boiler automat software 03.06 (`08.w.ga306.SW0306`, from 4.0.0), read only, third-party
   data.** Loaded at `08` for software `0306` (seen on WTC 15-A), in place of upstream's `08..hc`;
-  its reads go to `f6`, the automat's second participant. It sends only the three memory
-  reads one WTC 15-A owner sent to `f6`, and reads only what that owner compared with the panel:
-  P31, P41, P51, P52, from 4.3.0 also P20, P32, P34, P36, P37, P38, P50 and P53, and the counters
+  its reads go to `f6`, the automat's second participant. It first sent only the three memory
+  reads one WTC 15-A owner sent to `f6`, and read only what that owner compared with the panel:
+  P31, P41, P51, P52, from 4.3.0 also P20, P32, P34, P36, P37, P38, P50 and P53, from 4.6.0 the totals I42 and
+  I43, the total operating hours (place proven by the same answers) and eight settings coded as the vendor tool
+  shows them (these two kinds: requests not seen answered), and the counters
   I40 / I41 (both since a reset; I40 runs to 999, I41 was not seen above 255). No status broadcast of this
   software is on record, so it has none. On a single boiler without a device that addresses `08`,
   ebusd may not scan `08` at all and so not load the file: start it with `--scanconfig=08` there
@@ -695,6 +699,22 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.6.0, compatible with 4.5.0:** nothing public is renamed or removed, and no write is added. More
+  settings and counters can be read, so Home Assistant discovery may offer them as new entities.
+  **Gas boilers WTC-A:** most of the stored settings the panel shows, 28 more on software 12.00
+  (`InstallerParameters8` to `11`), 30 more on 03.15 (at the end of the five messages it had, and
+  `InstallerParameters15`, `16`), 8 more on 03.06 (`InstallerParameters12`, `13`). A service interval P70 shown as
+  `---` on the panel reads `off`. On 03.06 also the total burner starts and hours (I42, I43), contributed by
+  DanielKnoop, and the total operating hours; the burner hours since the reset (I41) read 255 correctly.
+  **WTC-GB (`bc1` to `bc4`):** the manufacturer settings (S codes) as raw values, and the burner hours at the
+  last service. **Heating modules and room units:** the hot-water switching difference, the maximum charging time
+  and the function of input H1 (`em2`, `em3`), the start time of the legionella protection (`fs1` to `fs4`).
+  If you own a WTC-A with software 12.00 or 03.06, one read of the new settings (and on 03.06 of the total
+  operating hours) beside the panel would confirm them: these requests have not been seen answered by a real
+  boiler. I42 and I43 have. **If you use the hidden
+  hypotheses:** `ManufacturerSettings` of the boilers became two public messages, `AutomatPumpFlag` is
+  `AutomatChangeoverValve`, the field `tkkb` is `chimneysweep`, and the programme slots of the WCM-FB now give the
+  start first.
 - **New in 4.5.0, compatible with 4.4.0:** nothing public is renamed or removed, and no write is added.
   **Heating circuit 4 at `1c`** (`1c.w.fs4`, circuit `fs4`), read only, from the readings of guido4096:
   on a WTC-60 whose circuit 4 has no room unit, its heating module answers there, and ebusd loads the
@@ -1045,8 +1065,8 @@ reviews from their own installations; what they provided is marked as third-part
   compared with the vendor's RAM map, which the identification of the WRSol 2.40 file rests on;
   and notes on the parameter block of a WTC 15-A (automat software 03.06), compared with the
   vendor's parameter table, then the definitions of eight more of its installer settings; and
-  the room sensor correction of a WCM-FB remote control (software 96.34), and the collector power
-  and error words of the WRSol 2.40.
+  the room sensor correction of a WCM-FB remote control (software 96.34), the collector power
+  and error words of the WRSol 2.40, and the total burner starts and hours of the WTC 15-A.
 - [kneschi2](https://github.com/kneschi2): the scan result of a second WRSol 2.40 solar
   controller (software 2422) at `fc` and a file of its values
   ([issue 635](https://github.com/john30/ebusd-configuration/issues/635)), compared with the

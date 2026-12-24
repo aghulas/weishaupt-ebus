@@ -13,7 +13,7 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.5.0`, 2026-12-24) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
+| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.6.0`, 2026-12-24) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
 | `aghulas/weishaupt2mqtt` | `v0.6.2` (add-on `0.12.0`) | All-in-one MQTT bridge, definitions 4.5.0, `install` access level |
@@ -70,11 +70,10 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 - **WTC-A 03.06 and 12.00**: 31 stored settings, three sets of bytes, every value as predicted
   ([record](../evidence/vendor-tool-wtc-a-settings-coding-2026-12-24.md)).
-  **Prepared on `weishaupt`, not published**: the missing ones as read lines. 12.00: 28, public
+  **In 4.6.0**: the missing ones as read lines. 12.00: 28, public
   (`InstallerParameters8` to `11`). 03.06: 8 public (`InstallerParameters12`, `13`) and 16 as the hypothesis h444
   (`InstallerParameters14`, no real byte on record). 03.15: 30, public
   (28 of the 31, P32 and P38): 22 at the end of the five messages it had, 8 in `InstallerParameters15` and `16`. Open:
-  - a release, on the owner's word (labels accepted 2026-12-24, [terms.md](../evidence/terms.md));
   - none of the seven requests was seen answered: ask an owner of a 12.00 and of a 03.06 for one read of each beside the panel;
   - 03.15: every request for stored settings has been seen answered, no live value (RAM) yet (`aghulas/weishaupt-ebus#21`). A third 25-A matched its panel and
     its recorded settings ([record](../evidence/wtc25a-sw0315-third-party-reads.md), section 12); P70 raw 9 is `off` (`---`);
@@ -106,7 +105,7 @@ other fault and warning counters of the WTC-OB, two blocks of the WTC-GB, two le
 
 `ManufacturerSettings1` and `ManufacturerSettings2`, read only, raw values
 ([record](../evidence/boiler-manufacturer-settings.md)); the hidden `ManufacturerSettings` is gone. Open: units and scales.
-At the next release: say so in `CHANGELOG.md`; the integration's `metadata.json` still names the old message.
+In 4.6.0.
 
 ### Three messages by DanielKnoop: WCM-FB room sensor correction, WRSol 2.40 power and error words (2026-12-24, in 4.4.0)
 
