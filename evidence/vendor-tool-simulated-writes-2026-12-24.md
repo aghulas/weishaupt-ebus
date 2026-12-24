@@ -39,6 +39,20 @@ Then "Error during data transfer", and a check-byte error at the next Read.
   something the simulator does not send; **what** is not known. Steps 52 to 54 were not run for that reason.
 - For any future write: the value and the check byte are separate telegrams, so a Write cut short leaves a block that does not check.
 
+**Second run, same day (W6).** Step 51 again, with another answer at each of the four sends:
+
+| Send | After the telegram | The tool |
+|---|---|---|
+| 1 | ACK, empty answer (`00`, CRC), ACK, SYN | sends again after 2.0 s |
+| 2 | ACK, answer of one byte `00`, ACK, SYN | sends again after 2.0 s |
+| 3 | ACK 0.1 s late, SYN | sends again after 2.2 s |
+| 4 | SYN only | gives up, "Error during data transfer" |
+
+With the plain ACK of the first run, five forms are ruled out. The writes to the remote control (`09 03`, to a slave address) are
+accepted with the empty answer, so the difference lies in the telegram to a master address. Not tried: a telegram sent back by the
+automat, or a report by the adapter itself. A recording of one such Write on a real bus, or the tool's code, would show it; more
+guesses on the simulator would not. Steps 52 to 54 were not run.
+
 ## Not verified
 
 - That a real unit accepts these telegrams, and the order in which a WCM-FB stores a slot.
