@@ -81,7 +81,10 @@ register (one step on its display, one read). `wrsol/ErrorBits` (h443) is a
 hypothesis on software 2422 ([sol-identification.md](../evidence/sol-identification.md)); open: an error word
 beside a fault shown. The collector power (h442) was confirmed the same day from its owner's yield counters:
 `CollectorPowerRaw` is `CollectorPower` from 4.5.0 (with 4.5.0, the integration's tests that
-name it change). Open there: a few raw values above 65500, and a display reading. Owner's
+name it change).
+**Clients on 4.5.0: prepared, not published** (2026-12-24): bridge 0.6.2, add-on 0.12.0, integration 2.11.0, to
+be published in that order. A heating module at `1c` gets its eleven messages only in both clients; the metadata
+does not state the condition of `1c.w.fs4`. The installation report does not probe `1c` yet. Open there: a few raw values above 65500, and a display reading. Owner's
 ruling, same day: a contributor's reported answer counts as the answer on record when it gives the
 bytes ([hypotheses.md](hypotheses.md)).
 
