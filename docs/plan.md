@@ -79,9 +79,8 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   - 03.15: `23 32 17`, `a7 02 1f`, `e4 b2 20` and `e8 b2 2c` not seen answered: one read of each from an owner;
   - `src/wolf/bits_inc.tsp` declares `BI3_5` until the next build of the library has it; then remove the file.
 - **Live values, 03.15 and 12.00** ([record](../evidence/vendor-tool-wtc-a-live-values-2026-12-24.md)): all 25 hypotheses h031 to h055 have
-  their place and coding in the tool; `28` `08` is the changeover valve, `21` `08` chimney sweep. Open: a real boiler in each state. To do: name
-  these two in the definitions; add the other values (error number, setpoints, hot water, ionisation, fan speed, gas signal, PWM) as
-  hypotheses.
+  their place and coding in the tool; `28` `08` is the changeover valve, `21` `08` chimney sweep. Open: a real boiler in each state. Both are named
+  so, and the other values are hypotheses h445 to h457.
 - **WCM-FB** ([record](../evidence/vendor-tool-wcm-fb-simulated-2026-12-24.md)): read with `09 02` only; nine single registers confirmed
   in the tool, programme slots at the predicted places, start and end swapped; the program does so on purpose
   ([record](../evidence/vendor-tool-write-acknowledge-2026-12-24.md)), and h315 to h419 now have the start in the first byte. Open: one real
