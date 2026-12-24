@@ -2916,6 +2916,16 @@ readings = [
   { message = "Status", master = "01 00 07 00 00 4e 60 68 00 0b f6 0b 08", expect = { status1 = 1, operatingphase = "BurnerOff", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "off", burnerrunning = "off", load = 0, supplytemp = 39.0, storagetemp = 48.0, dhwtemp = 52.0, outsidetemp = 11.0, outsideweightedtemp = 11.961, supplysettemp = 8 }, note = "burner and pump off; byte 3 reads 00 (bit 02 clear); panel at the same time: Calorifer 48.0, warm water 52.0, boiler 39" },
 ]
 
+# wtc25a-sw0315-third-party-reads: the parameter block of the second WTC 25-A (03.15), section 11
+[[block]]
+evidence = "wtc25a-sw0315-third-party-reads"
+date = "2026-12-16"
+circuit = "ga315"
+where = "text"
+readings = [
+  { message = "InstallerParameters", master = "df b2 1b", slave = "00 82 5e 51 ff 03 1e 46 60 14 ff 00 00", expect = { firstbyte = 0, pumploadmin = 30, pumploadmax = 70, dhwswitchdiff = "-3", pumploaddhw = 60, dhwboosttemp = 20, loadmaxdhw = "100", o2correction = 0.0 }, note = "P38, P39, P50 and P51 as on the panel" },
+]
+
 # wtc25a-sw0315-third-party-reads: the two display slots of the second WTC 25-A (03.15), read
 # with one data byte, the slot (section 8); the values of its panel. Third-party data.
 [[block]]

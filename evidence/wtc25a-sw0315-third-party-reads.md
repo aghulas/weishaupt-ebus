@@ -293,6 +293,24 @@ So a second unit identifies like the first. With definitions 3.2.3 or later, `08
 would load for it. No register of this unit has been read next to its display yet; the reads
 asked for are P30, P20, P42 and P43.
 
+## 11. The parameter block next to the panel (added 2026-12-24)
+
+The first boiler of this record answered `ebusctl hex 08500003dfb21b` (request `31 08 50 00 03 df b2 1b`, body of
+`aghulas/weishaupt-ebus#8`) with `0d 00 82 5e 51 ff 03 1e 46 60 14 ff 00 00`. Its owner's list of all `P` values (comment of
+2026-12-17 07:39 UTC), read on the panel, against the same bytes:
+
+| Parameter | EEPROM | Byte | Decoded | Panel |
+|---|---|---|---|---|
+| P36 | `0x1c` | `5e` | 37.1 % | 37 |
+| P37 | `0x1e` | `ff` | 100 % | 100 |
+| P21, P40, P41 | `0x1f` | `03` | 0, 0, 3 min | 0, 0, 3 |
+| P51 | `0x22` bits 0-2 | `60` | -3 K | -3 |
+| P50 | `0x23` | `14` | 20 K | 20 |
+| P38 | `0x24` | `ff` | 100 % | 100 |
+| P39 | `0x25` | `00` | 0.0 | 0.0 |
+
+All equal. The same bytes give P42 30 %, P43 70 % and P45 60 %, which the list does not have. The answer is one day older than the list.
+
 ## Not verified
 
 - Nothing was read here. Addresses, versions and display values are as posted; the panel values
