@@ -78,6 +78,9 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   - none of the seven requests was seen answered: ask an owner of a 12.00 and of a 03.06 for one read of each beside the panel;
   - 03.15: `23 32 17`, `a7 02 1f`, `e4 b2 20` and `e8 b2 2c` not seen answered: one read of each from an owner;
   - `src/wolf/bits_inc.tsp` declares `BI3_5` until the next build of the library has it; then remove the file.
+- **Live values, 03.15 and 12.00** ([record](../evidence/vendor-tool-wtc-a-live-values-2026-12-24.md)): 19 of the 25 hypotheses h031 to h055
+  shown as predicted in the tool; `28` `08` is the changeover valve. Open: a real boiler in each state; a second value for the bytes seen
+  without a prediction (error number, setpoints, hot water, fan speed, gas signal).
 - **WCM-FB** ([record](../evidence/vendor-tool-wcm-fb-simulated-2026-12-24.md)): read with `09 02` only; nine single registers confirmed
   in the tool, programme slots at the predicted places but start and end swapped in the six-byte read. Open: one real answer
   (2 and 6 bytes, same day) from an owner of a 26.xx unit; h300 to h419 stay open until then.
