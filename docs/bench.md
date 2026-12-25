@@ -110,7 +110,8 @@ profile; where a record has only a scan result, the profile says the answer is c
   record's `expect`, as `scripts/fixtures.py` does. ebusd is started with
   `--accesslevel=service` (from 4.1.0), so that the alternate paths, hidden from an
   installation's clients, are read as well ([hypotheses.md](hypotheses.md), "Alternate
-  paths").
+  paths"). Where a circuit borrows the readings of another (`"bc3=bc1"`) and the message is a
+  hypothesis there, the read must be refused (`element not found`).
 - **Finds.** Each `finds` entry of a run: an ebusd `find` query and the number of messages it
   must list (an `ERR` answer counts as none), for what a condition makes available or not. With
   `answer` in place of `lines`, the exact answer: a write that ebusd must refuse.

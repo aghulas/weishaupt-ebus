@@ -395,6 +395,14 @@ def check_steps(ebusd, profile, steps, pause=2):
     return bad
 
 
+HIDDEN_ANSWER = "ERR: element not found"
+
+
+def hidden(m):
+    """The read line of message m is at the level no client is granted (docs/hypotheses.md)."""
+    return m.get("levels", {}).get("r") == "NOT_YET_CONFIRMED"
+
+
 def check_run(ebusd, profile, run, tree, msgs):
     """Returns (result dict, problems)."""
     want = {a.lower(): f for a, f in run.get("files", {}).items()}
@@ -426,6 +434,10 @@ def check_run(ebusd, profile, run, tree, msgs):
         answer = ebusd.ask(f"read -f -v -c {circuit} {message}")
         values = parse_values(answer)
         m = msgs.get(f"{circuit}/{message}", {})
+        if hidden(m):  # a circuit that borrows the readings of another, where this one is not confirmed
+            if values is not None or HIDDEN_ANSWER not in answer:
+                read_bad.append(f"{circuit}/{message}: a hypothesis, ebusd must hide it, it answered: {answer}")
+            continue
         fields = {f["name"]: f for f in m.get("fields", [])}
         if values is None:
             read_bad.append(f"{circuit}/{message} ({r['evidence']}): {answer}")

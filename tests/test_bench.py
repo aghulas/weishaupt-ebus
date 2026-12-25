@@ -260,6 +260,14 @@ class Parsing(unittest.TestCase):
         self.assertIsNone(bench.scanned_manufacturer(None))
 
 
+class HiddenReads(unittest.TestCase):
+    def test_only_a_read_line_at_the_hypothesis_level_is_hidden(self):
+        self.assertTrue(bench.hidden({"levels": {"r": "NOT_YET_CONFIRMED"}}))
+        self.assertFalse(bench.hidden({"levels": {"r": ""}}))
+        self.assertFalse(bench.hidden({"levels": {"r": "service"}}))
+        self.assertFalse(bench.hidden({}))
+
+
 class ScanRetry(unittest.TestCase):
     MISS78 = "address 78: no file loaded, expected kromschroeder/78.w.bc4.csv"
 
