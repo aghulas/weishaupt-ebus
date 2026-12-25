@@ -5389,3 +5389,35 @@ sources = [
 expect = { range = [0, 100], unit = "%" }
 compare = { what = "the pump speed between P42 and P43 on a boiler with a speed-controlled pump", level = "display" }
 targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h531"
+status = "open"
+batch = 12
+circuits = ["fs1", "fs2", "fs3", "fs4"]
+message = "SolarYieldDHW"
+register = 1712
+claim = "Register 1712 of a room unit holds the use of a solar yield for the hot water (field 611): 0 off, 1 hot water normal, 2 hot water maximal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/legionella-solar-circulation-2026-12-25.md", note = "hot-water tab of the tool on a simulated bus: three pairs of values set in 1712 and 1713, all shown as claimed; no real unit" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "35, 75 and f5, survey pass 2 of 2026-11-19, grouped reads: all three answered 00 80, no value, on an installation without a solar system" },
+]
+expect = { values = { 0 = "Off", 1 = "DHWNormal", 2 = "DHWMax" }, read_here = "no value (0x8000) on 35, 75 and f5" }
+compare = { what = "parameter 611 of the room unit, on an installation with a solar controller", level = "installer" }
+targets = { devices = ["WCM-FS room unit beside a solar controller"], software = ["any"], note = "one read on an installation with a solar controller settles it" }
+
+[[hypothesis]]
+id = "h532"
+status = "open"
+batch = 12
+circuits = ["fs1", "fs2", "fs3", "fs4"]
+message = "SolarYieldDHWCondition"
+register = 1713
+claim = "Register 1713 of a room unit holds when a solar yield is used for the hot water (field 611): bit 0x200 when the demand is covered, bit 0x400 at overtemperature."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/legionella-solar-circulation-2026-12-25.md", note = "hot-water tab of the tool on a simulated bus: three pairs of values set in 1712 and 1713, all shown as claimed; no real unit" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "35, 75 and f5, survey pass 2 of 2026-11-19, grouped reads: all three answered 00 80, no value, on an installation without a solar system" },
+]
+expect = { values = { 0 = "Never", 512 = "DemandCovered", 1024 = "OverTemperature", 1536 = "Both" }, read_here = "no value (0x8000) on 35, 75 and f5" }
+compare = { what = "parameter 611 of the room unit, on an installation with a solar controller", level = "installer" }
+targets = { devices = ["WCM-FS room unit beside a solar controller"], software = ["any"], note = "one read on an installation with a solar controller settles it" }
