@@ -7,7 +7,7 @@ does. It does not show that such an installation exists, nor what its devices an
 
 ## Conditions
 
-WCM-Diagnose, build `b`, against `scripts/toolsim.py`, 2026-12-25. Read only, no write. Each device was given values of its own, so that a mixed-up address would show.
+WCM-Diagnose, build `b`, against `scripts/toolsim.py`, 2026-12-25. Steps 34 to 37 only read; steps 38 to 44 write one setting each, to the simulator. Each device was given values of its own, so that a mixed-up address would show.
 
 ## Five boilers of three kinds, no controller
 
@@ -114,3 +114,6 @@ renews the check byte `0xce` is not shown here. No other boiler changed.
 
 On the screen the field went back to 25 °C after the Read, with no message: on the simulator the tool gives no sign that the value it reads back is not the one it sent. "Unterschiedliche Firmware" did not
 appear on this tab.
+
+**Step 44, boiler D (`78`, 12.00), first try: no write.** After the Read the whole End user tab was greyed, with the right values (normal room 22 °C). The simulator held 19 bytes for this boiler and answered 0 for
+the others; in step 32, with 210 bytes, the field of the same software could be edited.
