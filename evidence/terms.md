@@ -1755,3 +1755,12 @@ the owner on 2026-12-24. The acceptance is of the wording: the meaning of the hy
 |---|---|---|---|---|---|---|
 | `BurnerHoursAtService` (`bc1` to `bc4`) | Burner hours at the last service | Heures du brûleur au dernier entretien | Brennerstunden bei der letzten Wartung | Branderuren bij het laatste onderhoud | Godziny pracy palnika przy ostatnim serwisie | Ore bruciatore all'ultima manutenzione |
 | `TotalOperatingHours` (`ga306`) | Total operating hours | Heures de fonctionnement cumulées | Betriebsstunden gesamt | Totaal aantal werkingsuren | Łączne godziny pracy | Ore di funzionamento totali |
+
+## The PWM signal of the mixer-circuit pump (4.7.0, label accepted 2026-12-25)
+
+`MixerPumpPWM`, a hypothesis, named a speed until 4.6.0. The value is the PWM signal: it stays 0 with a pump switched in steps, even
+while the pump runs. The new label was accepted by the owner on 2026-12-25. The acceptance is of the wording: the hypothesis stays open.
+
+| Where | en | fr | de | nl | pl | it |
+|---|---|---|---|---|---|---|
+| `MixerPumpPWM` | Mixer circuit pump, PWM signal | Pompe du circuit mélangé, signal PWM | Mischer-Heizkreispumpe, PWM-Signal | Mengkraan-stookkringpomp, PWM-signaal | Pompa obiegu z zaworem mieszającym, sygnał PWM | Pompa circuito miscelato, segnale PWM |
