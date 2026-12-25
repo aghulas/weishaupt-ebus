@@ -163,6 +163,8 @@ missing, and may see it appear some seconds after the start.
 (`3c`, `7c`, `fc`, `24`). A client reads them from the metadata by the device type and never derives a name; the number after the
 underscore is that of the boiler. The names at `08` and at every address released before are unchanged.
 
+- **`find -c ga12` also lists `ga12_2`**: ebusd compares a part of the circuit name. A client that asks by circuit filters the answer on the exact name, or
+  adds `-e` (exact circuit and message name). No earlier circuit name was contained in another.
 - The boilers B to E have no `Status`, and boiler E no `PowerDemand`: the telegrams are the manager's, or not on record.
 - Conditional on another device's scan answer, so not to be counted as missing: `PowerDemand` of `ob`, `ga12`, `ga315` (a manager at `15`),
   `ka/Boiler3Status`, `ka/Boiler3Power` (a boiler at `38`), `ka/Boiler4Status`, `ka/Boiler4Power` (a boiler at `78`).

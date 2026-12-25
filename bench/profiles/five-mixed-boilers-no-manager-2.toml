@@ -11,7 +11,7 @@ ident = "0a 50 57 2d 00 2d b5 12 00 04 01"   # wtc45a-third-party-data
 [[device]]
 slave = "18"
 circuits = ["ob_2=ob"]
-ident = "0a 50 57 4f 42 23 bf 05 20 51 03"   # wtc-ob-alone
+ident = "0a 50 57 23 20 20 20 05 20 51 03"   # wtc-ob-third-party-reads
 [[device]]
 slave = "38"
 circuits = ["ga12_3=ga12"]
@@ -48,5 +48,5 @@ allowed_errors = [
 [run.status]
 message = ""                                  # no participant broadcasts a status here
 [[run.finds]]                                 # no manager: the heat demand of boiler A is not available
-query = "find -p -c ga12 PowerDemand"
+query = "find -p -e -c ga12 PowerDemand"
 lines = 0

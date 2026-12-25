@@ -9,7 +9,7 @@ equipment = "WTC-OB (05.20) at A and C, WTC-A (03.15) at B and E, WTC-A (12.00) 
 [[device]]
 slave = "08"
 circuits = ["ob"]
-ident = "0a 50 57 4f 42 23 bf 05 20 51 03"   # wtc-ob-alone
+ident = "0a 50 57 23 20 20 20 05 20 51 03"   # wtc-ob-third-party-reads
 [[device]]
 slave = "18"
 circuits = ["ga315_2=ga315"]
@@ -17,7 +17,7 @@ ident = "0a 50 57 0f 00 0f b1 03 15 03 01"   # wtc25a-sw0315-third-party-reads
 [[device]]
 slave = "38"
 circuits = ["ob_3=ob"]
-ident = "0a 50 57 4f 42 23 bf 05 20 51 03"   # wtc-ob-alone
+ident = "0a 50 57 23 20 20 20 05 20 51 03"   # wtc-ob-third-party-reads
 [[device]]
 slave = "78"
 circuits = ["ga12_4=ga12"]
@@ -50,5 +50,5 @@ allowed_errors = [
 [run.status]
 message = ""                                  # no participant broadcasts a status here
 [[run.finds]]                                 # no manager: the heat demand of boiler A is not available
-query = "find -p -c ob PowerDemand"
+query = "find -p -e -c ob PowerDemand"
 lines = 0

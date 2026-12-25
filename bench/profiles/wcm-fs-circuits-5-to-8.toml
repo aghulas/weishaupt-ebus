@@ -46,13 +46,13 @@ allowed_errors = [
 message = ""                                  # no status broadcast: no boiler here
 [[run.finds]]
 query = "find -f -l * -c fs5"
-lines = 175
+lines = 177
 [[run.finds]]
 query = "find -f -l * -c fs6"
-lines = 175
+lines = 177
 [[run.finds]]
 query = "find -f -l * -c fs7"
-lines = 175
+lines = 177
 [[run.finds]]
 query = "find -f -l * -c fs8"
-lines = 175
+lines = 177

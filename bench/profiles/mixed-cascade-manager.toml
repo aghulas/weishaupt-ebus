@@ -23,7 +23,7 @@ ident = "0a 50 57 0f 00 0f b1 03 15 03 01"   # wtc25a-sw0315-third-party-reads
 [[device]]
 slave = "78"
 circuits = ["ob_4=ob"]
-ident = "0a 50 57 4f 42 23 bf 05 20 51 03"   # wtc-ob-alone
+ident = "0a 50 57 23 20 20 20 05 20 51 03"   # wtc-ob-third-party-reads
 [[device]]
 slave = "15"
 circuits = ["ka"]
@@ -62,7 +62,7 @@ allowed_errors = [
 [run.status]
 message = "ka/Status"
 [[run.finds]]                                 # available under a manager only
-query = "find -p -c ga12 PowerDemand"
+query = "find -p -e -c ga12 PowerDemand"
 lines = 1
 [[run.finds]]                                 # boilers C and D answered the scan
 query = "find -p -c ka Boiler"
