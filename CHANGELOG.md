@@ -31,6 +31,12 @@ their files, all read only: a fifth boiler, WTC-A and WTC-OB boilers in a cascad
   `ShortCycleLock` (P34) of `bc1` and `bc2` ([record](evidence/heating-run-readings-2026-12-25.md));
   `LegionellaSolar` (P605) and `CircWithLegionella` (P608) of `fs1` to `fs3`, `LegionellaSolar` of `ka`
   ([record](evidence/legionella-solar-circulation-2026-12-25.md)).
+- **Fixed: `SummerWinterChangeOverTemp` of a circuit whose changeover is off** (`fs1` to `fs8`, `em1` to `em8`): it reads -40.0, "off",
+  where ebusd refused the answer (`fs`, `em1` to `em3`) or would have shown 6513.6 (`em4` to `em8`). The type is signed now,
+  the same number for every setting. The write range stays 8 to 30 ([record](evidence/changeover-off.md)).
+- **Read by owners**: a WTC-A 03.06 answered `InstallerParameters12`, `13` and `TotalOperatingHours`
+  ([record](evidence/wtc15a-sw0306-third-party-reads.md)); P70 of a WTC-A 03.15 agrees with its panel (300, in tens of hours,
+  [record](evidence/wtc25a-sw0315-third-party-reads.md)).
 - **`InstallerParameters9` of the WTC-GB** (P13, P16, P17) is available only after a valid answer of
   `InstallerParameters8` without a flue gas damper; an invalid one counted as "no damper" before.
 - **New hidden hypotheses** (level `NOT_YET_CONFIRMED`), from the vendor tool on a simulated bus and its code: fault

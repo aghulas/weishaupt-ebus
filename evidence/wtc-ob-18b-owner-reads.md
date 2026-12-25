@@ -128,6 +128,17 @@ minutes earlier), `BurnerLoadStage1` / `2` 11.5 / 18.0 kW equal to P36 / P37 as 
 given). The fault history decodes (almost all number 36, one 81 in PostPurge); entries 4, 5, 6
 and 1, 16 carry identical `…Values`; not checked against the panel's fault level.
 
+The answer shared by entries 4, 5 and 6 (W36, F36, W36: water pressure too low), 2026-12-22, request that of the definitions, given here for entry 6
+(the comment names the messages, not the request bytes):
+
+| Message | Request ID | Answer data | Values |
+|---|---|---|---|
+| `FaultHistoryEntry6Values` | `c0 06 02 b2 10` | `00 03 00 00 2b 25 05 2d 1c ff 00 00 00` | 0.3 mbar, 43 / 37 / 5 / 45 / 28 °C, starts since the previous fault `-` |
+
+So a second boiler shows `ff` in the starts since the previous fault
+([wtc-ob-third-party-reads.md](wtc-ob-third-party-reads.md)). Three entries with the same values, a warning and a fault among them, may be one
+event stored more than once.
+
 ## Both registers of a counter in one read (2026-12-23, 15:01 UTC)
 
 The owner's answer on the same issue to the request for the grouped `50 22` read: a check byte, the two

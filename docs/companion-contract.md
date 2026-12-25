@@ -293,6 +293,10 @@ messages of a module for software 23.xx and 67.xx at `1c`). A client that made a
   wider than the write line except by `off`, at one end of the read range. A client that does not
   know the key shows 1.0 (before 3.9.0 ebusd refused that reading as out of range); it keeps the
   write range, so it does not write it either. The schema number stays 1.
+  Second case, from 4.7.0: `SummerWinterChangeOverTemp` of `fs1` to `fs3` and `em1` to `em3`, -40.0 (`70 fe`): the changeover is
+  off. Read line -40 to 30, write line and `min` / `max` 8 to 30. `fs4` to `fs8` and `em4` to `em8` have no write line, so
+  their read has no range and the field no `min` / `max`, only `off`. A client that computes with it (the `changeover`
+  of a heating curve) must take `off` as "no changeover", not as a limit of -40 °C.
 - A field matched by a pattern carries `group`, the numbers of its name (`code57` gives
   `{ "n": 57 }`).
 - `vendor_codes` (from 1.4.0) on a field: the numbers a vendor manual prints for this field,

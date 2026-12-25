@@ -115,6 +115,18 @@ like a sensor in the flow or at a hydraulic separator rather than in a tank: whi
 Its owner has a hydraulic separator (2026-12-24). On this boiler the separator sensor is B11, shown
 as i39 (83240704, p. 45), so i39 read beside byte 6 would settle it for this installation.
 
+### 5. A second display match, burner firing (2026-12-16, added 2026-12-25)
+
+The WTC 25-A of `aghulas/weishaupt-ebus#8` again, body of the issue: the broadcast of 14:41:32 with the panel read at that time.
+
+| Data | Decoded | Panel at the same time |
+|---|---|---|
+| `01 06 7f 42 25 68 52 64 00 0c 00 0c 28` | phase 6, load 37, flow 52.0, byte 6 41.0, hot water 50.0, outside 12.0, setpoint 40 | boiler 52, Calorifer 41.0, warm water 50.0, outside 12.0 |
+
+Half degrees again, to the tenth (whole degrees would be 82), and with the burner firing the byte is 11 K below the flow. Which sensor it is
+stays open: the panel's word is "Calorifer". On 2026-12-17 the same owner lists i38 = 53 and i39 = 48, so both buffer sensors have a
+value there; no broadcast is on record beside them.
+
 ## Equipment
 
 - Test site: two WTC-GB 250 condensing boilers, automats `1104` / `0501`, under a WCM-KA system
@@ -129,12 +141,10 @@ as i39 (83240704, p. 45), so i39 read beside byte 6 would settle it for this ins
 ## Not verified
 
 - **Which sensor the byte is.** Buffer top (B10, I38), buffer bottom (B11, I39), a hydraulic
-  separator, or a solar tank reported by another device: not established. Only one value was
-  compared with a display, and which device and screen show "Calorifer" there is asked on
+  separator, or a solar tank reported by another device: not established. Only two values were
+  compared with a display, on one installation, and which device and screen show "Calorifer" there is asked on
   `aghulas/weishaupt-ebus#8`, not answered.
-- **The scale**, from one display match and three plausibility arguments. A second display
-  match, or a firing broadcast in which byte 6 stays near the tank temperature while i31 rises,
-  would settle both questions at once.
+- The scale rests on two display matches of one installation (sections 3 and 5) and the plausibility arguments above.
 - Whether the four installations of section 3 have a B10 / B11 sensor: two have a solar tank by
   their owner's word, the others are not known.
 - **A value above the flow temperature (FHEM topic 61017, post #191, 2025-02-16).** One

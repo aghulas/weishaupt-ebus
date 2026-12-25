@@ -66,6 +66,10 @@ P38 (`MaxDHWLoad`, h422) is not in the menu of boiler 2 either, as on boiler 1 o
   gave the pump on (13:27:58 and 13:27:59) and the operator saw both pumps turn. `PumpControl` (857) had answered 0, stepped, on both
   modules (register survey of 2026-11-19). The register is therefore not the speed of the pump on such a module. It may be
   the PWM signal of a speed-controlled pump; no such pump was seen, and the hypothesis stays open in that wording.
+  A second installation agrees (WTC-OB 18-B H-O, 2026-12-18, third-party data,
+  [log](third-party-logs/wtc-ob-18b-bus-log-2026-12-18.log)): the room unit `70` itself writes this register at module `51`, `70 51 09 03 04 85 02 00 00`,
+  424 times, always 0. For 422 of them the `HcMode` answers before and after both give the pump on (all 437 in the log do). Its
+  `PumpControl` is not on record. A write between two devices seen passing: not one to send.
 - **`VoltageOutputState` (65019, h021):** automatic off on both modules at 13:28:05 and :06 with the circuit pumps on. It is not the output of
   this pump. Which output it is stays open.
 - **`AutomatHeatingRelease` (h027):** off at rest, on at 13:28:06 during the chimney-sweep operation of boiler 2. It fits the claim; one read, nothing on the

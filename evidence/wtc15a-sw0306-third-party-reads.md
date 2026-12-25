@@ -171,6 +171,30 @@ showed 255 h while byte 7 was `ff`; ebusd's `UCH` reads that as no value, `U1L` 
 
 The first zero came before the reporter restarted ebusd (13:33:35), so the counter wrapped by itself.
 
+## 3e. `InstallerParameters12` and `13` answered (2026-12-25)
+
+From [`aghulas/weishaupt-ebus#20`](https://github.com/aghulas/weishaupt-ebus/pull/20#issuecomment-8063224266): the first answers of a real
+boiler to these two requests of 4.6.0, sent once each by its owner; no setting changed. Replies with their length byte.
+
+| Time (CET) | Message | Request | Reply |
+|---|---|---|---|
+| 11:08:18 | `InstallerParameters12` | `31 f6 50 00 03 dd b2 19` | `0d 00 ef 6e 82 54 54 54 43 1e 3c 62 0f 7f` |
+| 11:08:25 | `InstallerParameters13` | `31 f6 50 00 03 e6 b2 22` | `0d 00 62 0f 7f 04 00 3c 50 51 34 0f 8f 09` |
+
+| Parameter | Byte | Decoded | Against the owner's settings |
+|---|---|---|---|
+| P11 | `0x19` bits 4-5 | natural gas | agrees |
+| P21 | `0x1f` bit 6 | 1 | agrees |
+| P22 | `0x2d` `09` | 4.5 | agrees |
+| P39 | `0x25` `04` | +0.4 % | agrees |
+| P40 | `0x1f` bit 7 | off | agrees |
+| P44 | `0x2a` bits 0-3 | 4 K | hidden on this installation, not checked |
+| P45 | `0x22` bits 3-7 | 60 % | hidden, not checked |
+| P71 | `0x19` bit 6 | on | hidden, not checked |
+
+"Agrees" is against settings the owner had noted before, not a panel reading beside the answers. The bytes are those of the October dump,
+but for the low nibble of `0x19` (`e5`, now `ef`): P34 went from 5 to 15 minutes since.
+
 ## 4. What the definitions take (4.0.0-rc.3)
 
 A file of its own, `08.w.ga306.SW0306` (circuit `ga306`), since ebusd selects a file by one

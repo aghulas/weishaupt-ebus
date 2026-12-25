@@ -12,10 +12,12 @@
 
 **Source**: the second WTC-OB on record, a **WTC-OB 18-B H-O** (model as its owner gives it on
 `aghulas/weishaupt-ebus#9`; first reported elsewhere as "WTC-OB 14", corrected by them), with
-two room-unit addresses and one heating module, no system manager. Two JSON files attached to
+two room-unit addresses and one heating module, no system manager. Three files attached to
 comment 7841340530 of `aghulas/weishaupt-ebus#9` (2026-12-18, 13:10 UTC, by GitHub user
 `EOSSCHFRE`): the installation report (the table above) and the integration's config-entry
-diagnostics (the decoded values below). Made with the add-on Weishaupt2MQTT 0.4.4 (its bundled
+diagnostics (the decoded values below), and the add-on's log of 11:41 to 14:12, read on 2026-12-25
+([log](third-party-logs/wtc-ob-18b-bus-log-2026-12-18.log): [changeover-off.md](changeover-off.md),
+[hcmode-layout.md](hcmode-layout.md)). Made with the add-on Weishaupt2MQTT 0.4.4 (its bundled
 ebusd, started without `--enablehex`: the add-on's option `report_raw_reads` was off, its
 default) and ha-weishaupt 2.4.1, definitions 3.5.0, writes off.
 Third-party data, read only; nothing was sent to this bus from here.

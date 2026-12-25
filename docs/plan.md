@@ -74,7 +74,8 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   (`InstallerParameters8` to `11`). 03.06: 8 public (`InstallerParameters12`, `13`) and 16 as the hypothesis h444
   (`InstallerParameters14`, no real byte on record). 03.15: 30, public
   (28 of the 31, P32 and P38): 22 at the end of the five messages it had, 8 in `InstallerParameters15` and `16`. Open:
-  - none of the seven requests was seen answered: ask an owner of a 12.00 and of a 03.06 for one read of each beside the panel;
+  - the four requests of 12.00 were not seen answered: ask an owner for one read of each beside the panel. 03.06: `InstallerParameters12` and `13` answered on
+    2026-12-25 ([record](../evidence/wtc15a-sw0306-third-party-reads.md), section 3e), P44, P45 and P71 not compared, `14` (h444) not answered;
   - 03.15: every request for stored settings has been seen answered, no live value (RAM) yet (`aghulas/weishaupt-ebus#21`). A third 25-A matched its panel and
     its recorded settings ([record](../evidence/wtc25a-sw0315-third-party-reads.md), section 12); P70 raw 9 is `off` (`---`), seen on its owner's installation with 4.6.0;
   - P70 of the WTC-GB and the WTC-OB: how `---` is stored there is not known, the fields stay numbers;
@@ -510,12 +511,13 @@ on 2026-12-22. Short entries; the detail stays where the link points.
 - **`HcMode` byte 6** (A 817): the last byte of the room unit's part, not interpreted (`5a` = a
   hot-water setpoint 45 on `aghulas/ebusd-configuration#3`). A second one on 2026-12-23: `64` = 50
   beside the same byte as hot-water setpoint in the unit's heat demand, `ff` where the demand has
-  `ff` ([record](../evidence/wtc60-sw1200-third-party-log.md)). A name waits for a
+  `ff` ([record](../evidence/wtc60-sw1200-third-party-log.md)). A third on a WTC-OB 18-B: `40` = 32.0, the setback setpoint in force
+  ([record](../evidence/hcmode-layout.md)). A name waits for a
   major version: clients read `HcMode` by position, and it would move the fields of the answer.
 - **`ob` status bits** (A 881): `0x2b` bits 5-7, `0x27` bits 0, 2, 3, 4, 5, 7, which valve bit is
   which. The i30 left out then is now an alternate path (`SupplyTempRegister`, 4.1.0).
-- **Boiler status byte 6, `storagetemp`** (A 965): which sensor (B10 / B11); a firing broadcast on
-  `aghulas/weishaupt-ebus#8` would settle it. A WTC-60 firing (2026-12-23) shows it is not the flue
+- **Boiler status byte 6, `storagetemp`** (A 965): which sensor (B10 / B11). `aghulas/weishaupt-ebus#8`, firing: 41.0, as its panel's
+  "Calorifer", the second display match for the half degrees ([record](../evidence/boiler-status-byte6.md), section 5); the sensor stays open. A WTC-60 firing (2026-12-23) shows it is not the flue
   gas and follows the flow there, and its owner has a hydraulic separator: i39 (sensor B11) read
   beside byte 6 settles it. The same read compares h051 (`AutomatSeparatorByte`, `ga12`).
 - **WTC-60 with three circuits** (`aghulas/weishaupt-ebus#18`, guido4096, scan and log of

@@ -311,6 +311,36 @@ The first boiler of this record answered `ebusctl hex 08500003dfb21b` (request `
 
 All equal. The same bytes give P42 30 %, P43 70 % and P45 60 %, which the list does not have. The answer is one day older than the list.
 
+**Three more answers of the same boiler** (added 2026-12-25), body of `aghulas/weishaupt-ebus#8`, 2026-12-16, request
+`31 08 50 00`, the length byte of the answer left out, beside the same list:
+
+| Request | Answer |
+|---|---|
+| `e3 b2 27` | `00 1e 37 04 44 0f 1c 1c 00 96 20 29 61` |
+| `f7 b2 33` | `00 3c 1e 78 d1 08 2d f0 21 64 33 3c 1e` |
+| `fb b2 3f` | `00 14 32 16 0f 12 ad 4a 4a b5 d4 44 69` |
+
+| Parameter | EEPROM | Byte | Decoded | Panel |
+|---|---|---|---|---|
+| P52 | `0x27` | `1e` | 30 min | 30 |
+| P53 | `0x2b` | `0f` | -15 K | -15 |
+| P22 | `0x2d` | `1c` | 14.0 | 14.0 |
+| P20 | `0x2e` | `00` | 0 K | 0 |
+| P35 | `0x30` | `20` | 16.0 % | 16.0 |
+| P17 | `0x31` bits 0-2 | `29` | 1 | 1 |
+| P23 | `0x31` bits 3-7 | `29` | 5 °C | 5 |
+| P15 | `0x32` bits 0-2 | `61` | 1 | 1 |
+| **P70** | `0x34` | `1e` | **3000 h** | **300** |
+| P33 | `0x35` | `78` | 120 °C | 120 |
+| P30 | `0x37` | `08` | 8 °C | 8 |
+| P72 | `0x3a` bits 4-7 | `21` | 0.2 % | 0.2 |
+| P13 | `0x3b` bits 0-3 | `64` | 4 | 4 |
+| P14 | `0x3b` bits 4-7 | `64` | 6 | 6 |
+
+All equal. **P70 is the first number on a 03.15 panel beside `ServiceInterval`**: the panel counts in tens of hours. The other boiler of
+section 12 has only the setting without an interval. `fb b2 3f` has no message of its own in the definitions; its first bytes belong to
+the user settings (hypothesis h479).
+
 ## 12. A third WTC 25-A next to its panel (added 2026-12-24)
 
 Third-party data, `aghulas/weishaupt-ebus#21` (2026-12-24), recorded with the reporter's consent. WTC 25-A, `08` = `W`, software

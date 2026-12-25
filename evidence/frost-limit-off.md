@@ -43,10 +43,15 @@ nothing (the translation check of 2026-12-19 found its comment in no CSV). To re
 
 ## Fixtures
 
-None. No request of these definitions (`50 22`, `b2 be 02`) answering `0a 00` is on record: the
-tool reads with its own `09 02`, and no unit of the test installation is set to "off". A reading
-composed from the two would not be a transcription. The first capture of a unit set to "off" goes
-into `fixtures.toml`.
+Until 2026-12-25 none: no request of these definitions answering `0a 00` was on record. The bus log of a WTC-OB 18-B H-O with two room units
+(2026-12-18, third-party data, [log](third-party-logs/wtc-ob-18b-bus-log-2026-12-18.log)) has two, refused then by definitions 3.5.0:
+
+| Time | Message | Request | Answer |
+|---|---|---|---|
+| 12:20:38 | `fs1/FrostProtectionLimitTemp` | `35` `b2 be 02` | `0a 00` |
+| 12:20:55 | `fs2/FrostProtectionLimitTemp` | `75` `b2 be 02` | `0a 00` |
+
+Both are in `fixtures.toml` and read 1.0. No panel reading beside them.
 
 ## Equipment
 

@@ -476,15 +476,16 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   two WTC 25-A (from 3.2.3; before, the two reads sent a wrong request and showed a wrong value);
   and, from 3.5.0, P20 and P30 from memory too, compared with the display of one WTC 25-A; from
   3.6.0 also P31 and P41 from memory, compared with the same display; from 4.6.0 30 more settings, coded
-  as the vendor tool shows them: a third WTC 25-A answered every request for stored settings, and 21 of the 30
-  were compared with its panel or recorded settings (not P18, P21, P44, P71, A7, A8, A9, A12 and A13). The flue gas byte of the broadcast is not established on these boilers.
+  as the vendor tool shows them: a third WTC 25-A answered every request for stored settings, and 22 of the 30
+  were compared with a panel or recorded settings (not P18, P44, P71, A7, A8, A9, A12 and A13). The flue gas byte of the broadcast is not established on these boilers.
 - **Gas boiler automat software 03.06 (`08.w.ga306.SW0306`, from 4.0.0), read only, third-party
   data.** Loaded at `08` for software `0306` (seen on WTC 15-A), in place of upstream's `08..hc`;
   its reads go to `f6`, the automat's second participant. It first sent only the three memory
   reads one WTC 15-A owner sent to `f6`, and read only what that owner compared with the panel:
   P31, P41, P51, P52, from 4.3.0 also P20, P32, P34, P36, P37, P38, P50 and P53, from 4.6.0 the totals I42 and
   I43, the total operating hours (place proven by the same answers) and eight settings coded as the vendor tool
-  shows them (these two kinds: requests not seen answered), and the counters
+  shows them, answered by the same boiler (P11, P21, P22, P39 and P40 agree with its owner's settings; P44, P45 and P71 are not
+  compared), and the counters
   I40 / I41 (both since a reset; I40 runs to 999, I41 was not seen above 255). No status broadcast of this
   software is on record, so it has none. **For a single boiler only:** with a system manager WCM-KA or a WCM-SOL on the bus, `f6` is that
   device, and the reads of this file would go to it; do not read them there. ebusd cannot hold them back safely. On a single boiler without a device that addresses `08`,
@@ -727,6 +728,8 @@ The history of every release is in
   public on `fs1` to `fs3` and on `bc1`, `bc2`. A heating module of software 23.xx or 67.xx at `1c` gets the eleven
   messages of a module instead of all those of a room unit (as from 4.5.0); no such module was seen there. If you own a room unit
   of circuit 4 or a third boiler WTC-GB, one read of these beside the panel makes them public again.
+  **Fixed: the summer / winter changeover switched off.** `SummerWinterChangeOverTemp` (`fs1` to `fs8`, `em1` to `em8`) then reads
+  -40.0, which means "off", where ebusd gave an error before. The setting is still written from 8 to 30 only.
   **Larger installations, read only, none read yet:** boiler E of a cascade without a system manager (`f8`), WTC-A
   and WTC-OB boilers at the places B to E, the room units of circuits 5 to 8, and the status and power of boilers C and D at
   the system manager. ebusd loads the files by itself from the scan.
@@ -745,9 +748,8 @@ The history of every release is in
   **WTC-GB (`bc1` to `bc4`):** the manufacturer settings (S codes) as raw values, and the burner hours at the
   last service. **Heating modules and room units:** the hot-water switching difference, the maximum charging time
   and the function of input H1 (`em2`, `em3`), the start time of the legionella protection (`fs1` to `fs4`).
-  If you own a WTC-A with software 12.00 or 03.06, one read of the new settings (and on 03.06 of the total
-  operating hours) beside the panel would confirm them: these requests have not been seen answered by a real
-  boiler. I42 and I43 have. **If you use the hidden
+  If you own a WTC-A with software 12.00, one read of the new settings beside the panel would confirm them: these
+  requests have not been seen answered by a real boiler. Those of 03.06 have, since. **If you use the hidden
   hypotheses:** `ManufacturerSettings` of the boilers became two public messages, `AutomatPumpFlag` is
   `AutomatChangeoverValve`, the field `tkkb` is `chimneysweep`, and the programme slots of the WCM-FB now give the
   start first.
