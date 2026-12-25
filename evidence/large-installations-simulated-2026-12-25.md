@@ -62,3 +62,5 @@ section 1), without its boiler and controller.
   the value set at `52`; `f5` had 35.3. A module answering at a room unit's address thus makes the tool look for the circuit's settings at the module's own address.
 - Tabs of the three windows: Process values, User, Expert, Heating 1 to 3. No normal room temperature among the user settings; fields 171, 172 and 173 (flow normal, flow setback, frost protection)
   were empty, not seeded.
+- Confirmed with two different values: with 9.0 at register 299 of `52` and 9.9 at `f5`, the Expert tab of `EM#3` showed the minimum flow temperature (field 351) as 9.0 °C. The window of `FB#2` showed 8.5 °C,
+  the value set at `75`. Field 352, the maximum (register 40), 75.0 °C in both. The fields can be edited; no write was made.
