@@ -24,3 +24,24 @@ Boilers at `08`, `18`, `38`, `78` and `f8`; nothing answers at `f6` or `15`. The
 - The tool picks the window and the memory places by the identification of each boiler, not by its address: oil and gas, and two gas generations, are read side by side.
 - The fifth boiler, at `f8`, is letter E and is read like the others.
 - The user settings were asked at EEPROM `0xc3` (04.10) and `0x3d` (03.15 and 12.00), on every address the same.
+
+## Four WTC-GB, a system manager, eight heating circuits
+
+Boilers at `08`, `18`, `38`, `78` (11.04), manager at `15` / `f6`, direct circuit and modules at `50` to `57`, room units at `35`, `75`, `f5`, `1c`, `3c`, `7c`, `fc`, `24`. From the telegrams
+of the simulator's log; what the screen showed is not recorded here yet.
+
+- **Scan**: the tool asked `f6`, `08`, `18`, `38`, `78`, `f8`, `84`, then the room units `35`, `f5`, `1c`, `3c`, `7c`, `fc`, `24`, then `15`. It did not ask the unit at `75` nor any module.
+- **Each room unit from the fourth on is read together with one heating module.** Opening the unit's window reads registers of both:
+
+| Room unit | Address | Module read with it |
+|---|---|---|
+| #4 | `1c` | `53` |
+| #5 | `3c` | `54` |
+| #6 | `7c` | `55` |
+| #7 | `fc` | `56` |
+| #8 | `24` | `57` |
+
+  This is the pairing of `1c.w.fs4` to `24.w.fs8` with `53.w.em4` to `57.w.em8`, until now taken from the address switches of the manuals.
+- Registers read for the units #5 to #8: 1, 2, 4, 13, 17, 18, 274 and 2586 at the unit; 12, 15, 82, 86, 87, 645 and 2601 at the module. The unit #4 was read much further, its switching
+  programs included; at the module `53`, 399, 1710 and 3103.
+- The third and the fourth boiler were read at `38` and `78`: EEPROM from `0x1b`, 58 bytes, and `0x300` to `0x304`.
