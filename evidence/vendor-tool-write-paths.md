@@ -82,7 +82,11 @@ record). The registers of each button are the fields of its tab in the catalogue
 | Remote control FB | End user (P171–P177, P362), Engineer (P351 ≤ P352, P358 ≥ P359), programmes | | no |
 | Main window | a timer writes register 40 of the system manager while a parameter read runs (bus-scan record); system time window: Send PC time | | no; the time window open three minutes sent nothing (simulator C6) |
 
-## Development windows: never to copy, never in a batch
+## Development windows: never to copy
+
+*Since 2026-12-25 the owner allows these windows, and the clears and resets above, in simulator
+batches (`scripts/toolsim.py` only, never on a real bus). They stay writes never to copy into the
+definitions.*
 
 The EEPROM window (`TfrmEEpromDyn`: test command to the automat, calibration write, check-byte
 writes, counter reset, statistic and maintenance writes), the test-bench window (a reset that

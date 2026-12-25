@@ -204,7 +204,8 @@ Checked here:
   - `50` never answers here, and each frame is sent twice and dropped, as on the WTC 45-A.
   - ebusd refuses an `HcMode` telegram without its answer part ("invalid position",
     [hcmode-layout.md](hcmode-layout.md)).
-  - Where `50` answers (the test site), byte 6 is `ff`.
+  - Where a module answers on the test site, byte 6 is `ff`. Two other installations have answered telegrams with a value there (`64`, `40`:
+    [hcmode-layout.md](hcmode-layout.md)), and those are fixtures.
 
 ## Not verified
 

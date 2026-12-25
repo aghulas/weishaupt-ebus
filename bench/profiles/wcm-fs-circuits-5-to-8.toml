@@ -1,0 +1,58 @@
+# Room units WCM-FS 2.0 (27.26) at the addresses of circuits 5 to 8 (evidence/room-units-5-to-8). Composed: none was read there.
+# Each identifies as those of the other circuits and answers with the readings of circuit 3, whose requests are the same.
+# At fc a WRSol 2.40 would load its own file: wtc25a-0315-wrsol240-fc.
+
+name = "wcm-fs-circuits-5-to-8"
+equipment = "4 x WCM-FS 2.0 (27.26) at 3c, 7c, fc and 24, alone; composed"
+
+[[device]]
+slave = "3c"
+ident = "0a 50 57 02 00 08 80 27 26 ff ff"   # composed: the answer of the room units at 35 and 75
+circuits = ["fs5=fs3"]
+[[device]]
+slave = "7c"
+ident = "0a 50 57 02 00 08 80 27 26 ff ff"   # composed: the answer of the room units at 35 and 75
+circuits = ["fs6=fs3"]
+[[device]]
+slave = "fc"
+ident = "0a 50 57 02 00 08 80 27 26 ff ff"   # composed: the answer of the room units at 35 and 75
+circuits = ["fs7=fs3"]
+[[device]]
+slave = "24"
+ident = "0a 50 57 02 00 08 80 27 26 ff ff"   # composed: the answer of the room units at 35 and 75
+circuits = ["fs8=fs3"]
+
+[[device]]
+slave = "05"
+ident = "0a 50 00 00 00 00 00 01 20 00 98"   # master-00-slave-05
+
+[[traffic]]
+scan_cycle = "00"                             # assumed: it makes ebusd discover the units
+every = 600
+first = 2
+
+[[run]]
+scan = ""
+allowed_errors = [
+  'scan config 05: no file from kromschroeder with prefix 05 found',
+  'scan config 05: ERR: element not found',
+]
+[run.files]
+"3c" = "kromschroeder/3c.w.fs5.csv"
+"7c" = "kromschroeder/7c.w.fs6.csv"
+"fc" = "kromschroeder/fc.w.fs7.csv"
+"24" = "kromschroeder/24.w.fs8.csv"
+[run.status]
+message = ""                                  # no status broadcast: no boiler here
+[[run.finds]]
+query = "find -f -l * -c fs5"
+lines = 177
+[[run.finds]]
+query = "find -f -l * -c fs6"
+lines = 177
+[[run.finds]]
+query = "find -f -l * -c fs7"
+lines = 177
+[[run.finds]]
+query = "find -f -l * -c fs8"
+lines = 177

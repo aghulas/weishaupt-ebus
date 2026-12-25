@@ -1743,6 +1743,10 @@ message was the hypothesis h430; accepted by the owner on 2026-12-24.
 
 ## Batch 11, h458 to h497, and two public counters (4.6.0, labels accepted 2026-12-24)
 
+**I42 and I43 of the 03.06 keep their labels (2026-12-25).** `TotalBurnerStarts` "(I42)" and `TotalBurnerHours` "(I43)" name the same quantity as the
+panel, only finer: the panel shows groups of 1024 starts and of 100 hours
+([record](wtc15a-sw0306-total-counters.md)). The number of the info value helps to find it on the panel, so the labels stay.
+
 Records: [remaining-automat-memory.md](remaining-automat-memory.md), [bc-burner-hours-at-service.md](bc-burner-hours-at-service.md),
 [wtc15a-sw0306-operating-hours.md](wtc15a-sw0306-operating-hours.md). All labels of the batch, as published in 4.6.0, were accepted by
 the owner on 2026-12-24. The acceptance is of the wording: the meaning of the hypotheses stays open. The two public ones:

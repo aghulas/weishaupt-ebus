@@ -217,6 +217,7 @@ on the room unit, so modules and room units share one scheme.
 | `bc1`, `bc2` | InstallerParameters1 | ignitionload | P35 | p. 49, Parameters | — | `bc-installer-parameters` |
 | `bc1`, `bc2` | InstallerParameters2 | fluegassafetytemp | P33 | p. 49, Parameters | — | `bc-installer-parameters` |
 | `bc1`, `bc2` | InstallerParameters2 | loadmin | P36 | p. 50, Parameters | — | `bc-installer-parameters` |
+| `bc1`, `bc2` | ShortCycleLock | value | P34 | p. 47, Parameters | — | `heating-run-readings-2026-12-25` |
 | `bc1`, `bc2` | InstallerParameters2 | loadmaxheating | P37 | p. 50, Parameters | — | `bc-installer-parameters` |
 | `bc1`, `bc2` | InstallerParameters2 | pumploadmin | P44 | p. 50, Parameters | — | `bc-installer-parameters` |
 | `bc1`, `bc2` | InstallerParameters2 | pumploadmax | P45 | p. 50, Parameters | — | `bc-installer-parameters` |

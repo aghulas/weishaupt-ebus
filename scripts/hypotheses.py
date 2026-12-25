@@ -56,7 +56,8 @@ REQUIRED = ("id", "status", "circuits", "message", "claim", "sources", "expect",
 # What a hypothesis reads: one register (`register`), or from 4.1.0 several registers in one
 # grouped 50 22 read (`registers`, the first being `register`), or a range of a boiler automat's
 # memory (`memory`, from 4.0.0: area, first address, length, and a bit mask when the claim is
-# about bits of a single byte), read with 50 00 in one telegram.
+# about bits of a single byte), read with 50 00 in one telegram. `ignored` lists the bytes the same
+# request also asks for and the message leaves out (not published in the metadata).
 AREAS = {"ram": 1, "eeprom": 2, "xram": 3}
 ID_RE = re.compile(r"h[0-9]{3}")
 # ebusd user levels of the definitions (a line's level column; a client sees a line only when
@@ -211,8 +212,8 @@ def record_problems(h):
 
 
 def memory_problems(mem):
-    """Problems of a record's `memory` table: {area, address, length[, mask]}."""
-    if not isinstance(mem, dict) or set(mem) - {"area", "address", "length", "mask"}:
+    """Problems of a record's `memory` table: {area, address, length[, mask][, ignored]}."""
+    if not isinstance(mem, dict) or set(mem) - {"area", "address", "length", "mask", "ignored"}:
         return ["memory: a table {area, address, length, mask}"]
     bad = []
     if mem.get("area") not in AREAS:
@@ -226,12 +227,19 @@ def memory_problems(mem):
         m = mem["mask"]
         if isinstance(m, bool) or not isinstance(m, int) or not 1 <= m <= 0xff or ints["length"] != 1:
             bad.append("memory.mask: a bit mask 0x01-0xff, on a range of one byte")
+    if "ignored" in mem:
+        extra = mem["ignored"]
+        own = range(ints["address"], ints["address"] + ints["length"])
+        if (not isinstance(extra, list) or not extra or len(set(map(str, extra))) != len(extra)
+                or any(isinstance(a, bool) or not isinstance(a, int) or not 0 <= a <= 0xffff or a in own for a in extra)):
+            bad.append("memory.ignored: a list of addresses outside the range, each once")
     return bad
 
 
 def memory_bytes(mem):
     """The (area code, address) of every byte of a record's `memory` table."""
-    return {(AREAS[mem["area"]], mem["address"] + i) for i in range(mem["length"])}
+    own = {(AREAS[mem["area"]], mem["address"] + i) for i in range(mem["length"])}
+    return own | {(AREAS[mem["area"]], a) for a in mem.get("ignored", [])}
 
 
 def memory_of(msg):
@@ -536,7 +544,7 @@ def published(h):
            "compare": h["compare"], "targets": h["targets"],
            "sources": [{"kind": s["kind"], "note": s["note"]} for s in h["sources"]]}
     if "memory" in h:
-        out["memory"] = dict(h["memory"])
+        out["memory"] = {k: v for k, v in h["memory"].items() if k != "ignored"}
     else:
         out["register"] = h["register"]
         if "registers" in h:

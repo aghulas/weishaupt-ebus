@@ -21,7 +21,10 @@ simulator-only write steps since 2026-12-22, the simulator side's "go" instead) 
   confirms that the `b` build behaves as the code says (the same tabs, the same buttons).
 - **Out of every step:** the Manufacturer Write of any boiler window (it needs the vendor's
   hardware key and writes that key into the automat), the History tabs beyond what a step names
-  (opening one writes the selector), and every window of the Development menu.
+  (opening one writes the selector), and every window of the Development menu. *Lifted by the
+  owner on 2026-12-25, on the simulator only* ([rules](vendor-tool-write-tests.md)); the hardware
+  key's dialog stays the owner's. The next campaign:
+  [vendor-tool-campaign-2026-12-25.md](vendor-tool-campaign-2026-12-25.md).
 - **Profile:** `two-wtc-gb-manager-two-em` (the installation) unless a step names another.
 
 ## Prerequisites in the simulator (check, do not build here)

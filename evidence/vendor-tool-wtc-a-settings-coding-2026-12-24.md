@@ -110,8 +110,10 @@ Read only, after 4.5.0. A setting a message of the same file already reads is no
 - **Why public**: the coding is the tool's, and real bytes of that software are on record at each address (the dumps of the
   WTC 45-A for 12.00; `0x17` to `0x2e` of a WTC 15-A for 03.06). `0x30` to `0x3b` of a 03.06 automat are on no record.
 - **The requests**: `d8 b2 1c`, `ec b2 28` and `7c 82 34` are the tool's own to 12.00. The four others are not on
-  record from anyone; those to 03.06 keep the area and length that automat answered. **None of the seven (12.00 and 03.06) was seen answered by a
-  real automat.** So there is no fixture for them: a fixture is a recorded telegram.
+  record from anyone; those to 03.06 keep the area and length that automat answered. **None of the seven (12.00 and 03.06) had been seen answered by a
+  real automat on 2026-12-24**, so there was no fixture for them: a fixture is a recorded telegram. On 2026-12-25 a WTC 15-A 03.06 answered
+  `InstallerParameters12` and `13` ([record](wtc15a-sw0306-third-party-reads.md), section 3e). `f4 b2 30` and the four of 12.00 are still
+  unanswered.
 - **03.15**, added after the run of the section below: public, since the whole block of a WTC 25-A is on record. P32 and P38,
   outside the 31, are added too (30 in all): the tool showed them for the recorded bytes, their coding is that established on 03.06.
   The new fields stand after those a message had, so that these keep their position; what lies in front is in two messages of

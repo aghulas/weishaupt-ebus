@@ -86,6 +86,9 @@ hardware in the file name; conditions act per message after loading.
   new file per software would duplicate the rest. Decide case by case, with the reads of such a
   device on record.
 
+A condition on a memory read (`50 00`) also tests its first byte: an answer that is not valid is a count, then zeros, and reads as a value. A condition can
+only name a field of its own model, so that model declares `FirstByte` itself, on `memrBare` in place of `memr` (`InstallerParameters8`, `evidence/bc-packed-parameters.md`).
+
 Recommendation: keep file splits for whole devices; use `@condition(Id.Id.sw/hw, …)` inside a
 file when only a few messages differ by firmware, as upstream does.
 

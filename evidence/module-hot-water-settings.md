@@ -45,6 +45,6 @@ bytes back and the screen showed the chosen values. 60 min as `3c 00` settles th
 - No display was compared; every real device on record holds the same values.
 - The tool showed 320 at the module only. For the room units the coding rests on the same register, the same real bytes (-3.0 K) and
   the system manager's register 320, which has this coding.
-- `fs4`: no reading on record; its file takes the read side common to all room units.
+- `fs4` to `fs8`: no reading on record; a hypothesis there since 2026-12-25 ([record](confirmed-hypotheses-bus-answers-2026-12-25.md)).
 - The real answers came from grouped requests, not from the messages' own.
 - The range of the tool's lists (-10.0 to -1.0 K; off, 10 to 180 min) is not enforced on reading. No definition writes these registers.

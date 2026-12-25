@@ -293,7 +293,8 @@ right, on both modules. The flow does not follow every time: it also depends on 
 temperature and on the heat drawn.
 
 **Not established.** Registers 86 and 87 of the modules (h019, h020), which the old files name
-the same way: no read of them during a movement was found. In a third database (2026-06-14 to 2026-07-12) each
+the same way: no read of them during a movement was found then (read and settled on 2026-12-25:
+[heating-run-readings-2026-12-25.md](heating-run-readings-2026-12-25.md)). In a third database (2026-06-14 to 2026-07-12) each
 module shows 17 movements each way with no pump edge near them and no effect on the flow
 (median 5 min open, 10 min closed); their reason is not known.
 

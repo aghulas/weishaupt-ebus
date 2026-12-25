@@ -96,9 +96,21 @@ site's registers (28.2 to 28.4 for a byte of 28) allowed both; the WTC 15-A's ro
   [#3](https://github.com/aghulas/ebusd-configuration/issues/3) sends `5a` by day and `3c` at
   night, switching at the edges of the room unit's time program, where its hot-water setpoint is
   45 and its night setpoint 30: twice the hot-water setpoint in force
-  ([wtc15a-sw0315-third-party-data.md](wtc15a-sw0315-third-party-data.md), section 3). Kept
-  `IGN`, with a comment in the definition: no telegram ebusd decodes shows a value other than
-  `ff` (an unanswered `50 14` is refused), and clients read the fields by position.
+  ([wtc15a-sw0315-third-party-data.md](wtc15a-sw0315-third-party-data.md), section 3). Two answered telegrams have a value
+  too: `64` on a WTC-60 ([record](wtc60-sw1200-third-party-log.md)) and `40` below. Kept `IGN` until a major version: clients read
+  the fields by position.
+
+  **`40` on a WTC-OB 18-B H-O** (2026-12-18, third-party data, [log](third-party-logs/wtc-ob-18b-bus-log-2026-12-18.log)), unit `70`, module `51`:
+
+  | Time | Master part | Answer |
+  |---|---|---|
+  | 13:22:16 | `03 00 31 9a 12 00 40` | `00 01 b3 2a 00 9c 04 78 10` |
+  | 13:26:36 | `03 00 31 9a 12 00 40` | `00 05 4d 24 00 9c 04 78 10` |
+  | 13:28:56 | `03 00 31 9a 12 00 40` | `00 01 00 32 00 9c 04 78 10` |
+  | 13:30:36 | `03 00 31 9a 12 00 40` | `00 03 4d 36 00 9c 04 78 10` |
+
+  `40` is 32.0 in half degrees. The heat demands of both units (`fs1` and `fs2` `PowerDemand`) carry 32.0 as hot-water setpoint in the same minutes, and
+  `DHWSetbackTemp` reads 32.0 (13:22:37) where `DHWSetpoint` reads 43.0 (13:22:44): the setpoint in force, here the setback one.
 - Byte 1: `00` everywhere; meaning not known.
 - No room temperature below 0 or setpoint below 0 was seen: the signed types follow from
   `9c` = -100.

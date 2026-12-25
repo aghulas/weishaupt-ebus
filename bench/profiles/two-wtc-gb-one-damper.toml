@@ -1,6 +1,7 @@
 # Two WTC-GB boilers (automat 11.04) set differently: boiler A without a flue gas damper (P11 = E),
 # boiler B with one (P11 = EA). Shows what ebusd makes of the condition of InstallerParameters9:
-# available at 08, not at 18.
+# available at 08, not at 18, and what it does with an answer that is not valid (first byte 05, then
+# zeros, as seen now and then on the test installation): read as a value, its damper bit is 0.
 #
 # Boiler B answers with the bytes of 18 read on 2026-12-24 (bc-packed-parameters). Those of boiler A are
 # composed from the coding found with the vendor tool on the simulated bus
@@ -50,4 +51,43 @@ query = "find -f -c bc2 InstallerParameters9"
 lines = 0
 [[run.finds]]                                 # but listed as conditional
 query = "find -a -f -c bc2 InstallerParameters9"
+lines = 1
+[[run.finds]]                                 # its values, as set above
+query = "read -f -c bc1 InstallerParameters9"
+answer = "0;HeatingReducedNormal;DHWRelease;FeedPump"
+[[run.steps]]                                 # damper, answer not valid: still not available
+what = "bc2 not valid"
+slave = "18"
+request = "50 00 05 f3 32 4b 02 23"
+answer = "05 00 00 00 00 00"
+read = "-c bc2 InstallerParameters8"
+[[run.steps.finds]]
+query = "find -f -c bc2 InstallerParameters9"
+lines = 0
+[[run.steps]]                                 # its next valid answer: the same
+what = "bc2 valid again"
+slave = "18"
+request = "50 00 05 f3 32 4b 02 23"
+answer = "00 c2 02 15 45 00"
+read = "-c bc2 InstallerParameters8"
+[[run.steps.finds]]
+query = "find -f -c bc2 InstallerParameters9"
+lines = 0
+[[run.steps]]                                 # no damper, answer not valid: not available for now
+what = "bc1 not valid"
+slave = "08"
+request = "50 00 05 f3 32 4b 02 23"
+answer = "05 00 00 00 00 00"
+read = "-c bc1 InstallerParameters8"
+[[run.steps.finds]]
+query = "find -f -c bc1 InstallerParameters9"
+lines = 0
+[[run.steps]]                                 # its next valid answer brings the message back
+what = "bc1 valid again"
+slave = "08"
+request = "50 00 05 f3 32 4b 02 23"
+answer = "00 05 01 15 51 fd"
+read = "-c bc1 InstallerParameters8"
+[[run.steps.finds]]
+query = "find -f -c bc1 InstallerParameters9"
 lines = 1

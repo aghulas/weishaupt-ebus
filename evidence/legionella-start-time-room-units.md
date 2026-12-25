@@ -36,7 +36,7 @@ Each Write sent one telegram, with the bytes predicted before the session. Regis
 ## Limits
 
 - No room unit's display was compared, and the three real units hold the same value.
-- `fs4`: no reading of this register on record; its file takes the read side common to all room units.
+- `fs4` to `fs8`: no reading of this register on record; a hypothesis there since 2026-12-25 ([record](confirmed-hypotheses-bus-answers-2026-12-25.md)).
 - The three units are WCM-FS 2.0. A remote control WCM-FB can sit at the same address
   ([wcm-fb-sw9634-2026-12-23.md](wcm-fb-sw9634-2026-12-23.md)): this register was not read on one.
 - `fs1` answered the register inside a grouped request, not the message's own.

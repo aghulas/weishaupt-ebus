@@ -121,6 +121,20 @@ message = "ga12/Status"
 [[run.finds]]                                 # a module at 1c: only the messages a module answers or sends
 query = "find -f -l * -c fs4"
 lines = 11
+[[run.finds]]                                 # room units 27.26 keep every message and write,
+                                              # though 70 announces its module (7203) first: ebusd files
+                                              # that as the answer of 75 (evidence/room-unit-or-module)
+query = "find -f -l * -c fs2"
+lines = 178
+[[run.finds]]
+query = "find -f -w -l * -c fs2"
+lines = 17
+[[run.finds]]
+query = "find -f -l * -c fs3"
+lines = 179
+[[run.finds]]
+query = "find -f -w -l * -c fs3"
+lines = 124
 
 [[run]]
 scan = "53"                                   # --scanconfig=53: the module of circuit 4

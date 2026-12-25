@@ -23,6 +23,13 @@ the status it broadcasts is decoded as `ob/Status` with the meaning of the oil a
 releases that ship 3.2.0, which move the entities; with an older client stay on 3.1.2. With plain
 ebusd, scripts that name the former keys or topics are to be changed ("Changes").
 
+**4.7.0 withdraws reads that 4.5.0 and 4.6.0 had made public**, because no device has answered them at these
+addresses. They are hypotheses again, which ebusd hides from a client not granted the level `NOT_YET_CONFIRMED`:
+`DHWSwitchDiff` and `LegionellaStartTime` of `fs4`, `ManufacturerSettings1` and `ManufacturerSettings2` of `bc3` and
+`bc4`. And a heating module of software 23.xx or 67.xx at `1c` (`fs4`) no longer gets the messages of a room unit, only
+the eleven of a module. An entity or script that uses one of them gets no value any more. Nothing else is withdrawn or
+renamed, and every write stays ("Changes").
+
 **Checked on one installation:** two Weishaupt WTC-GB 250 condensing boilers in cascade
 (automat software 11.04), a WCM-KA 3.0 system manager, two WCM-EM heating modules and two WCM-FS
 room units, one of them addressed for heating circuits 1 and 2; three heating circuits. Other
@@ -437,11 +444,23 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   EM#2 to EM#8 answer at `51` to `57`. The files of `38`, `78` and `53` to `57` repeat those of
   boiler 2 and module 3, whose requests do not depend on the bus address; no device at these
   addresses has been read (one module at `53` has been seen in a scan). On `em4` to `em8` the
-  settings are read only: no write was tried on a module #4 to #8. Not covered: a fifth boiler
-  (address E, `f8`, only without a system manager), automats with other software than 1104 in a
-  cascade, room units #5 to #8. **Room unit #4 (`1c.w.fs4`), read only**: read on one installation, where
-  the heating module of circuit 4 answers at `1c` because no room unit is fitted; ebusd then lists only the
-  messages of the module. The messages of a real room unit are those of circuits 1 to 3, not read there.
+  settings are read only: no write was tried on a module #4 to #8. The same holds, read only, for a WTC-A (12.00, 03.15) or a WTC-OB
+  (hardware 5103) as boiler B, C or D (circuits `ga12_2` … `ob_4`), for boiler E of a cascade without a system manager (`f8`: `bc5`,
+  `ga12_5`, `ga315_5`, `ob_5`), and for the room units of circuits 5 to 8 (`3c`, `7c`, `fc`, `24`: `fs5` to `fs8`): the reads are proven on the
+  same device type at another address. A scan and one read from such an installation would confirm them. The manuals neither allow nor
+  forbid a mix of oil and gas boilers, or of WTC-A and WTC-GB. Not covered: software 03.06 in a cascade. **Room unit #4 (`1c.w.fs4`), read only**: read on one installation, where
+  the heating module of circuit 4 answers at `1c` because no room unit is fitted. The messages of a real room unit are those of circuits 1 to 3, not read there.
+- **A circuit without a room unit.** Its heating module then answers at the room unit's address. At `1c`, `3c`, `7c`, `fc` and `24` ebusd lists
+  only the values a module answers. **At `75` and `f5` it lists every message of a room unit, writes included: do not write there if circuit 2 or 3
+  has no room unit of its own.** Use the settings of its module instead, `em2` (`51`) or `em3` (`52`), as the vendor's tool does. `VersionMajor` of `fs2` or `fs3` tells: 372 is a module WCM-EM, 327 a room unit WCM-FS 2.0 (other generations not on
+  record). The files cannot hold the writes back safely: after a power cut a module announces itself under its room unit's address, and ebusd
+  would then take the writes from a real room unit.
+- **Remote control WCM-FB: do not write `SwitchOnRuntime`.** In the vendor's tool, a remote control of software 26.34 holds this setting in minutes, a
+  room unit WCM-FS 2.0 in quarter hours. The files use quarter hours: 45 would be written as 3. No real remote control has been read there;
+  `FbSwitchOnAdvance`, a hidden hypothesis, reads it in minutes.
+- **The vendor's service tool may change other settings than yours.** On a simulated bus, one Write in WCM-Diagnose also rewrote settings nobody had touched, and
+  erased one (the type of heating circuit), without a message. Note the values of a tab before you write with it, and read them again after. A write through ebusd
+  sends the one setting.
 - **Gas boilers of the WTC-A series (`08.w.ga12.SW1200`, `08.w.ga315.SW0315`), read only,
   third-party data.** This project has no such boiler. ebusd loads the first for an automat that
   answers the scan with software `1200` (seen on WTC 15-A, 25-A and 45-A), the second for
@@ -457,17 +476,19 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   two WTC 25-A (from 3.2.3; before, the two reads sent a wrong request and showed a wrong value);
   and, from 3.5.0, P20 and P30 from memory too, compared with the display of one WTC 25-A; from
   3.6.0 also P31 and P41 from memory, compared with the same display; from 4.6.0 30 more settings, coded
-  as the vendor tool shows them: a third WTC 25-A answered every request for stored settings, and 21 of the 30
-  were compared with its panel or recorded settings (not P18, P21, P44, P71, A7, A8, A9, A12 and A13). The flue gas byte of the broadcast is not established on these boilers.
+  as the vendor tool shows them: a third WTC 25-A answered every request for stored settings, and 22 of the 30
+  were compared with a panel or recorded settings (not P18, P44, P71, A7, A8, A9, A12 and A13). The flue gas byte of the broadcast is not established on these boilers.
 - **Gas boiler automat software 03.06 (`08.w.ga306.SW0306`, from 4.0.0), read only, third-party
   data.** Loaded at `08` for software `0306` (seen on WTC 15-A), in place of upstream's `08..hc`;
   its reads go to `f6`, the automat's second participant. It first sent only the three memory
   reads one WTC 15-A owner sent to `f6`, and read only what that owner compared with the panel:
   P31, P41, P51, P52, from 4.3.0 also P20, P32, P34, P36, P37, P38, P50 and P53, from 4.6.0 the totals I42 and
   I43, the total operating hours (place proven by the same answers) and eight settings coded as the vendor tool
-  shows them (these two kinds: requests not seen answered), and the counters
+  shows them, answered by the same boiler (P11, P21, P22, P39 and P40 agree with its owner's settings; P44, P45 and P71 are not
+  compared), and the counters
   I40 / I41 (both since a reset; I40 runs to 999, I41 was not seen above 255). No status broadcast of this
-  software is on record, so it has none. On a single boiler without a device that addresses `08`,
+  software is on record, so it has none. **For a single boiler only:** with a system manager WCM-KA or a WCM-SOL on the bus, `f6` is that
+  device, and the reads of this file would go to it; do not read them there. ebusd cannot hold them back safely. On a single boiler without a device that addresses `08`,
   ebusd may not scan `08` at all and so not load the file: start it with `--scanconfig=08` there
   (the same holds for the other WTC-A files).
 - **Oil boiler WTC-OB (`08.w.ob.HW5103`), read only, third-party data.** This project has no
@@ -600,8 +621,9 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   (system manager), `50.w.em1` (heating circuit 1, the system manager's own direct
   circuit), `51.w.em2`, `52.w.em3` (heating modules EM#2 and EM#3, circuits 2 and 3), `53.w.em4` to
   `57.w.em8` (heating modules EM#4 to EM#8, circuits 4 to 8, settings read only, from 3.3.0), `35.w.fs1`,
-  `75.w.fs2`, `f5.w.fs3`, `1c.w.fs4` (the room-unit addresses of circuits 1 to 4, circuit 4 read only), and
-  `broadcast.csv`.
+  `75.w.fs2`, `f5.w.fs3`, `1c.w.fs4`, `3c.w.fs5`, `7c.w.fs6`, `fc.w.fs7`, `24.w.fs8` (the room-unit addresses of circuits 1 to 8,
+  circuits 4 to 8 read only), `f8.w.bc5.SW1104` (boiler E), the files of the automats WTC-A and WTC-OB at the boiler addresses B to E
+  (`18.w.ga12_2.SW1200` … `f8.w.ob_5.HW5103`, read only), and `broadcast.csv`.
   The numbers are the vendor's circuit numbers. The folder also holds the upstream Wolf files that
   share it (the official configuration keeps Kromschröder and Wolf definitions in one folder).
 - `tem/15..wrsol.SW2522` (from 3.4.0; `15..sol.SW2522` up to 3.6.x) — the WRSol 2.0 solar
@@ -671,9 +693,9 @@ issue or a pull request. A client without texts of its own in a language shows E
 
 ## Glossary
 
-- **Device codes** (circuit names in ebusd, `-c`): `bc1` to `bc4` boiler automats; `ka` system
+- **Device codes** (circuit names in ebusd, `-c`): `bc1` to `bc5` boiler automats (`ga12_3`: the automat `ga12` as boiler 3 of a cascade); `ka` system
   manager; `em1` heating circuit 1 (the system manager's direct circuit), `em2` to `em8` heating
-  modules; `fs1`–`fs4` room units by circuit. Elsewhere "circuit" means a heating circuit.
+  modules; `fs1`–`fs8` room units by circuit. Elsewhere "circuit" means a heating circuit.
 - **Addresses** are hexadecimal bus addresses: `08`, `15`, `35` … are devices; `ff` is the address
   of the vendor's service tool; `31` is ebusd's usual own address (option `--address`).
 - **Vendor's service tool:** Weishaupt's installer software (WCM-Diagnose) with its bus interface.
@@ -699,6 +721,23 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.7.0. Six reads are hidden again and one condition is narrower; everything else is compatible with 4.6.0**,
+  and no write is added or removed.
+  **Withdrawn, because no device has answered them there:** `fs4/DHWSwitchDiff`, `fs4/LegionellaStartTime`,
+  `ManufacturerSettings1` and `ManufacturerSettings2` of `bc3` and `bc4` (all public in 4.6.0 only) are hypotheses again; they stay
+  public on `fs1` to `fs3` and on `bc1`, `bc2`. A heating module of software 23.xx or 67.xx at `1c` gets the eleven
+  messages of a module instead of all those of a room unit (as from 4.5.0); no such module was seen there. If you own a room unit
+  of circuit 4 or a third boiler WTC-GB, one read of these beside the panel makes them public again.
+  **Fixed: the summer / winter changeover switched off.** `SummerWinterChangeOverTemp` (`fs1` to `fs8`, `em1` to `em8`) then reads
+  -40.0, which means "off", where ebusd gave an error before. The setting is still written from 8 to 30 only.
+  **Larger installations, read only, none read yet:** boiler E of a cascade without a system manager (`f8`), WTC-A
+  and WTC-OB boilers at the places B to E, the room units of circuits 5 to 8, and the status and power of boilers C and D at
+  the system manager. ebusd loads the files by itself from the scan.
+  **Now public, read only:** `MixerOpening` and `MixerClosing` (`em2`, `em3`), the short-cycle lock P34 (`ShortCycleLock` of `bc1`,
+  `bc2`), solar use and circulation during the legionella protection (`LegionellaSolar`, `CircWithLegionella` of `fs1` to
+  `fs3`; `LegionellaSolar` of `ka`). Home Assistant discovery may offer them as new entities.
+  **With `find -c ga12`** ebusd also lists `ga12_2`: add `-e` for the exact circuit.
+  **Before you write**, read the new entries of "Known limits": a circuit without a room unit, and the remote control WCM-FB.
 - **New in 4.6.0, compatible with 4.5.0:** nothing public is renamed or removed, and no write is added. More
   settings and counters can be read, so Home Assistant discovery may offer them as new entities.
   **Gas boilers WTC-A:** most of the stored settings the panel shows, 28 more on software 12.00
@@ -709,9 +748,8 @@ The history of every release is in
   **WTC-GB (`bc1` to `bc4`):** the manufacturer settings (S codes) as raw values, and the burner hours at the
   last service. **Heating modules and room units:** the hot-water switching difference, the maximum charging time
   and the function of input H1 (`em2`, `em3`), the start time of the legionella protection (`fs1` to `fs4`).
-  If you own a WTC-A with software 12.00 or 03.06, one read of the new settings (and on 03.06 of the total
-  operating hours) beside the panel would confirm them: these requests have not been seen answered by a real
-  boiler. I42 and I43 have. **If you use the hidden
+  If you own a WTC-A with software 12.00, one read of the new settings beside the panel would confirm them: these
+  requests have not been seen answered by a real boiler. Those of 03.06 have, since. **If you use the hidden
   hypotheses:** `ManufacturerSettings` of the boilers became two public messages, `AutomatPumpFlag` is
   `AutomatChangeoverValve`, the field `tkkb` is `chimneysweep`, and the programme slots of the WCM-FB now give the
   start first.

@@ -254,8 +254,9 @@ contributor for.
 
 The tool finds participants with `07 04` to a fixed list of addresses (`f6 08 18 38 78 f8 84 35
 75 f5 1c 3c 7c fc 24 15`, as logged on 2026-12-18): a device of a profile at another address
-(`05`, `16`, `50`–`57`, `70`) gets no window of its own. A switch of profile is a restart of the simulator, so the tool's
-connection has to be reset on the PC (below).
+(`05`, `16`, `50`–`57`, `70`) gets no window of its own. To switch to another profile, type
+`save <state file>` then `profile <file> [<state file>]` at the console: the installation changes on the running bus and
+the tool keeps its connection; it then needs a new bus scan. A restart breaks that connection (below).
 
 ## Restarting the simulator
 

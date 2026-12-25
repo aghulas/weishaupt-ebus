@@ -24,8 +24,16 @@ simulator runs: [vendor-tool-simulator.md](vendor-tool-simulator.md).
 - **No approval per batch on the simulator (owner, 2026-12-22).** A write step that runs only
   against `scripts/toolsim.py` goes on the simulator side's "go" alone; the owner's yes is no
   longer asked for it. Everything else in these rules stays: the connection proof, the real-bus
-  check above, the steps never run (the Manufacturer Write, the Development menu), the stop on
-  any write not in the plan. A write to a real device still needs the operator (rule 7).
+  check above, the stop on any write not in the plan. A write to a real device still needs the
+  operator (rule 7).
+- **Development menu and the writes excluded so far: allowed on the simulator (owner,
+  2026-12-25).** The windows of the Development menu, and Clear, Reset, Load, Save all, the
+  Io-parameter Write and the Writes of the boiler windows may run, **against
+  `scripts/toolsim.py` only**, without a yes per step. The limit is the simulator: none of this
+  ever runs on the PC that holds the real adapter, and none of these writes is copied into the
+  definitions. Still the owner's alone: a password, access-level, hardware-key, PC-key or COM
+  dialog (Cancel, note it, go on with something else). The Manufacturer Write asks for the
+  hardware key: if its dialog comes, that path ends there.
 - **Before and after.** At the console: `save`, then the state file is copied to
   `out/toolsim/state-before-W<n>.json`. After the batch: `save`, then
   `scripts/toolsim_statediff.py state-before-W<n>.json toolsim-state.json` lists every register
@@ -41,16 +49,23 @@ simulator runs: [vendor-tool-simulator.md](vendor-tool-simulator.md).
   cannot see the simulator's log, so it waits after step 0 and after every Write step: it reports
   what the tool shows; the session that runs the simulator reads that step's log and answers
   "go" or "stop". Only after "go" does the next step start.
-- **A write not in the plan stops the batch.** Any `WRITE` or `MEM WRITE` line in the step's log
+- **A write not in the plan stops the step** (since 2026-12-25 it is a finding to understand, then
+  the batch goes on; before, the batch waited for the owner). Any `WRITE` or `MEM WRITE` line in the step's log
   that the step's table does not list (as planned or as expected) is a "stop": recorded, and the
   batch waits for the owner. The tool is known to write other fields of a tab
   ([vendor-tool-writes-room-unit.md](../evidence/vendor-tool-writes-room-unit.md), behaviour 1);
   the writes already seen are listed in the tables as expected, the others stop the batch.
+- **One Write can change or erase other settings, without a message** (steps 38 and 40,
+  [large installations](../evidence/large-installations-simulated-2026-12-25.md)). The tool sends every field of the tab it could not read, or whose value is not in
+  its list. Seen: 14 registers more than the one changed, among them the type of heating circuit set to "no value"; a sensor correction and the
+  switch-on advance rounded to the tool's lists, on the remote control and on its module. **On a real installation, note
+  every value before a Write with this tool and read them all again after it.** ebusd writes the one register asked for, nothing else.
+- **A value on the tool's screen is not proof that a device answered.** It shows values of its own in fields that got no answer. Look for the answer in the bus log.
 - **Dialogs.** An access-level, PC-key, password or COM dialog stops the batch: it is the owner's.
   A range or "out of limits" dialog is a result: note its text, press OK, send nothing more.
-- **Never in a batch:** Reset history, Clear statistic, Clear history, Activate, Deactivate, Load
-  (from a file), Save all, the Io-parameter Write of a boiler, and any Write of a boiler window
-  until batch W6 is approved on its own.
+- **Never in a batch, until 2026-12-25:** Reset history, Clear statistic, Clear history, Activate,
+  Deactivate, Load (from a file), Save all, the Io-parameter Write of a boiler, and any Write of a
+  boiler window. Lifted on the simulator by the decision above; still never on a real bus.
 
 ## Before the series: one restart onto the new code (needs the main session's OK)
 
@@ -368,6 +383,25 @@ user fields must show real values (no empty or dashed field): the Write rewrites
 from defaults before it compares, the kind of fill that stopped W3. The new DHW value must stay
 within 30–65. The two Clear buttons stay out of every
 batch: they erase without asking. So do the History tabs (W5: opening one writes).
+
+## W11 to W13: the large installations of series D (simulator only, steps 38 to 44)
+
+One field each time, on devices no write had reached. Reads of the same installation come first (steps 35 to 37). The question is the address: does the tool write to
+the device whose window is open, and to no other? Each batch starts with its own step 0 on a sentinel. Afterwards the state is compared with the one saved before; the profile is then dropped, so
+nothing is restored.
+
+| Batch | Step | Installation and window | Before, after | Expected |
+|---|---|---|---|---|
+| W11 | 38 | two WCM-FB, the unit at `75`, minimum flow (Expert, 351) | 8.5, 9.5 | register 299 at `75` = 95, nothing at `35`; if the field is missing: the unit at `35`, 8.0 to 9.0 |
+| W11 | 39 | two WCM-FB, the device at `f5`, minimum flow (Expert, 351) | 9.0, 10.0 | register 299 at `52` = 100: in step 37 the window of this device read `52` and never `f5` (seeds: 90 at `52`, 99 at `f5`) |
+| W12 | 40 | four WTC-GB, room unit #8 (`24`), minimum flow (341) | 9.5, 10.5 | register 299 at `24` = 105 |
+| W12 | 41 | four WTC-GB, room unit #4 (`1c`), minimum flow (341) | 8.0, 9.0 | register 299 at `1c` = 90 |
+| W13 | 42 | five mixed boilers, boiler E (`f8`, 03.15) | 23, 24 | EEPROM `0x41` = `18`, `0x43` = `ab`, and their copies in RAM |
+| W13 | 43 | five mixed boilers, boiler C (`38`, oil 04.10) | 25, 26 | EEPROM `0xc7` = `1a`, `0xce` = `a0`; first write seen on an oil automat |
+| W13 | 44 | five mixed boilers, boiler D (`78`, 12.00) | 22, 21 | EEPROM `0x41` = `15`, `0x43` = `b1`, and their copies in RAM |
+
+Room units: the User tab of the unit #4 showed no normal room temperature in step 36, so the field is the minimum flow temperature of the tab Engineer HC. That Write is known to
+send registers 1711, 315 and 2417 as well. Boilers: the normal room temperature. The WTC-GB are left out: their End user tab builds no row to write (W6).
 
 ## What the owner approves
 

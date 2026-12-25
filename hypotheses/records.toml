@@ -130,6 +130,7 @@ claim = "Register 118 of the system manager holds the buffer temperature at the 
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "b5-15-118: system manager form, buffer temperature top, SIN factor 0.1, °C (the solar controller's form names the same register buffer top B10 and shows -100 as --)" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-19.md", note = "15 answered 18 fc (-100.0) in both rounds" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: signed tenths; a sensor counts as fitted above -40.0" },
 ]
 expect = { range = [-20.0, 110.0], unit = "°C", read_here = "-100.0 (no buffer sensor fitted)" }
 compare = { what = "buffer temperature at the top shown by the system manager, on an installation with a buffer sensor", level = "display", menu = "system manager, temperatures" }
@@ -146,6 +147,7 @@ claim = "Register 120 of the system manager holds the buffer temperature at the 
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "b5-15-120: system manager form, buffer temperature bottom, SIN factor 0.1, °C (the solar controller's form names the same register buffer bottom B11)" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-19.md", note = "15 answered 18 fc (-100.0) in both rounds" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: signed tenths; a sensor counts as fitted above -40.0" },
 ]
 expect = { range = [-20.0, 110.0], unit = "°C", read_here = "-100.0 (no buffer sensor fitted)" }
 compare = { what = "buffer temperature at the bottom shown by the system manager, on an installation with a buffer sensor", level = "display", menu = "system manager, temperatures" }
@@ -227,10 +229,11 @@ claim = "Register 2702 of the system manager holds the state of its multifunctio
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "b5-15-2702: system manager form, MFA 2, UIN, shown as an output state" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "15 answered 00 00 (0) in three rounds; MFA 2 is set to circulation pump (register 64932)" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: whole word, 1 is on; asked only of a manager from software 66.18" },
 ]
 expect = { values = { 0 = "Off", 1 = "On" }, read_here = "0" }
 compare = { what = "whether output MFA 2 is on at the same moment: its relay in the output test, or the pump wired to it", level = "display", menu = "system manager, inputs and outputs", code = "P522 (function of output MFA 2)" }
-targets = { devices = ["WCM-KA system manager"], software = ["any"], note = "a reading while the output is on settles it" }
+targets = { devices = ["WCM-KA system manager"], software = ["66.18 or later"], note = "a reading while the output is on settles it" }
 
 [[hypothesis]]
 id = "h013"
@@ -336,7 +339,7 @@ outcome = { date = "2026-12-23", evidence = "vendor-tool-settings-coding-2026-12
 
 [[hypothesis]]
 id = "h019"
-status = "open"
+status = "confirmed"
 batch = 2
 circuits = ["em2", "em3"]
 message = "MixerOpening"
@@ -345,14 +348,16 @@ claim = "Register 86 of a WCM-EM module is 1 while its mixer motor is driven ope
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "b5-35-86: room unit form with its modules, mixer opening, UIN, an output state read at the module" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-19.md", note = "modules 51 and 52 answered 00 00 (0); module 52 also on 2026-12-18" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "decoded values: on while the mixer opened, off at rest and while it closed, 51 and 52" },
 ]
 expect = { values = { 0 = "Off", 1 = "On" }, read_here = "0 on both modules" }
 compare = { what = "whether the mixer of the circuit is moving open at the same moment", level = "display", menu = "room unit, info, heating circuit" }
 targets = { devices = ["WCM-EM heating module behind a WCM-FS room unit"], software = ["any"], note = "a reading while the mixer opens (after a raise of the flow setpoint) settles it" }
+outcome = { date = "2026-12-25", evidence = "heating-run-readings-2026-12-25", by = "owner", summary = "equal to HcMode valveopening at rest, with one valve opening, both opening and both closing, on both modules, and to what the operator saw; one software (7203)" }
 
 [[hypothesis]]
 id = "h020"
-status = "open"
+status = "confirmed"
 batch = 2
 circuits = ["em2", "em3"]
 message = "MixerClosing"
@@ -361,10 +366,12 @@ claim = "Register 87 of a WCM-EM module is 1 while its mixer motor is driven clo
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "b5-35-87: room unit form with its modules, mixer closing (not captioned on the form; the register after mixer opening), UIN, an output state read at the module" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-19.md", note = "modules 51 and 52 answered 00 00 (0); module 52 also on 2026-12-18" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "decoded values: on while the mixer closed, off at rest and while it opened, 51 and 52" },
 ]
 expect = { values = { 0 = "Off", 1 = "On" }, read_here = "0 on both modules" }
 compare = { what = "whether the mixer of the circuit is moving closed at the same moment", level = "display", menu = "room unit, info, heating circuit" }
 targets = { devices = ["WCM-EM heating module behind a WCM-FS room unit"], software = ["any"], note = "a reading while the mixer closes settles it" }
+outcome = { date = "2026-12-25", evidence = "heating-run-readings-2026-12-25", by = "owner", summary = "equal to HcMode valveclosing at rest, with one valve opening, both opening and both closing, on both modules, and to what the operator saw; one software (7203)" }
 
 [[hypothesis]]
 id = "h021"
@@ -378,6 +385,7 @@ sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "b5-52-65019: room unit form with its modules, 'voltage', UIN, 0 manual off, 1 manual on, 2 Auto off, 3 Auto on, read at the module" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "module 52 answered 02 00 (2) in two rounds; room unit 35 answered no value (00 80)" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "51 (em2), survey pass 2 of 2026-11-19: single read 51 50 22 03 45 fb fd, the message's own request; answer bytes `02 00` = 2" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "automatic off on 51 and 52 while the circuit pumps ran: not the output of this pump" },
 ]
 expect = { values = { 0 = "Manual off", 1 = "Manual on", 2 = "Automatic off", 3 = "Automatic on" }, read_here = "2 on module 52; 2 on 51 (survey 2026-11-19)" }
 compare = { what = "which output of the module this is, and its state in the room unit's info or relay test", level = "display", menu = "room unit, info" }
@@ -465,7 +473,7 @@ outcome = { date = "2026-12-23", evidence = "start-optimisation-and-p32", by = "
 id = "h026"
 status = "open"
 batch = 3
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatDHWDemand"
 memory = { area = "ram", address = 0x21, length = 1, mask = 0x02 }
 claim = "Bit 1 of RAM byte 0x21 of the R5 boiler automat is set while the boiler has a hot-water demand."
@@ -481,13 +489,14 @@ targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note 
 id = "h027"
 status = "open"
 batch = 3
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatHeatingRelease"
 memory = { area = "ram", address = 0x25, length = 1, mask = 0x02 }
 claim = "Bit 1 of RAM byte 0x25 of the R5 boiler automat is set while the boiler has a heating release."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "r5-ram-25: boiler window, process values, heating release, symbol HZ_frei, symbol file WH11928" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "boilers 08 and 18 answered 80 (bit 1 clear) in three rounds" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "18: off at rest, on during the chimney-sweep operation, one read, nothing on the panel to compare" },
 ]
 expect = { values = { 0 = "no heating release", 1 = "heating release" }, read_here = "0 on 08 and 18" }
 compare = { what = "heating release (effective heat demand) shown on the boiler display, at the same moment", level = "display" }
@@ -497,7 +506,7 @@ targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note 
 id = "h028"
 status = "open"
 batch = 3
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatFaultCode"
 memory = { area = "ram", address = 0x65, length = 1 }
 claim = "RAM byte 0x65 of the R5 boiler automat holds the number of the current fault or warning code, 0 when none is pending."
@@ -513,7 +522,7 @@ targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note 
 id = "h029"
 status = "open"
 batch = 3
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatDHWTemp"
 memory = { area = "ram", address = 0x6a, length = 1 }
 claim = "RAM byte 0x6a of the R5 boiler automat holds the hot-water temperature in degrees, signed, -40 without a sensor."
@@ -529,7 +538,7 @@ targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note 
 id = "h030"
 status = "confirmed"
 batch = 3
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2"]
 message = "ManufacturerSettings"
 memory = { area = "eeprom", address = 0x02, length = 22 }
 claim = "EEPROM 0x02 to 0x17 of the R5 boiler automat hold its manufacturer settings (S codes) in the order of the vendor tool's manufacturer tab, as raw bytes."
@@ -552,7 +561,7 @@ outcome = { date = "2026-12-24", evidence = "boiler-manufacturer-settings", by =
 id = "h031"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatStandby"
 memory = { area = "ram", address = 0x20, length = 1, mask = 0x02 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -569,7 +578,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h032"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatDemandBits"
 memory = { area = "ram", address = 0x21, length = 1, mask = 0x0e }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -586,7 +595,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h033"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatReleaseBits"
 memory = { area = "ram", address = 0x22, length = 1, mask = 0xc8 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -603,7 +612,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h034"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatInputs"
 memory = { area = "ram", address = 0x27, length = 1, mask = 0x0b }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -620,7 +629,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h035"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatChangeoverValve"
 memory = { area = "ram", address = 0x28, length = 1, mask = 0x08 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -637,7 +646,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h036"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatOutputs"
 memory = { area = "ram", address = 0x2b, length = 1, mask = 0x4f }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -654,7 +663,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h037"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatIgnition"
 memory = { area = "ram", address = 0x2c, length = 1, mask = 0x20 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -671,7 +680,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h038"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatSeparatorByte"
 memory = { area = "ram", address = 0x5b, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -688,7 +697,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h039"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatOutsideTemp"
 memory = { area = "ram", address = 0x5f, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -705,7 +714,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h040"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFlueGasTemp"
 memory = { area = "ram", address = 0x60, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -722,7 +731,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h041"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatSupplyTempB12"
 memory = { area = "ram", address = 0x64, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -739,7 +748,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h042"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatBufferTemp"
 memory = { area = "ram", address = 0x66, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -756,7 +765,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h043"
 status = "open"
 batch = 4
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatSupplyTemp"
 memory = { area = "ram", address = 0x68, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -773,7 +782,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h044"
 status = "open"
 batch = 4
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatStandby"
 memory = { area = "ram", address = 0x20, length = 1, mask = 0x02 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -791,7 +800,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h045"
 status = "open"
 batch = 4
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatDemandBits"
 memory = { area = "ram", address = 0x21, length = 1, mask = 0x0e }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -809,7 +818,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h046"
 status = "open"
 batch = 4
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatReleaseBits"
 memory = { area = "ram", address = 0x22, length = 1, mask = 0x64 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -827,7 +836,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h047"
 status = "open"
 batch = 4
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatInputs"
 memory = { area = "ram", address = 0x27, length = 1, mask = 0x0b }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -845,7 +854,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h048"
 status = "open"
 batch = 4
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatChangeoverValve"
 memory = { area = "ram", address = 0x28, length = 1, mask = 0x08 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -863,7 +872,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h049"
 status = "open"
 batch = 4
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatOutputs"
 memory = { area = "ram", address = 0x2b, length = 1, mask = 0x4f }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -881,7 +890,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h050"
 status = "open"
 batch = 4
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatIgnition"
 memory = { area = "ram", address = 0x2c, length = 1, mask = 0x20 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -899,7 +908,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h051"
 status = "open"
 batch = 4
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSeparatorByte"
 memory = { area = "ram", address = 0x5b, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -917,7 +926,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h052"
 status = "open"
 batch = 4
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatOutsideTemp"
 memory = { area = "ram", address = 0x5f, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -935,7 +944,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h053"
 status = "open"
 batch = 4
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFlueGasTemp"
 memory = { area = "ram", address = 0x60, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -953,7 +962,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h054"
 status = "open"
 batch = 4
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatBufferTemp"
 memory = { area = "ram", address = 0x66, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -971,7 +980,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h055"
 status = "open"
 batch = 4
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSupplyTemp"
 memory = { area = "ram", address = 0x68, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -1044,6 +1053,7 @@ sources = [
   { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "Not verified: nothing was read on a remote control; the read service of the 26xx units, the address and write acceptance are not established" },
   { kind = "bus-read", ref = "evidence/survey-reads.md", note = "the value an FS 2.0 room unit holds in this register (fs1 / fs2 DHWLegionellaDay, read with 50 22); no remote control was read" },
   { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "section 1: remote controls scanned W 2634 / 0000 and W 2635 / 0000 at 35 and 75; section 7: units of the 26xx software are read with 09 02 / 09 03, not 50 22" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: asked of a WCM-FB only at 35 and with hot water, never at 75" },
 ]
 expect = { values = { "0" = "off", "1" = "Monday", "2" = "Tuesday", "3" = "Wednesday", "4" = "Thursday", "5" = "Friday", "6" = "Saturday", "7" = "Sunday", "8" = "daily" } }
 compare = { what = "Legionella day (stored), as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
@@ -1124,6 +1134,7 @@ sources = [
   { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "Not verified: nothing was read on a remote control; the read service of the 26xx units, the address and write acceptance are not established" },
   { kind = "bus-read", ref = "evidence/settings-writes.md", note = "the value an FS 2.0 room unit holds in this register (fs1 / fs2 GradientCurve, read with 50 22); no remote control was read" },
   { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "section 1: remote controls scanned W 2634 / 0000 and W 2635 / 0000 at 35 and 75; section 7: units of the 26xx software are read with 09 02 / 09 03, not 50 22" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: tenths, 2.5 to 40, raw 0 is no value" },
 ]
 expect = { range = [2.5, 40.0] }
 compare = { what = "Heating curve gradient, as the remote control shows it", level = "user", menu = "remote control WCM-FB" }
@@ -1204,6 +1215,7 @@ sources = [
   { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "Not verified: nothing was read on a remote control; the read service of the 26xx units, the address and write acceptance are not established" },
   { kind = "bus-read", ref = "evidence/settings-writes.md", note = "the value an FS 2.0 room unit holds in this register (fs1 / fs2 DHWSetpoint, read with 50 22); no remote control was read" },
   { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "section 1: remote controls scanned W 2634 / 0000 and W 2635 / 0000 at 35 and 75; section 7: units of the 26xx software are read with 09 02 / 09 03, not 50 22" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: asked of a WCM-FB only at 35 and with hot water, never at 75" },
 ]
 expect = { range = [8.0, 80.0], unit = "°C" }
 compare = { what = "Hot water setpoint, as the remote control shows it", level = "user", menu = "remote control WCM-FB" }
@@ -3520,7 +3532,7 @@ outcome = { date = "2026-12-23", evidence = "start-optimisation-and-p32", by = "
 
 [[hypothesis]]
 id = "h421"
-status = "open"
+status = "confirmed"
 batch = 6
 circuits = ["bc1", "bc2"]
 message = "ShortCycleLock"
@@ -3531,10 +3543,12 @@ sources = [
   { kind = "bus-read", ref = "evidence/register-survey/README.md", note = "how a survey row is read: single requests are the message's own; grouped ones answer eight bytes in request order" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "08 (bc1), survey pass 1 of 2026-11-19: single read 08 50 22 03 9d 43 01, the message's own request; answer bytes `00 00` = 0 min" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "18 (bc2), survey pass 2 of 2026-11-19: single read 18 50 22 03 9d 43 01, the message's own request; answer bytes `00 00` = 0 min" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "panel P34 --- on both boilers (off, manual 83251704 p. 47), 0 on the bus" },
 ]
 expect = { range = [0, 30], unit = "min", read_here = "0 min on 08; 0 min on 18" }
 compare = { what = "the short-cycle lock P34 of the boiler, on its display", level = "installer", menu = "boiler parameters", code = "P34" }
 targets = { devices = ["WTC-GB boiler automat"], software = ["1104"], note = "the display of P34 beside a reading settles it; 0 on both test boilers" }
+outcome = { date = "2026-12-25", evidence = "heating-run-readings-2026-12-25", by = "owner", summary = "P34 shows off on both boilers and both answer 0; only off was seen, the unit is that of the vendor's register list" }
 note = "Read here only in the register survey of 2026-11-19, not with ebusd's own message: the boilers' answers are to the message's own request. "
 
 [[hypothesis]]
@@ -3550,6 +3564,7 @@ sources = [
   { kind = "bus-read", ref = "evidence/register-survey/README.md", note = "how a survey row is read: single requests are the message's own; grouped ones answer eight bytes in request order" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "08 (bc1), survey pass 1 of 2026-11-19: single read 08 50 22 03 cd 59 01, the message's own request; answer bytes `e8 03` = 100.0 %" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "18 (bc2), survey pass 2 of 2026-11-19: single read 18 50 22 03 cd 59 01, the message's own request; answer bytes `e8 03` = 100.0 %" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "P38 is not in the menu of 18, nor in that of 08 (2026-12-23): not comparable on these panels" },
 ]
 expect = { range = [0.0, 100.0], unit = "%", read_here = "100.0 % on 08; 100.0 % on 18" }
 compare = { what = "the maximum hot-water load P38 of the boiler, on its display", level = "installer", menu = "boiler parameters", code = "P38" }
@@ -3560,7 +3575,7 @@ note = "Read here only in the register survey of 2026-11-19, not with ebusd's ow
 id = "h423"
 status = "confirmed"
 batch = 6
-circuits = ["fs1", "fs2", "fs3", "fs4", "em2", "em3"]
+circuits = ["fs1", "fs2", "fs3", "em2", "em3"]
 message = "DHWSwitchDiff"
 register = 320
 claim = "Register 320 of a WCM-FS room unit and of its WCM-EM module holds the hot-water switching differential P602 in signed tenths of a kelvin, negative (below the setpoint)."
@@ -3654,6 +3669,7 @@ sources = [
   { kind = "bus-read", ref = "evidence/register-survey/README.md", note = "how a survey row is read: single requests are the message's own; grouped ones answer eight bytes in request order" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "51 (em2), survey pass 1 of 2026-11-19: grouped read 51 50 22 09 39 7d 01 7e 01 7f 01 80 01 of 4 registers, this register is number 4; not the message's own request; answer bytes `00 00` = 0 min" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "52 (em3), survey pass 2 of 2026-11-19: grouped read 52 50 22 09 d1 47 01 48 01 80 01 81 01 of 4 registers, this register is number 3; not the message's own request; answer bytes `00 00` = 0 min" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: minutes on a room unit WCM-FS 2.0; the first WCM-FS uses another scale, the list index" },
 ]
 expect = { range = [0, 180], unit = "min", read_here = "0 min on 51; 0 min on 52" }
 compare = { what = "the maximum hot-water charging time P604 on the room unit", level = "installer", menu = "room unit, installer level", code = "P604" }
@@ -3694,6 +3710,7 @@ sources = [
   { kind = "bus-read", ref = "evidence/register-survey/README.md", note = "how a survey row is read: single requests are the message's own; grouped ones answer eight bytes in request order" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "51 (em2), survey pass 1 of 2026-11-19: grouped read 51 50 22 09 5c 0b 00 0c 00 0d 00 0e 00 of 4 registers, this register is number 4; not the message's own request; answer bytes `18 fc` = -100.0 °C" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "52 (em3), survey pass 2 of 2026-11-19: grouped read 52 50 22 09 a8 0e 00 10 00 12 00 13 00 of 4 registers, this register is number 1; not the message's own request; answer bytes `18 fc` = -100.0 °C" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: register 14 is asked at the room unit, never at the module; no support for this place" },
 ]
 expect = { range = [-40.0, 100.0], unit = "°C", read_here = "-100.0 °C on 51; -100.0 °C on 52" }
 compare = { what = "the hot-water temperature on the room unit's info, on an installation whose hot-water sensor is wired to the module", level = "display", menu = "room unit, info" }
@@ -3744,7 +3761,7 @@ outcome = { date = "2026-12-23", evidence = "vendor-tool-settings-coding-2026-12
 id = "h432"
 status = "open"
 batch = 6
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "DHWSetpointEnable"
 register = 2585
 claim = "Register 2585 of a WCM-FS room unit says whether the hot-water setpoints are enabled: 0 off, 1 on (the WCM-COM list gives the caption 'enables the DHW setpoints', no type)."
@@ -3765,7 +3782,7 @@ note = "Read here only in the register survey of 2026-11-19, not with ebusd's ow
 id = "h433"
 status = "open"
 batch = 6
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "DHWCircuit"
 register = 104
 claim = "Bit 0x40 of register 104 of a WCM-FS room unit is set when the unit's circuit is a hot-water circuit (and then register 274 is the hot-water mode); only that bit is claimed, the other bits of the register are not decoded."
@@ -3785,7 +3802,7 @@ note = "Read here only in the register survey of 2026-11-19, not with ebusd's ow
 id = "h434"
 status = "confirmed"
 batch = 6
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3"]
 message = "LegionellaStartTime"
 register = 65012
 claim = "Register 65012 of a WCM-FS room unit holds the start time of the legionella protection P607 as quarter hours since midnight (88 is 22:00), as register 65012 of the system manager does."
@@ -3806,7 +3823,7 @@ outcome = { date = "2026-12-24", evidence = "legionella-start-time-room-units", 
 id = "h435"
 status = "open"
 batch = 6
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "Presence"
 register = 109
 claim = "Register 109 (0x006d) of a WCM-FS room unit holds the presence override: 0 present (home), 1 absent (away)."
@@ -3832,7 +3849,7 @@ note = "Read here only in the register survey of 2026-11-19, not with ebusd's ow
 id = "h436"
 status = "confirmed"
 batch = 7
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerStartsPair"
 register = 3196
 registers = [3196, 3197]
@@ -3850,7 +3867,7 @@ outcome = { date = "2026-12-23", evidence = "wtc-ob-18b-owner-reads", by = "B-o-
 id = "h437"
 status = "confirmed"
 batch = 7
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerHoursPair"
 register = 3198
 registers = [3198, 3199]
@@ -3868,7 +3885,7 @@ outcome = { date = "2026-12-23", evidence = "wtc-ob-18b-owner-reads", by = "B-o-
 id = "h438"
 status = "confirmed"
 batch = 7
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "OilConsumptionPair"
 register = 3792
 registers = [3792, 3793]
@@ -3890,13 +3907,14 @@ batch = 8
 circuits = ["em2", "em3"]
 message = "MixerPumpPWM"
 register = 645
-claim = "Register 645 of a WCM-EM module is the speed of its mixer-circuit pump in percent (the PWM signal), 0 when the pump is off."
+claim = "Register 645 of a WCM-EM module is the PWM signal of its mixer-circuit pump in percent; it stays 0 where the pump is switched in steps (PumpControl 0), even while the pump runs."
 sources = [
   { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit FS 2.0 with its modules: register 645, UIN, field EdtMischerPWM without a caption, display level, read at the module" },
   { kind = "bus-read", ref = "evidence/register-survey/README.md", note = "how a survey row is read: single requests are the message's own; grouped ones answer eight bytes in request order" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "51 (em2), survey pass 1 of 2026-11-19: grouped read 51 50 22 09 32 85 02 86 02 87 02 88 02 of 4 registers, this register is number 1; not the message's own request; answer bytes `00 00` = 0" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "52 (em3), survey pass 2 of 2026-11-19: grouped read 52 50 22 09 4e f1 01 f2 01 85 02 8a 02 of 4 registers, this register is number 3; not the message's own request; answer bytes `00 00` = 0" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "52 (em3), read alone with 09 02: `00 00` twice = 0" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "0 on 51 and 52 while MixerPump was on and both pumps turned, PumpControl stepped: the first wording, the speed of the pump, does not hold there" },
 ]
 expect = { range = [0, 100], unit = "%", read_here = "0 on 51; 0 on 52" }
 compare = { what = "the speed of the heating-circuit pump of the module, or its MixerPump state at the same moment", level = "display", menu = "room unit, info" }
@@ -4001,7 +4019,7 @@ targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 03.06"], sof
 id = "h445"
 status = "open"
 batch = 10
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatIonisation"
 memory = { area = "ram", address = 0x61, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4017,7 +4035,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h446"
 status = "open"
 batch = 10
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatGasSignal"
 memory = { area = "ram", address = 0x62, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4033,7 +4051,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h447"
 status = "open"
 batch = 10
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFaultCode"
 memory = { area = "ram", address = 0x65, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4049,7 +4067,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h448"
 status = "open"
 batch = 10
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatDHWTemp"
 memory = { area = "ram", address = 0x6a, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4065,7 +4083,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h449"
 status = "open"
 batch = 10
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatSetpoints"
 memory = { area = "ram", address = 0x6e, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4081,7 +4099,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h450"
 status = "open"
 batch = 10
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFanSpeed"
 memory = { area = "ram", address = 0x70, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4097,23 +4115,23 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h451"
 status = "open"
 batch = 10
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFanPWM"
 memory = { area = "ram", address = 0x77, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
-claim = "RAM byte 0x77 of the gas automat 03.xx holds fan PWM signal, raw, 255 = 100 %; never read on any bus."
+claim = "RAM byte 0x77 of the gas automat 03.xx holds fan PWM signal, raw, 0.4 % a step; never read on any bus."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: two values set in this byte, both shown as claimed (03.15); no real automat" },
 ]
 expect = { range = [0, 255], unit = "" }
-compare = { what = "the fan PWM in the vendor tool, in percent of 255", level = "display" }
+compare = { what = "the fan PWM in the vendor tool, 0.4 % a step", level = "display" }
 targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "a read of this automat by its owner settles it; reports through the add-on's GitHub report" }
 
 [[hypothesis]]
 id = "h452"
 status = "open"
 batch = 10
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatIonisation"
 memory = { area = "ram", address = 0x61, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -4129,7 +4147,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h453"
 status = "open"
 batch = 10
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFaultCode"
 memory = { area = "ram", address = 0x65, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -4145,7 +4163,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h454"
 status = "open"
 batch = 10
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatDHWTemp"
 memory = { area = "ram", address = 0x6a, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -4161,7 +4179,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h455"
 status = "open"
 batch = 10
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSetpoints"
 memory = { area = "ram", address = 0x6e, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -4177,7 +4195,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h456"
 status = "open"
 batch = 10
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFanSpeed"
 memory = { area = "ram", address = 0x70, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -4193,16 +4211,16 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h457"
 status = "open"
 batch = 10
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFanPWM"
 memory = { area = "ram", address = 0x77, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
-claim = "RAM byte 0x77 of the gas automat 12.xx holds fan PWM signal, raw, 255 = 100 %; no answer with these bytes on record."
+claim = "RAM byte 0x77 of the gas automat 12.xx holds fan PWM signal, raw, 0.4 % a step; no answer with these bytes on record."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: two values set in this byte, both shown as claimed (12.00); no real automat" },
 ]
 expect = { range = [0, 255], unit = "" }
-compare = { what = "the fan PWM in the vendor tool, in percent of 255", level = "display" }
+compare = { what = "the fan PWM in the vendor tool, 0.4 % a step", level = "display" }
 targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "its bytes and the panel value at the same moment, from the owner of such an automat, settle it; reports through the add-on's GitHub report" }
 
 # --- batch 11 (2026-12-24): what the vendor tool still reads in the memory of the automats, and
@@ -4212,7 +4230,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h458"
 status = "open"
 batch = 11
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters1"
 memory = { area = "eeprom", address = 0xa2, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4228,7 +4246,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h459"
 status = "open"
 batch = 11
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters2"
 memory = { area = "eeprom", address = 0xac, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4244,7 +4262,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h460"
 status = "open"
 batch = 11
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters3"
 memory = { area = "eeprom", address = 0xb6, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4260,7 +4278,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h461"
 status = "open"
 batch = 11
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters4"
 memory = { area = "eeprom", address = 0xc0, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4276,7 +4294,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h462"
 status = "open"
 batch = 11
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters5"
 memory = { area = "eeprom", address = 0xca, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4292,7 +4310,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h463"
 status = "open"
 batch = 11
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters6"
 memory = { area = "eeprom", address = 0xd4, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4308,7 +4326,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h464"
 status = "open"
 batch = 11
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters7"
 memory = { area = "eeprom", address = 0xde, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4324,7 +4342,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h465"
 status = "open"
 batch = 11
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatServiceHours"
 memory = { area = "eeprom", address = 0x9c, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4340,7 +4358,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h466"
 status = "open"
 batch = 11
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatEventCounters"
 memory = { area = "eeprom", address = 0xe0, length = 4 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4356,7 +4374,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h467"
 status = "open"
 batch = 11
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "TotalCounters"
 memory = { area = "eeprom", address = 0xeb, length = 8 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4373,7 +4391,7 @@ note = "Bytes on record without their request: a WTC 45-A holds 9a a7 00 / c9 29
 id = "h468"
 status = "open"
 batch = 11
-circuits = ["ga12"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "UserSettings"
 memory = { area = "eeprom", address = 0x3d, length = 7 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "the source of the WTC 45-A dumps quotes this request with a sample answer, 00 3c 1e 14 32 13 0f 18, not a captured telegram; the automat answers the service in the established read" }
@@ -4390,7 +4408,7 @@ note = "Bytes of the dump, equal to the sample answer: a WTC 45-A holds 3c 1e 14
 id = "h469"
 status = "open"
 batch = 11
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters1"
 memory = { area = "eeprom", address = 0xa2, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4407,7 +4425,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h470"
 status = "open"
 batch = 11
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters2"
 memory = { area = "eeprom", address = 0xac, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4424,7 +4442,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h471"
 status = "open"
 batch = 11
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters3"
 memory = { area = "eeprom", address = 0xb6, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4441,7 +4459,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h472"
 status = "open"
 batch = 11
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters4"
 memory = { area = "eeprom", address = 0xc0, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4458,7 +4476,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h473"
 status = "open"
 batch = 11
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters5"
 memory = { area = "eeprom", address = 0xca, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4475,7 +4493,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h474"
 status = "open"
 batch = 11
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters6"
 memory = { area = "eeprom", address = 0xd4, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4492,7 +4510,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h475"
 status = "open"
 batch = 11
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters7"
 memory = { area = "eeprom", address = 0xde, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4509,7 +4527,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h476"
 status = "open"
 batch = 11
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatServiceHours"
 memory = { area = "eeprom", address = 0x9c, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4526,7 +4544,7 @@ note = "Bytes on record without their request: a WTC 25-A holds f5 06 = 1 781 h;
 id = "h477"
 status = "open"
 batch = 11
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatEventCounters"
 memory = { area = "eeprom", address = 0xe0, length = 4 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4542,7 +4560,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h478"
 status = "open"
 batch = 11
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "TotalCounters"
 memory = { area = "eeprom", address = 0xeb, length = 8 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4558,7 +4576,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h479"
 status = "open"
 batch = 11
-circuits = ["ga315"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "UserSettings"
 memory = { area = "eeprom", address = 0x3d, length = 7 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4575,7 +4593,7 @@ note = "Bytes on record without their request: a WTC 25-A holds 29 29 14 32 16 0
 id = "h480"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup1"
 memory = { area = "eeprom", address = 0x352, length = 2 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4591,7 +4609,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h481"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup2"
 memory = { area = "eeprom", address = 0x358, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4607,7 +4625,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h482"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup3"
 memory = { area = "eeprom", address = 0x362, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4623,7 +4641,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h483"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup4"
 memory = { area = "eeprom", address = 0x36c, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4639,7 +4657,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h484"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup5"
 memory = { area = "eeprom", address = 0x376, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4655,7 +4673,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h485"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup6"
 memory = { area = "eeprom", address = 0x380, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4671,7 +4689,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h486"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup7"
 memory = { area = "eeprom", address = 0x38a, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4687,7 +4705,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h487"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup8"
 memory = { area = "eeprom", address = 0x394, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4703,7 +4721,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h488"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup9"
 memory = { area = "eeprom", address = 0x39e, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4719,7 +4737,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h489"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup10"
 memory = { area = "eeprom", address = 0x3a8, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4735,7 +4753,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h490"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup11"
 memory = { area = "eeprom", address = 0x3b2, length = 6 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4751,7 +4769,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h491"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup12"
 memory = { area = "eeprom", address = 0x3c6, length = 4 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4767,7 +4785,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h492"
 status = "open"
 batch = 11
-circuits = ["ob"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "StartStatistics"
 memory = { area = "eeprom", address = 0x336, length = 8 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4783,23 +4801,23 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "t
 id = "h493"
 status = "open"
 batch = 11
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "UserSettings"
 memory = { area = "eeprom", address = 0x300, length = 5 }
 claim = "EEPROM 0x300 to 0x303 of a boiler automat (WTC-GB) holds the flow setpoints for normal and setback operation, the hot-water setpoint and a summer/winter byte; 0x304 is their check byte."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-write-tests-2026-12-19.md", note = "end-user tab of the boiler window, fields read in the code; the tab never builds its fields for this automat, so none was seen on a screen" },
-  { kind = "bus-read", ref = "evidence/wtc-eeprom-0300-2026-12-19.md", note = "08 answered 3d 40 32 00 73 to this very request, 15 times and more; the check byte fits" },
+  { kind = "bus-read", ref = "evidence/wtc-eeprom-0300-2026-12-19.md", note = "08 answered 3d 40 32 00 73 to this very request, 15 times and more; the check byte fits; order of the first two bytes checked again on 2026-12-25 and kept" },
 ]
 expect = { range = [0, 90], unit = "°C", read_here = "61, 64 and 50 °C, byte 0, on 08" }
 compare = { what = "the user settings of the boiler panel, each beside its byte", level = "user" }
-targets = { devices = ["WTC-GB boiler automat"], software = ["1104"], note = "one user setting changed on the panel, then read, settles its byte" }
+targets = { devices = ["WTC-GB boiler automat"], software = ["1104"], note = "one user setting changed on the panel, then read, settles its byte; on a boiler without a remote control only, the panel hides these settings otherwise" }
 
 [[hypothesis]]
 id = "h494"
 status = "open"
 batch = 11
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "ErrorEventCounters"
 memory = { area = "eeprom", address = 0x192, length = 4 }
 unread = { established = "EventCounters", evidence = "survey-reads", note = "the bytes were read inside a longer request; not with this very one" }
@@ -4813,9 +4831,9 @@ targets = { devices = ["WTC-GB boiler automat"], software = ["1104"], note = "a 
 
 [[hypothesis]]
 id = "h495"
-status = "open"
+status = "confirmed"
 batch = 11
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3"]
 message = "LegionellaSolar"
 register = 5105
 claim = "Register 5105 of a room unit holds the solar recovery during the legionella protection (P605): 0 off, 1 on."
@@ -4826,12 +4844,13 @@ sources = [
 expect = { values = { 0 = "off", 1 = "on" }, read_here = "0 (off) on 35" }
 compare = { what = "the check box on the hot-water tab of the vendor tool, set and cleared", level = "installer" }
 targets = { devices = ["WCM-FS room unit"], software = ["any"], note = "the tool on the simulator, showing and writing both states, would settle the coding" }
+outcome = { date = "2026-12-25", evidence = "legionella-solar-circulation-2026-12-25", by = "owner", summary = "0 clear and 1 checked, shown and written by the tool at two units; 0 answered at 35, 75 and f5" }
 
 [[hypothesis]]
 id = "h496"
-status = "open"
+status = "confirmed"
 batch = 11
-circuits = ["fs1", "fs2", "fs3", "fs4"]
+circuits = ["fs1", "fs2", "fs3"]
 message = "CircWithLegionella"
 register = 5107
 claim = "Register 5107 of a room unit holds the circulation during the legionella protection (P608): 0 off, 1 on."
@@ -4842,10 +4861,11 @@ sources = [
 expect = { values = { 0 = "off", 1 = "on" }, read_here = "0 (off) on 35" }
 compare = { what = "the check box on the hot-water tab of the vendor tool, set and cleared", level = "installer" }
 targets = { devices = ["WCM-FS room unit"], software = ["any"], note = "the tool on the simulator, showing and writing both states, would settle the coding" }
+outcome = { date = "2026-12-25", evidence = "legionella-solar-circulation-2026-12-25", by = "owner", summary = "0 clear and 1 checked, shown and written by the tool at two units; 0 answered at 35, 75 and f5" }
 
 [[hypothesis]]
 id = "h497"
-status = "open"
+status = "confirmed"
 batch = 11
 circuits = ["ka"]
 message = "LegionellaSolar"
@@ -4858,3 +4878,891 @@ sources = [
 expect = { values = { 0 = "off", 1 = "on" }, read_here = "0 (off) on 15" }
 compare = { what = "the check box on the hot-water tab of the vendor tool, set and cleared", level = "installer" }
 targets = { devices = ["WCM-KA system manager"], software = ["any"], note = "the tool on the simulator, showing and writing both states, would settle the coding" }
+outcome = { date = "2026-12-25", evidence = "legionella-solar-circulation-2026-12-25", by = "owner", summary = "0 clear and 1 checked, shown and written by the tool at 15; 0 answered by the real manager" }
+
+# --- batch 12 (2026-12-25): what the code of the boiler windows still shows and reads in the memory
+# of the automats (evidence/boiler-code-reading-2026-12-25.md).
+
+[[hypothesis]]
+id = "h498"
+status = "open"
+batch = 12
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "FaultHistoryPointer"
+memory = { area = "eeprom", address = 0x13c, length = 1 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x13c of the automat holds the place of the newest entry of the fault history, counted from 1; older entries go downwards and wrap at 6."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
+]
+expect = { range = [0, 6], unit = "" }
+compare = { what = "the newest fault of the panel's fault memory, which must be the entry this number names", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h499"
+status = "open"
+batch = 12
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "FaultHistoryPointer"
+memory = { area = "eeprom", address = 0x13c, length = 1 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x13c of the automat holds the place of the newest entry of the fault history, counted from 1; older entries go downwards and wrap at 6."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+]
+expect = { range = [0, 6], unit = "" }
+compare = { what = "the newest fault of the panel's fault memory, which must be the entry this number names", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h500"
+status = "open"
+batch = 12
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "FaultHistoryEntry1"
+memory = { area = "eeprom", address = 0x100, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x100 to 0x109 of the automat holds entry 1 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the entries of the panel's fault memory: number, run time (I16) and temperatures (I30, I31, I33, I34)", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h501"
+status = "open"
+batch = 12
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "FaultHistoryEntry2"
+memory = { area = "eeprom", address = 0x10a, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x10a to 0x113 of the automat holds entry 2 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the entries of the panel's fault memory: number, run time (I16) and temperatures (I30, I31, I33, I34)", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h502"
+status = "open"
+batch = 12
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "FaultHistoryEntry3"
+memory = { area = "eeprom", address = 0x114, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x114 to 0x11d of the automat holds entry 3 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the entries of the panel's fault memory: number, run time (I16) and temperatures (I30, I31, I33, I34)", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h503"
+status = "open"
+batch = 12
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "FaultHistoryEntry4"
+memory = { area = "eeprom", address = 0x11e, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x11e to 0x127 of the automat holds entry 4 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the entries of the panel's fault memory: number, run time (I16) and temperatures (I30, I31, I33, I34)", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h504"
+status = "open"
+batch = 12
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "FaultHistoryEntry5"
+memory = { area = "eeprom", address = 0x128, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x128 to 0x131 of the automat holds entry 5 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the entries of the panel's fault memory: number, run time (I16) and temperatures (I30, I31, I33, I34)", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h505"
+status = "open"
+batch = 12
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "FaultHistoryEntry6"
+memory = { area = "eeprom", address = 0x132, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x132 to 0x13b of the automat holds entry 6 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the entries of the panel's fault memory: number, run time (I16) and temperatures (I30, I31, I33, I34)", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h506"
+status = "open"
+batch = 12
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "FaultHistoryEntry1"
+memory = { area = "eeprom", address = 0x100, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x100 to 0x109 of the automat holds entry 1 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the entries of the panel's fault memory: number, run time (I16) and temperatures (I30, I31, I33, I34)", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h507"
+status = "open"
+batch = 12
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "FaultHistoryEntry2"
+memory = { area = "eeprom", address = 0x10a, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x10a to 0x113 of the automat holds entry 2 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the entries of the panel's fault memory: number, run time (I16) and temperatures (I30, I31, I33, I34)", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h508"
+status = "open"
+batch = 12
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "FaultHistoryEntry3"
+memory = { area = "eeprom", address = 0x114, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x114 to 0x11d of the automat holds entry 3 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the entries of the panel's fault memory: number, run time (I16) and temperatures (I30, I31, I33, I34)", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h509"
+status = "open"
+batch = 12
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "FaultHistoryEntry4"
+memory = { area = "eeprom", address = 0x11e, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x11e to 0x127 of the automat holds entry 4 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the entries of the panel's fault memory: number, run time (I16) and temperatures (I30, I31, I33, I34)", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h510"
+status = "open"
+batch = 12
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "FaultHistoryEntry5"
+memory = { area = "eeprom", address = 0x128, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x128 to 0x131 of the automat holds entry 5 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the entries of the panel's fault memory: number, run time (I16) and temperatures (I30, I31, I33, I34)", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h511"
+status = "open"
+batch = 12
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "FaultHistoryEntry6"
+memory = { area = "eeprom", address = 0x132, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x132 to 0x13b of the automat holds entry 6 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the entries of the panel's fault memory: number, run time (I16) and temperatures (I30, I31, I33, I34)", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h512"
+status = "open"
+batch = 12
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "ManufacturerSettings1"
+memory = { area = "eeprom", address = 0x1, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x1 to 0xa of the automat holds the manufacturer settings with their S numbers, several of them two to a byte."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the S codes on the manufacturer tab of the vendor tool; the panel does not show them", level = "manufacturer" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h513"
+status = "open"
+batch = 12
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "ManufacturerSettings1"
+memory = { area = "eeprom", address = 0x1, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0x1 to 0xa of the automat holds the manufacturer settings with their S numbers, several of them two to a byte."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the S codes on the manufacturer tab of the vendor tool; the panel does not show them", level = "manufacturer" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h514"
+status = "open"
+batch = 12
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "ManufacturerSettings2"
+memory = { area = "eeprom", address = 0xb, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0xb to 0x14 of the automat holds the manufacturer settings with their S numbers, several of them two to a byte, then the check byte of 0x01 to 0x13."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the S codes on the manufacturer tab of the vendor tool; the panel does not show them", level = "manufacturer" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h515"
+status = "open"
+batch = 12
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "ManufacturerSettings2"
+memory = { area = "eeprom", address = 0xb, length = 10 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0xb to 0x14 of the automat holds the manufacturer settings with their S numbers, several of them two to a byte, then the check byte of 0x01 to 0x13."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the S codes on the manufacturer tab of the vendor tool; the panel does not show them", level = "manufacturer" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h516"
+status = "open"
+batch = 12
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "UserSettings"
+memory = { area = "eeprom", address = 0xc3, length = 8 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0xc3 to 0xca of the automat holds the season (1 winter, 0 summer), a byte the tool does not show, flow setpoint normal and setback, room setpoint normal and setback, summer/winter changeover and hot-water setpoint, signed."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table WH04370, software 04.xx, not compared with 05.xx: place, order, coding" },
+]
+expect = { range = [-128, 127], unit = "°C" }
+compare = { what = "the user settings of the boiler panel, each beside its byte", level = "user" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h517"
+status = "open"
+batch = 12
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "InstallerParametersA"
+memory = { area = "eeprom", address = 0xa1, length = 10 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "EEPROM 0xa1 to 0xaa of the automat holds the parameters A15, A16, A18, A5, A4, A21, A22, A40, A6 and A7, one byte each."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table WH04370, software 04.xx, not compared with 05.xx: place, order, coding" },
+]
+expect = { range = [-128, 255], unit = "" }
+compare = { what = "the A parameters on the installer level of the boiler panel, where it shows them", level = "installer" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h518"
+status = "open"
+batch = 12
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "AutomatInputs"
+memory = { area = "xram", address = 0xe1fe, length = 1 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xe1fe of the automat holds input H1 in bit 0 and input H2 in bit 1, 1 = on."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table WH04370, software 04.xx, not compared with 05.xx: place, order, coding" },
+]
+expect = { range = [0, 3], unit = "" }
+compare = { what = "the state of the contacts H1 and H2", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h519"
+status = "open"
+batch = 12
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "AutomatOutputs"
+memory = { area = "xram", address = 0xe31d, length = 2 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xe31d to 0xe31e of the automat holds the solenoid valves, oil temperature release, air pressure switch, flame and pump alarm, then anti-siphon valve, ignition, oil pump, nozzle heater and fan, one bit each."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table WH04370, software 04.xx, not compared with 05.xx: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "I21, I24, I27 and I28 on the boiler display, burner on and off", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h520"
+status = "open"
+batch = 12
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "AutomatPumpOutputs"
+memory = { area = "xram", address = 0xe246, length = 1 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xe246 of the automat holds the internal heating pump in bit 0, MFA2 in bit 3, MFA1 in bit 4 and VA in bit 5."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table WH04370, software 04.xx, not compared with 05.xx: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the outputs, seen or heard at the boiler, during the relay test", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h521"
+status = "open"
+batch = 12
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "AutomatFanSpeed"
+memory = { area = "xram", address = 0xe312, length = 2 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xe312 to 0xe313 of the automat holds the actual fan speed in 1/min, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table WH04370, software 04.xx, not compared with 05.xx: place, order, coding" },
+]
+expect = { range = [0, 9000], unit = "1/min" }
+compare = { what = "the fan speed on the boiler display, burner running", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h522"
+status = "open"
+batch = 12
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "AutomatSupplySetpoint"
+memory = { area = "xram", address = 0xe462, length = 2 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xe462 to 0xe463 of the automat holds the flow setpoint in force in tenths of a degree, signed, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table WH04370, software 04.xx, not compared with 05.xx: place, order, coding" },
+]
+expect = { range = [0, 100], unit = "°C" }
+compare = { what = "the flow setpoint on the boiler display at the same moment", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h523"
+status = "open"
+batch = 12
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
+message = "AutomatCycleLock"
+memory = { area = "xram", address = 0xb3, length = 2 }
+unread = { established = "EventCounters", evidence = "survey-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xf0b3 to 0xf0b4 of the automat, asked by the low byte 0xb3 without the page (its default page), holds the burner cycle lock in seconds, high byte first; whether it counts down or up is not known."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table WH11928: place, order, coding" },
+]
+expect = { range = [0, 1092], unit = "min" }
+compare = { what = "the cycle lock P34 after a burner stop: two reads a minute apart", level = "display" }
+targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h524"
+status = "open"
+batch = 12
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatCycleLock"
+memory = { area = "xram", address = 0x5a, length = 2 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xf05a to 0xf05b of the automat, asked by the low byte 0x5a without the page (its default page), holds the burner cycle lock in seconds, high byte first; whether it counts down or up is not known."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
+]
+expect = { range = [0, 1092], unit = "min" }
+compare = { what = "the cycle lock P34 after a burner stop: two reads a minute apart", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h525"
+status = "open"
+batch = 12
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatCycleLock"
+memory = { area = "xram", address = 0x08, length = 2 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xff08 to 0xff09 of the automat, asked by the low byte 0x08 without the page (its default page), holds the burner cycle lock in seconds, high byte first; whether it counts down or up is not known."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+]
+expect = { range = [0, 1092], unit = "min" }
+compare = { what = "the cycle lock P34 after a burner stop: two reads a minute apart", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h526"
+status = "open"
+batch = 12
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
+message = "AutomatDHWSetpoint"
+memory = { area = "ram", address = 0x6f, length = 1 }
+unread = { established = "EventCounters", evidence = "survey-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0x6f of the automat holds the hot-water setpoint in force, signed."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table WH11928: place, order, coding" },
+]
+expect = { range = [-40, 90], unit = "°C" }
+compare = { what = "the hot-water setpoint of a boiler that heats a tank itself", level = "display" }
+targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h527"
+status = "open"
+batch = 12
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatIonisationSetpoint"
+memory = { area = "ram", address = 0xed, length = 1 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0xed of the automat holds the ionisation setpoint in force, in the points of the ionisation signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the ionisation signal I32 of a burner that runs steadily, which follows it", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h528"
+status = "open"
+batch = 12
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatPumpSignal"
+memory = { area = "ram", address = 0xdc, length = 1 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0xdc of the automat holds the signal of the heating pump in percent."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "the pump speed between P42 and P43 on a boiler with a speed-controlled pump", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h529"
+status = "open"
+batch = 12
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatIonisationSetpoint"
+memory = { area = "ram", address = 0xc4, length = 1 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0xc4 of the automat holds the ionisation setpoint in force, in the points of the ionisation signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the ionisation signal I32 of a burner that runs steadily, which follows it", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h530"
+status = "open"
+batch = 12
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatPumpSignal"
+memory = { area = "ram", address = 0xb3, length = 1 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0xb3 of the automat holds the signal of the heating pump in percent."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "the pump speed between P42 and P43 on a boiler with a speed-controlled pump", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h531"
+status = "open"
+batch = 12
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "SolarYieldDHW"
+register = 1712
+claim = "Register 1712 of a room unit holds the use of a solar yield for the hot water (field 611): 0 off, 1 hot water normal, 2 hot water maximal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/legionella-solar-circulation-2026-12-25.md", note = "hot-water tab of the tool on a simulated bus: three pairs of values set in 1712 and 1713, all shown as claimed; no real unit" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "35, 75 and f5, survey pass 2 of 2026-11-19, grouped reads: all three answered 00 80, no value, on an installation without a solar system" },
+]
+expect = { values = { 0 = "Off", 1 = "DHWNormal", 2 = "DHWMax" }, read_here = "no value (0x8000) on 35, 75 and f5" }
+compare = { what = "parameter 611 of the room unit, on an installation with a solar controller", level = "installer" }
+targets = { devices = ["WCM-FS room unit beside a solar controller"], software = ["any"], note = "one read on an installation with a solar controller settles it" }
+
+[[hypothesis]]
+id = "h532"
+status = "open"
+batch = 12
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "SolarYieldDHWCondition"
+register = 1713
+claim = "Register 1713 of a room unit holds when a solar yield is used for the hot water (field 611): bit 0x200 when the demand is covered, bit 0x400 at overtemperature."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/legionella-solar-circulation-2026-12-25.md", note = "hot-water tab of the tool on a simulated bus: three pairs of values set in 1712 and 1713, all shown as claimed; no real unit" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "35, 75 and f5, survey pass 2 of 2026-11-19, grouped reads: all three answered 00 80, no value, on an installation without a solar system" },
+]
+expect = { values = { 0 = "Never", 512 = "DemandCovered", 1024 = "OverTemperature", 1536 = "Both" }, read_here = "no value (0x8000) on 35, 75 and f5" }
+compare = { what = "parameter 611 of the room unit, on an installation with a solar controller", level = "installer" }
+targets = { devices = ["WCM-FS room unit beside a solar controller"], software = ["any"], note = "one read on an installation with a solar controller settles it" }
+
+[[hypothesis]]
+id = "h533"
+status = "open"
+batch = 13
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatSupplyTempB12"
+memory = { area = "ram", address = 0x7d, length = 1 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0x7d of the automat holds the flow temperature of sensor B12 in whole degrees, signed."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-1200-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [-40, 127], unit = "°C" }
+compare = { what = "the flow temperature on the boiler display, burner steady", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h534"
+status = "open"
+batch = 13
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatGasSignal"
+memory = { area = "ram", address = 0x79, length = 2 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0x79 to 0x7a of the automat holds the signal of the gas valve in percent, high byte first, divided by 60."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-1200-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [0, 1092], unit = "%" }
+compare = { what = "the gas signal I21 with the burner on and off", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h535"
+status = "open"
+batch = 13
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatLoad"
+memory = { area = "xram", address = 0x59, length = 1 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xf059 of the automat, asked by the low byte 0x59 without the page (its default page), holds the burner load in percent."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-1200-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "the burner load on the boiler display at the same moment", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h536"
+status = "open"
+batch = 13
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatPumpSignalRange"
+memory = { area = "ram", address = 0xb2, length = 2 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0xb2 and 0xb3 of the automat hold the lowest and the highest signal of the heating pump in percent."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-1200-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "P42 and P43, on a boiler with a speed-controlled pump", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h537"
+status = "open"
+batch = 13
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatLoad"
+memory = { area = "xram", address = 0x07, length = 1 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xff07 of the automat, asked by the low byte 0x07 without the page (its default page), holds the burner load in percent."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-0315-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "the burner load on the boiler display at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h538"
+status = "open"
+batch = 13
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatPumpSignalRange"
+memory = { area = "ram", address = 0x89, length = 2 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0x89 and 0x8a of the automat hold the lowest (signed in the tool) and the highest signal of the heating pump in percent."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-0315-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "P42 and P43, on a boiler with a speed-controlled pump", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h539"
+status = "open"
+batch = 13
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "AutomatWaterJacketTemp"
+memory = { area = "xram", address = 0xe31a, length = 1 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xe31a of the automat holds the water jacket temperature (info value I29) in whole degrees, signed. A 05.20 read d8 (-40) there inside a longer read (evidence/wtc-ob-xram-reads.md), probably without that sensor."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-0410-windows-simulated-2026-12-25.md", note = "software 04.xx, not compared with 05.xx: boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [-40, 127], unit = "°C" }
+compare = { what = "info value I29 on the boiler display", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h540"
+status = "open"
+batch = 13
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "AutomatOutletTemp"
+memory = { area = "xram", address = 0xe3d2, length = 2 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xe3d2 to 0xe3d3 of the automat holds the temperature of the outlet sensor B12 (info value I35) in tenths of a degree, signed, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-0410-windows-simulated-2026-12-25.md", note = "software 04.xx, not compared with 05.xx: boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [-40, 127], unit = "°C" }
+compare = { what = "info value I35 on the boiler display", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read of this message beside the panel settles it" }
+
+# --- batch 14 (2026-12-25): four settings of the room units and the manufacturer settings of the boilers, taken back to hypotheses at the
+# addresses where no device has answered them (evidence/confirmed-hypotheses-bus-answers-2026-12-25.md), and places 3 and 4 of the boiler
+# sequences of the manager.
+
+[[hypothesis]]
+id = "h541"
+status = "open"
+batch = 14
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "DHWSwitchDiff"
+register = 320
+claim = "Register 320 of the room unit of circuits 4 to 8 holds the hot-water switching differential (P602) in signed tenths of a kelvin, as at circuits 1 to 3."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-dhw-settings-coding-2026-12-24.md", note = "shown and written by the tool on a simulated bus, at a module" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "the room units 35, 75 and f5 answered e2 ff = -3.0 K; no device at 1c, 3c, 7c, fc or 24 was read" },
+]
+expect = { range = [-10.0, -1.0], unit = "K", read_here = "-3.0 on 35, 75 and f5" }
+compare = { what = "parameter 602 of the room unit", level = "installer", code = "P602" }
+targets = { devices = ["WCM-FS room unit of heating circuit 4 to 8"], software = ["any"], note = "one read at 1c, 3c, 7c, fc or 24 settles it" }
+
+[[hypothesis]]
+id = "h542"
+status = "open"
+batch = 14
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "LegionellaStartTime"
+register = 65012
+claim = "Register 65012 of the room unit of circuits 4 to 8 holds the start time of the legionella protection (P607) in quarter hours since midnight, as at circuits 1 to 3."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/legionella-start-time-room-units.md", note = "shown and written by the tool on a simulated bus" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "the room units 35, 75 and f5 answered 58 00 = 22:00; no device at 1c, 3c, 7c, fc or 24 was read" },
+]
+expect = { range = [0, 95], unit = "", read_here = "22:00 (raw 88) on 35, 75 and f5" }
+compare = { what = "parameter 607 of the room unit", level = "installer", code = "P607" }
+targets = { devices = ["WCM-FS room unit of heating circuit 4 to 8"], software = ["any"], note = "one read at 1c, 3c, 7c, fc or 24 settles it" }
+
+[[hypothesis]]
+id = "h543"
+status = "open"
+batch = 14
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "LegionellaSolar"
+register = 5105
+claim = "Register 5105 of the room unit of circuits 4 to 8 switches the solar use during the legionella protection, 0 off, 1 on, as at circuits 1 to 3."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/legionella-solar-circulation-2026-12-25.md", note = "both states shown and written by the tool on a simulated bus, at two units" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "the room units 75 and f5 answered 00 00 (pass 1: 35 too); no device at 1c, 3c, 7c, fc or 24 was read" },
+]
+expect = { values = { 0 = "off", 1 = "on" }, read_here = "off on 35, 75 and f5" }
+compare = { what = "solar use during the legionella protection on the room unit", level = "installer" }
+targets = { devices = ["WCM-FS room unit of heating circuit 4 to 8"], software = ["any"], note = "one read at 1c, 3c, 7c, fc or 24 settles it" }
+
+[[hypothesis]]
+id = "h544"
+status = "open"
+batch = 14
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "CircWithLegionella"
+register = 5107
+claim = "Register 5107 of the room unit of circuits 4 to 8 switches the circulation during the legionella protection, 0 off, 1 on, as at circuits 1 to 3."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/legionella-solar-circulation-2026-12-25.md", note = "both states shown and written by the tool on a simulated bus, at two units" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "the room units 75 and f5 answered 00 00 (pass 1: 35 too); no device at 1c, 3c, 7c, fc or 24 was read" },
+]
+expect = { values = { 0 = "off", 1 = "on" }, read_here = "off on 35, 75 and f5" }
+compare = { what = "circulation during the legionella protection on the room unit", level = "installer" }
+targets = { devices = ["WCM-FS room unit of heating circuit 4 to 8"], software = ["any"], note = "one read at 1c, 3c, 7c, fc or 24 settles it" }
+
+[[hypothesis]]
+id = "h545"
+status = "open"
+batch = 14
+circuits = ["bc3", "bc4", "bc5"]
+message = "ManufacturerSettings1"
+memory = { area = "eeprom", address = 0x02, length = 12 }
+claim = "EEPROM 0x02 to 0x0d of the automat of boilers C, D and E holds its manufacturer settings (S codes) as raw bytes, as on boilers A and B."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-manufacturer-settings.md", note = "the bytes of a boiler named one by one by the tool" },
+  { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "boilers 08 and 18 answered this request; no boiler at 38, 78 or f8 was read" },
+]
+expect = { range = [0, 255], unit = "", read_here = "raw bytes, the same on 08 and 18" }
+compare = { what = "the S codes on the boiler display, where it shows them", level = "manufacturer" }
+targets = { devices = ["WTC-GB as boiler C, D or E of a cascade"], software = ["1104"], note = "one answer at 38, 78 or f8 settles it" }
+
+[[hypothesis]]
+id = "h546"
+status = "open"
+batch = 14
+circuits = ["bc3", "bc4", "bc5"]
+message = "ManufacturerSettings2"
+memory = { area = "eeprom", address = 0x0e, length = 10, ignored = [0x18, 0x2d] }
+claim = "EEPROM 0x0e to 0x17 of the automat of boilers C, D and E holds its manufacturer settings (S codes) as raw bytes, as on boilers A and B."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-manufacturer-settings.md", note = "the bytes of a boiler named one by one by the tool" },
+  { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "boilers 08 and 18 answered this request; no boiler at 38, 78 or f8 was read" },
+]
+expect = { range = [0, 255], unit = "", read_here = "raw bytes, the same on 08 and 18" }
+compare = { what = "the S codes on the boiler display, where it shows them", level = "manufacturer" }
+targets = { devices = ["WTC-GB as boiler C, D or E of a cascade"], software = ["1104"], note = "one answer at 38, 78 or f8 settles it" }
+
+[[hypothesis]]
+id = "h547"
+status = "open"
+batch = 14
+circuits = ["ka"]
+message = "BoilerSequence1Third"
+register = 64972
+claim = "Register 64972 of the system manager holds the boiler at place 3 of boiler sequence 1 (parameter 533): 0 A, 1 B, 2 C, 3 D."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "system manager form: register 64972, a place of the boiler sequence; the form makes the place only for a boiler it found" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "15 answered 02 00 (2) on an installation with two boilers" },
+]
+expect = { values = { 0 = "A", 1 = "B", 2 = "C", 3 = "D" }, read_here = "C (raw 2)" }
+compare = { what = "place 3 of parameter 533 on the manager's display, on an installation with three or four boilers", level = "installer", code = "533" }
+targets = { devices = ["WCM-KA system manager with three or four boilers"], software = ["any"], note = "one read beside the display settles C and D" }
+
+[[hypothesis]]
+id = "h548"
+status = "open"
+batch = 14
+circuits = ["ka"]
+message = "BoilerSequence1Fourth"
+register = 64973
+claim = "Register 64973 of the system manager holds the boiler at place 4 of boiler sequence 1 (parameter 533): 0 A, 1 B, 2 C, 3 D."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "system manager form: register 64973, a place of the boiler sequence; the form makes the place only for a boiler it found" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "15 answered 03 00 (3) on an installation with two boilers" },
+]
+expect = { values = { 0 = "A", 1 = "B", 2 = "C", 3 = "D" }, read_here = "D (raw 3)" }
+compare = { what = "place 4 of parameter 533 on the manager's display, on an installation with three or four boilers", level = "installer", code = "533" }
+targets = { devices = ["WCM-KA system manager with three or four boilers"], software = ["any"], note = "one read beside the display settles C and D" }
+
+[[hypothesis]]
+id = "h549"
+status = "open"
+batch = 14
+circuits = ["ka"]
+message = "BoilerSequence2Third"
+register = 64982
+claim = "Register 64982 of the system manager holds the boiler at place 3 of boiler sequence 2 (parameter 534): 0 A, 1 B, 2 C, 3 D."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "system manager form: register 64982, a place of the boiler sequence; the form makes the place only for a boiler it found" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "15 answered 02 00 (2) on an installation with two boilers" },
+]
+expect = { values = { 0 = "A", 1 = "B", 2 = "C", 3 = "D" }, read_here = "C (raw 2)" }
+compare = { what = "place 3 of parameter 534 on the manager's display, on an installation with three or four boilers", level = "installer", code = "534" }
+targets = { devices = ["WCM-KA system manager with three or four boilers"], software = ["any"], note = "one read beside the display settles C and D" }
+
+[[hypothesis]]
+id = "h550"
+status = "open"
+batch = 14
+circuits = ["ka"]
+message = "BoilerSequence2Fourth"
+register = 64983
+claim = "Register 64983 of the system manager holds the boiler at place 4 of boiler sequence 2 (parameter 534): 0 A, 1 B, 2 C, 3 D."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "system manager form: register 64983, a place of the boiler sequence; the form makes the place only for a boiler it found" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "15 answered 03 00 (3) on an installation with two boilers" },
+]
+expect = { values = { 0 = "A", 1 = "B", 2 = "C", 3 = "D" }, read_here = "D (raw 3)" }
+compare = { what = "place 4 of parameter 534 on the manager's display, on an installation with three or four boilers", level = "installer", code = "534" }
+targets = { devices = ["WCM-KA system manager with three or four boilers"], software = ["any"], note = "one read beside the display settles C and D" }
+
+[[hypothesis]]
+id = "h551"
+status = "open"
+batch = 14
+circuits = ["fs1", "fs2"]
+message = "FbSwitchOnAdvance"
+register = 272
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 272 read with the service 09 02 holds the switch-on advance in whole minutes, 0 = off; an FS 2.0 room unit holds quarter hours in the same register."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/large-installations-simulated-2026-12-25.md", note = "step 38, remote-control form on a simulated bus: the raw value 3 is shown as 0 and written back as 0 (one entry of the list is 15); the code divides the raw value by 15" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+]
+expect = { range = [0, 240], unit = "min" }
+compare = { what = "switch-on advance (field 353 of the tool), as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h552"
+status = "open"
+batch = 14
+circuits = ["fs1", "fs2"]
+message = "FbRoomSensorCorrection"
+register = 265
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 265 read with the service 09 02 holds the correction of the room sensor in signed tenths of a kelvin."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/large-installations-simulated-2026-12-25.md", note = "step 38, remote-control form on a simulated bus: -17 is shown as -1.5, the nearest entry of the list, and written back as -15" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered this very request, 09 02 03 09 01 02, with ef ff = -1.7 K; none of software 26xx has answered" },
+]
+expect = { range = [-3.0, 3.0], unit = "K" }
+compare = { what = "correction of the room sensor, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }

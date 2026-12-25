@@ -158,6 +158,23 @@ From 4.3.0, `InstallerParameters9` of `bc1` to `bc4` has a condition on a value:
 only once `InstallerParameters8` has been read and gives no flue gas damper. A consumer must not count it as
 missing, and may see it appear some seconds after the start.
 
+**Larger installations** (from 4.7.0). New circuits, each with its device in the metadata: `bc5` (boiler E, `f8`); `ga12_<n>`,
+`ga315_<n>` and `ob_<n>`, n = 2 to 5, for a WTC-A or a WTC-OB at boiler address B to E (`18`, `38`, `78`, `f8`); `fs5` to `fs8`
+(`3c`, `7c`, `fc`, `24`). A client reads them from the metadata by the device type and never derives a name; the number after the
+underscore is that of the boiler. The names at `08` and at every address released before are unchanged.
+
+- **`find -c ga12` also lists `ga12_2`**: ebusd compares a part of the circuit name. A client that asks by circuit filters the answer on the exact name, or
+  adds `-e` (exact circuit and message name). No earlier circuit name was contained in another.
+- The boilers B to E have no `Status`, and boiler E no `PowerDemand`: the telegrams are the manager's, or not on record.
+- Conditional on another device's scan answer, so not to be counted as missing: `PowerDemand` of `ob`, `ga12`, `ga315` (a manager at `15`),
+  `ka/Boiler3Status`, `ka/Boiler3Power` (a boiler at `38`), `ka/Boiler4Status`, `ka/Boiler4Power` (a boiler at `78`).
+- `fs4` to `fs8` list only the messages of a module where the scan finds one at their address. `fs2` and `fs3` do not: a module there gets every
+  message and every write of a room unit ([why](../evidence/room-unit-or-module.md)). A client offers no write on `fs2` or `fs3` where
+  `VersionMajor` of the circuit, read from the device, is 372 (module 72.03; the room unit 27.26 gives 327; other software not on record). The
+  software of the scan answer is no proof: ebusd may show that of the module at the address of a real room unit.
+- The reads of `ga306` go to `f6`: with a device other than the boiler there (`ka`, or a Kromschröder at `15`), not to be read.
+- At `fc` the manufacturer of the scan answer tells `fs7` (Kromschröder) from the WRSol 2.40 (TEM).
+
 **Who decodes the status broadcast from `f1`** (`50 0a` to `fe`, from 3.1.0;
 `evidence/status-broadcast-owner.md`). `ka/Status`, `ob/Status`, `ga12/Status` and
 `ga315/Status` take the same telegram, and ebusd gives it to one of them; `broadcast/KaStatus`
@@ -226,9 +243,13 @@ and `step` 15 (the register counts quarter hours; the field is in minutes). Befo
 read-only fields had a negative divisor (`serviceinterval`, -100). A consumer that turns a
 value into a register value as `round(value x divisor)` must use `round(value / -divisor)` for a
 negative one, and read back with `raw x -divisor`. The schema number stays 1; a client states
-the definitions versions it reads (the first number changes with a breaking change; one exception,
+the definitions versions it reads (the first number changes with a breaking change; two exceptions,
 the owner's choice: 3.2.0 renames two WTC-OB names, `renamed_from` given, because only third-party
-users of stock ebusd MQTT or TCP read them by name).
+users of stock ebusd MQTT or TCP read them by name; 4.7.0 withdraws reads that 4.5.0 and 4.6.0 had made public the
+day before, without a known user, because no device has answered them: `fs4/DHWSwitchDiff`, `fs4/LegionellaStartTime`,
+`ManufacturerSettings1` and `2` of `bc3` and `bc4` get `status: "hypothesis"` and the level `NOT_YET_CONFIRMED`, and `fs4` lists only the
+messages of a module for software 23.xx and 67.xx at `1c`). A client that made an entity of a message now marked
+`hypothesis` removes it or shows it as unavailable; it does not wait for a value.
 
 - A message with one field is one value: its label is the message's.
 - A message with several fields has per field a `label` and a `kind`, or `skip: true` for a
@@ -272,6 +293,10 @@ users of stock ebusd MQTT or TCP read them by name).
   wider than the write line except by `off`, at one end of the read range. A client that does not
   know the key shows 1.0 (before 3.9.0 ebusd refused that reading as out of range); it keeps the
   write range, so it does not write it either. The schema number stays 1.
+  Second case, from 4.7.0: `SummerWinterChangeOverTemp` of `fs1` to `fs3` and `em1` to `em3`, -40.0 (`70 fe`): the changeover is
+  off. Read line -40 to 30, write line and `min` / `max` 8 to 30. `fs4` to `fs8` and `em4` to `em8` have no write line, so
+  their read has no range and the field no `min` / `max`, only `off`. A client that computes with it (the `changeover`
+  of a heating curve) must take `off` as "no changeover", not as a limit of -40 °C.
 - A field matched by a pattern carries `group`, the numbers of its name (`code57` gives
   `{ "n": 57 }`).
 - `vendor_codes` (from 1.4.0) on a field: the numbers a vendor manual prints for this field,

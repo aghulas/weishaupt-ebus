@@ -12,8 +12,8 @@ available message, unless both are conditional, and stops reading that file at t
 decodes a received telegram with the first available message of its key.
 
 This check builds the scan answer each lot file is selected by (manufacturer Kromschroeder,
-identification W, the software and hardware of its name) and, for every combination of the
-addresses that have several files, with and without the system manager (MANAGERS), has ebusd
+identification W, the software and hardware of its name) and, for a set of combinations in which
+every two files of two addresses meet (combinations()), with and without the system manager (MANAGERS), has ebusd
 (no bus) load the files a scan would. It then injects the status broadcast from 0xf1 and reads
 which message took it. It fails when a file other than the expected one is loaded at an address,
 when a file is cut short, or when the status broadcast goes to another message than the one of
@@ -212,9 +212,30 @@ def condition_problems(answers, lot, pick, label):
 
 
 def combinations(files):
+    """Picks of one file per address in which every two files of two addresses meet at least once.
+    A refusal (duplicate ID) or a taken broadcast opposes two files, never three, so all pairs are
+    enough; the full product grows to thousands of runs once each boiler address has several files.
+    The first pick takes the first file of every address. Greedy and in a fixed order."""
     addrs = sorted(files)
-    for pick in itertools.product(*(files[a] for a in addrs)):
-        yield dict(zip(addrs, pick, strict=False))
+    if len(addrs) == 1:
+        yield from ({addrs[0]: f} for f in files[addrs[0]])
+        return
+    keys = {a: list(range(len(files[a]))) for a in addrs}
+    left = {((a, i), (b, j)) for a, b in itertools.combinations(addrs, 2) for i in keys[a] for j in keys[b]}
+    first = True
+    while left or first:
+        if first:
+            pick = {a: 0 for a in addrs}
+        else:
+            (a, i), (b, j) = min(left)
+            pick = {a: i, b: j}
+            for c in addrs:
+                if c not in pick:
+                    pick[c] = max(keys[c], key=lambda k, c=c: (
+                        sum(tuple(sorted(((c, k), x))) in left for x in pick.items()), -k))
+        left -= set(itertools.combinations([(a, pick[a]) for a in addrs], 2))
+        first = False
+        yield {a: files[a][pick[a]] for a in addrs}
 
 
 def rows(path):

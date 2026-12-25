@@ -78,6 +78,25 @@ read on the first and absent on the second.
 about every 6 s for the whole bus, taking the boilers in turn (measured: 5 requests in 30 s with two boilers, at
 ebusd's default poll interval of 5 s). It is the first message of these files that ebusd polls by itself.
 
+**An answer that is not valid, 2026-12-25.** On the test installation 14 of 5,892 polls of `InstallerParameters8` gave a first byte 05, the number of bytes asked for, and zeros. The
+damper bit of such an answer is 0, so the condition held until the next good answer, on boilers that have a damper. Found by reading the definitions and
+`SimpleCondition::isTrue` of ebusd; no effect was seen on the installation. The message now has two conditions, both on `InstallerParameters8`: `FirstByte` = 0 and
+`FlueGasDamper` = 0. ebusd takes several conditions of a line together (all must hold). A boiler without a damper loses the message for the same time, until its next good answer.
+
+On the bench, with both ebusd builds (stock v26.1 and `v26.1-weishaupt.3`), `bench/profiles/two-wtc-gb-one-damper.toml`:
+
+| Boiler | Answer to `InstallerParameters8` | `InstallerParameters9`, one condition | two conditions |
+|---|---|---|---|
+| with a damper | valid | absent | absent |
+| with a damper | `05`, then zeros | **available** | absent |
+| with a damper | valid again | absent | absent |
+| without a damper | valid | available, values 1, 4, 2 as set | the same |
+| without a damper | `05`, then zeros | available | absent |
+| without a damper | valid again | available | available |
+
+The second condition adds no request: 5 polls of `InstallerParameters8` a boiler in 60 s before and after, on both builds, and no other poll. It is the only condition of the lot on
+a memory read (`50 00`); every other one tests the identification of the scan.
+
 **Correction, 2026-12-24, before any release.** `InstallerParameters7` first had a field `FunctionH2` for
 P17, with the list of the manual (4 = flue gas damper), because the stored 4 and the displayed 4 agree. They
 agree by chance. On the simulated bus ([record](bc-packed-parameters-simulator-2026-12-24.md)) the vendor tool

@@ -53,7 +53,7 @@ tool's register, type, scale and bounds; the system manager 10 of 17. The others
 | `15` | CalorifierSwitchDiff (64994) | SIN /10, 1–20 K step 0.5 | UIN ×0.1, 2.0–7.0 K (Engineer, P342) | **we allow values the tool refuses** (7.5–20 K) |
 | `35`, `f5` | FrostProtectionLimitTemp (702) | SIN /10, −20…0 step 0.5 | a list: off, 0, −1 … −20, stored as signed tenths, off = `+10` | same encoding; we cannot write "off", and allow half degrees the list has not |
 | `35`, `f5` | RoomFrostProtectionTemp (2580) | 4–16 fixed | 4.0 up to the setback temperature (P113) | the tool links it below the setback temperature, the bridge does not |
-| `35`, `f5`, `75` | SummerWinterChangeOverTemp (278), BoilerMCBoostTemp (273) | UIN / SIN | SIN / UIN | sign only; no negative value in either range: no effect |
+| `35`, `f5`, `75` | SummerWinterChangeOverTemp (278), BoilerMCBoostTemp (273) | UIN / SIN | SIN / UIN | sign only for the settings; the changeover has one negative value, -40.0 for "off", read signed from 4.7.0 ([record](changeover-off.md)) and not written |
 | `15` | DHWSetpoint (19), LegionellaSetpoint (1415) | 40–60, 40–80 | 8.0 up to other parameters | ours narrower: no risk |
 | `15` | ChangeOverTime (65004) | 0–250 h | 0–400 h | ours narrower |
 | `35`, `f5` | RoomNormalTemp (5), SupplyMinTemp (299), DHWSetpoint (19) | fixed ranges, linked above setback / below SupplyMax | static 4–35, 8–85, 8–85, linked as ours | ours narrower, same links |

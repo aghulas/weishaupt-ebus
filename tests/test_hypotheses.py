@@ -162,6 +162,15 @@ class TestHypotheses(unittest.TestCase):
         self.assertProblem(hy.memory_problems({"area": "ram", "address": 0x20, "length": 2, "mask": 2}),
                            "a range of one byte")
 
+    def test_memory_ignored_bytes(self):
+        mem = {"area": "eeprom", "address": 0x0e, "length": 10, "ignored": [0x18, 0x2d]}
+        self.assertEqual(hy.memory_problems(mem), [])
+        self.assertEqual(hy.memory_bytes(mem), hy.memory_of({"ids": {"r": "500009a20e022d"}}))
+        for wrong in ([], [0x0e], [0x18, 0x18], ["24"], 0x18):
+            self.assertTrue(hy.memory_problems({**mem, "ignored": wrong}), wrong)
+        h = {"id": "h1", "claim": "", "expect": {}, "compare": {}, "targets": {}, "sources": [], "memory": mem}
+        self.assertNotIn("ignored", hy.published(h)["memory"])
+
     def test_memory_of_reads_items_and_the_high_byte(self):
         self.assertEqual(hy.memory_of({"ids": {"r": "5000c6b202"}}), {(2, a) for a in range(0x02, 0x0e)})
 

@@ -13,7 +13,7 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.6.0`, 2026-12-24) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
+| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.7.0`, 2026-12-25) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
 | `aghulas/weishaupt2mqtt` | `v0.6.2` (add-on `0.13.0`) | All-in-one MQTT bridge, definitions 4.6.0, `install` access level |
@@ -74,7 +74,8 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   (`InstallerParameters8` to `11`). 03.06: 8 public (`InstallerParameters12`, `13`) and 16 as the hypothesis h444
   (`InstallerParameters14`, no real byte on record). 03.15: 30, public
   (28 of the 31, P32 and P38): 22 at the end of the five messages it had, 8 in `InstallerParameters15` and `16`. Open:
-  - none of the seven requests was seen answered: ask an owner of a 12.00 and of a 03.06 for one read of each beside the panel;
+  - the four requests of 12.00 were not seen answered: ask an owner for one read of each beside the panel. 03.06: `InstallerParameters12` and `13` answered on
+    2026-12-25 ([record](../evidence/wtc15a-sw0306-third-party-reads.md), section 3e), P44, P45 and P71 not compared, `14` (h444) not answered;
   - 03.15: every request for stored settings has been seen answered, no live value (RAM) yet (`aghulas/weishaupt-ebus#21`). A third 25-A matched its panel and
     its recorded settings ([record](../evidence/wtc25a-sw0315-third-party-reads.md), section 12); P70 raw 9 is `off` (`---`), seen on its owner's installation with 4.6.0;
   - P70 of the WTC-GB and the WTC-OB: how `---` is stored there is not known, the fields stay numbers;
@@ -305,7 +306,8 @@ back, read 86 and 87 while `HcMode` of the same module shows an opening, then a 
 lasts about 60 to 80 s): 86 = 1 and 87 = 0 while opening, the reverse while closing, confirm both;
 anything else refutes them. No temperature to follow. Movements are most likely at the start and
 the end of heating; input H1 of `51` gives both for circuit 2, circuit 3 follows its program. Read
-only, on the owner's word; the same window reads 83 and 100 (h440, h441).
+only, on the owner's word; the same window reads 83 and 100 (h440, h441). **Done 2026-12-25**, both
+confirmed, h421 with them ([record](../evidence/heating-run-readings-2026-12-25.md)).
 
 Extended: h021 (65019) and h022 (12) to em2; h023 (register 1) to fs2; h025 (315) to fs1 and fs2.
 
@@ -509,12 +511,13 @@ on 2026-12-22. Short entries; the detail stays where the link points.
 - **`HcMode` byte 6** (A 817): the last byte of the room unit's part, not interpreted (`5a` = a
   hot-water setpoint 45 on `aghulas/ebusd-configuration#3`). A second one on 2026-12-23: `64` = 50
   beside the same byte as hot-water setpoint in the unit's heat demand, `ff` where the demand has
-  `ff` ([record](../evidence/wtc60-sw1200-third-party-log.md)). A name waits for a
+  `ff` ([record](../evidence/wtc60-sw1200-third-party-log.md)). A third on a WTC-OB 18-B: `40` = 32.0, the setback setpoint in force
+  ([record](../evidence/hcmode-layout.md)). A name waits for a
   major version: clients read `HcMode` by position, and it would move the fields of the answer.
 - **`ob` status bits** (A 881): `0x2b` bits 5-7, `0x27` bits 0, 2, 3, 4, 5, 7, which valve bit is
   which. The i30 left out then is now an alternate path (`SupplyTempRegister`, 4.1.0).
-- **Boiler status byte 6, `storagetemp`** (A 965): which sensor (B10 / B11); a firing broadcast on
-  `aghulas/weishaupt-ebus#8` would settle it. A WTC-60 firing (2026-12-23) shows it is not the flue
+- **Boiler status byte 6, `storagetemp`** (A 965): which sensor (B10 / B11). `aghulas/weishaupt-ebus#8`, firing: 41.0, as its panel's
+  "Calorifer", the second display match for the half degrees ([record](../evidence/boiler-status-byte6.md), section 5); the sensor stays open. A WTC-60 firing (2026-12-23) shows it is not the flue
   gas and follows the flow there, and its owner has a hydraulic separator: i39 (sensor B11) read
   beside byte 6 settles it. The same read compares h051 (`AutomatSeparatorByte`, `ga12`).
 - **WTC-60 with three circuits** (`aghulas/weishaupt-ebus#18`, guido4096, scan and log of
@@ -526,9 +529,10 @@ on 2026-12-22. Short entries; the detail stays where the link points.
 - **WRSol** (A 782): a WRSol 2.1 set to address 6 ... 16 with its scan answer, and the WRSol 2.40 at
   `fc`; the clients' installation reports aim WRSol reads at `15` only. (The WRSol 2.0 registers
   of A 1029 are released since 3.4.0.)
-- **Larger installations** (A 744): the files `53.w.em4` ... `57.w.em8` are released; still open,
-  no file: boiler E (`f3` / `f8`), other automat software in a cascade, room units #5-#8; writes
-  on `em4`-`em8` and `fs4`. `1c.w.fs4` (2026-12-24, in 4.5.0): read only, a room unit there not read.
+- **Larger installations** (A 744): the files `53.w.em4` ... `57.w.em8` are released; since
+  2026-12-25, in 4.7.0: boiler E ([record](../evidence/boiler-e.md)), WTC-A and WTC-OB as boilers B to D
+  ([record](../evidence/mixed-cascades.md)), room units #5-#8 ([record](../evidence/room-units-5-to-8.md)); labels accepted by the owner on 2026-12-25. Still open: a real
+  answer of any of them; writes on `em4`-`em8` and `fs4`. `1c.w.fs4` (2026-12-24, in 4.5.0): read only, a room unit there not read.
 - **Definition files by device family** (A 460): decided by the owner on 2026-12-23, nothing
   changes. The WCM-FB reads are conditional lines since 4.0.0; the write lines that a WCM-FB
   (`35`, `75`) and a module at `f5` load from the room-unit files stay as they are. Reopen when an

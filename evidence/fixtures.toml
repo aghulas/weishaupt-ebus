@@ -55,6 +55,51 @@ readings = [
   { message = "OperatingMode", master = "09 12 01", slave = "0b 00", expect = { value = "HeatingProgram1" }, note = "automatic" },
 ]
 
+# changeover-off, frost-limit-off, hcmode-layout: the bus log of a WTC-OB 18-B with two room units and a heating
+# module, third-party data (aghulas/weishaupt-ebus#9). Placed first for the reason given below.
+[[block]]
+evidence = "changeover-off"
+date = "2026-12-18"
+circuit = "fs1"
+where = "row"
+readings = [
+  { message = "SummerWinterChangeOverTemp", master = "25 16 01", slave = "70 fe", expect = { value = -40.0 }, note = "-40.0: the changeover is off" },
+]
+[[block]]
+evidence = "changeover-off"
+date = "2026-12-18"
+circuit = "fs2"
+where = "row"
+readings = [
+  { message = "SummerWinterChangeOverTemp", master = "25 16 01", slave = "70 fe", expect = { value = -40.0 }, note = "-40.0: the changeover is off" },
+]
+[[block]]
+evidence = "frost-limit-off"
+date = "2026-12-18"
+circuit = "fs1"
+where = "row"
+readings = [
+  { message = "FrostProtectionLimitTemp", master = "b2 be 02", slave = "0a 00", expect = { value = 1.0 }, note = "1.0: the frost protection limit is off" },
+]
+[[block]]
+evidence = "frost-limit-off"
+date = "2026-12-18"
+circuit = "fs2"
+where = "row"
+readings = [
+  { message = "FrostProtectionLimitTemp", master = "b2 be 02", slave = "0a 00", expect = { value = 1.0 }, note = "1.0: the frost protection limit is off" },
+]
+[[block]]
+evidence = "hcmode-layout"
+date = "2026-12-18"
+circuit = "em2"
+type = "passive"
+qq = "70"
+where = "row"
+readings = [
+  { message = "HcMode", master = "03 00 31 9a 12 00 40", slave = "00 01 b3 2a 00 9c 04 78 10", expect = { supplyhcsettemp = 49.6, roomtemp = 18, supplyhctemp = 42.7, outsidetemp = -100.0, boilermcboosttemp = 2.0, supplyhcmaxtemp = 60.0, supplyhcmintemp = 8.0 }, case = "no-sensor", note = "last byte 40: the hot-water setpoint in force, 32.0" },
+]
+
 # wtc60-sw1200-third-party-log: a WTC-60 (automat 12.00) with three mixed circuits, third-party
 # log given by its owner (aghulas/weishaupt-ebus#18). First in this file on purpose: the bench
 # answers with the last reading of a message, so the test installation keeps its own.
@@ -2911,6 +2956,29 @@ readings = [
   { message = "OutsideTempCorrection", master = "14", slave = "37 ff 11 15 fc fc", expect = { value = -1 }, note = "P20 -1 K, as on the display" },
 ]
 
+# wtc25a-sw0315-third-party-reads, section 11, and boiler-status-byte6, section 5: the same boiler firing, and
+# two more answers of its settings beside its panel
+[[block]]
+evidence = "boiler-status-byte6"
+date = "2026-12-16"
+circuit = "ga315"
+type = "passive"
+qq = "f1"
+where = "row"
+without = ["ka"]
+readings = [
+  { message = "Status", master = "01 06 7f 42 25 68 52 64 00 0c 00 0c 28", expect = { status1 = 1, operatingphase = "BurnerInOperation", burnerrunning = "on", load = 37, supplytemp = 52.0, storagetemp = 41.0, dhwtemp = 50.0, outsidetemp = 12.0, supplysettemp = 40 }, note = "burner firing; panel: boiler 52, Calorifer 41.0, warm water 50.0, outside 12.0" },
+]
+[[block]]
+evidence = "wtc25a-sw0315-third-party-reads"
+date = "2026-12-16"
+circuit = "ga315"
+where = "row"
+readings = [
+  { message = "InstallerParameters2", master = "e3 b2 27", slave = "00 1e 37 04 44 0f 1c 1c 00 96 20 29 61", expect = { firstbyte = 0, outsidetempcorrection = 0, gasstartamount = 16.0, frostprotectiontemp = "5" }, note = "P20, P35 and P23 as on the panel" },
+  { message = "InstallerParameters3", master = "f7 b2 33", slave = "00 3c 1e 78 d1 08 2d f0 21 64 33 3c 1e", expect = { firstbyte = 0, supplymintemp = 8, o2correctionlow = "0.2" }, note = "P30 and P72 as on the panel" },
+]
+
 # wtc25a-sw0315-third-party-reads: the status broadcast of a second gas WTC 25-A (03.15), posted on
 # aghulas/weishaupt-ebus#8. Byte 6 as storagetemp in half degrees, the panel's "Calorifer 48.0"
 # (boiler-status-byte6; up to 3.0.2 this telegram decoded as KaStatus with 96 in whole degrees).
@@ -2999,6 +3067,25 @@ circuit = "ga306"
 where = "text"
 readings = [
   { message = "InstallerParameters6", master = "d3 b2 17", slave = "00 23 02 e0 6e 82 54 54 54 43 1e 3c 62", expect = { firstbyte = 0, supplymaxtemp = 35, burnerblockingtime = 0, loadmin = "33", loadmaxheating = "33", pumprunonheating = 3, dhwswitchdiff = "-5" }, note = "P34 switched off on the panel (---); P36 and P37 as the reporter gives them for these bytes" },
+]
+
+# the first answers of a real boiler to three requests of 4.6.0 (section 3e; wtc15a-sw0306-operating-hours)
+[[block]]
+evidence = "wtc15a-sw0306-third-party-reads"
+date = "2026-12-25"
+circuit = "ga306"
+where = "row"
+readings = [
+  { message = "InstallerParameters12", master = "dd b2 19", slave = "00 ef 6e 82 54 54 54 43 1e 3c 62 0f 7f", expect = { firstbyte = 0, gastype = "naturalGas", ebussupply = "on", buildingtype = 1, pumpcontinuous = "off" }, note = "P11, P21 and P40 as in the owner's recorded settings" },
+  { message = "InstallerParameters13", master = "e6 b2 22", slave = "00 62 0f 7f 04 00 3c 50 51 34 0f 8f 09", expect = { firstbyte = 0, pumploaddhw = 60, o2correction = 0.4, separatorcontroldiff = 4, gradientcurve = 4.5 }, note = "P22 and P39 as in the owner's recorded settings" },
+]
+[[block]]
+evidence = "wtc15a-sw0306-operating-hours"
+date = "2026-12-25"
+circuit = "ga306"
+where = "row"
+readings = [
+  { message = "TotalOperatingHours", master = "2f b2 eb", slave = "00 34 a8 02 85 64 d7 03 04 ff ff ff ff", expect = { firstbyte = 0, value = 174132 } },
 ]
 
 [[block]]
@@ -3578,4 +3665,22 @@ circuit = "fs3"
 where = "row"
 readings = [
   { message = "LegionellaStartTime", master = "d5 f4 fd", slave = "58 00", expect = { value = "22:00" } },
+]
+
+[[block]]
+evidence = "heating-run-readings-2026-12-25"
+date = "2026-11-19"
+circuit = "bc1"
+where = "row"
+readings = [
+  { message = "ShortCycleLock", master = "9d 43 01", slave = "00 00", expect = { value = 0 } },
+]
+
+[[block]]
+evidence = "heating-run-readings-2026-12-25"
+date = "2026-11-19"
+circuit = "bc2"
+where = "row"
+readings = [
+  { message = "ShortCycleLock", master = "9d 43 01", slave = "00 00", expect = { value = 0 } },
 ]

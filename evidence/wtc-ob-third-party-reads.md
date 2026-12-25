@@ -519,7 +519,8 @@ definitions' own requests; the answers are reconstructed from the reporter's byt
 available" (`-`). Here the burner had run about 270 s before the cutoff, more than a byte of
 seconds holds, and the starts since the previous W12 are many. So `ff` looks like a saturation
 or "not available" marker, as the comment of `BurnerRunTime` already says ("not available from
-255 s"). This rests on one entry and is not established; the definitions are unchanged.
+255 s"). A second boiler (18-B) has `ff` in the starts too, in three entries with the same values
+([wtc-ob-18b-owner-reads.md](wtc-ob-18b-owner-reads.md)). Not established; the definitions are unchanged.
 
 ## Registers polled by the reporter, and the status broadcast (answer of 2026-12-15, 17:04 UTC)
 
@@ -852,7 +853,7 @@ hours), 16:03 UTC (the XRAM block, read at about 17:00 local time) and 16:11 UTC
   `0x340`**: 0 = 0, and W22 at `0x372` 0 too: not discriminated. **`0x342` against the burner
   hours**: in hours (i45 corrected to 34 on the panel), but both read 340.
 - **`ff` in the run time and in the starts since the previous fault** (entry 6): saturation or
-  "not available", from one entry; how the automat writes a run time over 255 s or a start
+  "not available", from one entry here, and for the starts from a second boiler; how the automat writes a run time over 255 s or a start
   count over 255 is not established.
 - **The other fault counters** of the vendor table and the statistics bytes `0x336`–`0x33d`:
   not read.

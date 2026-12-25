@@ -40,7 +40,8 @@ check fails (exit 1) when
   - a field's renamed_from (a template on the key of a field set, groups as \\1) does not give
     a field name, or gives one the message still has;
   - a message's renamed_from ("{circuit}" for the circuit of each match) names a message
-    that still exists;
+    that still exists, or the former name of another message too (a client would move one
+    entity to both);
   - shared_with names a message that does not exist, or one of the same device, or sits on a
     message with write conditions (a write line of the CSV may stay: the consumer writes the
     message named);
@@ -579,7 +580,7 @@ def resolve(side, msgs):
     device_of, circuits, dev_bad = _check_devices_and_menus(side, msgs, target_langs)
     bad += dev_bad
 
-    resolved, used_menus = {}, set()
+    resolved, used_menus, heirs = {}, set(), {}
     for n, e in enumerate(side.get("entry", []), 1):
         where = f"entry {n} ({e.get('message') or e.get('pattern')})"
         ok, texts, fs, head_bad = _check_entry_head(e, where, target_langs, fieldsets)
@@ -615,6 +616,9 @@ def resolve(side, msgs):
                 bad += msg_bad
                 if r is not None:
                     resolved[key] = r
+                old = e.get("renamed_from", "").format(circuit=c, name=msgs[key]["name"])
+                if old and heirs.setdefault(old, key) != key:
+                    bad.append(f"{key}: renamed_from {old} is already the former name of {heirs[old]}")
     bad += _check_post_resolve(side, msgs, resolved, used_menus, target_langs)
     return resolved, bad
 

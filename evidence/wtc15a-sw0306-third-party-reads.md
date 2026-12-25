@@ -171,6 +171,30 @@ showed 255 h while byte 7 was `ff`; ebusd's `UCH` reads that as no value, `U1L` 
 
 The first zero came before the reporter restarted ebusd (13:33:35), so the counter wrapped by itself.
 
+## 3e. `InstallerParameters12` and `13` answered (2026-12-25)
+
+From [`aghulas/weishaupt-ebus#20`](https://github.com/aghulas/weishaupt-ebus/pull/20#issuecomment-8063224266): the first answers of a real
+boiler to these two requests of 4.6.0, sent once each by its owner; no setting changed. Replies with their length byte.
+
+| Time (CET) | Message | Request | Reply |
+|---|---|---|---|
+| 11:08:18 | `InstallerParameters12` | `31 f6 50 00 03 dd b2 19` | `0d 00 ef 6e 82 54 54 54 43 1e 3c 62 0f 7f` |
+| 11:08:25 | `InstallerParameters13` | `31 f6 50 00 03 e6 b2 22` | `0d 00 62 0f 7f 04 00 3c 50 51 34 0f 8f 09` |
+
+| Parameter | Byte | Decoded | Against the owner's settings |
+|---|---|---|---|
+| P11 | `0x19` bits 4-5 | natural gas | agrees |
+| P21 | `0x1f` bit 6 | 1 | agrees |
+| P22 | `0x2d` `09` | 4.5 | agrees |
+| P39 | `0x25` `04` | +0.4 % | agrees |
+| P40 | `0x1f` bit 7 | off | agrees |
+| P44 | `0x2a` bits 0-3 | 4 K | hidden on this installation, not checked |
+| P45 | `0x22` bits 3-7 | 60 % | hidden, not checked |
+| P71 | `0x19` bit 6 | on | hidden, not checked |
+
+"Agrees" is against settings the owner had noted before, not a panel reading beside the answers. The bytes are those of the October dump,
+but for the low nibble of `0x19` (`e5`, now `ef`): P34 went from 5 to 15 minutes since.
+
 ## 4. What the definitions take (4.0.0-rc.3)
 
 A file of its own, `08.w.ga306.SW0306` (circuit `ga306`), since ebusd selects a file by one
@@ -212,6 +236,7 @@ this software, and the reporter's warning on area 0 makes that matter.
   hypotheses of `08.w.ga315`: software 03.15 only.
 - **At `08`.** Whether a 03.06 automat answers these reads at `08` too, as a 03.15 does, is not
   on record; the file does not send them there.
+- **Under a system manager or a WCM-SOL** `f6` is that device, not the boiler: see section 4b.
 - **Names.** `InstallerParameters6` and `InstallerParameters7`: the metadata gives a message
   name one meaning across the files of the WTC-A device, and `InstallerParameters` /
   `InstallerParameters2` read other parameters in `08.w.ga315`.
@@ -220,8 +245,27 @@ this software, and the reporter's warning on area 0 makes that matter.
   `InstallerParameters6` and `Counters` entries were proposed on 2026-12-20 and wait for the
   owner's acceptance.
 
+### 4b. Under a system manager: a limit of the file (2026-12-25)
+
+The reads go to `f6`. On a single boiler that is the automat; with a system manager WCM-KA or a WCM-SOL it is that device, and the
+nine reads would be sent to it. No 03.06 under a manager is on record, and no answer of a manager to such a read. They should not be available
+there. Three conditions were considered, the last two run on the bench (stock ebusd 26.1 and the fork's build, same results):
+
+| Condition | Result |
+|---|---|
+| "no Kromschröder device at `15`" | not possible (ebusd's source, `SimpleCondition::isTrue`): a condition whose device has not answered is false, so a boiler alone would lose its reads |
+| "software 03.06 at `f6`" on ebusd's own scan answer | right with a manager (no read listed) and with a TEM controller at `15`. **But the reads are lost where ebusd has not identified `f6`**: ebusd does not scan it for the condition. That is profile `wtc15a-0306`, `--scanconfig=08` with nothing heard from `f1` or `f6` |
+| the same on an identification read of the file's own, which ebusd polls | the file is refused with `duplicate entry` when ebusd has scanned `f6` first |
+
+So ebusd does not tell the two cases apart safely, and the file is not changed: its known users are single boilers. The limit is in the release
+readme. The second way becomes safe if a boiler 03.06 is shown always to be scanned at `f6`: a status broadcast from `f1` on record would show it,
+since ebusd then scans `f6` (seen on the bench with such a broadcast added).
+
+The reads are not redirected to `08`: none of this software is on record there.
+
 Fixtures: `evidence/fixtures.toml`, block `wtc15a-sw0306-third-party-reads` (eight reads).
-Bench: profile `wtc15a-0306`.
+Bench: profiles `wtc15a-0306`, `wtc15a-0306-wrsol` (a TEM controller at `15`: the reads answer), `wtc15a-0306-manager` (the limit of section 4b,
+asserted).
 
 ## Equipment
 

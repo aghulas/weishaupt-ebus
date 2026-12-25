@@ -31,7 +31,8 @@ A hypothesis is a message that
   `ebusd-test-session-2026-12-18`), or from 4.0.0 **one range of a boiler automat's memory**
   with `50 00` in one telegram (record key `memory`: area, first address, length, and a bit mask
   when the claim is about bits of one byte; the checks compare the bytes the message's ID asks
-  for with the range), or from 4.1.0 **several registers in one grouped `50 22` read** (record
+  for with the range; bytes the request also covers and the message leaves out are named in the
+  key's `ignored`), or from 4.1.0 **several registers in one grouped `50 22` read** (record
   key `registers`, in request order, the first being `register`; the check recomputes the check
   byte, a CRC-8 with polynomial 0x5C over the addresses, and compares the registers);
   From 4.4.0 also **one range of the solar controller WRSol's RAM** with `09 00`
@@ -281,6 +282,32 @@ another circuit): the hot-water and circulation programs read at the system mana
 `em1/CircProgram…` (the same device's circuit at `50`, read and written there), the same bytes on
 42 of 42 slots, evidence `modules-programs`.
 
+## Batch 14 (2026-12-25)
+
+Twelve records (h541 to h552), all read only.
+
+- **Taken back** (h541 to h546): four settings of the room units at circuits 4 to 8 and the manufacturer settings of boilers C to E. Their coding came from the vendor's tool, and no device has
+  answered them at these addresses ([record](../evidence/confirmed-hypotheses-bus-answers-2026-12-25.md)). They stay confirmed at the other addresses.
+- **Boiler sequences, places 3 and 4** of the manager (h547 to h550): the real manager answered C and D there with two boilers fitted. The established messages stop at the second place.
+- **Remote control WCM-FB** (h551, h552): switch-on advance in minutes and correction of the room sensor
+  ([record](../evidence/large-installations-simulated-2026-12-25.md), step 38).
+
+## Batch 13 (2026-12-25)
+
+Eight records (h533 to h540), live values the vendor tool showed on the simulator and the files did not have. WTC-A 12.00: flow sensor B12, gas signal, burner load,
+lowest and highest pump signal ([record](../evidence/wtc-a-1200-windows-simulated-2026-12-25.md)). WTC-A 03.15: burner load, lowest and highest pump signal
+([record](../evidence/wtc-a-0315-windows-simulated-2026-12-25.md)). WTC-OB: water jacket (I29) and outlet sensor B12 (I35)
+([record](../evidence/wtc-ob-0410-windows-simulated-2026-12-25.md)). No real automat has answered these requests; `0xe31a` alone has a byte on record, from a longer read.
+
+## Batch 12 (2026-12-25)
+
+35 records. 33 (h498 to h530) come from a static reading of the boiler windows
+([record](../evidence/boiler-code-reading-2026-12-25.md)): the fault history and the manufacturer settings of the WTC-A, the user
+settings, system parameters and status bits of the WTC-OB, the burner cycle lock, and a few live values. None of these
+places has an answer on record. The fault history is the easiest to settle: the panel shows the same values.
+Two (h531, h532) are the use of a solar yield for the hot water, shown by the tool on the simulator
+([record](../evidence/legionella-solar-circulation-2026-12-25.md)); the real units on record, without a solar system, answer no value.
+
 ## Batch 11 (2026-12-24)
 
 h458 to h497: what the vendor tool still reads in the memory of the automats WTC-A 12.00 and 03.15, WTC-OB and WTC-GB, and the two
@@ -301,7 +328,7 @@ answered in the register survey of 2026-11-19 (all 0, burners off):
 
 | Id | Message | Register | Read here | To compare |
 |---|---|---|---|---|
-| h439 | `em2`, `em3` `MixerPumpPWM` | 645 | 0 % | speed of the mixer-circuit pump, against `PumpSpeedMin` / `PumpSpeedMax` |
+| h439 | `em2`, `em3` `MixerPumpPWM` | 645 | 0 % | PWM signal of a speed-controlled mixer-circuit pump, against `PumpSpeedMin` / `PumpSpeedMax`; 0 with a pump switched in steps, even running (2026-12-25) |
 | h440 | `em2`, `em3` `ChargingPump` | 83 | 0 | the hot-water charging pump running |
 | h441 | `em2`, `em3` `CirculationPump` | 100 | 0 | the circulation pump running |
 

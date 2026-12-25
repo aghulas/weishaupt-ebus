@@ -53,3 +53,9 @@ allowed_errors = [
 "51" = "kromschroeder/51.w.em2.csv"
 [run.status]
 message = "ga315/Status"
+[[run.finds]]                                 # room unit 96.33 at 75: every message, every write
+query = "find -f -l * -c fs2"
+lines = 178
+[[run.finds]]
+query = "find -f -w -l * -c fs2"
+lines = 17

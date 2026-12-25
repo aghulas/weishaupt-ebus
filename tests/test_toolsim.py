@@ -5,9 +5,11 @@ import os
 import re
 import socket
 import sys
+import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -309,6 +311,31 @@ class ProfileRuns(unittest.TestCase):
                 self.assertTrue(devices)
                 self.assertTrue(all(d.dev.ident for d in devices.values()))
 
+    def test_profile_changes_on_the_running_bus(self):
+        # the tool stays connected: same bus, same devices object, other installation
+        _, devices = toolsim.build(PROFILE, FIXTURES)
+        log = io.StringIO()
+        bus = toolsim.ToolBus(devices, log)
+        other = os.path.join(ROOT, "bench", "profiles", "wtc45a-1200-fs.toml")
+        with tempfile.TemporaryDirectory() as tmp:
+            state = os.path.join(tmp, "state.json")
+            devices[0x35].regs[5105] = 1
+            toolsim.save(devices, state, bus)
+            toolsim.console_command(bus, devices, ["profile", other])
+            self.assertIs(bus.devices, devices)
+            self.assertNotIn(0x15, devices)
+            self.assertEqual(devices[0x08].dev.ident[-4:], [0x12, 0x00, 0x04, 0x01])
+            toolsim.console_command(bus, devices, ["profile", PROFILE])
+            self.assertNotIn(5105, devices[0x35].regs)
+            toolsim.console_command(bus, devices, ["profile", PROFILE, state])
+            self.assertEqual(devices[0x35].regs[5105], 1)
+            # a file that does not load leaves the running installation alone
+            before = dict(devices)
+            with self.assertRaises(OSError):
+                toolsim.console_command(bus, devices, ["profile", other, os.path.join(tmp, "none.json")])
+            self.assertEqual(devices, before)
+        self.assertIn("console: profile wtc45a-1200-fs", log.getvalue())
+
     def test_tool_readings_stay_with_the_device_read(self):
         # the boilers' register 1 is on record for the installation it was read on, not for a
         # WTC 45-A at the same address
@@ -480,6 +507,27 @@ class Listener(unittest.TestCase):
         c.close()
         self.assertIn("REFUSED a connection from 127.0.0.1", log.getvalue())
         bus.stopped.set()
+
+    def test_connection_closed_before_it_is_served_keeps_the_simulator_running(self):
+        """The tool opened and closed a connection at once: setsockopt then fails (2026-12-25)."""
+        log = io.StringIO()
+        bus = toolsim.ToolBus({}, log)
+        closed = mock.Mock()
+        closed.setsockopt.side_effect = OSError(22, "Invalid argument")
+        server = mock.MagicMock()
+        server.__enter__.return_value = server
+
+        def accept():
+            if closed.close.called:
+                bus.stopped.set()
+                raise socket.timeout
+            return closed, ("127.0.0.1", 1)
+        server.accept.side_effect = accept
+        with mock.patch.object(toolsim.socket, "create_server", return_value=server):
+            toolsim.serve_tcp(bus, "127.0.0.1", 0, {"127.0.0.1"})
+        self.assertIn("tool connection closed at once", log.getvalue())
+        self.assertNotIn("tool connected", log.getvalue())
+
 
 class StepMarkers(unittest.TestCase):
     def test_parse(self):
