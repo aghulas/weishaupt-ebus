@@ -5,6 +5,7 @@ import os
 import re
 import socket
 import sys
+import tempfile
 import threading
 import time
 import unittest
@@ -308,6 +309,31 @@ class ProfileRuns(unittest.TestCase):
                 _, devices = toolsim.build(os.path.join(ROOT, "bench", "profiles", name), FIXTURES)
                 self.assertTrue(devices)
                 self.assertTrue(all(d.dev.ident for d in devices.values()))
+
+    def test_profile_changes_on_the_running_bus(self):
+        # the tool stays connected: same bus, same devices object, other installation
+        _, devices = toolsim.build(PROFILE, FIXTURES)
+        log = io.StringIO()
+        bus = toolsim.ToolBus(devices, log)
+        other = os.path.join(ROOT, "bench", "profiles", "wtc45a-1200-fs.toml")
+        with tempfile.TemporaryDirectory() as tmp:
+            state = os.path.join(tmp, "state.json")
+            devices[0x35].regs[5105] = 1
+            toolsim.save(devices, state, bus)
+            toolsim.console_command(bus, devices, ["profile", other])
+            self.assertIs(bus.devices, devices)
+            self.assertNotIn(0x15, devices)
+            self.assertEqual(devices[0x08].dev.ident[-4:], [0x12, 0x00, 0x04, 0x01])
+            toolsim.console_command(bus, devices, ["profile", PROFILE])
+            self.assertNotIn(5105, devices[0x35].regs)
+            toolsim.console_command(bus, devices, ["profile", PROFILE, state])
+            self.assertEqual(devices[0x35].regs[5105], 1)
+            # a file that does not load leaves the running installation alone
+            before = dict(devices)
+            with self.assertRaises(OSError):
+                toolsim.console_command(bus, devices, ["profile", other, os.path.join(tmp, "none.json")])
+            self.assertEqual(devices, before)
+        self.assertIn("console: profile wtc45a-1200-fs", log.getvalue())
 
     def test_tool_readings_stay_with_the_device_read(self):
         # the boilers' register 1 is on record for the installation it was read on, not for a

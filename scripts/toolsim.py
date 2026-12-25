@@ -865,7 +865,34 @@ def cyclic_traffic(profile_path, tree, fixtures_path):
 
 
 CONSOLE_HELP = ("mark <screen> | set <slave> reg <n> <value> | set <slave> mem <area> <addr> <hex> | "
-                "unset <slave> reg <n> | unset <slave> mem <area> <addr> | show <slave> reg <n> | save | quit")
+                "unset <slave> reg <n> | unset <slave> mem <area> <addr> | show <slave> reg <n> | "
+                "profile <file> [<state file>] | save [<state file>] | quit")
+
+
+def switch_profile(bus, devices, path, state=None, fixtures=os.path.join(ROOT, "evidence", "fixtures.toml")):
+    """Another installation on the running bus, in its recorded state (then a saved state on top).
+    The tool keeps its connection: a restart leaves it on a dead one, which only its own restart ends.
+    Nothing is replaced unless the profile and the state both load."""
+    if bus.cyclic:
+        raise ValueError("cyclic telegrams of the first profile are running: restart to change it")
+    profile, new = build(path, fixtures)
+    if state:
+        load_state_file(new, state)
+    devices.update(new)
+    for slave in [s for s in devices if s not in new]:
+        del devices[slave]
+    bus.note(f"console: profile {profile.name}: " + seeded_text(devices))
+
+
+def load_state_file(devices, path):
+    with open(path) as f:
+        for k, d in json.load(f).items():
+            if int(k, 16) in devices:
+                devices[int(k, 16)].load_state(d)
+
+
+def seeded_text(devices):
+    return ", ".join(f"{s:02x} ({d.seeded['reg']} reg, {d.seeded['mem']} mem)" for s, d in sorted(devices.items()))
 
 
 def console_command(bus, devices, words):
@@ -896,6 +923,8 @@ def console_command(bus, devices, words):
         old = dev.mem.pop((area, addr & 0xFFFF), None)
         bus.note(f"console: {dev.slave:02x} {AREAS.get(area, area)} 0x{addr:04x} removed, "
                  f"was {'-' if old is None else f'{old:02x}'}")
+    elif cmd == "profile":
+        switch_profile(bus, devices, words[1], words[2] if len(words) > 2 else None)
     elif cmd == "show":
         dev = devices[int(words[1], 16)]
         reg = num(words[3])
@@ -916,12 +945,12 @@ def console(bus, devices, state_path):
             break
         try:
             if cmd == "save":
-                save(devices, state_path, bus)
+                save(devices, words[1] if len(words) > 1 else state_path, bus)
                 continue
             text = console_command(bus, devices, words)
             if text:
                 print(text, flush=True)
-        except (IndexError, KeyError, ValueError) as e:
+        except (IndexError, KeyError, ValueError, OSError) as e:
             print(f"? {e}", flush=True)
     save(devices, state_path, bus)
     bus.stopped.set()
@@ -964,10 +993,7 @@ def main():
 
     profile, devices = build(a.profile, a.fixtures)
     if a.state and os.path.exists(a.state):
-        with open(a.state) as f:
-            for k, d in json.load(f).items():
-                if int(k, 16) in devices:
-                    devices[int(k, 16)].load_state(d)
+        load_state_file(devices, a.state)
 
     class Tee:
         def __init__(self, path):
@@ -986,8 +1012,7 @@ def main():
     bus = ToolBus(devices, Tee(a.log), a.unknown, not a.no_echo, a.unknown_mem)
     bus.trace = a.trace
     bus.mm_status = 0x01 if a.mm_refuse else 0x00
-    bus.note(f"profile {profile.name}: " + ", ".join(
-        f"{s:02x} ({d.seeded['reg']} reg, {d.seeded['mem']} mem)" for s, d in sorted(devices.items())))
+    bus.note(f"profile {profile.name}: " + seeded_text(devices))
     if a.tree and not a.no_cyclic:
         traffic = cyclic_traffic(a.profile, a.tree, a.fixtures)
         bus.start_cyclic(traffic)
