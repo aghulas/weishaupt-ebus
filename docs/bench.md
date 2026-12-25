@@ -112,7 +112,8 @@ profile; where a record has only a scan result, the profile says the answer is c
   installation's clients, are read as well ([hypotheses.md](hypotheses.md), "Alternate
   paths").
 - **Finds.** Each `finds` entry of a run: an ebusd `find` query and the number of messages it
-  must list (an `ERR` answer counts as none), for what a condition makes available or not.
+  must list (an `ERR` answer counts as none), for what a condition makes available or not. With
+  `answer` in place of `lines`, the exact answer: a write that ebusd must refuse.
 - **Status broadcast.** The message that holds the status from `f1` (`find -d -p Status`), the
   one the run names and no other (`""`: none).
 - **No ERR line.** Every error line of ebusd fails the run, unless the run lists it in
@@ -150,12 +151,13 @@ profile; where a record has only a scan result, the profile says the answer is c
 | `wcm-fs-circuit-4` | a room unit WCM-FS 27.26 at `1c` (circuit 4), alone; composed | `--scanconfig=1c`: `1c.w.fs4` with its 177 messages (`finds`), the reads answered with the readings of `fs3` |
 | `wcm-fs-circuits-5-to-8` | four room units WCM-FS 27.26 at `3c`, `7c`, `fc`, `24`, alone; composed | `--scanconfig`: `3c.w.fs5`, `7c.w.fs6`, `fc.w.fs7`, `24.w.fs8` with all their messages (`finds`); `fc` as Kromschröder, against TEM in `wtc25a-0315-wrsol240-fc` |
 | `wcm-em-at-room-unit-addresses` | heating modules of software 23, 67, 72 and 32 answering at `3c`, `7c`, `fc`, `24`; composed | `--scanconfig`: the same files, only the 11 messages of a module (`finds`) |
+| `wcm-em-at-1c-75-f5` | heating modules of software 23, 67 and 72 answering at `1c`, `75`, `f5`; composed | `--scanconfig`: `1c.w.fs4` with 11 messages and a write refused; `75.w.fs2` and `f5.w.fs3` with every message and write of a room unit (`finds`, known limit) |
 | `wtc32-0424-two-fs-em` | WTC 32 (04.24 / HW 04.00), two WCM-FS, WCM-EM, no system manager; third-party log | `--scanconfig`: upstream `08..hc` (no file for 04.24), `35.w.fs1`, `51.w.em2`, `75.w.fs2` from `70`'s broadcast; `broadcast/KaStatus` |
 | `report-issue-9` | WTC-OB 18-B H-O (05.20 / HW 51.03), room-unit addresses `35` and `75` (27.30), WCM-EM at `51` (72.03), no system manager; the first installation report (`aghulas/weishaupt-ebus#9`), converted with a supplement: status from `f1` with the 35-B's bytes, a scan cycle of `00` assumed | `--scanconfig` (the add-on's): `08.w.ob.HW5103`, `35.w.fs1`, `51.w.em2`, `75.w.fs2`, 46 reads, `ob/Status` |
 | `wtc-ob-5101-w4241-fs-em` | oil boiler 05.10 / HW 51.01, a Kromschröder `W` 42.41 / HW 51.00 at `15` and `f6`, room unit 27.30, `W` 72.03 at `75`; third-party log (forum msg1330261) | `--scanconfig`: upstream `08..hc` (no file for 51.01), `15.w.ka` for the 42.41 device (no software condition), `35.w.fs1`, `75.w.fs2`, `ka/Status`; `03` → `10` decodes as `ka/Boiler1Status` |
 | `wtc15a-1200-em2305` | WTC 15-A 12.00 / HW 03.02, module 23.05 at `51`, room unit at `75`; third-party scan results and one status broadcast (msg1369309) | `--scanconfig`: only `f6` scanned, nothing loads (known limit: no traffic of the other masters on record); `--scanconfig=08`: `08.w.ga12.SW1200`, `ga12/Status`; `--scanconfig=51`: `51.w.em2` |
 | `wtc-ow-0410-fs` | "WTC-OW 15-A" 04.10 / HW 50.00 (at `f6`), WCM-FS 27.26; third-party log (msg1329664) | `--scanconfig`: `35.w.fs1`, `f6` none, `broadcast/KaStatus` with phases 13, 14, 16; `08` not on record |
-| `wtc25a-0216-two-fb-modules` | two remote controls WCM-FB 26.34 (HW 00.00) at `35`, `75`, modules 32.34 (HW 00.01) at `51`, `52`, `f5`; composed from third-party scan results (msg565978, msg566995) | `--scanconfig=<address>`: `35.w.fs1`, `75.w.fs2` with their 120 `Fb` hypotheses each (`finds`, hardware `0000`), `51.w.em2`; `f5.w.fs3` for the module at `f5` (known limit, `docs/file-layout-proposal.md`); no reads |
+| `wtc25a-0216-two-fb-modules` | two remote controls WCM-FB 26.34 (HW 00.00) at `35`, `75`, modules 32.34 (HW 00.01) at `51`, `52`, `f5`; composed from third-party scan results (msg565978, msg566995) | `--scanconfig=<address>`: `35.w.fs1`, `75.w.fs2` with their 120 `Fb` hypotheses each (`finds`, hardware `0000`), `51.w.em2`; `f5.w.fs3` for the module at `f5`, every message and write (`finds`, known limit); no reads |
 | `wtc15a-0306` | WTC 15-A (03.06 / HW 03.01), single boiler; third-party memory reads at `f6` beside the panel (`aghulas/weishaupt-ebus#5`), identification composed | `--scanconfig=08`: `08.w.ga306.SW0306` (from 4.0.0), its three reads answered at `f6` |
 | `wtc32a-em-hcmode` | WTC 32-A, WCM-EM 2.1 at `51` (placeholder identification), WCM-FS; third-party log (msg1334012) | `--scanconfig`: `51.w.em2`; the `70` → `51` `50 14` exchange decodes with no error (3.0.0 refuses it: fails there) |
 | `wrsol21-0201-at-06` | WRSol 2.1 (TEM, 02.01 / 65.21) at `06`, alone; third-party log (john30/ebusd-configuration#9) | `--scanconfig=06`: identified as TEM, no file |

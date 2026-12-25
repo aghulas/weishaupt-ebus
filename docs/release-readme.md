@@ -442,8 +442,12 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   `ga12_5`, `ga315_5`, `ob_5`), and for the room units of circuits 5 to 8 (`3c`, `7c`, `fc`, `24`: `fs5` to `fs8`): the reads are proven on the
   same device type at another address. A scan and one read from such an installation would confirm them. The manuals neither allow nor
   forbid a mix of oil and gas boilers, or of WTC-A and WTC-GB. Not covered: software 03.06 in a cascade. **Room unit #4 (`1c.w.fs4`), read only**: read on one installation, where
-  the heating module of circuit 4 answers at `1c` because no room unit is fitted; ebusd then lists only the
-  messages of the module. The messages of a real room unit are those of circuits 1 to 3, not read there.
+  the heating module of circuit 4 answers at `1c` because no room unit is fitted. The messages of a real room unit are those of circuits 1 to 3, not read there.
+- **A circuit without a room unit.** Its heating module then answers at the room unit's address. At `1c`, `3c`, `7c`, `fc` and `24` ebusd lists
+  only the values a module answers. **At `75` and `f5` it lists every message of a room unit, writes included: do not write there if circuit 2 or 3
+  has no room unit of its own.** `VersionMajor` of `fs2` or `fs3` tells: 372 is a module WCM-EM, 327 a room unit WCM-FS 2.0 (other generations not on
+  record). The files cannot hold the writes back safely: after a power cut a module announces itself under its room unit's address, and ebusd
+  would then take the writes from a real room unit.
 - **Gas boilers of the WTC-A series (`08.w.ga12.SW1200`, `08.w.ga315.SW0315`), read only,
   third-party data.** This project has no such boiler. ebusd loads the first for an automat that
   answers the scan with software `1200` (seen on WTC 15-A, 25-A and 45-A), the second for

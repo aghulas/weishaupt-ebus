@@ -1,0 +1,74 @@
+# Room unit or heating module at the address of a room unit
+
+## What
+
+A heating circuit without a room unit is answered for by its heating module at the room unit's address. The files of circuits 4 to 8
+(`1c.w.fs4`, `3c.w.fs5`, `7c.w.fs6`, `fc.w.fs7`, `24.w.fs8`, all read only) give such a module only what a module answers, by one rule on the
+software of the scan answer. **The files of circuits 2 and 3 (`75.w.fs2`, `f5.w.fs3`) have no such rule: a module there gets every message and every
+write of a room unit.** The rule was written for them, failed on the bench for a real room unit, and was withdrawn.
+
+## What is on record
+
+| Software | Device | Address | Record |
+|---|---|---|---|
+| 72.03 | module | `1c`, `75` | [wtc60-sw1200-third-party-log.md](wtc60-sw1200-third-party-log.md), [third-party-forum-and-repositories.md](third-party-forum-and-repositories.md) |
+| 32.34 | module of a remote control | `f5` | [third-party-forum-and-repositories.md](third-party-forum-and-repositories.md), section 1 |
+| 23.04, 23.05 | module | module addresses only | `51` in the scans of the bench profiles `wtc32-0424-two-fs-em`, `wtc15a-1200-em2305` |
+| 67.xx | none seen | – | the vendor's tool knows the number ([room-units-5-to-8.md](room-units-5-to-8.md)) |
+| 26.33, 26.34 | room unit, WCM-FB (hardware 0000) | `35`, `75` | [remote-control-registers.md](remote-control-registers.md) |
+| 27.24, 27.26, 27.30, 96.22, 96.31, 96.33, 96.34 | room unit, WCM-FS | `35`, `75`, `f5` | the same; [report-issue-9.md](report-issue-9.md) |
+| 80.02 | room unit of a heat pump | `35` | [heatpump-room-unit-8002.md](heatpump-room-unit-8002.md) |
+
+**Whether a module 23.xx or 67.xx answers at the address of a room unit is not on record.** Leaving them out is a precaution.
+
+## The rule of circuits 4 to 8
+
+`<=2299`, `2400-3199`, `3300-6699`, `6800-7199`, `>7299`: every software except 23xx, 32xx, 67xx and 72xx. Every room-unit software of the table
+passes, every module software fails. `1c.w.fs4` left out 32xx and 72xx only; it now has the same rule. Compiled file before and after: the same
+lines, 11 for any device and 166 under the condition; only the condition differs.
+
+## Why not on circuits 2 and 3
+
+- A module announces itself (`07 04` broadcast) **with the master address of its room unit**, and before it: on the WTC-60 log, `70` sends 7203,
+  then 2726 1.6 s later ([wtc60-sw1200-third-party-log.md](wtc60-sw1200-third-party-log.md)). On our installation, after the whole system was switched off and
+  on, `70` and `f0` sent 7203 first, then 2726 ([on-site-displays-2026-11-29.md](on-site-displays-2026-11-29.md), section 15).
+- ebusd files the first such broadcast as the scan answer of the slave address of that master, here `75` or `f5`, and ignores the next ones
+  (`BusHandler::notifyProtocolMessage`, 26.1, stock and fork). This accounts for the 7203 once shown at `75`, a real room unit 27.26
+  ([choice-date-program-writes.md](choice-date-program-writes.md)).
+- So with the rule in `75.w.fs2`, the real room unit 27.26 of the profile `wtc60-1200-three-em` lost its settings and all its writes: 18 messages
+  in place of 178, no write in place of 17, on both builds. Whether it happens depends on what ebusd hears first.
+- **By hardware**: module 72.03 and unit 27.26 both answer `ff ff`, and the answer filed is the same wrong one.
+- **By the version register** (`99 01`, `VersionMajor`): the device at the address answers it itself, so the broadcast does not matter. On record: 327 for
+  the unit 27.26, 372 for the module 72.03. Not on record: the units 96.xx and 27.30, the remote control WCM-FB, the modules 32.34 and 23.xx.
+  ebusd takes a condition on a register that is not answered as false: a unit that does not answer would lose its writes. Not tried on the bench.
+  **To settle it, read only: `99 01` from a unit 96.xx, a WCM-FB and a module 32.34.**
+
+The rule has the same weakness in the files of circuits 4 to 8: a real room unit there may be listed as a module. It then lacks reads; no write is
+concerned. It was so in `fs4` before.
+
+## Bench
+
+Stock ebusd 26.1 and the fork's build, same results.
+
+| Case | Profile | Before | After |
+|---|---|---|---|
+| 23.05 at `1c` (composed) | `wcm-em-at-1c-75-f5` | 177 reads | 11 reads; a write is refused (`element not found`) |
+| 72.03 at `1c` | `wtc60-1200-three-em` | 11 reads | the same |
+| 27.26 at `1c` (composed) | `wcm-fs-circuit-4` | 177 reads | the same |
+| 72.03 at `75` | `wtc-ob-5101-w4241-fs-em` | 178 reads, 17 writes; a write went out on the simulated bus | the same: known limit |
+| 32.34 at `f5` | `wtc25a-0216-two-fb-modules` | 179 reads, 124 writes; a write went out | the same: known limit |
+| 27.26 at `75` and `f5` | `two-wtc-gb-manager-two-em`, `wtc60-1200-three-em` | 178 and 17; 179 and 124 | the same |
+| 27.30, 96.33, 96.31 at `75` | `report-issue-9`, `wtc25a-0315-wrsol`, `wtc32-0424-two-fs-em` | 178 and 17 | the same |
+| WCM-FB 26.34 at `75` | `wtc25a-0216-two-fb-modules` | 298 and 17 | the same |
+
+The counts of the real room units are now part of those profiles: a rule that takes a message from one of them fails the bench.
+
+## Not verified
+
+- Any answer of a module 23.xx or 67.xx at the address of a room unit; a room unit at `1c`, `3c`, `7c`, `fc` or `24`.
+- In the vendor's tool the type byte tells a unit from a module, for the software bytes 23, 27, 66, 67, 72 and 96 alike; ebusd does not see it. A
+  room unit 23.xx or 67.xx at the addresses of circuits 4 to 8 would lack its reads. Neither is on record.
+
+## Date
+
+2026-12-25.

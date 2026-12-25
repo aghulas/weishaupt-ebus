@@ -168,7 +168,10 @@ underscore is that of the boiler. The names at `08` and at every address release
 - The boilers B to E have no `Status`, and boiler E no `PowerDemand`: the telegrams are the manager's, or not on record.
 - Conditional on another device's scan answer, so not to be counted as missing: `PowerDemand` of `ob`, `ga12`, `ga315` (a manager at `15`),
   `ka/Boiler3Status`, `ka/Boiler3Power` (a boiler at `38`), `ka/Boiler4Status`, `ka/Boiler4Power` (a boiler at `78`).
-- `fs5` to `fs8` list only the messages of a module where the scan finds one at their address, as `fs4` does.
+- `fs4` to `fs8` list only the messages of a module where the scan finds one at their address. `fs2` and `fs3` do not: a module there gets every
+  message and every write of a room unit ([why](../evidence/room-unit-or-module.md)). A client offers no write on `fs2` or `fs3` where
+  `VersionMajor` of the circuit, read from the device, is 372 (module 72.03; the room unit 27.26 gives 327; other software not on record). The
+  software of the scan answer is no proof: ebusd may show that of the module at the address of a real room unit.
 - At `fc` the manufacturer of the scan answer tells `fs7` (Kromschröder) from the WRSol 2.40 (TEM).
 
 **Who decodes the status broadcast from `f1`** (`50 0a` to `fe`, from 3.1.0;

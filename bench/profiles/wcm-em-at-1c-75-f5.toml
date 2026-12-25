@@ -1,0 +1,61 @@
+# Heating modules answering at the addresses of the room units of circuits 4, 2 and 3, one software family per address
+# (evidence/room-unit-or-module). Composed. On record: 72.03 at 1c and 75, 32.34 at f5. Not on record: 23.xx and 67.xx at the
+# address of a room unit. The file of 1c holds a module back by its software, those of 75 and f5 do not. The families at 3c, 7c, fc and 24:
+# wcm-em-at-room-unit-addresses.
+
+name = "wcm-em-at-1c-75-f5"
+equipment = "WCM-EM of three generations at 1c, 75 and f5; composed"
+
+[[device]]
+slave = "1c"
+ident = "0a 50 57 20 20 20 20 23 05 ff ff"   # composed: WCM-EM 2.0 (2305)
+[[device]]
+slave = "75"
+ident = "0a 50 57 20 20 20 20 67 03 ff ff"   # composed: 67.xx, a module or a unit by the type byte: digits after 67 invented
+[[device]]
+slave = "f5"
+ident = "0a 50 57 20 20 20 20 72 03 ff ff"   # composed: WCM-EM 2.1 (choice-date-program-writes)
+
+[[device]]
+slave = "05"
+ident = "0a 50 00 00 00 00 00 01 20 00 98"   # master-00-slave-05
+
+[[traffic]]
+scan_cycle = "00"                             # assumed: it makes ebusd discover the units
+every = 600
+first = 2
+
+[[run]]
+scan = ""
+known_limit = "a module at the address of room unit 2 or 3 gets its messages and writes: ebusd cannot tell the two safely (evidence/room-unit-or-module)"
+allowed_errors = [
+  'scan config 05: no file from kromschroeder with prefix 05 found',
+  'scan config 05: ERR: element not found',
+]
+[run.files]
+"1c" = "kromschroeder/1c.w.fs4.csv"
+"75" = "kromschroeder/75.w.fs2.csv"
+"f5" = "kromschroeder/f5.w.fs3.csv"
+[run.status]
+message = ""                                  # no status broadcast: no boiler here
+[[run.finds]]
+query = "find -f -l * -c fs4"
+lines = 11
+[[run.finds]]
+query = "find -f -w -l * -c fs4"
+lines = 0
+[[run.finds]]                                 # a write of a room unit is not taken
+query = "write -c fs4 RoomNormalTemp 20"
+answer = "ERR: element not found"
+[[run.finds]]                                 # known limit: a module gets every message and write of a room unit
+query = "find -f -l * -c fs2"
+lines = 178
+[[run.finds]]
+query = "find -f -w -l * -c fs2"
+lines = 17
+[[run.finds]]                                 # known limit: a module gets every message and write of a room unit
+query = "find -f -l * -c fs3"
+lines = 179
+[[run.finds]]
+query = "find -f -w -l * -c fs3"
+lines = 124

@@ -27,7 +27,7 @@ and 72.xx.
 - **67.xx is a precaution.** In the tool the type byte, `02` or `03`, tells a unit from a module, for the software bytes 23, 27, 66, 67, 72 and 96
   alike; ebusd does not see that byte. No 67.xx device is on record. If one proves to be a room unit, it lacks its settings here until the
   condition is widened; nothing false is shown.
-- `1c.w.fs4` keeps its condition (72.xx and 32.xx only); that difference is known and not changed here.
+- The same rule stands in the file of circuit 4, not in those of circuits 2 and 3 ([room-unit-or-module.md](room-unit-or-module.md)).
 
 ## Address `fc`
 

@@ -395,6 +395,10 @@ def check_run(ebusd, profile, run, tree, msgs):
     # finds: an ebusd find and the number of messages it must list (a condition resolved or not)
     for f in run.get("finds", []):
         answer = ebusd.ask(f["query"]) or ""
+        if "answer" in f:  # the exact answer instead: a write ebusd must refuse
+            if answer.strip() != f["answer"]:
+                bad.append(f"{f['query']}: answered {answer.strip()!r}, expected {f['answer']!r}")
+            continue
         lines = [line for line in answer.splitlines() if line.strip() and not line.startswith("ERR")]
         if len(lines) != f["lines"]:
             bad.append(f"{f['query']}: {len(lines)} messages listed, expected {f['lines']}")

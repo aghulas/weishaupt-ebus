@@ -30,16 +30,16 @@ record; the rest of the column is that rule applied to the gateway's table (GW p
 |---|---|---|---|---|---|
 | Boiler, single | P12 = 1 (factory) | `03` (single boilers on record) | `08` | yes | by automat software, else `08..hc` |
 | Boiler A | P12 = A | `03` | `08` | yes | the same |
-| Boiler B | P12 = B | `13` | `18` | yes | `18.w.bc2`, software 1104 only |
-| Boiler C, D | P12 = C, D | `33`, `73` | `38`, `78` | no | `bc3`, `bc4`, software 1104 only |
-| Boiler E | P12 = E | `f3` | `f8` | no | none |
+| Boiler B | P12 = B | `13` | `18` | yes | by automat software (`bc2`, `ga12_2`, `ga315_2`, `ob_2`) |
+| Boiler C, D | P12 = C, D | `33`, `73` | `38`, `78` | no | by automat software (`bc3`, `bc4`, `ga12_3` …) |
+| Boiler E | P12 = E | `f3` | `f8` | no | by automat software (`bc5`, `ga12_5`, `ga315_5`, `ob_5`) |
 | System manager WCM-KA | none | `10`, `f1` | `15`, `f6` | yes | `15.w.ka` |
 | Direct circuit of the manager | P311 of the KA on | – | `50` | yes | `50.w.em1` |
 | Solar controller WCM-SOL | module switch on 1 (0, E, A, F are service positions) | `10`, `f1` | `15`, `f6` | no | none; `15.w.ka` loads |
 | Module WCM-EM #2 … #8 | module switch 2 … 8 | – | `51` … `57` | `51` … `53` | `51.w.em2` … `57.w.em8` |
 | Room unit #1 … #3 | FS P312, FB P311 | `30`, `70`, `f0` | `35`, `75`, `f5` | yes | `fs1`, `fs2`, `fs3` |
 | Room unit #4 | the same | `17` | `1c` | a module only | `1c.w.fs4` |
-| Room unit #5 … #8 | the same | `37`, `77`, `f7`, `1f` | `3c`, `7c`, `fc`, `24` | no | none |
+| Room unit #5 … #8 | the same | `37`, `77`, `f7`, `1f` | `3c`, `7c`, `fc`, `24` | no | `fs5` … `fs8` |
 | Room unit for circuits 1 and 2 | FS `#1+2`, FB `#2*` | `30` and `70` | `35` and `75` | yes | `fs1` and `fs2` |
 | Central room unit | FS `#L` | not stated | not stated | no | unknown |
 | Gateway 2.0 | rotary switches | `10`, `11` or `00` | – | – | none |
@@ -103,23 +103,22 @@ gateway GW p. 8, 39; WRSol WR21 p. 110, 155.
 one number, `50` for the manager's own circuit, no EM #1, room unit `#1+2` at `35` and `75`, one file
 `15.w.ka` for both addresses of the manager.
 
-**To correct** (read in the source; none was reproduced on the bench for this record)
+**To correct** (read in the source; D1 and D2 since reproduced on the bench)
 
 | # | Gap | Where | Installations |
 |---|---|---|---|
-| D1 | A module without its room unit answers at the room unit's address. `fs2` and `fs3` load all their messages there, 17 and 124 write lines included; only `fs4` tests the software | `75.w.fs2`, `f5.w.fs3` | 5, 6, 12. On record: 72.03 at `75`, 32.34 at `f5` |
-| D2 | The test of `fs4` lets modules 23.xx and 67.xx through as room units (it excludes 72xx and 32xx) | `1c.w.fs4`, `@condition` | 5, 6, 12 with an older module #4 |
-| D3 | Boilers C and D: their status and power to the manager (`33`, `73` to `10`) have no message; A and B have | `15.w.ka` | 9, three or four boilers |
-| D4 | Heat demand of the manager to boiler A (`10` to `03`) exists only for software 1104 | `ga12`, `ga315`, `ga306`, `ob` | 9, 13, 14, 16 with another automat |
-| D5 | `ga306` sends its reads to `f6`, the boiler only when it stands alone; under a manager or a WCM-SOL `f6` is that device | `08.w.ga306` | 9, 14 with software 03.06 |
+| D1 *stated limit* | A module without its room unit answers at the room unit's address. `fs2` and `fs3` load all their messages there, 17 and 124 write lines included; only `fs4` tests the software | `75.w.fs2`, `f5.w.fs3` | 5, 6, 12. On record: 72.03 at `75`, 32.34 at `f5`. **2026-12-25**: a condition on the software takes the messages from a real room unit whose module announces itself first; files unchanged, limit in the release readme ([record](room-unit-or-module.md)) |
+| D2 *corrected* | The test of `fs4` lets modules 23.xx and 67.xx through as room units (it excludes 72xx and 32xx) | `1c.w.fs4`, `@condition` | 5, 6, 12 with an older module #4. **2026-12-25**: one rule in the files of circuits 4 to 8; 23.xx and 67.xx as a precaution ([record](room-unit-or-module.md)) |
+| D3 *corrected* | Boilers C and D: their status and power to the manager (`33`, `73` to `10`) have no message; A and B have | `15.w.ka` | 9, three or four boilers. **2026-12-25** ([record](mixed-cascades.md)) |
+| D4 *corrected* | Heat demand of the manager to boiler A (`10` to `03`) exists only for software 1104 | `ga12`, `ga315`, `ga306`, `ob` | 9, 13, 14, 16 with another automat. **2026-12-25**, except `ga306`, which has no message of the manager ([record](mixed-cascades.md)) |
+| D5 | `ga306` sends its reads to `f6`, the boiler only when it stands alone; under a manager or a WCM-SOL `f6` is that device | `08.w.ga306` | 9, 14 with software 03.06. |
 | D6 | A WCM-SOL gets the manager's file, 17 write lines included, and `ka/Status`. ebusd does not see the type byte that tells them apart | `15.w.ka`, `broadcast` | 14, 15 |
 | D7 | `fs2` is built for the unit at `#1+2`: a unit at #2 alone has settings and programs nobody can write, and the metadata points to `fs1`, not loaded | `75.w.fs2`, `shared_with` | 4 |
 
 D6 was accepted on 2026-12-18 ([file-layout-proposal.md](../docs/file-layout-proposal.md)); the manuals add that a
 WCM-SOL never stands beside a WCM-KA. D7 is a stated limit of the release readme.
 
-**No file yet**: boilers B … D with an automat other than 1104, boiler E, room units #5 … #8 (in preparation);
-WCM-SOL; WRSol 1.1 and 2.1; hot-water modules as such: a module's number does not tell heating from hot
+**No file yet**: WCM-SOL; WRSol 1.1 and 2.1; hot-water modules as such: a module's number does not tell heating from hot
 water, and `em2` … `em8` hold heating messages only.
 
 **Address conflicts to tell users**: a WRSol at `15` cannot share the bus with a WCM-KA or WCM-SOL; a WRSol at
