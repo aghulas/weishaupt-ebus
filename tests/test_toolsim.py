@@ -9,6 +9,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -506,6 +507,27 @@ class Listener(unittest.TestCase):
         c.close()
         self.assertIn("REFUSED a connection from 127.0.0.1", log.getvalue())
         bus.stopped.set()
+
+    def test_connection_closed_before_it_is_served_keeps_the_simulator_running(self):
+        """The tool opened and closed a connection at once: setsockopt then fails (2026-12-25)."""
+        log = io.StringIO()
+        bus = toolsim.ToolBus({}, log)
+        closed = mock.Mock()
+        closed.setsockopt.side_effect = OSError(22, "Invalid argument")
+        server = mock.MagicMock()
+        server.__enter__.return_value = server
+
+        def accept():
+            if closed.close.called:
+                bus.stopped.set()
+                raise socket.timeout
+            return closed, ("127.0.0.1", 1)
+        server.accept.side_effect = accept
+        with mock.patch.object(toolsim.socket, "create_server", return_value=server):
+            toolsim.serve_tcp(bus, "127.0.0.1", 0, {"127.0.0.1"})
+        self.assertIn("tool connection closed at once", log.getvalue())
+        self.assertNotIn("tool connected", log.getvalue())
+
 
 class StepMarkers(unittest.TestCase):
     def test_parse(self):

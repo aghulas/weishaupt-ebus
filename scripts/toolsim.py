@@ -732,7 +732,12 @@ def serve_tcp(bus, host, port, allow):
                 bus.note(f"REFUSED a connection from {peer[0]} (not in --allow)")
                 conn.close()
                 continue
-            conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            try:
+                conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            except OSError:  # closed by the tool before it was accepted (EINVAL on macOS)
+                bus.note("tool connection closed at once")
+                conn.close()
+                continue
             bus.note(f"tool connected from {peer[0]}")
             bus.write = conn.sendall
             bus._release()
