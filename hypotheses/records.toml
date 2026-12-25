@@ -4797,11 +4797,11 @@ memory = { area = "eeprom", address = 0x300, length = 5 }
 claim = "EEPROM 0x300 to 0x303 of a boiler automat (WTC-GB) holds the flow setpoints for normal and setback operation, the hot-water setpoint and a summer/winter byte; 0x304 is their check byte."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-write-tests-2026-12-19.md", note = "end-user tab of the boiler window, fields read in the code; the tab never builds its fields for this automat, so none was seen on a screen" },
-  { kind = "bus-read", ref = "evidence/wtc-eeprom-0300-2026-12-19.md", note = "08 answered 3d 40 32 00 73 to this very request, 15 times and more; the check byte fits" },
+  { kind = "bus-read", ref = "evidence/wtc-eeprom-0300-2026-12-19.md", note = "08 answered 3d 40 32 00 73 to this very request, 15 times and more; the check byte fits; order of the first two bytes checked again on 2026-12-25 and kept" },
 ]
 expect = { range = [0, 90], unit = "°C", read_here = "61, 64 and 50 °C, byte 0, on 08" }
 compare = { what = "the user settings of the boiler panel, each beside its byte", level = "user" }
-targets = { devices = ["WTC-GB boiler automat"], software = ["1104"], note = "one user setting changed on the panel, then read, settles its byte" }
+targets = { devices = ["WTC-GB boiler automat"], software = ["1104"], note = "one user setting changed on the panel, then read, settles its byte; on a boiler without a remote control only, the panel hides these settings otherwise" }
 
 [[hypothesis]]
 id = "h494"
