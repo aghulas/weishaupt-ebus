@@ -92,3 +92,8 @@ The tool fills what it could not read with values of its own. They are not readi
 
 On the screen, before and after: the only visible change besides 341 was field 316, the heating circuit type (register 296), from "Radiator 75 °C" to empty. The fields 442 to 451 showed the tool's values already
 before the Write, though the device had answered none of them. Field 383 showed 45 min for the raw value 3: quarter hours on this unit, against minutes on the WCM-FB.
+
+**Step 41, `FS#4`, Engineer HC, field 341, 8.0 to 9.0 °C.** The registers the tool had filled in step 40 were seeded first with the very values it had written there. **One telegram this time**: register 299 at
+`1c`, 80 to 90. Nothing at the module `53`. So the other writes of step 40 came from registers without a value, or with one the tool does not take.
+
+Field 316 showed "Radiator 75 °C" here while register 296 held "no value": this field's text is not proof of the register's value, here nor in step 40.
