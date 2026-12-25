@@ -130,6 +130,7 @@ claim = "Register 118 of the system manager holds the buffer temperature at the 
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "b5-15-118: system manager form, buffer temperature top, SIN factor 0.1, °C (the solar controller's form names the same register buffer top B10 and shows -100 as --)" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-19.md", note = "15 answered 18 fc (-100.0) in both rounds" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: signed tenths; a sensor counts as fitted above -40.0" },
 ]
 expect = { range = [-20.0, 110.0], unit = "°C", read_here = "-100.0 (no buffer sensor fitted)" }
 compare = { what = "buffer temperature at the top shown by the system manager, on an installation with a buffer sensor", level = "display", menu = "system manager, temperatures" }
@@ -146,6 +147,7 @@ claim = "Register 120 of the system manager holds the buffer temperature at the 
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "b5-15-120: system manager form, buffer temperature bottom, SIN factor 0.1, °C (the solar controller's form names the same register buffer bottom B11)" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-19.md", note = "15 answered 18 fc (-100.0) in both rounds" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: signed tenths; a sensor counts as fitted above -40.0" },
 ]
 expect = { range = [-20.0, 110.0], unit = "°C", read_here = "-100.0 (no buffer sensor fitted)" }
 compare = { what = "buffer temperature at the bottom shown by the system manager, on an installation with a buffer sensor", level = "display", menu = "system manager, temperatures" }
@@ -227,10 +229,11 @@ claim = "Register 2702 of the system manager holds the state of its multifunctio
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "b5-15-2702: system manager form, MFA 2, UIN, shown as an output state" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "15 answered 00 00 (0) in three rounds; MFA 2 is set to circulation pump (register 64932)" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: whole word, 1 is on; asked only of a manager from software 66.18" },
 ]
 expect = { values = { 0 = "Off", 1 = "On" }, read_here = "0" }
 compare = { what = "whether output MFA 2 is on at the same moment: its relay in the output test, or the pump wired to it", level = "display", menu = "system manager, inputs and outputs", code = "P522 (function of output MFA 2)" }
-targets = { devices = ["WCM-KA system manager"], software = ["any"], note = "a reading while the output is on settles it" }
+targets = { devices = ["WCM-KA system manager"], software = ["66.18 or later"], note = "a reading while the output is on settles it" }
 
 [[hypothesis]]
 id = "h013"
@@ -1044,6 +1047,7 @@ sources = [
   { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "Not verified: nothing was read on a remote control; the read service of the 26xx units, the address and write acceptance are not established" },
   { kind = "bus-read", ref = "evidence/survey-reads.md", note = "the value an FS 2.0 room unit holds in this register (fs1 / fs2 DHWLegionellaDay, read with 50 22); no remote control was read" },
   { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "section 1: remote controls scanned W 2634 / 0000 and W 2635 / 0000 at 35 and 75; section 7: units of the 26xx software are read with 09 02 / 09 03, not 50 22" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: asked of a WCM-FB only at 35 and with hot water, never at 75" },
 ]
 expect = { values = { "0" = "off", "1" = "Monday", "2" = "Tuesday", "3" = "Wednesday", "4" = "Thursday", "5" = "Friday", "6" = "Saturday", "7" = "Sunday", "8" = "daily" } }
 compare = { what = "Legionella day (stored), as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
@@ -1124,6 +1128,7 @@ sources = [
   { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "Not verified: nothing was read on a remote control; the read service of the 26xx units, the address and write acceptance are not established" },
   { kind = "bus-read", ref = "evidence/settings-writes.md", note = "the value an FS 2.0 room unit holds in this register (fs1 / fs2 GradientCurve, read with 50 22); no remote control was read" },
   { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "section 1: remote controls scanned W 2634 / 0000 and W 2635 / 0000 at 35 and 75; section 7: units of the 26xx software are read with 09 02 / 09 03, not 50 22" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: tenths, 2.5 to 40, raw 0 is no value" },
 ]
 expect = { range = [2.5, 40.0] }
 compare = { what = "Heating curve gradient, as the remote control shows it", level = "user", menu = "remote control WCM-FB" }
@@ -1204,6 +1209,7 @@ sources = [
   { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "Not verified: nothing was read on a remote control; the read service of the 26xx units, the address and write acceptance are not established" },
   { kind = "bus-read", ref = "evidence/settings-writes.md", note = "the value an FS 2.0 room unit holds in this register (fs1 / fs2 DHWSetpoint, read with 50 22); no remote control was read" },
   { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "section 1: remote controls scanned W 2634 / 0000 and W 2635 / 0000 at 35 and 75; section 7: units of the 26xx software are read with 09 02 / 09 03, not 50 22" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: asked of a WCM-FB only at 35 and with hot water, never at 75" },
 ]
 expect = { range = [8.0, 80.0], unit = "°C" }
 compare = { what = "Hot water setpoint, as the remote control shows it", level = "user", menu = "remote control WCM-FB" }
@@ -3654,6 +3660,7 @@ sources = [
   { kind = "bus-read", ref = "evidence/register-survey/README.md", note = "how a survey row is read: single requests are the message's own; grouped ones answer eight bytes in request order" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "51 (em2), survey pass 1 of 2026-11-19: grouped read 51 50 22 09 39 7d 01 7e 01 7f 01 80 01 of 4 registers, this register is number 4; not the message's own request; answer bytes `00 00` = 0 min" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "52 (em3), survey pass 2 of 2026-11-19: grouped read 52 50 22 09 d1 47 01 48 01 80 01 81 01 of 4 registers, this register is number 3; not the message's own request; answer bytes `00 00` = 0 min" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: minutes on a room unit WCM-FS 2.0; the first WCM-FS uses another scale, the list index" },
 ]
 expect = { range = [0, 180], unit = "min", read_here = "0 min on 51; 0 min on 52" }
 compare = { what = "the maximum hot-water charging time P604 on the room unit", level = "installer", menu = "room unit, installer level", code = "P604" }
@@ -3694,6 +3701,7 @@ sources = [
   { kind = "bus-read", ref = "evidence/register-survey/README.md", note = "how a survey row is read: single requests are the message's own; grouped ones answer eight bytes in request order" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "51 (em2), survey pass 1 of 2026-11-19: grouped read 51 50 22 09 5c 0b 00 0c 00 0d 00 0e 00 of 4 registers, this register is number 4; not the message's own request; answer bytes `18 fc` = -100.0 °C" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "52 (em3), survey pass 2 of 2026-11-19: grouped read 52 50 22 09 a8 0e 00 10 00 12 00 13 00 of 4 registers, this register is number 1; not the message's own request; answer bytes `18 fc` = -100.0 °C" },
+  { kind = "vendor-tool", ref = "evidence/controller-code-reading-2026-12-25.md", note = "code of the tool: register 14 is asked at the room unit, never at the module; no support for this place" },
 ]
 expect = { range = [-40.0, 100.0], unit = "°C", read_here = "-100.0 °C on 51; -100.0 °C on 52" }
 compare = { what = "the hot-water temperature on the room unit's info, on an installation whose hot-water sensor is wired to the module", level = "display", menu = "room unit, info" }
