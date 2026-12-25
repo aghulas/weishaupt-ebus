@@ -33,6 +33,16 @@ class ScanCheck(unittest.TestCase):
             self.assertEqual({c["08"][0] for c in combos}, {"08.w.bc1.SW1104.csv", "08.w.ob.HW5103.csv"})
             self.assertTrue(all(c["15"] == ("15.w.ka.csv", None, None, "") for c in combos))
 
+    def test_combinations_let_every_two_files_meet_without_the_full_product(self):
+        files = {zz: [(f"{zz}.w.x{i}.csv", None, None, "") for i in range(n)]
+                 for zz, n in (("08", 5), ("15", 1), ("18", 4), ("38", 4), ("78", 4), ("f8", 4))}
+        combos = list(sc.combinations(files))
+        met = {(a, c[a], b, c[b]) for c in combos for a in files for b in files if a < b}
+        self.assertEqual(met, {(a, x, b, y) for a in files for b in files if a < b
+                               for x in files[a] for y in files[b]})
+        self.assertLess(len(combos), 45)  # 1280 in the full product
+        self.assertEqual(len(list(sc.combinations({"08": files["08"]}))), 5)
+
     def test_answer_variants_of_a_hardware_condition(self):
         hdr = "type,circuit,level,name,comment,qq,zz,pbsb,id,*name,part,type\n"
         with tempfile.TemporaryDirectory() as lot:
