@@ -41,7 +41,7 @@ scanned = { "35" = "Kromschroeder" }
 message = ""                                  # no status broadcast on record
 [[run.finds]]                                 # the remote control's hypotheses, at their level
 query = "find -f -l * -c fs1 Fb"
-lines = 120
+lines = 122
 
 [[run]]
 scan = "75"                                   # --scanconfig=75: remote control #2
@@ -52,10 +52,10 @@ scanned = { "75" = "Kromschroeder" }
 message = ""
 [[run.finds]]                                 # the remote control's hypotheses, at their level
 query = "find -f -l * -c fs2 Fb"
-lines = 120
+lines = 122
 [[run.finds]]                                 # and every message and write of a room unit
 query = "find -f -l * -c fs2"
-lines = 298
+lines = 300
 [[run.finds]]
 query = "find -f -w -l * -c fs2"
 lines = 17

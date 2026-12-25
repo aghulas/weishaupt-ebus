@@ -532,7 +532,7 @@ targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note 
 id = "h030"
 status = "confirmed"
 batch = 3
-circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
+circuits = ["bc1", "bc2"]
 message = "ManufacturerSettings"
 memory = { area = "eeprom", address = 0x02, length = 22 }
 claim = "EEPROM 0x02 to 0x17 of the R5 boiler automat hold its manufacturer settings (S codes) in the order of the vendor tool's manufacturer tab, as raw bytes."
@@ -3566,7 +3566,7 @@ note = "Read here only in the register survey of 2026-11-19, not with ebusd's ow
 id = "h423"
 status = "confirmed"
 batch = 6
-circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8", "em2", "em3"]
+circuits = ["fs1", "fs2", "fs3", "em2", "em3"]
 message = "DHWSwitchDiff"
 register = 320
 claim = "Register 320 of a WCM-FS room unit and of its WCM-EM module holds the hot-water switching differential P602 in signed tenths of a kelvin, negative (below the setpoint)."
@@ -3793,7 +3793,7 @@ note = "Read here only in the register survey of 2026-11-19, not with ebusd's ow
 id = "h434"
 status = "confirmed"
 batch = 6
-circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+circuits = ["fs1", "fs2", "fs3"]
 message = "LegionellaStartTime"
 register = 65012
 claim = "Register 65012 of a WCM-FS room unit holds the start time of the legionella protection P607 as quarter hours since midnight (88 is 22:00), as register 65012 of the system manager does."
@@ -4823,7 +4823,7 @@ targets = { devices = ["WTC-GB boiler automat"], software = ["1104"], note = "a 
 id = "h495"
 status = "confirmed"
 batch = 11
-circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+circuits = ["fs1", "fs2", "fs3"]
 message = "LegionellaSolar"
 register = 5105
 claim = "Register 5105 of a room unit holds the solar recovery during the legionella protection (P605): 0 off, 1 on."
@@ -4840,7 +4840,7 @@ outcome = { date = "2026-12-25", evidence = "legionella-solar-circulation-2026-1
 id = "h496"
 status = "confirmed"
 batch = 11
-circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+circuits = ["fs1", "fs2", "fs3"]
 message = "CircWithLegionella"
 register = 5107
 claim = "Register 5107 of a room unit holds the circulation during the legionella protection (P608): 0 off, 1 on."
@@ -5560,3 +5560,199 @@ sources = [
 expect = { range = [-40, 127], unit = "°C" }
 compare = { what = "info value I35 on the boiler display", level = "display" }
 targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read of this message beside the panel settles it" }
+
+# --- batch 14 (2026-12-25): four settings of the room units and the manufacturer settings of the boilers, taken back to hypotheses at the
+# addresses where no device has answered them (evidence/confirmed-hypotheses-bus-answers-2026-12-25.md), and places 3 and 4 of the boiler
+# sequences of the manager.
+
+[[hypothesis]]
+id = "h541"
+status = "open"
+batch = 14
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "DHWSwitchDiff"
+register = 320
+claim = "Register 320 of the room unit of circuits 4 to 8 holds the hot-water switching differential (P602) in signed tenths of a kelvin, as at circuits 1 to 3."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-dhw-settings-coding-2026-12-24.md", note = "shown and written by the tool on a simulated bus, at a module" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "the room units 35, 75 and f5 answered e2 ff = -3.0 K; no device at 1c, 3c, 7c, fc or 24 was read" },
+]
+expect = { range = [-10.0, -1.0], unit = "K", read_here = "-3.0 on 35, 75 and f5" }
+compare = { what = "parameter 602 of the room unit", level = "installer", code = "P602" }
+targets = { devices = ["WCM-FS room unit of heating circuit 4 to 8"], software = ["any"], note = "one read at 1c, 3c, 7c, fc or 24 settles it" }
+
+[[hypothesis]]
+id = "h542"
+status = "open"
+batch = 14
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "LegionellaStartTime"
+register = 65012
+claim = "Register 65012 of the room unit of circuits 4 to 8 holds the start time of the legionella protection (P607) in quarter hours since midnight, as at circuits 1 to 3."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/legionella-start-time-room-units.md", note = "shown and written by the tool on a simulated bus" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "the room units 35, 75 and f5 answered 58 00 = 22:00; no device at 1c, 3c, 7c, fc or 24 was read" },
+]
+expect = { range = [0, 95], unit = "", read_here = "22:00 (raw 88) on 35, 75 and f5" }
+compare = { what = "parameter 607 of the room unit", level = "installer", code = "P607" }
+targets = { devices = ["WCM-FS room unit of heating circuit 4 to 8"], software = ["any"], note = "one read at 1c, 3c, 7c, fc or 24 settles it" }
+
+[[hypothesis]]
+id = "h543"
+status = "open"
+batch = 14
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "LegionellaSolar"
+register = 5105
+claim = "Register 5105 of the room unit of circuits 4 to 8 switches the solar use during the legionella protection, 0 off, 1 on, as at circuits 1 to 3."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/legionella-solar-circulation-2026-12-25.md", note = "both states shown and written by the tool on a simulated bus, at two units" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "the room units 75 and f5 answered 00 00 (pass 1: 35 too); no device at 1c, 3c, 7c, fc or 24 was read" },
+]
+expect = { values = { 0 = "off", 1 = "on" }, read_here = "off on 35, 75 and f5" }
+compare = { what = "solar use during the legionella protection on the room unit", level = "installer" }
+targets = { devices = ["WCM-FS room unit of heating circuit 4 to 8"], software = ["any"], note = "one read at 1c, 3c, 7c, fc or 24 settles it" }
+
+[[hypothesis]]
+id = "h544"
+status = "open"
+batch = 14
+circuits = ["fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "CircWithLegionella"
+register = 5107
+claim = "Register 5107 of the room unit of circuits 4 to 8 switches the circulation during the legionella protection, 0 off, 1 on, as at circuits 1 to 3."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/legionella-solar-circulation-2026-12-25.md", note = "both states shown and written by the tool on a simulated bus, at two units" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "the room units 75 and f5 answered 00 00 (pass 1: 35 too); no device at 1c, 3c, 7c, fc or 24 was read" },
+]
+expect = { values = { 0 = "off", 1 = "on" }, read_here = "off on 35, 75 and f5" }
+compare = { what = "circulation during the legionella protection on the room unit", level = "installer" }
+targets = { devices = ["WCM-FS room unit of heating circuit 4 to 8"], software = ["any"], note = "one read at 1c, 3c, 7c, fc or 24 settles it" }
+
+[[hypothesis]]
+id = "h545"
+status = "open"
+batch = 14
+circuits = ["bc3", "bc4", "bc5"]
+message = "ManufacturerSettings1"
+memory = { area = "eeprom", address = 0x02, length = 12 }
+claim = "EEPROM 0x02 to 0x0d of the automat of boilers C, D and E holds its manufacturer settings (S codes) as raw bytes, as on boilers A and B."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-manufacturer-settings.md", note = "the bytes of a boiler named one by one by the tool" },
+  { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "boilers 08 and 18 answered this request; no boiler at 38, 78 or f8 was read" },
+]
+expect = { range = [0, 255], unit = "", read_here = "raw bytes, the same on 08 and 18" }
+compare = { what = "the S codes on the boiler display, where it shows them", level = "manufacturer" }
+targets = { devices = ["WTC-GB as boiler C, D or E of a cascade"], software = ["1104"], note = "one answer at 38, 78 or f8 settles it" }
+
+[[hypothesis]]
+id = "h546"
+status = "open"
+batch = 14
+circuits = ["bc3", "bc4", "bc5"]
+message = "ManufacturerSettings2"
+memory = { area = "eeprom", address = 0x0e, length = 10 }
+claim = "EEPROM 0x0e to 0x17 of the automat of boilers C, D and E holds its manufacturer settings (S codes) as raw bytes, as on boilers A and B."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/boiler-manufacturer-settings.md", note = "the bytes of a boiler named one by one by the tool" },
+  { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "boilers 08 and 18 answered this request; no boiler at 38, 78 or f8 was read" },
+]
+expect = { range = [0, 255], unit = "", read_here = "raw bytes, the same on 08 and 18" }
+compare = { what = "the S codes on the boiler display, where it shows them", level = "manufacturer" }
+targets = { devices = ["WTC-GB as boiler C, D or E of a cascade"], software = ["1104"], note = "one answer at 38, 78 or f8 settles it" }
+
+[[hypothesis]]
+id = "h547"
+status = "open"
+batch = 14
+circuits = ["ka"]
+message = "BoilerSequence1Third"
+register = 64972
+claim = "Register 64972 of the system manager holds the boiler at place 3 of boiler sequence 1 (parameter 533): 0 A, 1 B, 2 C, 3 D."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "system manager form: register 64972, a place of the boiler sequence; the form makes the place only for a boiler it found" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "15 answered 02 00 (2) on an installation with two boilers" },
+]
+expect = { values = { 0 = "A", 1 = "B", 2 = "C", 3 = "D" }, read_here = "C (raw 2)" }
+compare = { what = "place 3 of parameter 533 on the manager's display, on an installation with three or four boilers", level = "installer", code = "533" }
+targets = { devices = ["WCM-KA system manager with three or four boilers"], software = ["any"], note = "one read beside the display settles C and D" }
+
+[[hypothesis]]
+id = "h548"
+status = "open"
+batch = 14
+circuits = ["ka"]
+message = "BoilerSequence1Fourth"
+register = 64973
+claim = "Register 64973 of the system manager holds the boiler at place 4 of boiler sequence 1 (parameter 533): 0 A, 1 B, 2 C, 3 D."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "system manager form: register 64973, a place of the boiler sequence; the form makes the place only for a boiler it found" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "15 answered 03 00 (3) on an installation with two boilers" },
+]
+expect = { values = { 0 = "A", 1 = "B", 2 = "C", 3 = "D" }, read_here = "D (raw 3)" }
+compare = { what = "place 4 of parameter 533 on the manager's display, on an installation with three or four boilers", level = "installer", code = "533" }
+targets = { devices = ["WCM-KA system manager with three or four boilers"], software = ["any"], note = "one read beside the display settles C and D" }
+
+[[hypothesis]]
+id = "h549"
+status = "open"
+batch = 14
+circuits = ["ka"]
+message = "BoilerSequence2Third"
+register = 64982
+claim = "Register 64982 of the system manager holds the boiler at place 3 of boiler sequence 2 (parameter 534): 0 A, 1 B, 2 C, 3 D."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "system manager form: register 64982, a place of the boiler sequence; the form makes the place only for a boiler it found" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "15 answered 02 00 (2) on an installation with two boilers" },
+]
+expect = { values = { 0 = "A", 1 = "B", 2 = "C", 3 = "D" }, read_here = "C (raw 2)" }
+compare = { what = "place 3 of parameter 534 on the manager's display, on an installation with three or four boilers", level = "installer", code = "534" }
+targets = { devices = ["WCM-KA system manager with three or four boilers"], software = ["any"], note = "one read beside the display settles C and D" }
+
+[[hypothesis]]
+id = "h550"
+status = "open"
+batch = 14
+circuits = ["ka"]
+message = "BoilerSequence2Fourth"
+register = 64983
+claim = "Register 64983 of the system manager holds the boiler at place 4 of boiler sequence 2 (parameter 534): 0 A, 1 B, 2 C, 3 D."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "system manager form: register 64983, a place of the boiler sequence; the form makes the place only for a boiler it found" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "15 answered 03 00 (3) on an installation with two boilers" },
+]
+expect = { values = { 0 = "A", 1 = "B", 2 = "C", 3 = "D" }, read_here = "D (raw 3)" }
+compare = { what = "place 4 of parameter 534 on the manager's display, on an installation with three or four boilers", level = "installer", code = "534" }
+targets = { devices = ["WCM-KA system manager with three or four boilers"], software = ["any"], note = "one read beside the display settles C and D" }
+
+[[hypothesis]]
+id = "h551"
+status = "open"
+batch = 14
+circuits = ["fs1", "fs2"]
+message = "FbSwitchOnAdvance"
+register = 272
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 272 read with the service 09 02 holds the switch-on advance in whole minutes, 0 = off; an FS 2.0 room unit holds quarter hours in the same register."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/large-installations-simulated-2026-12-25.md", note = "step 38, remote-control form on a simulated bus: the raw value 3 is shown as 0 and written back as 0 (one entry of the list is 15); the code divides the raw value by 15" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+]
+expect = { range = [0, 240], unit = "min" }
+compare = { what = "switch-on advance (field 353 of the tool), as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h552"
+status = "open"
+batch = 14
+circuits = ["fs1", "fs2"]
+message = "FbRoomSensorCorrection"
+register = 265
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 265 read with the service 09 02 holds the correction of the room sensor in signed tenths of a kelvin."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/large-installations-simulated-2026-12-25.md", note = "step 38, remote-control form on a simulated bus: -17 is shown as -1.5, the nearest entry of the list, and written back as -15" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered this very request, 09 02 03 09 01 02, with ef ff = -1.7 K; none of software 26xx has answered" },
+]
+expect = { range = [-3.0, 3.0], unit = "K" }
+compare = { what = "correction of the room sensor, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }

@@ -448,6 +448,12 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   has no room unit of its own.** Use the settings of its module instead, `em2` (`51`) or `em3` (`52`), as the vendor's tool does. `VersionMajor` of `fs2` or `fs3` tells: 372 is a module WCM-EM, 327 a room unit WCM-FS 2.0 (other generations not on
   record). The files cannot hold the writes back safely: after a power cut a module announces itself under its room unit's address, and ebusd
   would then take the writes from a real room unit.
+- **Remote control WCM-FB: do not write `SwitchOnRuntime`.** In the vendor's tool, a remote control of software 26.34 holds this setting in minutes, a
+  room unit WCM-FS 2.0 in quarter hours. The files use quarter hours: 45 would be written as 3. No real remote control has been read there;
+  `FbSwitchOnAdvance`, a hidden hypothesis, reads it in minutes.
+- **The vendor's service tool may change other settings than yours.** On a simulated bus, one Write in WCM-Diagnose also rewrote settings nobody had touched, and
+  erased one (the type of heating circuit), without a message. Note the values of a tab before you write with it, and read them again after. A write through ebusd
+  sends the one setting.
 - **Gas boilers of the WTC-A series (`08.w.ga12.SW1200`, `08.w.ga315.SW0315`), read only,
   third-party data.** This project has no such boiler. ebusd loads the first for an automat that
   answers the scan with software `1200` (seen on WTC 15-A, 25-A and 45-A), the second for

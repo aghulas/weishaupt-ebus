@@ -98,6 +98,9 @@ before the Write, though the device had answered none of them. Field 383 showed 
 
 Field 316 showed "Radiator 75 °C" here while register 296 held "no value": this field's text is not proof of the register's value, here nor in step 40.
 
+**For anyone who uses this tool on a real installation:** steps 38 and 40 show that changing one setting may rewrite or erase others, without a message. Note every
+value of the tab before, and read all of them after.
+
 ### Writes on the five mixed boilers (steps 42 to 44)
 
 One field each, the normal room temperature of the End user tab. The Write goes to the master address of the boiler (`f3` for `f8`), service `50 01`.

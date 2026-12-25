@@ -55,6 +55,12 @@ simulator runs: [vendor-tool-simulator.md](vendor-tool-simulator.md).
   batch waits for the owner. The tool is known to write other fields of a tab
   ([vendor-tool-writes-room-unit.md](../evidence/vendor-tool-writes-room-unit.md), behaviour 1);
   the writes already seen are listed in the tables as expected, the others stop the batch.
+- **One Write can change or erase other settings, without a message** (steps 38 and 40,
+  [large installations](../evidence/large-installations-simulated-2026-12-25.md)). The tool sends every field of the tab it could not read, or whose value is not in
+  its list. Seen: 14 registers more than the one changed, among them the type of heating circuit set to "no value"; a sensor correction and the
+  switch-on advance rounded to the tool's lists, on the remote control and on its module. **On a real installation, note
+  every value before a Write with this tool and read them all again after it.** ebusd writes the one register asked for, nothing else.
+- **A value on the tool's screen is not proof that a device answered.** It shows values of its own in fields that got no answer. Look for the answer in the bus log.
 - **Dialogs.** An access-level, PC-key, password or COM dialog stops the batch: it is the owner's.
   A range or "out of limits" dialog is a result: note its text, press OK, send nothing more.
 - **Never in a batch, until 2026-12-25:** Reset history, Clear statistic, Clear history, Activate,

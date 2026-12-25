@@ -281,6 +281,16 @@ another circuit): the hot-water and circulation programs read at the system mana
 `em1/CircProgram…` (the same device's circuit at `50`, read and written there), the same bytes on
 42 of 42 slots, evidence `modules-programs`.
 
+## Batch 14 (2026-12-25)
+
+Twelve records (h541 to h552), all read only.
+
+- **Taken back** (h541 to h546): four settings of the room units at circuits 4 to 8 and the manufacturer settings of boilers C to E. Their coding came from the vendor's tool, and no device has
+  answered them at these addresses ([record](../evidence/confirmed-hypotheses-bus-answers-2026-12-25.md)). They stay confirmed at the other addresses.
+- **Boiler sequences, places 3 and 4** of the manager (h547 to h550): the real manager answered C and D there with two boilers fitted. The established messages stop at the second place.
+- **Remote control WCM-FB** (h551, h552): switch-on advance in minutes and correction of the room sensor
+  ([record](../evidence/large-installations-simulated-2026-12-25.md), step 38).
+
 ## Batch 13 (2026-12-25)
 
 Eight records (h533 to h540), live values the vendor tool showed on the simulator and the files did not have. WTC-A 12.00: flow sensor B12, gas signal, burner load,

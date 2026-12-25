@@ -61,7 +61,7 @@ Stock ebusd 26.1 and the fork's build, same results.
 | 32.34 at `f5` | `wtc25a-0216-two-fb-modules` | 179 reads, 124 writes; a write went out | the same: known limit |
 | 27.26 at `75` and `f5` | `two-wtc-gb-manager-two-em`, `wtc60-1200-three-em` | 178 and 17; 179 and 124 | the same |
 | 27.30, 96.33, 96.31 at `75` | `report-issue-9`, `wtc25a-0315-wrsol`, `wtc32-0424-two-fs-em` | 178 and 17 | the same |
-| WCM-FB 26.34 at `75` | `wtc25a-0216-two-fb-modules` | 298 and 17 | the same |
+| WCM-FB 26.34 at `75` | `wtc25a-0216-two-fb-modules` | 298 and 17 | the same (300 reads since batch 14) |
 
 The counts of the real room units are now part of those profiles: a rule that takes a message from one of them fails the bench.
 
@@ -73,6 +73,20 @@ The counts of the real room units are now part of those profiles: a rule that ta
 - A setting of a WCM-FB at `75` is written **twice, to the unit and to its module `51`** (step 38). ebusd writes the address of the chosen message only. What a real
   installation does when the two differ is not known.
 - This changes no rule above: the tool knows a unit from a module by the type byte, which ebusd does not see.
+
+## Looked at again on 2026-12-25: the limit stays
+
+A write at `75` or `f5` could be held back only by a condition that every real room unit meets and no module does.
+
+- *Scan answer*: may be the module's, filed under the address of a real room unit. Tried, and a real 27.26 lost 160 of 178 reads and its 17 writes.
+- *A register the device answers itself* (`VersionMajor`, or any other): ebusd takes a missing answer as "not met", and has no condition for "not a module". A unit that
+  does not answer, or not at that moment, loses its writes. No WCM-FB 26.xx has answered anything but the scan, one of software 96.34 a single register
+  ([record](wcm-fb-sw9634-2026-12-23.md)); no 96.xx and no 27.30 has answered `99 01`.
+- *The type byte* of the scan answer: ebusd does not keep it.
+
+So nothing safe can be written today, and the writes at `75` and `f5` stay as they are. What is right for a module there exists already: `em2` (`51`) and
+`em3` (`52`) read and write the module's own address, as the tool does. What would settle it: `99 01` answered by a 96.xx, a 27.30, a WCM-FB and a module 32.34, or a condition on
+the type byte in ebusd.
 
 ## Not verified
 

@@ -44,6 +44,6 @@ each symbol comes from the tool's own manufacturer tab ([catalogue](vendor-tool-
 
 - One set of values: both boilers hold the same bytes, and the names were shown for one of them. No value was
   changed, and no display of a boiler was compared.
-- Two boilers of one installation, software 11.04. `bc3` and `bc4` have the same messages by their software, without a reading.
+- Two boilers of one installation, software 11.04. `bc3` and `bc4` have the same messages by their software, without a reading: hypotheses since 2026-12-25 ([record](confirmed-hypotheses-bus-answers-2026-12-25.md)).
 - The manufacturer tab stayed greyed and empty at the access level of that day: its scales are known from the
   tool's code only.

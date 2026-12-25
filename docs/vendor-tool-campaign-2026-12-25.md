@@ -46,5 +46,7 @@ Filled as they run.
   (72 runs).
 - **Gaps found from the manuals** (D1, D2 and D5 of [installation-configurations.md](../evidence/installation-configurations.md)): one rule for a heating module
   at the address of room units 4 to 8; none is safe for room units 2 and 3, a stated limit ([record](../evidence/room-unit-or-module.md)); `ga306` under a manager is one too.
+- **Definitions** (batch 14): confirmed hypotheses checked against the bus answers, six messages taken back where no device answered
+  ([record](../evidence/confirmed-hypotheses-bus-answers-2026-12-25.md)); places 3 and 4 of the boiler sequences; two settings of the WCM-FB. Modules at `75` and `f5`: looked at again, the limit stays.
 - **Code**: boiler windows ([record](../evidence/boiler-code-reading-2026-12-25.md), batch 12) and controllers with the Development windows
   ([record](../evidence/controller-code-reading-2026-12-25.md)).
