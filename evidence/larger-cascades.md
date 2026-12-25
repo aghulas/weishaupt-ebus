@@ -163,15 +163,13 @@ WCM-KA 3.0 system manager (66.18), WCM-EM 2.1 heating modules (72.03), WCM-FS 2.
 
 - No boiler at `38` or `78` and no module at `54` … `57` has been read on a bus; `53` has been
   scanned (third-party), not read.
-- Boiler address E (`f3` / `f8`): documented for a cascade without the system manager; no file,
-  since the only boiler files in a cascade are the ones read under the system manager, whose
-  `PowerDemand` comes from it.
-- Automats with other software (`ga12`, `ga315`, `ob`) at `18`, `38`, `78`: the manuals allow them
-  in a cascade (P12 = A … E), but their files were established on single boilers at `08`, and they
-  carry the status broadcast from `f1`, which in a cascade is the system manager.
+- Boiler address E (`f3` / `f8`), documented for a cascade without the system manager: files since 2026-12-25, not read
+  ([boiler-e.md](boiler-e.md)).
+- Automats with other software (`ga12`, `ga315`, `ob`) at `18`, `38`, `78`: files since 2026-12-25, not read
+  ([mixed-cascades.md](mixed-cascades.md)).
 - Room units #4 … #8: addresses of the masters documented; no unit #4 read at `1c`, whose file rests on
-  circuits 1 to 3; `3c`, `7c`, `fc`, `24` inferred; the contents
-  of their files not established.
+  circuits 1 to 3; `3c`, `7c`, `fc`, `24` inferred, files since 2026-12-25, not read
+  ([room-units-5-to-8.md](room-units-5-to-8.md)).
 - Writes of the settings on modules #4 … #8.
 - The two passive messages with a new partner address, `PowerDemand` to `33` / `73` and `HcMode`
   from `17` … `1f`, are not replayed by the bench; only the reads are.

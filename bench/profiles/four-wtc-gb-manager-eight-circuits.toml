@@ -1,8 +1,8 @@
 # Eight heating circuits under a system manager: the installation of four-wtc-gb-manager-seven-em with
 # the room units #4 to #8 as well, at 1c, 3c, 7c, fc and 24 (the masters 17, 37, 77, f7 and 1f of the vendor's
 # table plus 5: evidence/larger-cascades, section 3; no unit was seen there). Composed: identifications
-# and readings borrowed as the comments say. The run asserts what an owner gets today: 1c.w.fs4 for
-# room unit #4, no file for #5 to #8.
+# and readings borrowed as the comments say. The run asserts a file for each room
+# unit; the readings of #5 to #8 are in wcm-fs-circuits-5-to-8.
 
 name = "four-wtc-gb-manager-eight-circuits"
 equipment = "4 x WTC-GB (automat 11.04), WCM system manager (66.18), 7 x WCM-EM (72.03), 8 x WCM-FS (27.26); composed"
@@ -121,10 +121,9 @@ first = 8
 [[run]]
 scan = ""                                     # --scanconfig, as the add-on starts ebusd
 allowed_errors = [                            # these answer and have no file
-  'scan config (05|f6|3c|7c|fc|24): no file from kromschroeder with prefix (05|f6|3c|7c|fc|24) found',
-  'scan config (05|f6|3c|7c|fc|24): ERR: element not found',
+  'scan config (05|f6): no file from kromschroeder with prefix (05|f6) found',
+  'scan config (05|f6): ERR: element not found',
 ]
-known_limit = "room units #5 to #8 (3c, 7c, fc, 24) have no file: none was read there (larger-cascades, Not verified)"
 [run.files]
 "08" = "kromschroeder/08.w.bc1.SW1104.csv"
 "18" = "kromschroeder/18.w.bc2.SW1104.csv"
@@ -143,5 +142,9 @@ known_limit = "room units #5 to #8 (3c, 7c, fc, 24) have no file: none was read 
 "75" = "kromschroeder/75.w.fs2.csv"
 "f5" = "kromschroeder/f5.w.fs3.csv"
 "1c" = "kromschroeder/1c.w.fs4.csv"
+"3c" = "kromschroeder/3c.w.fs5.csv"
+"7c" = "kromschroeder/7c.w.fs6.csv"
+"fc" = "kromschroeder/fc.w.fs7.csv"
+"24" = "kromschroeder/24.w.fs8.csv"
 [run.status]                                  # the message that takes the status broadcast from f1
 message = "ka/Status"

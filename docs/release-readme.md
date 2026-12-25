@@ -437,9 +437,11 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   EM#2 to EM#8 answer at `51` to `57`. The files of `38`, `78` and `53` to `57` repeat those of
   boiler 2 and module 3, whose requests do not depend on the bus address; no device at these
   addresses has been read (one module at `53` has been seen in a scan). On `em4` to `em8` the
-  settings are read only: no write was tried on a module #4 to #8. Not covered: a fifth boiler
-  (address E, `f8`, only without a system manager), automats with other software than 1104 in a
-  cascade, room units #5 to #8. **Room unit #4 (`1c.w.fs4`), read only**: read on one installation, where
+  settings are read only: no write was tried on a module #4 to #8. The same holds, read only, for a WTC-A (12.00, 03.15) or a WTC-OB
+  (hardware 5103) as boiler B, C or D (circuits `ga12_2` … `ob_4`), for boiler E of a cascade without a system manager (`f8`: `bc5`,
+  `ga12_5`, `ga315_5`, `ob_5`), and for the room units of circuits 5 to 8 (`3c`, `7c`, `fc`, `24`: `fs5` to `fs8`): the reads are proven on the
+  same device type at another address. A scan and one read from such an installation would confirm them. The manuals neither allow nor
+  forbid a mix of oil and gas boilers, or of WTC-A and WTC-GB. Not covered: software 03.06 in a cascade. **Room unit #4 (`1c.w.fs4`), read only**: read on one installation, where
   the heating module of circuit 4 answers at `1c` because no room unit is fitted; ebusd then lists only the
   messages of the module. The messages of a real room unit are those of circuits 1 to 3, not read there.
 - **Gas boilers of the WTC-A series (`08.w.ga12.SW1200`, `08.w.ga315.SW0315`), read only,
@@ -600,8 +602,9 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   (system manager), `50.w.em1` (heating circuit 1, the system manager's own direct
   circuit), `51.w.em2`, `52.w.em3` (heating modules EM#2 and EM#3, circuits 2 and 3), `53.w.em4` to
   `57.w.em8` (heating modules EM#4 to EM#8, circuits 4 to 8, settings read only, from 3.3.0), `35.w.fs1`,
-  `75.w.fs2`, `f5.w.fs3`, `1c.w.fs4` (the room-unit addresses of circuits 1 to 4, circuit 4 read only), and
-  `broadcast.csv`.
+  `75.w.fs2`, `f5.w.fs3`, `1c.w.fs4`, `3c.w.fs5`, `7c.w.fs6`, `fc.w.fs7`, `24.w.fs8` (the room-unit addresses of circuits 1 to 8,
+  circuits 4 to 8 read only), `f8.w.bc5.SW1104` (boiler E), the files of the automats WTC-A and WTC-OB at the boiler addresses B to E
+  (`18.w.ga12_2.SW1200` … `f8.w.ob_5.HW5103`, read only), and `broadcast.csv`.
   The numbers are the vendor's circuit numbers. The folder also holds the upstream Wolf files that
   share it (the official configuration keeps Kromschröder and Wolf definitions in one folder).
 - `tem/15..wrsol.SW2522` (from 3.4.0; `15..sol.SW2522` up to 3.6.x) — the WRSol 2.0 solar
@@ -671,9 +674,9 @@ issue or a pull request. A client without texts of its own in a language shows E
 
 ## Glossary
 
-- **Device codes** (circuit names in ebusd, `-c`): `bc1` to `bc4` boiler automats; `ka` system
+- **Device codes** (circuit names in ebusd, `-c`): `bc1` to `bc5` boiler automats (`ga12_3`: the automat `ga12` as boiler 3 of a cascade); `ka` system
   manager; `em1` heating circuit 1 (the system manager's direct circuit), `em2` to `em8` heating
-  modules; `fs1`–`fs4` room units by circuit. Elsewhere "circuit" means a heating circuit.
+  modules; `fs1`–`fs8` room units by circuit. Elsewhere "circuit" means a heating circuit.
 - **Addresses** are hexadecimal bus addresses: `08`, `15`, `35` … are devices; `ff` is the address
   of the vendor's service tool; `31` is ebusd's usual own address (option `--address`).
 - **Vendor's service tool:** Weishaupt's installer software (WCM-Diagnose) with its bus interface.

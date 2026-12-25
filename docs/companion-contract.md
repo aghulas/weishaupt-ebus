@@ -158,6 +158,17 @@ From 4.3.0, `InstallerParameters9` of `bc1` to `bc4` has a condition on a value:
 only once `InstallerParameters8` has been read and gives no flue gas damper. A consumer must not count it as
 missing, and may see it appear some seconds after the start.
 
+**Larger installations** (in preparation, not in a release yet). New circuits, each with its device in the metadata: `bc5` (boiler E, `f8`); `ga12_<n>`,
+`ga315_<n>` and `ob_<n>`, n = 2 to 5, for a WTC-A or a WTC-OB at boiler address B to E (`18`, `38`, `78`, `f8`); `fs5` to `fs8`
+(`3c`, `7c`, `fc`, `24`). A client reads them from the metadata by the device type and never derives a name; the number after the
+underscore is that of the boiler. The names at `08` and at every address released before are unchanged.
+
+- The boilers B to E have no `Status`, and boiler E no `PowerDemand`: the telegrams are the manager's, or not on record.
+- Conditional on another device's scan answer, so not to be counted as missing: `PowerDemand` of `ob`, `ga12`, `ga315` (a manager at `15`),
+  `ka/Boiler3Status`, `ka/Boiler3Power` (a boiler at `38`), `ka/Boiler4Status`, `ka/Boiler4Power` (a boiler at `78`).
+- `fs5` to `fs8` list only the messages of a module where the scan finds one at their address, as `fs4` does.
+- At `fc` the manufacturer of the scan answer tells `fs7` (Kromschröder) from the WRSol 2.40 (TEM).
+
 **Who decodes the status broadcast from `f1`** (`50 0a` to `fe`, from 3.1.0;
 `evidence/status-broadcast-owner.md`). `ka/Status`, `ob/Status`, `ga12/Status` and
 `ga315/Status` take the same telegram, and ebusd gives it to one of them; `broadcast/KaStatus`

@@ -238,7 +238,8 @@ room unit's circuit the pump and mixer come from its heating module, filled only
 `room_unit_modules` names it. The cascade follows the status and the load the manager reports
 (`ka/Boiler1…`, `ka/Boiler2…`), and the flow and return temperatures of every gas boiler of the metadata
 that answers (devices of type `boiler`: `bc1` to `bc4` from the definitions 3.3.0; before 0.4.2, `bc1`
-and `bc2` only). `parameters` of a regulation are the live values, states and settings
+and `bc2` only; the boilers of other types in a cascade, `ga12_<n>`, `ga315_<n>`, `ob_<n>`, and `bc5` are in preparation in the
+definitions and need a bridge that follows them: `companion-contract.md`, "Larger installations"). `parameters` of a regulation are the live values, states and settings
 of its loop; counters and diagnostics are in the document's `parameters` but in no regulation. A
 value shown under two circuits carries `same_as` (`em1/RoomNormalTemp` ↔ `ka/RoomNormalTemp`); a
 setting kept by another device carries `shared_with` and is `read_only` here.

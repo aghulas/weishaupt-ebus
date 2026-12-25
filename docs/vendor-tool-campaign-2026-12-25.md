@@ -28,6 +28,8 @@ Filled as they run.
 - **Series A** (installation profile): connection proven, the tabs of a two-circuit room unit listed, no write.
 - **Series A2** (same installation, the units at `35`, `75` and `f5` identified as hot-water modules): the tab "Engineer WW" opens; 5105 and 5107 written and read at `f5`, one telegram each, as
   predicted; 1712 and 1713 shown as three value pairs ([record](../evidence/legionella-solar-circulation-2026-12-25.md)). The unit at `35` does not get this
-  tab even as a hot-water module. Next: both boxes at `75`, then the manager at `15` (h497), then the promotion of h495 to h497.
+  tab even as a hot-water module. Then the same two boxes at `75` and at the manager `15`, written and put back as predicted: h495 to h497 proven. The
+  tool shows no entry for a central room unit.
+- **Series B** (one WTC-GB): running.
 - **Code**: boiler windows ([record](../evidence/boiler-code-reading-2026-12-25.md), batch 12) and controllers with the Development windows
   ([record](../evidence/controller-code-reading-2026-12-25.md)).

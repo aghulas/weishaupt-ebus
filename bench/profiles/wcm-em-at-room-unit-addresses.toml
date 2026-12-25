@@ -1,0 +1,54 @@
+# Heating modules answering at the addresses of the room units of circuits 5 to 8, as one was seen to do at 1c, 75 and f5
+# (evidence/room-units-5-to-8). Composed. The run checks that a module gets only what a module answers or sends, whatever its
+# generation: 23, 32, 67 and 72.
+
+name = "wcm-em-at-room-unit-addresses"
+equipment = "WCM-EM of four generations at 3c, 7c, fc and 24; composed"
+
+[[device]]
+slave = "3c"
+ident = "0a 50 57 20 20 20 20 23 05 ff ff"   # composed: WCM-EM 2.0 (2305)
+[[device]]
+slave = "7c"
+ident = "0a 50 57 20 20 20 20 67 03 ff ff"   # composed: 67.xx, a module or a unit by the type byte: digits after 67 invented
+[[device]]
+slave = "fc"
+ident = "0a 50 57 20 20 20 20 72 03 ff ff"   # composed: WCM-EM 2.1 (choice-date-program-writes)
+[[device]]
+slave = "24"
+ident = "0a 50 57 20 20 20 20 32 34 ff ff"   # composed: the module of a remote control (3234)
+
+[[device]]
+slave = "05"
+ident = "0a 50 00 00 00 00 00 01 20 00 98"   # master-00-slave-05
+
+[[traffic]]
+scan_cycle = "00"                             # assumed: it makes ebusd discover the units
+every = 600
+first = 2
+
+[[run]]
+scan = ""
+allowed_errors = [
+  'scan config 05: no file from kromschroeder with prefix 05 found',
+  'scan config 05: ERR: element not found',
+]
+[run.files]
+"3c" = "kromschroeder/3c.w.fs5.csv"
+"7c" = "kromschroeder/7c.w.fs6.csv"
+"fc" = "kromschroeder/fc.w.fs7.csv"
+"24" = "kromschroeder/24.w.fs8.csv"
+[run.status]
+message = ""                                  # no status broadcast: no boiler here
+[[run.finds]]
+query = "find -f -l * -c fs5"
+lines = 11
+[[run.finds]]
+query = "find -f -l * -c fs6"
+lines = 11
+[[run.finds]]
+query = "find -f -l * -c fs7"
+lines = 11
+[[run.finds]]
+query = "find -f -l * -c fs8"
+lines = 11

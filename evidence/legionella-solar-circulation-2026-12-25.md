@@ -37,6 +37,19 @@ Write per step, each followed by a Read; every Write sent one telegram, with the
 605 is the solar use, 608 the circulation. The code reads the same: 1 is checked, any other number is clear, `0x8000` greys the box
 ([record](controller-code-reading-2026-12-25.md)).
 
+### Unit `75` and manager `15`
+
+| Device, step | Telegrams of the tool, one Write | Read back | Screen |
+|---|---|---|---|
+| `75`, both ticked | `ff 75 09 03 04 f1 13 01 00`, `ff 75 09 03 04 f3 13 01 00` | `01 00`, `01 00` | 605 checked, 608 checked |
+| `75`, both cleared | the same with `00 00` | `00 00`, `00 00` | both clear |
+| `15`, read of 5105 = 1, 5107 = 0 | | `01 00`, `00 00` | solar use checked, circulation clear |
+| `15`, swapped | `ff 15 09 03 04 f1 13 00 00`, `ff 15 09 03 04 f3 13 01 00` | `00 00`, `01 00` | solar use clear, circulation checked |
+| `15`, circulation cleared | `ff 15 09 03 04 f3 13 00 00` | `00 00`, `00 00` | both clear |
+
+On the manager the boxes are on the tab for the hot-water engineer; the circulation carries the code 582 there, the solar use none. Each device was
+put back to the state it had before. The unit at `35` never shows this tab in the tool: 0 answered by the real unit is all there is for it.
+
 ## Solar yield for the hot water (registers 1712 and 1713), same tab
 
 | 1712 | 1713 | Field 611 | Box "when the demand is covered" | Box "at overtemperature" |
