@@ -18,7 +18,7 @@ device has already answered that register at that address; a **state** or a **me
 | 4 | Series A, installation profile: 5105 / 5107, module and manager values | tool | settings confirmed | running |
 | 5 | Series B, Development windows on a WTC-GB | tool | every window opened or a reason | open |
 | 6 | Series C, WTC-A 12.00 and 03.15, WTC-OB: user settings, statistics, manufacturer tab | tool | coding of batch 11 | open |
-| 7 | Series D, larger installations: cascades, address E, modules, remote controls, WCM-FB with modules | tool and bench | windows, addresses asked, profiles | open |
+| 7 | Series D, larger installations: cascades, address E, modules, remote controls, WCM-FB with modules | tool and bench | windows, addresses asked, profiles | tool open; bench: four large profiles pass |
 | 8 | Records, hypotheses, definitions, bench, checks | desk | local branches ready | open |
 
 ## Series
@@ -26,6 +26,8 @@ device has already answered that register at that address; a **state** or a **me
 Filled as they run.
 
 - **Series A** (installation profile): connection proven, the tabs of a two-circuit room unit listed, no write.
-- **Series A2** (same installation, the units at `35`, `75` and `f5` identified as hot-water modules): the tab "Engineer WW" opens; 5105 and 5107 written and read.
+- **Series A2** (same installation, the units at `35`, `75` and `f5` identified as hot-water modules): the tab "Engineer WW" opens; 5105 and 5107 written and read at `f5`, one telegram each, as
+  predicted; 1712 and 1713 shown as three value pairs ([record](../evidence/legionella-solar-circulation-2026-12-25.md)). The unit at `35` does not get this
+  tab even as a hot-water module. Next: both boxes at `75`, then the manager at `15` (h497), then the promotion of h495 to h497.
 - **Code**: boiler windows ([record](../evidence/boiler-code-reading-2026-12-25.md), batch 12) and controllers with the Development windows
   ([record](../evidence/controller-code-reading-2026-12-25.md)).
