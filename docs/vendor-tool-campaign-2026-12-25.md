@@ -51,3 +51,4 @@ Filled as they run.
 - **Code**: boiler windows ([record](../evidence/boiler-code-reading-2026-12-25.md), batch 12) and controllers with the Development windows
   ([record](../evidence/controller-code-reading-2026-12-25.md)).
 - **From a heating run on site** ([record](../evidence/heating-run-readings-2026-12-25.md)): h019, h020 and h421 confirmed; h439 reworded, h021, h027 and h422 stay open.
+- **Release 4.7.0** prepared from this campaign: [changelog](../CHANGELOG.md), with the reads it withdraws.

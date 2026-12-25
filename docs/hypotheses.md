@@ -31,7 +31,8 @@ A hypothesis is a message that
   `ebusd-test-session-2026-12-18`), or from 4.0.0 **one range of a boiler automat's memory**
   with `50 00` in one telegram (record key `memory`: area, first address, length, and a bit mask
   when the claim is about bits of one byte; the checks compare the bytes the message's ID asks
-  for with the range), or from 4.1.0 **several registers in one grouped `50 22` read** (record
+  for with the range; bytes the request also covers and the message leaves out are named in the
+  key's `ignored`), or from 4.1.0 **several registers in one grouped `50 22` read** (record
   key `registers`, in request order, the first being `register`; the check recomputes the check
   byte, a CRC-8 with polynomial 0x5C over the addresses, and compares the registers);
   From 4.4.0 also **one range of the solar controller WRSol's RAM** with `09 00`
