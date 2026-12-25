@@ -4109,12 +4109,12 @@ circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFanPWM"
 memory = { area = "ram", address = 0x77, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
-claim = "RAM byte 0x77 of the gas automat 03.xx holds fan PWM signal, raw, 255 = 100 %; never read on any bus."
+claim = "RAM byte 0x77 of the gas automat 03.xx holds fan PWM signal, raw, 0.4 % a step; never read on any bus."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: two values set in this byte, both shown as claimed (03.15); no real automat" },
 ]
 expect = { range = [0, 255], unit = "" }
-compare = { what = "the fan PWM in the vendor tool, in percent of 255", level = "display" }
+compare = { what = "the fan PWM in the vendor tool, 0.4 % a step", level = "display" }
 targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "a read of this automat by its owner settles it; reports through the add-on's GitHub report" }
 
 [[hypothesis]]
@@ -4205,12 +4205,12 @@ circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFanPWM"
 memory = { area = "ram", address = 0x77, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
-claim = "RAM byte 0x77 of the gas automat 12.xx holds fan PWM signal, raw, 255 = 100 %; no answer with these bytes on record."
+claim = "RAM byte 0x77 of the gas automat 12.xx holds fan PWM signal, raw, 0.4 % a step; no answer with these bytes on record."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: two values set in this byte, both shown as claimed (12.00); no real automat" },
 ]
 expect = { range = [0, 255], unit = "" }
-compare = { what = "the fan PWM in the vendor tool, in percent of 255", level = "display" }
+compare = { what = "the fan PWM in the vendor tool, 0.4 % a step", level = "display" }
 targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "its bytes and the panel value at the same moment, from the owner of such an automat, settle it; reports through the add-on's GitHub report" }
 
 # --- batch 11 (2026-12-24): what the vendor tool still reads in the memory of the automats, and

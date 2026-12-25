@@ -53,10 +53,9 @@ Shown by the tool, candidates for a later batch, read only:
 | XRAM `0x59` | `06` | load, 6 % | percent |
 | RAM `0xb2`, `0xb3` | `1c`, `1d` | lowest and highest pump signal, 28 and 29 % | percent |
 
-## To correct
+## Corrected from this read
 
-- **XRAM request.** The tool asks this automat for XRAM without a page item (`33 58`), as it does on the WTC-GB. The messages of h523 and h524 send one (`06 f0`). Whether an
-  automat accepts both is not known: they should take the tool's form.
+- **XRAM request.** The tool asks this automat for XRAM without a page item (`33 58`). The messages of h523 and h524 sent one (`06 f0`); they now take the tool's form.
 - **Fan signal.** 153 showed 61 %, not the 60 % that "255 is 100 %" gives (h457). With the two values of
-  [2026-12-24](vendor-tool-wtc-a-live-values-2026-12-24.md) (28 shown 11 %, 128 shown 51 %), 0.4 % a step fits all three, so 250 would be 100 %; "per 255, rounded up"
-  does not fit 153. The value is raw in the definition; the claim of h457 names the wrong full scale.
+  [2026-12-24](vendor-tool-wtc-a-live-values-2026-12-24.md) (28 shown 11 %, 128 shown 51 %), 0.4 % a step fits all three. The value stays raw in the definition; its note
+  and the claims of h451 and h457 now say 0.4 % a step.

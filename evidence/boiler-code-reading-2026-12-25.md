@@ -15,7 +15,7 @@ a look there. The code shows what the tool asks and how it converts, never what 
 | the same | `ManufacturerSettings1`, `2` | EEPROM `0x01` to `0x14` | h512 to h515 |
 | WTC-OB (`ob`) | `UserSettings`, `InstallerParametersA` | EEPROM `0xc3` to `0xca`; `0xa1` to `0xaa` | h516, h517 |
 | the same | `AutomatInputs`, `AutomatOutputs`, `AutomatPumpOutputs`, `AutomatFanSpeed`, `AutomatSupplySetpoint` | XRAM `0xe1fe`; `0xe31d`, `0xe31e`; `0xe246`; `0xe312`; `0xe462` | h518 to h522 |
-| WTC-GB, WTC-A | `AutomatCycleLock` | XRAM `0xf0b3`; `0xf05a` (12.00); `0xff08` (03.xx) | h523 to h525 |
+| WTC-GB, WTC-A | `AutomatCycleLock` | XRAM `0xf0b3`; `0xf05a` (12.00); `0xff08` (03.xx); asked by the low byte alone, see below | h523 to h525 |
 | WTC-GB | `AutomatDHWSetpoint` | RAM `0x6f` | h526 |
 | WTC-A | `AutomatIonisationSetpoint`, `AutomatPumpSignal` | RAM `0xed`, `0xdc` (12.00); `0xc4`, `0xb3` (03.xx) | h527 to h530 |
 
@@ -48,3 +48,9 @@ downwards and wrap at 6. The messages follow the order in memory. The published 
 - The ionisation curves of the WTC-A (`0x48` to `0x7a`): of use to the manufacturer only.
 - Live values the definitions read by register already: flow, outside, hot water, operating phase, load.
 - Service counters named in the symbol tables but shown by no boiler window: resets, shut-offs, build state (the Development windows show them on the WTC-GB).
+
+## Request form of the XRAM bytes (added the same day)
+
+On the simulator the tool asks the WTC-A automats for XRAM by the low byte alone, no page item: `33 58` on 12.00, `33 06` on 03.15. That is the rule traced in
+[wtc-ob-xram-reads.md](wtc-ob-xram-reads.md): an address in the default page of the symbol table goes without its page. The requests of h523 to h525 first carried a page
+item; they now have the tool's form.
