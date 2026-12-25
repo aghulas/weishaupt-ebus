@@ -387,7 +387,7 @@ nothing is restored.
 | Batch | Step | Installation and window | Before, after | Expected |
 |---|---|---|---|---|
 | W11 | 38 | two WCM-FB, the unit at `75`, minimum flow (341) | 8.5, 9.5 | register 299 at `75` = 95, nothing at `35`; if the field is missing: the unit at `35`, 8.0 to 9.0 |
-| W11 | 39 | two WCM-FB, the device at `f5`, minimum flow (341) | 9.0, 10.0 | register 299 at `f5` = 100; the field may be missing or grey |
+| W11 | 39 | two WCM-FB, the device at `f5`, minimum flow (341) | 9.0, 10.0 | register 299 at `52` = 100: in step 37 the window of this device read `52` and never `f5` (seeds: 90 at `52`, 99 at `f5`) |
 | W12 | 40 | four WTC-GB, room unit #8 (`24`), minimum flow (341) | 9.5, 10.5 | register 299 at `24` = 105 |
 | W12 | 41 | four WTC-GB, room unit #4 (`1c`), minimum flow (341) | 8.0, 9.0 | register 299 at `1c` = 90 |
 | W13 | 42 | five mixed boilers, boiler E (`f8`, 03.15) | 23, 24 | EEPROM `0x41` = `18`, `0x43` = `ab`, and their copies in RAM |
