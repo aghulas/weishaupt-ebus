@@ -35,6 +35,8 @@ lines, 11 for any device and 166 under the condition; only the condition differs
 - ebusd files the first such broadcast as the scan answer of the slave address of that master, here `75` or `f5`, and ignores the next ones
   (`BusHandler::notifyProtocolMessage`, 26.1, stock and fork). This accounts for the 7203 once shown at `75`, a real room unit 27.26
   ([choice-date-program-writes.md](choice-date-program-writes.md)).
+- Probably the same on a third installation, a WTC 25-A with a module 23.05 at `51`: a first scan gave 2305 at `75`, a later one 9633, its real room unit
+  (`aghulas/weishaupt-ebus#8`, 2026-12-16). That first scan also had read timeouts, so the cause is not proven.
 - So with the rule in `75.w.fs2`, the real room unit 27.26 of the profile `wtc60-1200-three-em` lost its settings and all its writes: 18 messages
   in place of 178, no write in place of 17, on both builds. Whether it happens depends on what ebusd hears first.
 - **By hardware**: module 72.03 and unit 27.26 both answer `ff ff`, and the answer filed is the same wrong one.
