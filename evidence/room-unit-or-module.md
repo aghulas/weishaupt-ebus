@@ -65,6 +65,15 @@ Stock ebusd 26.1 and the fork's build, same results.
 
 The counts of the real room units are now part of those profiles: a rule that takes a message from one of them fails the bench.
 
+## What the vendor's tool does (simulator, 2026-12-25)
+
+- A device that answers at `f5` as a module 32.34 is read and written **at the module's own address, `52`**, never at `f5` after the scan
+  ([large installations](large-installations-simulated-2026-12-25.md), steps 37 and 39). The files `51.w.em2` and `52.w.em3` have these settings: they are the way to
+  write to a circuit without a room unit.
+- A setting of a WCM-FB at `75` is written **twice, to the unit and to its module `51`** (step 38). ebusd writes the address of the chosen message only. What a real
+  installation does when the two differ is not known.
+- This changes no rule above: the tool knows a unit from a module by the type byte, which ebusd does not see.
+
 ## Not verified
 
 - Any answer of a module 23.xx or 67.xx at the address of a room unit; a room unit at `1c`, `3c`, `7c`, `fc` or `24`.

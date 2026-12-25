@@ -24,6 +24,10 @@ register or byte at that address; a **state**, a **measured value** or a **count
 | O | h523: the burner cycle lock of a WTC-GB, after a burner stop | 1 |
 | X | h526 (a WTC-GB that heats a tank itself), h531, h532 (a room unit beside a solar controller) | 3 |
 
+## Batch 13, added the same day (h533 to h540)
+
+h533 to h538, the WTC-A: class E (6), with row 4 below. h539 and h540, the WTC-OB: class B (2), with row 8, beside I29 and I35.
+
 ## What to ask, and from whom
 
 ebusd started with `--accesslevel=NOT_YET_CONFIRMED`; the reads are `ebusctl read -f -v -c <circuit> <message>`. All are reads. The order is

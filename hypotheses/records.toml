@@ -5432,3 +5432,131 @@ sources = [
 expect = { values = { 0 = "Never", 512 = "DemandCovered", 1024 = "OverTemperature", 1536 = "Both" }, read_here = "no value (0x8000) on 35, 75 and f5" }
 compare = { what = "parameter 611 of the room unit, on an installation with a solar controller", level = "installer" }
 targets = { devices = ["WCM-FS room unit beside a solar controller"], software = ["any"], note = "one read on an installation with a solar controller settles it" }
+
+[[hypothesis]]
+id = "h533"
+status = "open"
+batch = 13
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatSupplyTempB12"
+memory = { area = "ram", address = 0x7d, length = 1 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0x7d of the automat holds the flow temperature of sensor B12 in whole degrees, signed."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-1200-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [-40, 127], unit = "°C" }
+compare = { what = "the flow temperature on the boiler display, burner steady", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h534"
+status = "open"
+batch = 13
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatGasSignal"
+memory = { area = "ram", address = 0x79, length = 2 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0x79 to 0x7a of the automat holds the signal of the gas valve in percent, high byte first, divided by 60."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-1200-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [0, 1092], unit = "%" }
+compare = { what = "the gas signal I21 with the burner on and off", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h535"
+status = "open"
+batch = 13
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatLoad"
+memory = { area = "xram", address = 0x59, length = 1 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xf059 of the automat, asked by the low byte 0x59 without the page (its default page), holds the burner load in percent."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-1200-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "the burner load on the boiler display at the same moment", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h536"
+status = "open"
+batch = 13
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "AutomatPumpSignalRange"
+memory = { area = "ram", address = 0xb2, length = 2 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0xb2 and 0xb3 of the automat hold the lowest and the highest signal of the heating pump in percent."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-1200-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "P42 and P43, on a boiler with a speed-controlled pump", level = "display" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h537"
+status = "open"
+batch = 13
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatLoad"
+memory = { area = "xram", address = 0x07, length = 1 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xff07 of the automat, asked by the low byte 0x07 without the page (its default page), holds the burner load in percent."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-0315-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "the burner load on the boiler display at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h538"
+status = "open"
+batch = 13
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "AutomatPumpSignalRange"
+memory = { area = "ram", address = 0x89, length = 2 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "RAM 0x89 and 0x8a of the automat hold the lowest (signed in the tool) and the highest signal of the heating pump in percent."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-0315-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "P42 and P43, on a boiler with a speed-controlled pump", level = "display" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h539"
+status = "open"
+batch = 13
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "AutomatWaterJacketTemp"
+memory = { area = "xram", address = 0xe31a, length = 1 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xe31a of the automat holds the water jacket temperature (info value I29) in whole degrees, signed. A 05.20 read d8 (-40) there inside a longer read (evidence/wtc-ob-xram-reads.md), probably without that sensor."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-0410-windows-simulated-2026-12-25.md", note = "software 04.xx, not compared with 05.xx: boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [-40, 127], unit = "°C" }
+compare = { what = "info value I29 on the boiler display", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h540"
+status = "open"
+batch = 13
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
+message = "AutomatOutletTemp"
+memory = { area = "xram", address = 0xe3d2, length = 2 }
+unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
+claim = "XRAM 0xe3d2 to 0xe3d3 of the automat holds the temperature of the outlet sensor B12 (info value I35) in tenths of a degree, signed, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-ob-0410-windows-simulated-2026-12-25.md", note = "software 04.xx, not compared with 05.xx: boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+]
+expect = { range = [-40, 127], unit = "°C" }
+compare = { what = "info value I35 on the boiler display", level = "display" }
+targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "one read of this message beside the panel settles it" }

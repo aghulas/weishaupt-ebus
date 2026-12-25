@@ -281,6 +281,13 @@ another circuit): the hot-water and circulation programs read at the system mana
 `em1/CircProgram…` (the same device's circuit at `50`, read and written there), the same bytes on
 42 of 42 slots, evidence `modules-programs`.
 
+## Batch 13 (2026-12-25)
+
+Eight records (h533 to h540), live values the vendor tool showed on the simulator and the files did not have. WTC-A 12.00: flow sensor B12, gas signal, burner load,
+lowest and highest pump signal ([record](../evidence/wtc-a-1200-windows-simulated-2026-12-25.md)). WTC-A 03.15: burner load, lowest and highest pump signal
+([record](../evidence/wtc-a-0315-windows-simulated-2026-12-25.md)). WTC-OB: water jacket (I29) and outlet sensor B12 (I35)
+([record](../evidence/wtc-ob-0410-windows-simulated-2026-12-25.md)). No real automat has answered these requests; `0xe31a` alone has a byte on record, from a longer read.
+
 ## Batch 12 (2026-12-25)
 
 35 records. 33 (h498 to h530) come from a static reading of the boiler windows

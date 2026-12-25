@@ -9,7 +9,7 @@ for `ga12`. All of them stay open: no real automat answered.
 ## Conditions
 
 WCM-Diagnose, build `b`, against `scripts/toolsim.py`, 2026-12-25. The tool's tree showed the PC and one boiler, and the simulator's log a scan that
-found `08` and `f6` only. Every byte below was made up, except the manufacturer settings, which are those of a WTC 25-A dump. Read only, no write.
+found `08` and `f6` only. Every byte below was made up, except the manufacturer settings, which are those of a WTC 25-A dump. Read only, but for the one write of step 32, below.
 
 ## Requests
 
@@ -44,7 +44,7 @@ found `08` and `f6` only. Every byte below was made up, except the manufacturer 
 
 ## Not in the definitions of `ga12`
 
-Shown by the tool, candidates for a later batch, read only:
+Shown by the tool; since the same day hypotheses of batch 13, read only (h533 to h536):
 
 | Place | Bytes | Shown | Coding |
 |---|---|---|---|
@@ -59,3 +59,8 @@ Shown by the tool, candidates for a later batch, read only:
 - **Fan signal.** 153 showed 61 %, not the 60 % that "255 is 100 %" gives (h457). With the two values of
   [2026-12-24](vendor-tool-wtc-a-live-values-2026-12-24.md) (28 shown 11 %, 128 shown 51 %), 0.4 % a step fits all three. The value stays raw in the definition; its note
   and the claims of h451 and h457 now say 0.4 % a step.
+
+## One write (step 32, simulator only)
+
+End user tab, normal room temperature 21 to 22 °C: EEPROM `0x41` = `16` and the check byte `0x43` = `b7`, then the same two in RAM, `0xd3` and `0xd5`. Three telegrams `50 01` to `03`, nothing else changed.
+The hot-water setpoint was greyed. As boiler D of a mixed installation the whole tab was greyed ([large installations](large-installations-simulated-2026-12-25.md), step 44).
