@@ -4821,7 +4821,7 @@ targets = { devices = ["WTC-GB boiler automat"], software = ["1104"], note = "a 
 
 [[hypothesis]]
 id = "h495"
-status = "open"
+status = "confirmed"
 batch = 11
 circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "LegionellaSolar"
@@ -4834,10 +4834,11 @@ sources = [
 expect = { values = { 0 = "off", 1 = "on" }, read_here = "0 (off) on 35" }
 compare = { what = "the check box on the hot-water tab of the vendor tool, set and cleared", level = "installer" }
 targets = { devices = ["WCM-FS room unit"], software = ["any"], note = "the tool on the simulator, showing and writing both states, would settle the coding" }
+outcome = { date = "2026-12-25", evidence = "legionella-solar-circulation-2026-12-25", by = "owner", summary = "0 clear and 1 checked, shown and written by the tool at two units; 0 answered at 35, 75 and f5" }
 
 [[hypothesis]]
 id = "h496"
-status = "open"
+status = "confirmed"
 batch = 11
 circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "CircWithLegionella"
@@ -4850,10 +4851,11 @@ sources = [
 expect = { values = { 0 = "off", 1 = "on" }, read_here = "0 (off) on 35" }
 compare = { what = "the check box on the hot-water tab of the vendor tool, set and cleared", level = "installer" }
 targets = { devices = ["WCM-FS room unit"], software = ["any"], note = "the tool on the simulator, showing and writing both states, would settle the coding" }
+outcome = { date = "2026-12-25", evidence = "legionella-solar-circulation-2026-12-25", by = "owner", summary = "0 clear and 1 checked, shown and written by the tool at two units; 0 answered at 35, 75 and f5" }
 
 [[hypothesis]]
 id = "h497"
-status = "open"
+status = "confirmed"
 batch = 11
 circuits = ["ka"]
 message = "LegionellaSolar"
@@ -4866,6 +4868,7 @@ sources = [
 expect = { values = { 0 = "off", 1 = "on" }, read_here = "0 (off) on 15" }
 compare = { what = "the check box on the hot-water tab of the vendor tool, set and cleared", level = "installer" }
 targets = { devices = ["WCM-KA system manager"], software = ["any"], note = "the tool on the simulator, showing and writing both states, would settle the coding" }
+outcome = { date = "2026-12-25", evidence = "legionella-solar-circulation-2026-12-25", by = "owner", summary = "0 clear and 1 checked, shown and written by the tool at 15; 0 answered by the real manager" }
 
 # --- batch 12 (2026-12-25): what the code of the boiler windows still shows and reads in the memory
 # of the automats (evidence/boiler-code-reading-2026-12-25.md).
