@@ -378,6 +378,24 @@ from defaults before it compares, the kind of fill that stopped W3. The new DHW 
 within 30–65. The two Clear buttons stay out of every
 batch: they erase without asking. So do the History tabs (W5: opening one writes).
 
+## W11 to W13: the large installations of series D (simulator only, steps 38 to 44)
+
+One field each time, the normal room temperature, on devices no write had reached. Reads of the same installation come first (steps 35 to 37). The question is the address: does the tool write to
+the device whose window is open, and to no other? Each batch starts with its own step 0 on a sentinel. Afterwards the state is compared with the one saved before; the profile is then dropped, so
+nothing is restored.
+
+| Batch | Step | Installation and window | Before, after | Expected |
+|---|---|---|---|---|
+| W11 | 38 | two WCM-FB, the unit at `75` | 19.5, 20.5 | register 5 at `75` = 205, nothing at `35` |
+| W11 | 39 | two WCM-FB, the device at `f5` | 21.0, 21.5 | register 5 at `f5` = 215; the field may be missing or grey |
+| W12 | 40 | four WTC-GB, room unit #8 (`24`) | 22.0, 22.5 | register 5 at `24` = 225 |
+| W12 | 41 | four WTC-GB, room unit #4 (`1c`) | 20.0, 20.5 | register 5 at `1c` = 205 |
+| W13 | 42 | five mixed boilers, boiler E (`f8`, 03.15) | 23, 24 | EEPROM `0x41` = `18`, `0x43` = `ab`, and their copies in RAM |
+| W13 | 43 | five mixed boilers, boiler C (`38`, oil 04.10) | 25, 26 | EEPROM `0xc7` = `1a`, `0xce` = `a0`; first write seen on an oil automat |
+| W13 | 44 | five mixed boilers, boiler D (`78`, 12.00) | 22, 21 | EEPROM `0x41` = `15`, `0x43` = `b1`, and their copies in RAM |
+
+The WTC-GB are left out: their End user tab builds no row to write (W6).
+
 ## What the owner approves
 
 First the main session's OK for the one restart onto the new code. Then per batch, in the chat
