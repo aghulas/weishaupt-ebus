@@ -197,6 +197,15 @@ class TestMetadataRich(unittest.TestCase):
         _, problems = md.resolve(md.load(self.sidecar), msgs)
         self.assertTrue(any("renamed_from names a message that still exists" in p for p in problems), problems)
 
+    def test_one_former_name_for_two_messages_fails(self):
+        bad = RICH_SIDECAR.replace('message = "HcMode"\n', 'message = "HcMode"\nrenamed_from = "ka/BlockingDelay"\n')
+        self.assertNotEqual(bad, RICH_SIDECAR)
+        with open(self.sidecar, "w", encoding="utf-8") as f:
+            f.write(bad)
+        msgs, _, _ = md.read_tree(self.en)
+        _, problems = md.resolve(md.load(self.sidecar), msgs)
+        self.assertTrue(any("already the former name of" in p for p in problems), problems)
+
     def test_duplicate_csv_range_in_write_fails(self):
         bad = RICH_SIDECAR.replace(
             'proof = "change-observed"',
