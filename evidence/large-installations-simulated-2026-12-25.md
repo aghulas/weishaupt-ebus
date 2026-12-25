@@ -64,3 +64,18 @@ section 1), without its boiler and controller.
   were empty, not seeded.
 - Confirmed with two different values: with 9.0 at register 299 of `52` and 9.9 at `f5`, the Expert tab of `EM#3` showed the minimum flow temperature (field 351) as 9.0 °C. The window of `FB#2` showed 8.5 °C,
   the value set at `75`. Field 352, the maximum (register 40), 75.0 °C in both. The fields can be edited; no write was made.
+
+### Writes (steps 38 and 39)
+
+**Step 38, `FB#2`, Expert, field 351, 8.5 to 9.5 °C.** One Write, no dialog; read again 9.5. On the bus, in this order, each with `09 03`:
+
+| Register | At `75` | At `51` | |
+|---|---|---|---|
+| 265 room sensor correction | -17 to -15 | -15 | not touched on the screen, which showed -1.5 before too |
+| 299 minimum flow temperature | 85 to 95 | 95 | the field changed |
+| 272 switch-on advance | 3 to 0 | 0 | not touched on the screen, which showed 0 before too |
+
+- **The tool writes each value twice, to the remote control and to its module.** For the older units the settings were seen written at the unit only.
+- It also sends every field whose stored value is not one of its own list: the value of the nearest entry replaces it. Behaviour not to copy.
+- The tool codes 272 of this unit in minutes (1/15 of the raw value is the entry of the list, so 3 falls on 0), not in quarter hours. The 3 came from the seeds, a value of the older unit.
+- The empty lists and dashed fields of the tab were not sent.
