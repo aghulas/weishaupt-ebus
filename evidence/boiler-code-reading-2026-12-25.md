@@ -47,4 +47,4 @@ downwards and wrap at 6. The messages follow the order in memory. The published 
 - `0xc4` of the WTC-OB and bits 5 and 6 of `0x3f` of the WTC-A are not on a form.
 - The ionisation curves of the WTC-A (`0x48` to `0x7a`): of use to the manufacturer only.
 - Live values the definitions read by register already: flow, outside, hot water, operating phase, load.
-- Service counters named in the symbol tables but shown nowhere: resets, shut-offs, build state.
+- Service counters named in the symbol tables but shown by no boiler window: resets, shut-offs, build state (the Development windows show them on the WTC-GB).

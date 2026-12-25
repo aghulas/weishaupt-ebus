@@ -78,5 +78,5 @@ A window whose symbol table lacks a name reads, and writes, address 0 without a 
 **Not understood by the simulator**: `50 03`, `50 04`, `50 09` and `05 07` sent to a master, several pairs in one `50 23`, and the whole sequence of the
 system time.
 
-Counters named in the symbol tables but shown nowhere: contactor starts `0x1dd`, resets `0x1e0`, controlled shut-offs `0x1e3`, build state `0x1ee` of the WTC-GB.
-Names only: not proposed as hypotheses.
+The counters at EEPROM `0x1dd`, `0x1e0` and `0x1e3` of the WTC-GB are shown by the EEPROM window and already read by `EventCounters`. What these windows did
+on the simulator: [development-windows-simulated-2026-12-25.md](development-windows-simulated-2026-12-25.md).

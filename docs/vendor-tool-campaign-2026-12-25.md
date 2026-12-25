@@ -16,8 +16,8 @@ device has already answered that register at that address; a **state** or a **me
 | 2 | Code: 5105 / 5107, P70 `---` of the WTC-GB and WTC-OB, S-code scales of the WTC-GB and WTC-A, fault counter keys, user settings, `ff ff` of the WCM-FB | code | codings to check on the simulator | done |
 | 3 | Code: the Development windows, what each reads and writes | code | list of requests, new places | done |
 | 4 | Series A, installation profile: 5105 / 5107, module and manager values | tool | settings confirmed | running |
-| 5 | Series B, Development windows on a WTC-GB | tool | every window opened or a reason | boiler window read; step 15 (Development windows, read only) waits for the tool |
-| 6 | Series C, WTC-A 12.00 and 03.15, WTC-OB: user settings, statistics, manufacturer tab | tool | coding of batch 11 | open |
+| 5 | Series B, Development windows on a WTC-GB | tool | every window opened or a reason | done, but for the resets (tool error) |
+| 6 | Series C, WTC-A 12.00 and 03.15, WTC-OB: user settings, statistics, manufacturer tab | tool | coding of batch 11 | ready on the simulator, WTC-A 12.00 first; waits for the tool to connect again |
 | 7 | Series D, larger installations: cascades, address E, modules, remote controls, WCM-FB with modules | tool and bench | windows, addresses asked, profiles | tool open; bench: four large profiles pass |
 | 8 | Records, hypotheses, definitions, bench, checks | desk | local branches ready | open |
 
@@ -32,9 +32,10 @@ Filled as they run.
   tool shows no entry for a central room unit.
 - **Series B** (one WTC-GB): the boiler window read, no write. P34 = 0 min and P38 = 100 % come from its memory, not from registers 323 and 345 (h421, h422 stay
   open). The end-user tab exists but its fields stay empty although the tool reads EEPROM 0x300 to 0x304 (h493 stays open). An access violation of the
-  tool at the opening: a restart, which needs the owner's key, comes before the Development windows.
-  The simulator stopped when the tool closed a connection at once (corrected); restarted on a fresh state, with a distinct value in each statistic
-  counter, so that the EEPROM window shows its field order and byte order by itself.
+  tool at the opening comes back after a restart: it belongs to this window, whose end-user tab can write nothing on this automat.
+  Development windows ([record](../evidence/development-windows-simulated-2026-12-25.md)): 44 counters shown with the seeded values, two bytes low first for h494,
+  which stays open; a settings block, the test data and the clearing of the statistics written as the code said. The Reset failed inside the tool,
+  which then sent nothing more; the new connection failed too. Not done: the fault history after a reset, the ion calibration write, the test-bench commands.
 - **Larger installations, bench**: files for WTC-A and WTC-OB as boilers B to E, boiler E and room units #5 to #8; every profile passes on both ebusd builds
   (72 runs).
 - **Gaps found from the manuals** (D1, D2 and D5 of [installation-configurations.md](../evidence/installation-configurations.md)): one rule for a heating module
