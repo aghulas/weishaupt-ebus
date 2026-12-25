@@ -111,7 +111,8 @@ profile; where a record has only a scan result, the profile says the answer is c
   `--accesslevel=service` (from 4.1.0), so that the alternate paths, hidden from an
   installation's clients, are read as well ([hypotheses.md](hypotheses.md), "Alternate
   paths"). Where a circuit borrows the readings of another (`"bc3=bc1"`) and the message is a
-  hypothesis there, the read must be refused (`element not found`).
+  hypothesis there, the read must be refused (`element not found`). A run with `levels = "*"` grants
+  every level instead: there the same read must answer.
 - **Finds.** Each `finds` entry of a run: an ebusd `find` query and the number of messages it
   must list (an `ERR` answer counts as none), for what a condition makes available or not. With
   `answer` in place of `lines`, the exact answer: a write that ebusd must refuse.
@@ -140,7 +141,7 @@ profile; where a record has only a scan result, the profile says the answer is c
 | `two-wtc-gb-manager-two-em` | 2 x WTC-GB (11.04), system manager, 2 x WCM-EM, WCM-FS room units: the test installation | `--scanconfig`: 9 files, ~700 reads, status by `ka/Status` |
 | `wtc-ob-alone` | WTC-OB 35-B (05.20 / HW 51.03), no system manager | `--scanconfig`: nothing loads at `08` (known limit, asserted); `--scanconfig=08`: `08.w.ob.HW5103`, its reads, `ob/Status` |
 | `four-wtc-gb-manager-seven-em` | 4 x WTC-GB (11.04), system manager, 7 x WCM-EM, WCM-FS room units: the test installation with boilers C, D and modules #4 to #8 at the vendor's addresses | `--scanconfig`: 16 files, ~860 reads, the new ones answering with the readings of `bc1`, `bc2`, `em3` |
-| `four-wtc-gb-manager-eight-circuits` | the same with the room units #4 to #8 at `1c`, `3c`, `7c`, `fc`, `24` (inferred addresses); composed | `--scanconfig`: 21 files, a room-unit file at each of the five addresses |
+| `four-wtc-gb-manager-eight-circuits` | the same with the room units #4 to #8 at `1c`, `3c`, `7c`, `fc`, `24` (inferred addresses); composed | `--scanconfig`: 21 files, a room-unit file at each of the five addresses; the reads withdrawn in 4.7.0 (`bc3`, `bc4`, `fs4`) refused without their level, and answered in a second run that grants every level |
 | `three-wtc-gb-manager-em-no-room-unit` | 3 x WTC-GB (11.04), system manager, 3 x WCM-EM, no room unit; composed | `--scanconfig`: 8 files, `ka/Status` |
 | `five-wtc-gb-no-manager` | 5 x WTC-GB (11.04) at A to E, no system manager; composed | `--scanconfig`: 5 files, `f8.w.bc5.SW1104` for boiler E |
 | `five-mixed-boilers-no-manager` | WTC-OB at A and C, WTC-A 03.15 at B and E, WTC-A 12.00 at D, no system manager; composed | `--scanconfig`: a file for each address; `PowerDemand` of boiler A not available without a manager (`finds`) |

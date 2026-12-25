@@ -124,6 +124,46 @@ allowed_errors = [                            # these answer and have no file
   'scan config (05|f6): no file from kromschroeder with prefix (05|f6) found',
   'scan config (05|f6): ERR: element not found',
 ]
+finds = [
+  # hypotheses again since 4.7.0, no device has answered them at 1c: hidden, there with the level only
+  { query = "find -e -c fs4 DHWSwitchDiff", lines = 0 },
+  { query = "find -e -c fs4 LegionellaStartTime", lines = 0 },
+  { query = "find -l NOT_YET_CONFIRMED -e -c fs4 DHWSwitchDiff", lines = 1 },
+  { query = "find -l NOT_YET_CONFIRMED -e -c fs4 LegionellaStartTime", lines = 1 },
+  { query = "find -e -c fs1 DHWSwitchDiff", lines = 1 },
+]
+[run.files]
+"08" = "kromschroeder/08.w.bc1.SW1104.csv"
+"18" = "kromschroeder/18.w.bc2.SW1104.csv"
+"38" = "kromschroeder/38.w.bc3.SW1104.csv"
+"78" = "kromschroeder/78.w.bc4.SW1104.csv"
+"15" = "kromschroeder/15.w.ka.csv"
+"50" = "kromschroeder/50.w.em1.csv"
+"51" = "kromschroeder/51.w.em2.csv"
+"52" = "kromschroeder/52.w.em3.csv"
+"53" = "kromschroeder/53.w.em4.csv"
+"54" = "kromschroeder/54.w.em5.csv"
+"55" = "kromschroeder/55.w.em6.csv"
+"56" = "kromschroeder/56.w.em7.csv"
+"57" = "kromschroeder/57.w.em8.csv"
+"35" = "kromschroeder/35.w.fs1.csv"
+"75" = "kromschroeder/75.w.fs2.csv"
+"f5" = "kromschroeder/f5.w.fs3.csv"
+"1c" = "kromschroeder/1c.w.fs4.csv"
+"3c" = "kromschroeder/3c.w.fs5.csv"
+"7c" = "kromschroeder/7c.w.fs6.csv"
+"fc" = "kromschroeder/fc.w.fs7.csv"
+"24" = "kromschroeder/24.w.fs8.csv"
+[run.status]                                  # the message that takes the status broadcast from f1
+message = "ka/Status"
+
+[[run]]
+levels = "*"                                  # every level: the reads of bc3, bc4 and fs4 hidden in run 1 answer
+scan = ""                                     # --scanconfig, as the add-on starts ebusd
+allowed_errors = [                            # these answer and have no file
+  'scan config (05|f6): no file from kromschroeder with prefix (05|f6) found',
+  'scan config (05|f6): ERR: element not found',
+]
 [run.files]
 "08" = "kromschroeder/08.w.bc1.SW1104.csv"
 "18" = "kromschroeder/18.w.bc2.SW1104.csv"

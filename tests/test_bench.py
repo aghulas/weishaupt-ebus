@@ -267,6 +267,10 @@ class HiddenReads(unittest.TestCase):
         self.assertFalse(bench.hidden({"levels": {"r": "service"}}))
         self.assertFalse(bench.hidden({}))
 
+    def test_a_run_grants_every_level_only_when_it_says_so(self):
+        self.assertEqual(bench.read_levels({}), "service")
+        self.assertEqual(bench.read_levels({"levels": "*"}), "*")
+
 
 class ScanRetry(unittest.TestCase):
     MISS78 = "address 78: no file loaded, expected kromschroeder/78.w.bc4.csv"

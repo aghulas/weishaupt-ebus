@@ -434,7 +434,7 @@ def check_run(ebusd, profile, run, tree, msgs):
         answer = ebusd.ask(f"read -f -v -c {circuit} {message}")
         values = parse_values(answer)
         m = msgs.get(f"{circuit}/{message}", {})
-        if hidden(m):  # a circuit that borrows the readings of another, where this one is not confirmed
+        if hidden(m) and read_levels(run) != "*":  # a circuit that borrows the readings of another, where this one is not confirmed
             if values is not None or HIDDEN_ANSWER not in answer:
                 read_bad.append(f"{circuit}/{message}: a hypothesis, ebusd must hide it, it answered: {answer}")
             continue
@@ -534,6 +534,11 @@ def scan_miss_retryable(bad):
 READ_LEVELS = "service"
 
 
+def read_levels(run):
+    """The levels a run grants: READ_LEVELS, or "*" with `levels = "*"` in the profile, to read the hypotheses."""
+    return run.get("levels", READ_LEVELS)
+
+
 def _attempt(profile, run, n, tree, msgs, which, log_dir, suffix=""):
     """One run of a profile: adapter, ebusd, checks. Returns (result, problems, unmatched)."""
     scan = run.get("scan", "")
@@ -542,7 +547,7 @@ def _attempt(profile, run, n, tree, msgs, which, log_dir, suffix=""):
     adapter = busim.TcpAdapter(profile, "127.0.0.1", 0, log)
     ebusd = None
     try:
-        ebusd = Ebusd(which, tree, adapter.port, scan, extra=[f"--accesslevel={READ_LEVELS}"])
+        ebusd = Ebusd(which, tree, adapter.port, scan, extra=[f"--accesslevel={read_levels(run)}"])
         if not ebusd.wait_up():
             raise RuntimeError("ebusd did not answer on its command port:\n" + ebusd.logs()[-2000:])
         result, bad = check_run(ebusd, profile, run, tree, msgs)
