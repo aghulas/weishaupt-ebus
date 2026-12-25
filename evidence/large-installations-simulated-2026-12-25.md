@@ -79,3 +79,6 @@ section 1), without its boiler and controller.
 - It also sends every field whose stored value is not one of its own list: the value of the nearest entry replaces it. Behaviour not to copy.
 - The tool codes 272 of this unit in minutes (1/15 of the raw value is the entry of the list, so 3 falls on 0), not in quarter hours. The 3 came from the seeds, a value of the older unit.
 - The empty lists and dashed fields of the tab were not sent.
+
+**Step 39, `EM#3`, Expert, field 351, 9.0 to 10.0 °C.** One telegram: register 299 at `52`, 90 to 100. Nothing at `f5`, where the module answers the scan. 265 and 272 held 0, entries of the tool's
+lists, and were not sent.
