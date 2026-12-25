@@ -1,0 +1,58 @@
+# A cascade of other boilers than the WTC-GB under a system manager: WTC-A 12.00 at A and B, WTC-A
+# 03.15 at C, WTC-OB 05.20 at D. The manuals allow each in a cascade (P12 = A ... E,
+# evidence/larger-cascades, section 1). Composed: no such installation has been read; every
+# identification is that of a single boiler on record. The run asserts what an owner gets today: a file for
+# boiler A only, the files of these automats being keyed to 08.
+
+name = "mixed-cascade-manager"
+equipment = "2 x WTC-A (12.00), WTC-A (03.15), WTC-OB (05.20), WCM system manager (66.18); composed"
+
+[[device]]
+slave = "08"
+circuits = ["ga12"]
+ident = "0a 50 57 2d 00 2d b5 12 00 04 01"   # wtc45a-third-party-data
+[[device]]
+slave = "18"
+ident = "0a 50 57 2d 00 2d b5 12 00 04 01"   # borrowed from boiler A
+[[device]]
+slave = "38"
+ident = "0a 50 57 0f 00 0f b1 03 15 03 01"   # wtc25a-sw0315-third-party-reads
+[[device]]
+slave = "78"
+ident = "0a 50 57 4f 42 23 bf 05 20 51 03"   # wtc-ob-alone
+[[device]]
+slave = "15"
+circuits = ["ka"]
+ident = "0a 50 57 01 00 41 20 66 18 ff 01"   # service-tool-ui-exploration, bus scan
+inquiry = true
+[[device]]
+slave = "f6"
+ident = "0a 50 57 01 00 41 20 66 18 ff 01"   # service-tool-ui-exploration, bus scan
+inquiry = true
+[[device]]
+slave = "05"
+ident = "0a 50 00 00 00 00 00 01 20 00 98"   # master-00-slave-05
+
+[[traffic]]
+fixture = "ka/Status"
+evidence = "broadcast-kastatus"
+every = 20
+first = 2
+[[traffic]]
+scan_cycle = "00"                             # assumed: it makes ebusd discover the boilers
+every = 600
+first = 4
+
+[[run]]
+scan = ""
+known_limit = "the files of the WTC-A and the WTC-OB are keyed to 08: no file for boilers B, C and D of these types (larger-cascades, Not verified)"
+allowed_errors = [
+  'scan config (05|f6): no file from kromschroeder with prefix (05|f6) found',
+  'scan config (05|f6|18|38|78): ERR: element not found',
+  'scan config (18|38|78): no file from kromschroeder with prefix (18|38|78) matches ID',
+]
+[run.files]
+"08" = "kromschroeder/08.w.ga12.SW1200.csv"
+"15" = "kromschroeder/15.w.ka.csv"
+[run.status]
+message = "ka/Status"
