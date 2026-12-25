@@ -159,6 +159,8 @@ profile; where a record has only a scan result, the profile says the answer is c
 | `wtc-ow-0410-fs` | "WTC-OW 15-A" 04.10 / HW 50.00 (at `f6`), WCM-FS 27.26; third-party log (msg1329664) | `--scanconfig`: `35.w.fs1`, `f6` none, `broadcast/KaStatus` with phases 13, 14, 16; `08` not on record |
 | `wtc25a-0216-two-fb-modules` | two remote controls WCM-FB 26.34 (HW 00.00) at `35`, `75`, modules 32.34 (HW 00.01) at `51`, `52`, `f5`; composed from third-party scan results (msg565978, msg566995) | `--scanconfig=<address>`: `35.w.fs1`, `75.w.fs2` with their 120 `Fb` hypotheses each (`finds`, hardware `0000`), `51.w.em2`; `f5.w.fs3` for the module at `f5`, every message and write (`finds`, known limit); no reads |
 | `wtc15a-0306` | WTC 15-A (03.06 / HW 03.01), single boiler; third-party memory reads at `f6` beside the panel (`aghulas/weishaupt-ebus#5`), identification composed | `--scanconfig=08`: `08.w.ga306.SW0306` (from 4.0.0), its three reads answered at `f6` |
+| `wtc15a-0306-wrsol` | the same with a WRSol 2.0 at `15`; composed | `--scanconfig`: the reads at `f6` answer |
+| `wtc15a-0306-manager` | a WTC-A 03.06 under a system manager; composed | `--scanconfig`: the nine reads stay listed and go to the manager (known limit) |
 | `wtc32a-em-hcmode` | WTC 32-A, WCM-EM 2.1 at `51` (placeholder identification), WCM-FS; third-party log (msg1334012) | `--scanconfig`: `51.w.em2`; the `70` → `51` `50 14` exchange decodes with no error (3.0.0 refuses it: fails there) |
 | `wrsol21-0201-at-06` | WRSol 2.1 (TEM, 02.01 / 65.21) at `06`, alone; third-party log (john30/ebusd-configuration#9) | `--scanconfig=06`: identified as TEM, no file |
 

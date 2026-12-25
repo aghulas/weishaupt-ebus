@@ -172,6 +172,7 @@ underscore is that of the boiler. The names at `08` and at every address release
   message and every write of a room unit ([why](../evidence/room-unit-or-module.md)). A client offers no write on `fs2` or `fs3` where
   `VersionMajor` of the circuit, read from the device, is 372 (module 72.03; the room unit 27.26 gives 327; other software not on record). The
   software of the scan answer is no proof: ebusd may show that of the module at the address of a real room unit.
+- The reads of `ga306` go to `f6`: with a device other than the boiler there (`ka`, or a Kromschröder at `15`), not to be read.
 - At `fc` the manufacturer of the scan answer tells `fs7` (Kromschröder) from the WRSol 2.40 (TEM).
 
 **Who decodes the status broadcast from `f1`** (`50 0a` to `fe`, from 3.1.0;

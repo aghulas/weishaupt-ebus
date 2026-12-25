@@ -35,7 +35,7 @@ Filled as they run.
   tool at the opening: a restart, which needs the owner's key, comes before the Development windows.
 - **Larger installations, bench**: files for WTC-A and WTC-OB as boilers B to E, boiler E and room units #5 to #8; every profile passes on both ebusd builds
   (72 runs).
-- **Gaps found from the manuals** (D1 and D2 of [installation-configurations.md](../evidence/installation-configurations.md)): one rule for a heating module
-  at the address of room units 4 to 8; none is safe for room units 2 and 3, a stated limit ([record](../evidence/room-unit-or-module.md)).
+- **Gaps found from the manuals** (D1, D2 and D5 of [installation-configurations.md](../evidence/installation-configurations.md)): one rule for a heating module
+  at the address of room units 4 to 8; none is safe for room units 2 and 3, a stated limit ([record](../evidence/room-unit-or-module.md)); `ga306` under a manager is one too.
 - **Code**: boiler windows ([record](../evidence/boiler-code-reading-2026-12-25.md), batch 12) and controllers with the Development windows
   ([record](../evidence/controller-code-reading-2026-12-25.md)).

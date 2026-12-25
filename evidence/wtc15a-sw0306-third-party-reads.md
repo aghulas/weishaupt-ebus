@@ -212,6 +212,7 @@ this software, and the reporter's warning on area 0 makes that matter.
   hypotheses of `08.w.ga315`: software 03.15 only.
 - **At `08`.** Whether a 03.06 automat answers these reads at `08` too, as a 03.15 does, is not
   on record; the file does not send them there.
+- **Under a system manager or a WCM-SOL** `f6` is that device, not the boiler: see section 4b.
 - **Names.** `InstallerParameters6` and `InstallerParameters7`: the metadata gives a message
   name one meaning across the files of the WTC-A device, and `InstallerParameters` /
   `InstallerParameters2` read other parameters in `08.w.ga315`.
@@ -220,8 +221,27 @@ this software, and the reporter's warning on area 0 makes that matter.
   `InstallerParameters6` and `Counters` entries were proposed on 2026-12-20 and wait for the
   owner's acceptance.
 
+### 4b. Under a system manager: a limit of the file (2026-12-25)
+
+The reads go to `f6`. On a single boiler that is the automat; with a system manager WCM-KA or a WCM-SOL it is that device, and the
+nine reads would be sent to it. No 03.06 under a manager is on record, and no answer of a manager to such a read. They should not be available
+there. Three conditions were considered, the last two run on the bench (stock ebusd 26.1 and the fork's build, same results):
+
+| Condition | Result |
+|---|---|
+| "no Kromschröder device at `15`" | not possible (ebusd's source, `SimpleCondition::isTrue`): a condition whose device has not answered is false, so a boiler alone would lose its reads |
+| "software 03.06 at `f6`" on ebusd's own scan answer | right with a manager (no read listed) and with a TEM controller at `15`. **But the reads are lost where ebusd has not identified `f6`**: ebusd does not scan it for the condition. That is profile `wtc15a-0306`, `--scanconfig=08` with nothing heard from `f1` or `f6` |
+| the same on an identification read of the file's own, which ebusd polls | the file is refused with `duplicate entry` when ebusd has scanned `f6` first |
+
+So ebusd does not tell the two cases apart safely, and the file is not changed: its known users are single boilers. The limit is in the release
+readme. The second way becomes safe if a boiler 03.06 is shown always to be scanned at `f6`: a status broadcast from `f1` on record would show it,
+since ebusd then scans `f6` (seen on the bench with such a broadcast added).
+
+The reads are not redirected to `08`: none of this software is on record there.
+
 Fixtures: `evidence/fixtures.toml`, block `wtc15a-sw0306-third-party-reads` (eight reads).
-Bench: profile `wtc15a-0306`.
+Bench: profiles `wtc15a-0306`, `wtc15a-0306-wrsol` (a TEM controller at `15`: the reads answer), `wtc15a-0306-manager` (the limit of section 4b,
+asserted).
 
 ## Equipment
 

@@ -1,0 +1,38 @@
+# A WTC-A 03.06, single boiler, with a WRSol of the TEM at 15 and no system manager. Composed from wtc15a-0306 and
+# wtc25a-0315-wrsol. A device at 15 is not a manager for that: the reads at f6 are the boiler's and answer.
+
+name = "wtc15a-0306-wrsol"
+equipment = "WTC-A (03.06), WRSol 2.0 (TEM, 25.22) at 15, no system manager; composed"
+
+[[device]]
+slave = "08"
+ident = "0a 50 57 0f 00 0f b1 03 06 03 01"   # composed: the 03.15 answer with software 03 06 (wtc15a-0306)
+[[device]]
+slave = "f6"                                  # the automat's second participant, where it was read
+circuits = ["ga306"]                          # reads: the record's three requests and answers
+ident = "0a 50 57 57 53 54 b1 03 06 03 01"   # composed: the 03.15 answer of f6 with software 03 06 (wtc15a-0306)
+[[device]]
+slave = "15"                                  # a WRSol 2.0 of the TEM (wtc25a-0315-wrsol)
+ident = "0a 10 31 39 31 34 36 25 22 11 12"
+[[device]]
+slave = "05"
+ident = "0a 50 00 00 00 00 00 01 20 00 98"   # master-00-slave-05
+[[traffic]]
+scan_cycle = "00"                             # assumed: it makes ebusd discover the devices
+every = 600
+first = 2
+
+[[run]]
+scan = ""
+allowed_errors = [
+  'scan config (05|f6): no file from kromschroeder with prefix (05|f6) found',
+  'scan config (05|f6): ERR: element not found',
+]
+[run.files]
+"08" = "kromschroeder/08.w.ga306.SW0306.csv"
+"15" = "tem/15..wrsol.SW2522.csv"
+[run.status]
+message = ""                                  # no status broadcast on record for this software
+[[run.finds]]
+query = "find -f -l * -e -c ga306"
+lines = 9

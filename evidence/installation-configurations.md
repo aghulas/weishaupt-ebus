@@ -103,7 +103,7 @@ gateway GW p. 8, 39; WRSol WR21 p. 110, 155.
 one number, `50` for the manager's own circuit, no EM #1, room unit `#1+2` at `35` and `75`, one file
 `15.w.ka` for both addresses of the manager.
 
-**To correct** (read in the source; D1 and D2 since reproduced on the bench)
+**To correct** (read in the source; D1, D2 and D5 since reproduced on the bench)
 
 | # | Gap | Where | Installations |
 |---|---|---|---|
@@ -111,7 +111,7 @@ one number, `50` for the manager's own circuit, no EM #1, room unit `#1+2` at `3
 | D2 *corrected* | The test of `fs4` lets modules 23.xx and 67.xx through as room units (it excludes 72xx and 32xx) | `1c.w.fs4`, `@condition` | 5, 6, 12 with an older module #4. **2026-12-25**: one rule in the files of circuits 4 to 8; 23.xx and 67.xx as a precaution ([record](room-unit-or-module.md)) |
 | D3 *corrected* | Boilers C and D: their status and power to the manager (`33`, `73` to `10`) have no message; A and B have | `15.w.ka` | 9, three or four boilers. **2026-12-25** ([record](mixed-cascades.md)) |
 | D4 *corrected* | Heat demand of the manager to boiler A (`10` to `03`) exists only for software 1104 | `ga12`, `ga315`, `ga306`, `ob` | 9, 13, 14, 16 with another automat. **2026-12-25**, except `ga306`, which has no message of the manager ([record](mixed-cascades.md)) |
-| D5 | `ga306` sends its reads to `f6`, the boiler only when it stands alone; under a manager or a WCM-SOL `f6` is that device | `08.w.ga306` | 9, 14 with software 03.06. |
+| D5 *stated limit* | `ga306` sends its reads to `f6`, the boiler only when it stands alone; under a manager or a WCM-SOL `f6` is that device | `08.w.ga306` | 9, 14 with software 03.06. **2026-12-25**: ebusd does not tell the two cases apart safely; file unchanged, limit in the release readme ([record](wtc15a-sw0306-third-party-reads.md), section 4b) |
 | D6 | A WCM-SOL gets the manager's file, 17 write lines included, and `ka/Status`. ebusd does not see the type byte that tells them apart | `15.w.ka`, `broadcast` | 14, 15 |
 | D7 | `fs2` is built for the unit at `#1+2`: a unit at #2 alone has settings and programs nobody can write, and the metadata points to `fs1`, not loaded | `75.w.fs2`, `shared_with` | 4 |
 

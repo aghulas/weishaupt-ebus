@@ -1,0 +1,39 @@
+# A WTC-A 03.06 under a system manager. Composed: no such installation is on record. The automat's reads of 08.w.ga306.SW0306
+# go to f6, where the single boiler answers them; under a manager f6 is the manager. ebusd has no safe way to hold them back
+# there (evidence/wtc15a-sw0306-third-party-reads, section 4b): the run asserts the limit, so that a change shows here.
+
+name = "wtc15a-0306-manager"
+equipment = "WTC-A (03.06), WCM system manager (66.18); composed"
+
+[[device]]
+slave = "08"
+ident = "0a 50 57 0f 00 0f b1 03 06 03 01"   # composed: the 03.15 answer with software 03 06 (wtc15a-0306)
+[[device]]
+slave = "15"
+ident = "0a 50 57 01 00 41 20 66 18 ff 01"   # service-tool-ui-exploration, bus scan
+[[device]]
+slave = "f6"
+ident = "0a 50 57 01 00 41 20 66 18 ff 01"   # service-tool-ui-exploration, bus scan
+[[device]]
+slave = "05"
+ident = "0a 50 00 00 00 00 00 01 20 00 98"   # master-00-slave-05
+[[traffic]]
+scan_cycle = "00"                             # assumed: it makes ebusd discover the devices
+every = 600
+first = 2
+
+[[run]]
+scan = ""
+allowed_errors = [
+  'scan config (05|f6): no file from kromschroeder with prefix (05|f6) found',
+  'scan config (05|f6): ERR: element not found',
+]
+known_limit = "the nine reads of ga306 stay listed and go to f6, the manager: file of a single boiler only"
+[run.files]
+"08" = "kromschroeder/08.w.ga306.SW0306.csv"
+"15" = "kromschroeder/15.w.ka.csv"
+[run.status]
+message = ""                                  # no status broadcast on record for this software
+[[run.finds]]
+query = "find -f -l * -e -c ga306"
+lines = 9

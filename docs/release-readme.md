@@ -473,7 +473,8 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   I43, the total operating hours (place proven by the same answers) and eight settings coded as the vendor tool
   shows them (these two kinds: requests not seen answered), and the counters
   I40 / I41 (both since a reset; I40 runs to 999, I41 was not seen above 255). No status broadcast of this
-  software is on record, so it has none. On a single boiler without a device that addresses `08`,
+  software is on record, so it has none. **For a single boiler only:** with a system manager WCM-KA or a WCM-SOL on the bus, `f6` is that
+  device, and the reads of this file would go to it; do not read them there. ebusd cannot hold them back safely. On a single boiler without a device that addresses `08`,
   ebusd may not scan `08` at all and so not load the file: start it with `--scanconfig=08` there
   (the same holds for the other WTC-A files).
 - **Oil boiler WTC-OB (`08.w.ob.HW5103`), read only, third-party data.** This project has no
