@@ -89,3 +89,6 @@ lists, and were not sent.
 - 296, from 1 to `0x8000`, "no value".
 
 The tool fills what it could not read with values of its own. They are not readings of a device.
+
+On the screen, before and after: the only visible change besides 341 was field 316, the heating circuit type (register 296), from "Radiator 75 °C" to empty. The fields 442 to 451 showed the tool's values already
+before the Write, though the device had answered none of them. Field 383 showed 45 min for the raw value 3: quarter hours on this unit, against minutes on the WCM-FB.
