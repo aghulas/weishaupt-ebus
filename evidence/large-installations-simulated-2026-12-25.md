@@ -28,7 +28,7 @@ Boilers at `08`, `18`, `38`, `78` and `f8`; nothing answers at `f6` or `15`. The
 ## Four WTC-GB, a system manager, eight heating circuits
 
 Boilers at `08`, `18`, `38`, `78` (11.04), manager at `15` / `f6`, direct circuit and modules at `50` to `57`, room units at `35`, `75`, `f5`, `1c`, `3c`, `7c`, `fc`, `24`. From the telegrams
-of the simulator's log; what the screen showed is not recorded here yet.
+of the simulator's log and the screen.
 
 - **Scan**: the tool asked `f6`, `08`, `18`, `38`, `78`, `f8`, `84`, then the room units `35`, `f5`, `1c`, `3c`, `7c`, `fc`, `24`, then `15`. It did not ask the unit at `75` nor any module.
 - **Each room unit from the fourth on is read together with one heating module.** Opening the unit's window reads registers of both:
@@ -45,3 +45,8 @@ of the simulator's log; what the screen showed is not recorded here yet.
 - Registers read for the units #5 to #8: 1, 2, 4, 13, 17, 18, 274 and 2586 at the unit; 12, 15, 82, 86, 87, 645 and 2601 at the module. The unit #4 was read much further, its switching
   programs included; at the module `53`, 399, 1710 and 3103.
 - The third and the fourth boiler were read at `38` and `78`: EEPROM from `0x1b`, 58 bytes, and `0x300` to `0x304`.
+- **Tree**: the two boilers more are WCM-CPU-R5#C and #D. The units #1 and #2 share one node, `FS#1+2`; the others are `FS#3 EM-HZ#3` to `FS#8 EM-HZ#8`, unit and module in one node, so
+  neither `75` nor a module has a node of its own. The manager is `KA`, the cascade `KA-WST`.
+- **Shown for the unit #4**, as answered: room set point 14.0, room 28.4, flow set point 16.1, heat demand 45.8, mixed outside 9.2 °C. For #5 and #8 the flow temperature of the module, 20.9 °C.
+  Most other registers of #5 to #8 were not seeded and stayed empty.
+- **WTC-GB windows**: opening them gives the access violation already known for this software; the Heating specialist tab is filled, Process values and End user stay empty.
