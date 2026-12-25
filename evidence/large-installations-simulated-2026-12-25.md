@@ -50,3 +50,15 @@ of the simulator's log and the screen.
 - **Shown for the unit #4**, as answered: room set point 14.0, room 28.4, flow set point 16.1, heat demand 45.8, mixed outside 9.2 °C. For #5 and #8 the flow temperature of the module, 20.9 °C.
   Most other registers of #5 to #8 were not seeded and stayed empty.
 - **WTC-GB windows**: opening them gives the access violation already known for this software; the Heating specialist tab is filled, Process values and End user stay empty.
+
+## Two WCM-FB and three modules, no boiler, no manager
+
+The remote controls 26.34 at `35` and `75` and the modules 32.34 at `51`, `52` and `f5` of a third party's scan ([third-party-forum-and-repositories.md](third-party-forum-and-repositories.md),
+section 1), without its boiler and controller.
+
+- The scan asked the room-unit addresses, here `75` too, and not `51` nor `52`. The tree shows three devices: `FB#1`, `FB#2 EM#2` and `EM#3`.
+- `FB#2` is read at `75` and `51`: mixed outside -4.5 °C from the first, flow 33.1 °C from the second.
+- **The device that answers at `f5` as a module is shown as `EM#3`** (window title with 3234). **Its window read everything at `52`**, 31 registers, and nothing at `f5` after the scan: flow 34.2 °C is
+  the value set at `52`; `f5` had 35.3. A module answering at a room unit's address thus makes the tool look for the circuit's settings at the module's own address.
+- Tabs of the three windows: Process values, User, Expert, Heating 1 to 3. No normal room temperature among the user settings; fields 171, 172 and 173 (flow normal, flow setback, frost protection)
+  were empty, not seeded.
