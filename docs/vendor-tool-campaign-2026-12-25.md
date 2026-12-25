@@ -17,7 +17,7 @@ device has already answered that register at that address; a **state** or a **me
 | 3 | Code: the Development windows, what each reads and writes | code | list of requests, new places | done |
 | 4 | Series A, installation profile: 5105 / 5107, module and manager values | tool | settings confirmed | running |
 | 5 | Series B, Development windows on a WTC-GB | tool | every window opened or a reason | done, but for the resets (tool error) |
-| 6 | Series C, WTC-A 12.00 and 03.15, WTC-OB: user settings, statistics, manufacturer tab | tool | coding of batch 11 | ready on the simulator, WTC-A 12.00 first; waits for the tool to connect again |
+| 6 | Series C, WTC-A 12.00 and 03.15, WTC-OB: user settings, statistics, manufacturer tab | tool | coding of batch 11 | running: WTC-A 12.00 read, its writes next |
 | 7 | Series D, larger installations: cascades, address E, modules, remote controls, WCM-FB with modules | tool and bench | windows, addresses asked, profiles | tool open; bench: four large profiles pass |
 | 8 | Records, hypotheses, definitions, bench, checks | desk | local branches ready | open |
 
@@ -36,6 +36,8 @@ Filled as they run.
   Development windows ([record](../evidence/development-windows-simulated-2026-12-25.md)): 44 counters shown with the seeded values, two bytes low first for h494,
   which stays open; a settings block, the test data and the clearing of the statistics written as the code said. The Reset failed inside the tool,
   which then sent nothing more; the new connection failed too. Not done: the fault history after a reset, the ion calibration write, the test-bench commands.
+- **Series C, WTC-A 12.00** ([record](../evidence/wtc-a-1200-windows-simulated-2026-12-25.md)): every tab read; user settings, counters, manufacturer settings, fault history and
+  live values shown as the hypotheses claim. Four values not in the definitions; the XRAM request of h523 and h524 to correct.
 - **Larger installations, bench**: files for WTC-A and WTC-OB as boilers B to E, boiler E and room units #5 to #8; every profile passes on both ebusd builds
   (72 runs).
 - **Gaps found from the manuals** (D1, D2 and D5 of [installation-configurations.md](../evidence/installation-configurations.md)): one rule for a heating module
