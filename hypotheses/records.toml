@@ -5661,7 +5661,7 @@ status = "open"
 batch = 14
 circuits = ["bc3", "bc4", "bc5"]
 message = "ManufacturerSettings2"
-memory = { area = "eeprom", address = 0x0e, length = 10 }
+memory = { area = "eeprom", address = 0x0e, length = 10, ignored = [0x18, 0x2d] }
 claim = "EEPROM 0x0e to 0x17 of the automat of boilers C, D and E holds its manufacturer settings (S codes) as raw bytes, as on boilers A and B."
 sources = [
   { kind = "vendor-tool", ref = "evidence/boiler-manufacturer-settings.md", note = "the bytes of a boiler named one by one by the tool" },
