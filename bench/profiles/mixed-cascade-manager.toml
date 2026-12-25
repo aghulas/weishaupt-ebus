@@ -1,8 +1,9 @@
 # A cascade of other boilers than the WTC-GB under a system manager: WTC-A 12.00 at A and B, WTC-A
 # 03.15 at C, WTC-OB 05.20 at D. The manuals allow each in a cascade (P12 = A ... E,
 # evidence/larger-cascades, section 1). Composed: no such installation has been read; every
-# identification is that of a single boiler on record. The run asserts what an owner gets today: a file for
-# boiler A only, the files of these automats being keyed to 08.
+# identification is that of a single boiler on record, and boilers B to D answer with the readings of the same automat
+# at 08 (evidence/mixed-cascades). The run asserts a file for each boiler, the status with the manager, and
+# the heat demand of boiler A, available here and nowhere without a manager.
 
 name = "mixed-cascade-manager"
 equipment = "2 x WTC-A (12.00), WTC-A (03.15), WTC-OB (05.20), WCM system manager (66.18); composed"
@@ -13,12 +14,15 @@ circuits = ["ga12"]
 ident = "0a 50 57 2d 00 2d b5 12 00 04 01"   # wtc45a-third-party-data
 [[device]]
 slave = "18"
+circuits = ["ga12_2=ga12"]
 ident = "0a 50 57 2d 00 2d b5 12 00 04 01"   # borrowed from boiler A
 [[device]]
 slave = "38"
+circuits = ["ga315_3=ga315"]
 ident = "0a 50 57 0f 00 0f b1 03 15 03 01"   # wtc25a-sw0315-third-party-reads
 [[device]]
 slave = "78"
+circuits = ["ob_4=ob"]
 ident = "0a 50 57 4f 42 23 bf 05 20 51 03"   # wtc-ob-alone
 [[device]]
 slave = "15"
@@ -45,14 +49,21 @@ first = 4
 
 [[run]]
 scan = ""
-known_limit = "the files of the WTC-A and the WTC-OB are keyed to 08: no file for boilers B, C and D of these types (larger-cascades, Not verified)"
 allowed_errors = [
   'scan config (05|f6): no file from kromschroeder with prefix (05|f6) found',
-  'scan config (05|f6|18|38|78): ERR: element not found',
-  'scan config (18|38|78): no file from kromschroeder with prefix (18|38|78) matches ID',
+  'scan config (05|f6): ERR: element not found',
 ]
 [run.files]
 "08" = "kromschroeder/08.w.ga12.SW1200.csv"
+"18" = "kromschroeder/18.w.ga12_2.SW1200.csv"
+"38" = "kromschroeder/38.w.ga315_3.SW0315.csv"
+"78" = "kromschroeder/78.w.ob_4.HW5103.csv"
 "15" = "kromschroeder/15.w.ka.csv"
 [run.status]
 message = "ka/Status"
+[[run.finds]]                                 # available under a manager only
+query = "find -p -c ga12 PowerDemand"
+lines = 1
+[[run.finds]]                                 # boilers C and D answered the scan
+query = "find -p -c ka Boiler"
+lines = 8

@@ -468,7 +468,7 @@ outcome = { date = "2026-12-23", evidence = "start-optimisation-and-p32", by = "
 id = "h026"
 status = "open"
 batch = 3
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatDHWDemand"
 memory = { area = "ram", address = 0x21, length = 1, mask = 0x02 }
 claim = "Bit 1 of RAM byte 0x21 of the R5 boiler automat is set while the boiler has a hot-water demand."
@@ -484,7 +484,7 @@ targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note 
 id = "h027"
 status = "open"
 batch = 3
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatHeatingRelease"
 memory = { area = "ram", address = 0x25, length = 1, mask = 0x02 }
 claim = "Bit 1 of RAM byte 0x25 of the R5 boiler automat is set while the boiler has a heating release."
@@ -500,7 +500,7 @@ targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note 
 id = "h028"
 status = "open"
 batch = 3
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatFaultCode"
 memory = { area = "ram", address = 0x65, length = 1 }
 claim = "RAM byte 0x65 of the R5 boiler automat holds the number of the current fault or warning code, 0 when none is pending."
@@ -516,7 +516,7 @@ targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note 
 id = "h029"
 status = "open"
 batch = 3
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatDHWTemp"
 memory = { area = "ram", address = 0x6a, length = 1 }
 claim = "RAM byte 0x6a of the R5 boiler automat holds the hot-water temperature in degrees, signed, -40 without a sensor."
@@ -532,7 +532,7 @@ targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note 
 id = "h030"
 status = "confirmed"
 batch = 3
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "ManufacturerSettings"
 memory = { area = "eeprom", address = 0x02, length = 22 }
 claim = "EEPROM 0x02 to 0x17 of the R5 boiler automat hold its manufacturer settings (S codes) in the order of the vendor tool's manufacturer tab, as raw bytes."
@@ -555,7 +555,7 @@ outcome = { date = "2026-12-24", evidence = "boiler-manufacturer-settings", by =
 id = "h031"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatStandby"
 memory = { area = "ram", address = 0x20, length = 1, mask = 0x02 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -572,7 +572,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h032"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatDemandBits"
 memory = { area = "ram", address = 0x21, length = 1, mask = 0x0e }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -589,7 +589,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h033"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatReleaseBits"
 memory = { area = "ram", address = 0x22, length = 1, mask = 0xc8 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -606,7 +606,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h034"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatInputs"
 memory = { area = "ram", address = 0x27, length = 1, mask = 0x0b }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -623,7 +623,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h035"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatChangeoverValve"
 memory = { area = "ram", address = 0x28, length = 1, mask = 0x08 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -640,7 +640,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h036"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatOutputs"
 memory = { area = "ram", address = 0x2b, length = 1, mask = 0x4f }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -657,7 +657,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h037"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatIgnition"
 memory = { area = "ram", address = 0x2c, length = 1, mask = 0x20 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -674,7 +674,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h038"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatSeparatorByte"
 memory = { area = "ram", address = 0x5b, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -691,7 +691,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h039"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatOutsideTemp"
 memory = { area = "ram", address = 0x5f, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -708,7 +708,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h040"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFlueGasTemp"
 memory = { area = "ram", address = 0x60, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -725,7 +725,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h041"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatSupplyTempB12"
 memory = { area = "ram", address = 0x64, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -742,7 +742,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h042"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatBufferTemp"
 memory = { area = "ram", address = 0x66, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -759,7 +759,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h043"
 status = "open"
 batch = 4
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatSupplyTemp"
 memory = { area = "ram", address = 0x68, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -776,7 +776,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h044"
 status = "open"
 batch = 4
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatStandby"
 memory = { area = "ram", address = 0x20, length = 1, mask = 0x02 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -794,7 +794,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h045"
 status = "open"
 batch = 4
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatDemandBits"
 memory = { area = "ram", address = 0x21, length = 1, mask = 0x0e }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -812,7 +812,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h046"
 status = "open"
 batch = 4
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatReleaseBits"
 memory = { area = "ram", address = 0x22, length = 1, mask = 0x64 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -830,7 +830,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h047"
 status = "open"
 batch = 4
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatInputs"
 memory = { area = "ram", address = 0x27, length = 1, mask = 0x0b }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -848,7 +848,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h048"
 status = "open"
 batch = 4
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatChangeoverValve"
 memory = { area = "ram", address = 0x28, length = 1, mask = 0x08 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -866,7 +866,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h049"
 status = "open"
 batch = 4
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatOutputs"
 memory = { area = "ram", address = 0x2b, length = 1, mask = 0x4f }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -884,7 +884,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h050"
 status = "open"
 batch = 4
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatIgnition"
 memory = { area = "ram", address = 0x2c, length = 1, mask = 0x20 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -902,7 +902,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h051"
 status = "open"
 batch = 4
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSeparatorByte"
 memory = { area = "ram", address = 0x5b, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -920,7 +920,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h052"
 status = "open"
 batch = 4
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatOutsideTemp"
 memory = { area = "ram", address = 0x5f, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -938,7 +938,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h053"
 status = "open"
 batch = 4
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFlueGasTemp"
 memory = { area = "ram", address = 0x60, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -956,7 +956,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h054"
 status = "open"
 batch = 4
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatBufferTemp"
 memory = { area = "ram", address = 0x66, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -974,7 +974,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h055"
 status = "open"
 batch = 4
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSupplyTemp"
 memory = { area = "ram", address = 0x68, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -3840,7 +3840,7 @@ note = "Read here only in the register survey of 2026-11-19, not with ebusd's ow
 id = "h436"
 status = "confirmed"
 batch = 7
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerStartsPair"
 register = 3196
 registers = [3196, 3197]
@@ -3858,7 +3858,7 @@ outcome = { date = "2026-12-23", evidence = "wtc-ob-18b-owner-reads", by = "B-o-
 id = "h437"
 status = "confirmed"
 batch = 7
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "BurnerHoursPair"
 register = 3198
 registers = [3198, 3199]
@@ -3876,7 +3876,7 @@ outcome = { date = "2026-12-23", evidence = "wtc-ob-18b-owner-reads", by = "B-o-
 id = "h438"
 status = "confirmed"
 batch = 7
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "OilConsumptionPair"
 register = 3792
 registers = [3792, 3793]
@@ -4009,7 +4009,7 @@ targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 03.06"], sof
 id = "h445"
 status = "open"
 batch = 10
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatIonisation"
 memory = { area = "ram", address = 0x61, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4025,7 +4025,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h446"
 status = "open"
 batch = 10
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatGasSignal"
 memory = { area = "ram", address = 0x62, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4041,7 +4041,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h447"
 status = "open"
 batch = 10
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFaultCode"
 memory = { area = "ram", address = 0x65, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4057,7 +4057,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h448"
 status = "open"
 batch = 10
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatDHWTemp"
 memory = { area = "ram", address = 0x6a, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4073,7 +4073,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h449"
 status = "open"
 batch = 10
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatSetpoints"
 memory = { area = "ram", address = 0x6e, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4089,7 +4089,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h450"
 status = "open"
 batch = 10
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFanSpeed"
 memory = { area = "ram", address = 0x70, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4105,7 +4105,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h451"
 status = "open"
 batch = 10
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFanPWM"
 memory = { area = "ram", address = 0x77, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer of this automat to a RAM read is on record anywhere, ours or third-party; it answers the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
@@ -4121,7 +4121,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h452"
 status = "open"
 batch = 10
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatIonisation"
 memory = { area = "ram", address = 0x61, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -4137,7 +4137,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h453"
 status = "open"
 batch = 10
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFaultCode"
 memory = { area = "ram", address = 0x65, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -4153,7 +4153,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h454"
 status = "open"
 batch = 10
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatDHWTemp"
 memory = { area = "ram", address = 0x6a, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -4169,7 +4169,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h455"
 status = "open"
 batch = 10
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSetpoints"
 memory = { area = "ram", address = 0x6e, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -4185,7 +4185,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h456"
 status = "open"
 batch = 10
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFanSpeed"
 memory = { area = "ram", address = 0x70, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -4201,7 +4201,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h457"
 status = "open"
 batch = 10
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFanPWM"
 memory = { area = "ram", address = 0x77, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
@@ -4220,7 +4220,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h458"
 status = "open"
 batch = 11
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters1"
 memory = { area = "eeprom", address = 0xa2, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4236,7 +4236,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h459"
 status = "open"
 batch = 11
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters2"
 memory = { area = "eeprom", address = 0xac, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4252,7 +4252,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h460"
 status = "open"
 batch = 11
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters3"
 memory = { area = "eeprom", address = 0xb6, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4268,7 +4268,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h461"
 status = "open"
 batch = 11
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters4"
 memory = { area = "eeprom", address = 0xc0, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4284,7 +4284,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h462"
 status = "open"
 batch = 11
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters5"
 memory = { area = "eeprom", address = 0xca, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4300,7 +4300,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h463"
 status = "open"
 batch = 11
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters6"
 memory = { area = "eeprom", address = 0xd4, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4316,7 +4316,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h464"
 status = "open"
 batch = 11
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultCounters7"
 memory = { area = "eeprom", address = 0xde, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4332,7 +4332,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h465"
 status = "open"
 batch = 11
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatServiceHours"
 memory = { area = "eeprom", address = 0x9c, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4348,7 +4348,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h466"
 status = "open"
 batch = 11
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatEventCounters"
 memory = { area = "eeprom", address = 0xe0, length = 4 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4364,7 +4364,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h467"
 status = "open"
 batch = 11
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "TotalCounters"
 memory = { area = "eeprom", address = 0xeb, length = 8 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
@@ -4381,7 +4381,7 @@ note = "Bytes on record without their request: a WTC 45-A holds 9a a7 00 / c9 29
 id = "h468"
 status = "open"
 batch = 11
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "UserSettings"
 memory = { area = "eeprom", address = 0x3d, length = 7 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "the source of the WTC 45-A dumps quotes this request with a sample answer, 00 3c 1e 14 32 13 0f 18, not a captured telegram; the automat answers the service in the established read" }
@@ -4398,7 +4398,7 @@ note = "Bytes of the dump, equal to the sample answer: a WTC 45-A holds 3c 1e 14
 id = "h469"
 status = "open"
 batch = 11
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters1"
 memory = { area = "eeprom", address = 0xa2, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4415,7 +4415,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h470"
 status = "open"
 batch = 11
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters2"
 memory = { area = "eeprom", address = 0xac, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4432,7 +4432,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h471"
 status = "open"
 batch = 11
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters3"
 memory = { area = "eeprom", address = 0xb6, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4449,7 +4449,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h472"
 status = "open"
 batch = 11
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters4"
 memory = { area = "eeprom", address = 0xc0, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4466,7 +4466,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h473"
 status = "open"
 batch = 11
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters5"
 memory = { area = "eeprom", address = 0xca, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4483,7 +4483,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h474"
 status = "open"
 batch = 11
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters6"
 memory = { area = "eeprom", address = 0xd4, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4500,7 +4500,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h475"
 status = "open"
 batch = 11
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultCounters7"
 memory = { area = "eeprom", address = 0xde, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4517,7 +4517,7 @@ note = "Bytes on record without their request: the dump of a WTC 25-A holds smal
 id = "h476"
 status = "open"
 batch = 11
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatServiceHours"
 memory = { area = "eeprom", address = 0x9c, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4534,7 +4534,7 @@ note = "Bytes on record without their request: a WTC 25-A holds f5 06 = 1 781 h;
 id = "h477"
 status = "open"
 batch = 11
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatEventCounters"
 memory = { area = "eeprom", address = 0xe0, length = 4 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4550,7 +4550,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h478"
 status = "open"
 batch = 11
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "TotalCounters"
 memory = { area = "eeprom", address = 0xeb, length = 8 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4566,7 +4566,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h479"
 status = "open"
 batch = 11
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "UserSettings"
 memory = { area = "eeprom", address = 0x3d, length = 7 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
@@ -4583,7 +4583,7 @@ note = "Bytes on record without their request: a WTC 25-A holds 29 29 14 32 16 0
 id = "h480"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup1"
 memory = { area = "eeprom", address = 0x352, length = 2 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4599,7 +4599,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h481"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup2"
 memory = { area = "eeprom", address = 0x358, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4615,7 +4615,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h482"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup3"
 memory = { area = "eeprom", address = 0x362, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4631,7 +4631,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h483"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup4"
 memory = { area = "eeprom", address = 0x36c, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4647,7 +4647,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h484"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup5"
 memory = { area = "eeprom", address = 0x376, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4663,7 +4663,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h485"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup6"
 memory = { area = "eeprom", address = 0x380, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4679,7 +4679,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h486"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup7"
 memory = { area = "eeprom", address = 0x38a, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4695,7 +4695,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h487"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup8"
 memory = { area = "eeprom", address = 0x394, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4711,7 +4711,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h488"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup9"
 memory = { area = "eeprom", address = 0x39e, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4727,7 +4727,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h489"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup10"
 memory = { area = "eeprom", address = 0x3a8, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4743,7 +4743,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h490"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup11"
 memory = { area = "eeprom", address = 0x3b2, length = 6 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4759,7 +4759,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h491"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "FaultCounterGroup12"
 memory = { area = "eeprom", address = 0x3c6, length = 4 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4775,7 +4775,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h492"
 status = "open"
 batch = 11
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "StartStatistics"
 memory = { area = "eeprom", address = 0x336, length = 8 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read of EEPROM 0x33e to 0x349, and the table of software 04.xx held for 05.20 at every place read so far" }
@@ -4791,7 +4791,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "t
 id = "h493"
 status = "open"
 batch = 11
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "UserSettings"
 memory = { area = "eeprom", address = 0x300, length = 5 }
 claim = "EEPROM 0x300 to 0x303 of a boiler automat (WTC-GB) holds the flow setpoints for normal and setback operation, the hot-water setpoint and a summer/winter byte; 0x304 is their check byte."
@@ -4807,7 +4807,7 @@ targets = { devices = ["WTC-GB boiler automat"], software = ["1104"], note = "on
 id = "h494"
 status = "open"
 batch = 11
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "ErrorEventCounters"
 memory = { area = "eeprom", address = 0x192, length = 4 }
 unread = { established = "EventCounters", evidence = "survey-reads", note = "the bytes were read inside a longer request; not with this very one" }
@@ -4874,7 +4874,7 @@ targets = { devices = ["WCM-KA system manager"], software = ["any"], note = "the
 id = "h498"
 status = "open"
 batch = 12
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryPointer"
 memory = { area = "eeprom", address = 0x13c, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -4890,7 +4890,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h499"
 status = "open"
 batch = 12
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryPointer"
 memory = { area = "eeprom", address = 0x13c, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -4906,7 +4906,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h500"
 status = "open"
 batch = 12
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryEntry1"
 memory = { area = "eeprom", address = 0x100, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -4922,7 +4922,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h501"
 status = "open"
 batch = 12
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryEntry2"
 memory = { area = "eeprom", address = 0x10a, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -4938,7 +4938,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h502"
 status = "open"
 batch = 12
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryEntry3"
 memory = { area = "eeprom", address = 0x114, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -4954,7 +4954,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h503"
 status = "open"
 batch = 12
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryEntry4"
 memory = { area = "eeprom", address = 0x11e, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -4970,7 +4970,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h504"
 status = "open"
 batch = 12
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryEntry5"
 memory = { area = "eeprom", address = 0x128, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -4986,7 +4986,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h505"
 status = "open"
 batch = 12
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "FaultHistoryEntry6"
 memory = { area = "eeprom", address = 0x132, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5002,7 +5002,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h506"
 status = "open"
 batch = 12
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryEntry1"
 memory = { area = "eeprom", address = 0x100, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5018,7 +5018,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h507"
 status = "open"
 batch = 12
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryEntry2"
 memory = { area = "eeprom", address = 0x10a, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5034,7 +5034,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h508"
 status = "open"
 batch = 12
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryEntry3"
 memory = { area = "eeprom", address = 0x114, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5050,7 +5050,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h509"
 status = "open"
 batch = 12
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryEntry4"
 memory = { area = "eeprom", address = 0x11e, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5066,7 +5066,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h510"
 status = "open"
 batch = 12
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryEntry5"
 memory = { area = "eeprom", address = 0x128, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5082,7 +5082,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h511"
 status = "open"
 batch = 12
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "FaultHistoryEntry6"
 memory = { area = "eeprom", address = 0x132, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5098,7 +5098,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h512"
 status = "open"
 batch = 12
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "ManufacturerSettings1"
 memory = { area = "eeprom", address = 0x1, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5114,7 +5114,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h513"
 status = "open"
 batch = 12
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "ManufacturerSettings1"
 memory = { area = "eeprom", address = 0x1, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5130,7 +5130,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h514"
 status = "open"
 batch = 12
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "ManufacturerSettings2"
 memory = { area = "eeprom", address = 0xb, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5146,7 +5146,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h515"
 status = "open"
 batch = 12
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "ManufacturerSettings2"
 memory = { area = "eeprom", address = 0xb, length = 10 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5162,7 +5162,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h516"
 status = "open"
 batch = 12
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "UserSettings"
 memory = { area = "eeprom", address = 0xc3, length = 8 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5178,7 +5178,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h517"
 status = "open"
 batch = 12
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "InstallerParametersA"
 memory = { area = "eeprom", address = 0xa1, length = 10 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5194,7 +5194,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h518"
 status = "open"
 batch = 12
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "AutomatInputs"
 memory = { area = "xram", address = 0xe1fe, length = 1 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5210,7 +5210,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h519"
 status = "open"
 batch = 12
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "AutomatOutputs"
 memory = { area = "xram", address = 0xe31d, length = 2 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5226,7 +5226,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h520"
 status = "open"
 batch = 12
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "AutomatPumpOutputs"
 memory = { area = "xram", address = 0xe246, length = 1 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5242,7 +5242,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h521"
 status = "open"
 batch = 12
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "AutomatFanSpeed"
 memory = { area = "xram", address = 0xe312, length = 2 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5258,7 +5258,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h522"
 status = "open"
 batch = 12
-circuits = ["ob", "ob_2", "ob_3", "ob_4"]
+circuits = ["ob", "ob_2", "ob_3", "ob_4", "ob_5"]
 message = "AutomatSupplySetpoint"
 memory = { area = "xram", address = 0xe462, length = 2 }
 unread = { established = "OperatingStatistics1", evidence = "wtc-ob-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5274,7 +5274,7 @@ targets = { devices = ["WTC-OB (hardware 5103)"], software = ["0520"], note = "o
 id = "h523"
 status = "open"
 batch = 12
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatCycleLock"
 memory = { area = "xram", address = 0xf0b3, length = 2 }
 unread = { established = "EventCounters", evidence = "survey-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5290,7 +5290,7 @@ targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note 
 id = "h524"
 status = "open"
 batch = 12
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatCycleLock"
 memory = { area = "xram", address = 0xf05a, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5306,7 +5306,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h525"
 status = "open"
 batch = 12
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatCycleLock"
 memory = { area = "xram", address = 0xff08, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5322,7 +5322,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h526"
 status = "open"
 batch = 12
-circuits = ["bc1", "bc2", "bc3", "bc4"]
+circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatDHWSetpoint"
 memory = { area = "ram", address = 0x6f, length = 1 }
 unread = { established = "EventCounters", evidence = "survey-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5338,7 +5338,7 @@ targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note 
 id = "h527"
 status = "open"
 batch = 12
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatIonisationSetpoint"
 memory = { area = "ram", address = 0xed, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5354,7 +5354,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h528"
 status = "open"
 batch = 12
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4"]
+circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatPumpSignal"
 memory = { area = "ram", address = 0xdc, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5370,7 +5370,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 id = "h529"
 status = "open"
 batch = 12
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatIonisationSetpoint"
 memory = { area = "ram", address = 0xc4, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
@@ -5386,7 +5386,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 id = "h530"
 status = "open"
 batch = 12
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4"]
+circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatPumpSignal"
 memory = { area = "ram", address = 0xb3, length = 1 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }

@@ -2,7 +2,7 @@
 # itself through the vendor's gateway, which then takes master 10 (evidence/larger-cascades,
 # section 1). Composed: no such installation has been read. Boilers C, D and E answer with the
 # identification of boiler B; C and D with the readings of A and B, whose requests are the same at
-# any address. The run asserts what an owner gets today: files for A to D, none for E (f8).
+# any address, and E with those of A. The run asserts a file for each boiler (evidence/boiler-e).
 
 name = "five-wtc-gb-no-manager"
 equipment = "5 x WTC-GB (automat 11.04) at 08, 18, 38, 78, f8, no system manager; composed"
@@ -24,6 +24,7 @@ slave = "78"
 circuits = ["bc4=bc2"]
 ident = "0a 50 57 fa 00 19 13 11 04 05 01"   # borrowed from boiler B
 [[device]]
+circuits = ["bc5=bc1"]
 slave = "f8"                                  # boiler E (master f3): the vendor's address table
 ident = "0a 50 57 fa 00 19 13 11 04 05 01"   # borrowed from boiler B
 [[device]]
@@ -37,15 +38,15 @@ first = 2
 
 [[run]]
 scan = ""
-known_limit = "boiler E (f8) has no file: none was read there, and the fork's files stop at boiler D (larger-cascades, Open)"
 allowed_errors = [
-  'scan config (05|f8): no file from kromschroeder with prefix (05|f8) found',
-  'scan config (05|f8): ERR: element not found',
+  'scan config 05: no file from kromschroeder with prefix 05 found',
+  'scan config 05: ERR: element not found',
 ]
 [run.files]
 "08" = "kromschroeder/08.w.bc1.SW1104.csv"
 "18" = "kromschroeder/18.w.bc2.SW1104.csv"
 "38" = "kromschroeder/38.w.bc3.SW1104.csv"
 "78" = "kromschroeder/78.w.bc4.SW1104.csv"
+"f8" = "kromschroeder/f8.w.bc5.SW1104.csv"
 [run.status]
 message = ""                                  # no participant broadcasts a status here

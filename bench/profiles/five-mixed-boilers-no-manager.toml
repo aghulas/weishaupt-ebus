@@ -1,0 +1,54 @@
+# A cascade without a system manager, driven through the gateway, with other boilers than the WTC-GB at every
+# address, boiler E among them (evidence/mixed-cascades, boiler-e). Composed: no such installation has been read, and the
+# manuals neither allow nor forbid the mix of automats. Each boiler answers with the readings of the same automat
+# at 08. The run asserts a file for each address, and no heat demand at boiler A without a manager.
+
+name = "five-mixed-boilers-no-manager"
+equipment = "WTC-OB (05.20) at A and C, WTC-A (03.15) at B and E, WTC-A (12.00) at D, no system manager; composed"
+
+[[device]]
+slave = "08"
+circuits = ["ob"]
+ident = "0a 50 57 4f 42 23 bf 05 20 51 03"   # wtc-ob-alone
+[[device]]
+slave = "18"
+circuits = ["ga315_2=ga315"]
+ident = "0a 50 57 0f 00 0f b1 03 15 03 01"   # wtc25a-sw0315-third-party-reads
+[[device]]
+slave = "38"
+circuits = ["ob_3=ob"]
+ident = "0a 50 57 4f 42 23 bf 05 20 51 03"   # wtc-ob-alone
+[[device]]
+slave = "78"
+circuits = ["ga12_4=ga12"]
+ident = "0a 50 57 2d 00 2d b5 12 00 04 01"   # wtc45a-third-party-data
+[[device]]
+slave = "f8"
+circuits = ["ga315_5=ga315"]
+ident = "0a 50 57 0f 00 0f b1 03 15 03 01"   # wtc25a-sw0315-third-party-reads
+[[device]]
+slave = "05"
+ident = "0a 50 00 00 00 00 00 01 20 00 98"   # master-00-slave-05
+
+[[traffic]]
+scan_cycle = "00"                             # assumed: it makes ebusd discover the boilers
+every = 600
+first = 2
+
+[[run]]
+scan = ""
+allowed_errors = [
+  'scan config 05: no file from kromschroeder with prefix 05 found',
+  'scan config 05: ERR: element not found',
+]
+[run.files]
+"08" = "kromschroeder/08.w.ob.HW5103.csv"
+"18" = "kromschroeder/18.w.ga315_2.SW0315.csv"
+"38" = "kromschroeder/38.w.ob_3.HW5103.csv"
+"78" = "kromschroeder/78.w.ga12_4.SW1200.csv"
+"f8" = "kromschroeder/f8.w.ga315_5.SW0315.csv"
+[run.status]
+message = ""                                  # no participant broadcasts a status here
+[[run.finds]]                                 # no manager: the heat demand of boiler A is not available
+query = "find -p -c ob PowerDemand"
+lines = 0
