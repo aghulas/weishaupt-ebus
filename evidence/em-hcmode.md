@@ -296,3 +296,21 @@ temperature and on the heat drawn.
 the same way: no read of them during a movement was found. In a third database (2026-06-14 to 2026-07-12) each
 module shows 17 movements each way with no pump edge near them and no effect on the flow
 (median 5 min open, 10 min closed); their reason is not known.
+
+## Addition of 2026-12-25 — `Opmode` carries the number of a boiler's fault
+
+While the first boiler reported 57 ([outputs-and-faults-history.md](outputs-and-faults-history.md)),
+the log of the ebusd of the test site showed in `Opmode` (decoded values, no raw telegram kept):
+
+| circuit | before | during | after |
+|---|---|---|---|
+| em1 (`50`, the system manager) | 0 at 12:08:38 | **57** at 12:08:57 and 12:09:17 | 0 at 12:09:36 |
+| em2 (`51`, heating module) | 0 at 12:08:41 | 0 at 12:09:00 | 0 at 12:09:20 |
+| em3 (`52`, heating module) | 0 at 12:08:40 | 0 at 12:09:00 | 0 at 12:09:21 |
+
+No other field of the em1 exchange changed. The manager thus passes the number on to the room unit
+of its own circuit; the two modules do not. The comment of the field says so; its name, type and
+position stay.
+
+**Not established.** One event, one number, first boiler only, burner off. Which values the byte takes
+as an "operating mode": it was 0 before and after. Whether it carries a fault of the manager itself.

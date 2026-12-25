@@ -75,6 +75,24 @@ On 05-08, from 19:27 to 21:23, register 1 of the manager read 181 (no communicat
 unit): the error bit of its broadcast was set and the phase showed no fault number. The phase thus
 carries a boiler's fault, not one of the manager.
 
+**A third number, 57, seen live on 2026-12-25.** Read in the log of the ebusd of the test site
+(decoded values, no raw telegram kept). The first boiler, burner off, reported 57 (communication
+between automat and operating unit, as a warning or a fault: [bc-fault-counters.md](bc-fault-counters.md)):
+
+| Time | Message | Phase | Error bit |
+|---|---|---|---|
+| 12:08:18 | `ka/Boiler1Status` | `BurnerOff` | off |
+| 12:08:48 | `ka/Boiler1Status` | 57 | on |
+| 12:08:52, 12:09:02, 12:09:12 | `KaStatus`, broadcast of the manager | 57 | on |
+| 12:09:18 | `ka/Boiler1Status` | `BurnerOff` | off |
+| 12:09:22 | `KaStatus` | `BurnerOff` | off |
+
+`ka/Boiler2Status` stayed at `BurnerOff`, error bit off. The boiler sends its status every 30 s, so
+the condition lasted less than 60 s; it cleared without a reset. The answer of the manager to the
+room unit carried the number too ([em-hcmode.md](em-hcmode.md), addition of 2026-12-25). Register 1
+of the manager read 0 at 12:08:25 and 12:09:35, before and after; it was not read in between, nor was
+the automat's own byte (h028).
+
 ## Byte 2 of `05 07` from the manager
 
 The value alternates from one telegram to the next between two pairs, `03` / `04` and `05` / `06`.
@@ -118,10 +136,12 @@ circuits 1 and 2 (`35`, `75`), one for circuit 3 (`f5`).
 
 ## Date
 
-Values of 2026-03-08 to 2026-07-12; record written on 2026-12-23.
+Values of 2026-03-08 to 2026-07-12; record written on 2026-12-23. The number 57: 2026-12-25.
 
 ## Not established
 
+- **57 on 2026-12-25**: whether it was the warning W57 or the fault F57. That it cleared by itself
+  speaks for the warning; the display was not seen.
 - **2702, output MFA 2 (h012)**: also recorded on for about 10 s on 05-06 and 05-08 at 12:00, outside
   any `04` window. A read during a run of the pump that something else shows would settle it.
 - **2600, input H1 of the manager (h010)**: closed on 03-09 between 07:36 and 10:32, nothing recorded
