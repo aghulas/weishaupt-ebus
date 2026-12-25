@@ -5279,9 +5279,9 @@ status = "open"
 batch = 12
 circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatCycleLock"
-memory = { area = "xram", address = 0xf0b3, length = 2 }
+memory = { area = "xram", address = 0xb3, length = 2 }
 unread = { established = "EventCounters", evidence = "survey-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
-claim = "XRAM 0xf0b3 to 0xf0b4 of the automat holds the burner cycle lock in seconds, high byte first; whether it counts down or up is not known."
+claim = "XRAM 0xf0b3 to 0xf0b4 of the automat, asked by the low byte 0xb3 without the page (its default page), holds the burner cycle lock in seconds, high byte first; whether it counts down or up is not known."
 sources = [
   { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table WH11928: place, order, coding" },
 ]
@@ -5295,9 +5295,9 @@ status = "open"
 batch = 12
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatCycleLock"
-memory = { area = "xram", address = 0xf05a, length = 2 }
+memory = { area = "xram", address = 0x5a, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read" }
-claim = "XRAM 0xf05a to 0xf05b of the automat holds the burner cycle lock in seconds, high byte first; whether it counts down or up is not known."
+claim = "XRAM 0xf05a to 0xf05b of the automat, asked by the low byte 0x5a without the page (its default page), holds the burner cycle lock in seconds, high byte first; whether it counts down or up is not known."
 sources = [
   { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0012366: place, order, coding" },
 ]
@@ -5311,9 +5311,9 @@ status = "open"
 batch = 12
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatCycleLock"
-memory = { area = "xram", address = 0xff08, length = 2 }
+memory = { area = "xram", address = 0x08, length = 2 }
 unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
-claim = "XRAM 0xff08 to 0xff09 of the automat holds the burner cycle lock in seconds, high byte first; whether it counts down or up is not known."
+claim = "XRAM 0xff08 to 0xff09 of the automat, asked by the low byte 0x08 without the page (its default page), holds the burner cycle lock in seconds, high byte first; whether it counts down or up is not known."
 sources = [
   { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
 ]
