@@ -23,6 +23,13 @@ the status it broadcasts is decoded as `ob/Status` with the meaning of the oil a
 releases that ship 3.2.0, which move the entities; with an older client stay on 3.1.2. With plain
 ebusd, scripts that name the former keys or topics are to be changed ("Changes").
 
+**4.7.0 withdraws reads that 4.5.0 and 4.6.0 had made public**, because no device has answered them at these
+addresses. They are hypotheses again, which ebusd hides from a client not granted the level `NOT_YET_CONFIRMED`:
+`DHWSwitchDiff` and `LegionellaStartTime` of `fs4`, `ManufacturerSettings1` and `ManufacturerSettings2` of `bc3` and
+`bc4`. And a heating module of software 23.xx or 67.xx at `1c` (`fs4`) no longer gets the messages of a room unit, only
+the eleven of a module. An entity or script that uses one of them gets no value any more. Nothing else is withdrawn or
+renamed, and every write stays ("Changes").
+
 **Checked on one installation:** two Weishaupt WTC-GB 250 condensing boilers in cascade
 (automat software 11.04), a WCM-KA 3.0 system manager, two WCM-EM heating modules and two WCM-FS
 room units, one of them addressed for heating circuits 1 and 2; three heating circuits. Other
@@ -713,6 +720,21 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.7.0. Six reads are hidden again and one condition is narrower; everything else is compatible with 4.6.0**,
+  and no write is added or removed.
+  **Withdrawn, because no device has answered them there:** `fs4/DHWSwitchDiff`, `fs4/LegionellaStartTime`,
+  `ManufacturerSettings1` and `ManufacturerSettings2` of `bc3` and `bc4` (all public in 4.6.0 only) are hypotheses again; they stay
+  public on `fs1` to `fs3` and on `bc1`, `bc2`. A heating module of software 23.xx or 67.xx at `1c` gets the eleven
+  messages of a module instead of all those of a room unit (as from 4.5.0); no such module was seen there. If you own a room unit
+  of circuit 4 or a third boiler WTC-GB, one read of these beside the panel makes them public again.
+  **Larger installations, read only, none read yet:** boiler E of a cascade without a system manager (`f8`), WTC-A
+  and WTC-OB boilers at the places B to E, the room units of circuits 5 to 8, and the status and power of boilers C and D at
+  the system manager. ebusd loads the files by itself from the scan.
+  **Now public, read only:** `MixerOpening` and `MixerClosing` (`em2`, `em3`), the short-cycle lock P34 (`ShortCycleLock` of `bc1`,
+  `bc2`), solar use and circulation during the legionella protection (`LegionellaSolar`, `CircWithLegionella` of `fs1` to
+  `fs3`; `LegionellaSolar` of `ka`). Home Assistant discovery may offer them as new entities.
+  **With `find -c ga12`** ebusd also lists `ga12_2`: add `-e` for the exact circuit.
+  **Before you write**, read the new entries of "Known limits": a circuit without a room unit, and the remote control WCM-FB.
 - **New in 4.6.0, compatible with 4.5.0:** nothing public is renamed or removed, and no write is added. More
   settings and counters can be read, so Home Assistant discovery may offer them as new entities.
   **Gas boilers WTC-A:** most of the stored settings the panel shows, 28 more on software 12.00

@@ -13,7 +13,7 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.6.0`, 2026-12-24) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
+| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.7.0`, 2026-12-25) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
 | `aghulas/weishaupt2mqtt` | `v0.6.2` (add-on `0.13.0`) | All-in-one MQTT bridge, definitions 4.6.0, `install` access level |
@@ -528,8 +528,8 @@ on 2026-12-22. Short entries; the detail stays where the link points.
   `fc`; the clients' installation reports aim WRSol reads at `15` only. (The WRSol 2.0 registers
   of A 1029 are released since 3.4.0.)
 - **Larger installations** (A 744): the files `53.w.em4` ... `57.w.em8` are released; since
-  2026-12-25 on the definitions branch `simulateur-code`, not released: boiler E ([record](../evidence/boiler-e.md)), WTC-A and WTC-OB as boilers B to D
-  ([record](../evidence/mixed-cascades.md)), room units #5-#8 ([record](../evidence/room-units-5-to-8.md)); their labels await the owner. Still open: a real
+  2026-12-25, in 4.7.0: boiler E ([record](../evidence/boiler-e.md)), WTC-A and WTC-OB as boilers B to D
+  ([record](../evidence/mixed-cascades.md)), room units #5-#8 ([record](../evidence/room-units-5-to-8.md)); labels accepted by the owner on 2026-12-25. Still open: a real
   answer of any of them; writes on `em4`-`em8` and `fs4`. `1c.w.fs4` (2026-12-24, in 4.5.0): read only, a room unit there not read.
 - **Definition files by device family** (A 460): decided by the owner on 2026-12-23, nothing
   changes. The WCM-FB reads are conditional lines since 4.0.0; the write lines that a WCM-FB

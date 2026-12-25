@@ -3,6 +3,45 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## 4.7.0 (2026-12-25)
+
+**4.7.0 withdraws a few reads that 4.5.0 and 4.6.0 had made public the day before, because no device has answered
+them.** Everything else that worked with 4.6.0 still works, and no write is added or removed. Larger installations get
+their files, all read only: a fifth boiler, WTC-A and WTC-OB boilers in a cascade, room units of circuits 5 to 8.
+
+- **Withdrawn: hypotheses again** (level `NOT_YET_CONFIRMED`, so hidden from a client without that level; requests
+  unchanged). No device has answered these registers at these addresses; the same reads stay public where one has
+  ([record](evidence/confirmed-hypotheses-bus-answers-2026-12-25.md)):
+  - `fs4/DHWSwitchDiff` (P602) and `fs4/LegionellaStartTime` (P607), public in 4.6.0 only; public on `fs1` to `fs3`;
+  - `ManufacturerSettings1` and `ManufacturerSettings2` of `bc3` and `bc4`, public in 4.6.0 only; public on `bc1` and `bc2`.
+- **Withdrawn: the messages of a room unit on a heating module of software 23.xx or 67.xx at `1c`** (`fs4`, from
+  4.5.0). Such a module now gets the eleven messages of a module, as one of 72.xx or 32.xx does, and no longer the
+  other 164, 159 of them public. A precaution: 72.03 is the only module seen at `1c`
+  ([record](evidence/room-unit-or-module.md)). A real room unit at `1c` keeps them, but for the two above.
+- **Boiler E** of a cascade without a system manager (`f8`): `bc5` for a WTC-GB, `ga12_5`, `ga315_5`, `ob_5` for the
+  other automats ([record](evidence/boiler-e.md)).
+- **WTC-A (12.00, 03.15) and WTC-OB as boilers B to D** (`18`, `38`, `78`): circuits `ga12_2` to `ga12_4`, `ga315_2`
+  to `ga315_4`, `ob_2` to `ob_4`; the heat demand of the system manager to such a boiler at A (`PowerDemand` of `ga12`, `ga315`, `ob`), and
+  the status and power of boilers C and D (`ka/Boiler3Status`, `Boiler3Power`, `Boiler4Status`, `Boiler4Power`)
+  ([record](evidence/mixed-cascades.md)).
+- **Room units of circuits 5 to 8** (`3c`, `7c`, `fc`, `24`: `fs5` to `fs8`)
+  ([record](evidence/room-units-5-to-8.md)). None of these larger installations has been read: the reads are those
+  proven on the same device type at another address.
+- **Hypotheses confirmed, now public, read only**: `MixerOpening` and `MixerClosing` of `em2` and `em3`,
+  `ShortCycleLock` (P34) of `bc1` and `bc2` ([record](evidence/heating-run-readings-2026-12-25.md));
+  `LegionellaSolar` (P605) and `CircWithLegionella` (P608) of `fs1` to `fs3`, `LegionellaSolar` of `ka`
+  ([record](evidence/legionella-solar-circulation-2026-12-25.md)).
+- **`InstallerParameters9` of the WTC-GB** (P13, P16, P17) is available only after a valid answer of
+  `InstallerParameters8` without a flue gas damper; an invalid one counted as "no damper" before.
+- **New hidden hypotheses** (level `NOT_YET_CONFIRMED`), from the vendor tool on a simulated bus and its code: fault
+  history and manufacturer settings of the WTC-A; live values of the WTC-GB, WTC-A and WTC-OB; user settings and
+  P-codes of the WTC-OB; the third and fourth places of the two boiler sequences; two solar settings of the room units; two of the
+  remote control WCM-FB (h498 to h552, [triage](docs/hypotheses-triage-2026-12-25.md)). `MixerPumpPWM` has a new label: it
+  is the PWM signal, 0 with a pump switched in steps.
+- **Known limits, new in the notice**: a heating module that answers at `75` or `f5` because circuit 2 or 3 has no
+  room unit gets every message and write of a room unit: do not write there. `SwitchOnRuntime` of a remote control WCM-FB
+  is in minutes, not quarter hours: do not write it. The reads of `ga306` are for a single boiler only.
+
 ## 4.6.0 (2026-12-24)
 
 4.6.0: nothing public is renamed or removed; every read and write that worked with 4.5.0 still works, and no

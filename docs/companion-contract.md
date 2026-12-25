@@ -158,7 +158,7 @@ From 4.3.0, `InstallerParameters9` of `bc1` to `bc4` has a condition on a value:
 only once `InstallerParameters8` has been read and gives no flue gas damper. A consumer must not count it as
 missing, and may see it appear some seconds after the start.
 
-**Larger installations** (in preparation, not in a release yet). New circuits, each with its device in the metadata: `bc5` (boiler E, `f8`); `ga12_<n>`,
+**Larger installations** (from 4.7.0). New circuits, each with its device in the metadata: `bc5` (boiler E, `f8`); `ga12_<n>`,
 `ga315_<n>` and `ob_<n>`, n = 2 to 5, for a WTC-A or a WTC-OB at boiler address B to E (`18`, `38`, `78`, `f8`); `fs5` to `fs8`
 (`3c`, `7c`, `fc`, `24`). A client reads them from the metadata by the device type and never derives a name; the number after the
 underscore is that of the boiler. The names at `08` and at every address released before are unchanged.
@@ -243,9 +243,13 @@ and `step` 15 (the register counts quarter hours; the field is in minutes). Befo
 read-only fields had a negative divisor (`serviceinterval`, -100). A consumer that turns a
 value into a register value as `round(value x divisor)` must use `round(value / -divisor)` for a
 negative one, and read back with `raw x -divisor`. The schema number stays 1; a client states
-the definitions versions it reads (the first number changes with a breaking change; one exception,
+the definitions versions it reads (the first number changes with a breaking change; two exceptions,
 the owner's choice: 3.2.0 renames two WTC-OB names, `renamed_from` given, because only third-party
-users of stock ebusd MQTT or TCP read them by name).
+users of stock ebusd MQTT or TCP read them by name; 4.7.0 withdraws reads that 4.5.0 and 4.6.0 had made public the
+day before, without a known user, because no device has answered them: `fs4/DHWSwitchDiff`, `fs4/LegionellaStartTime`,
+`ManufacturerSettings1` and `2` of `bc3` and `bc4` get `status: "hypothesis"` and the level `NOT_YET_CONFIRMED`, and `fs4` lists only the
+messages of a module for software 23.xx and 67.xx at `1c`). A client that made an entity of a message now marked
+`hypothesis` removes it or shows it as unavailable; it does not wait for a value.
 
 - A message with one field is one value: its label is the message's.
 - A message with several fields has per field a `label` and a `kind`, or `skip: true` for a
