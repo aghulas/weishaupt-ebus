@@ -30,6 +30,10 @@ Filled as they run.
   predicted; 1712 and 1713 shown as three value pairs ([record](../evidence/legionella-solar-circulation-2026-12-25.md)). The unit at `35` does not get this
   tab even as a hot-water module. Then the same two boxes at `75` and at the manager `15`, written and put back as predicted: h495 to h497 proven. The
   tool shows no entry for a central room unit.
-- **Series B** (one WTC-GB): running.
+- **Series B** (one WTC-GB): the boiler window read, no write. P34 = 0 min and P38 = 100 % come from its memory, not from registers 323 and 345 (h421, h422 stay
+  open). The end-user tab exists but its fields stay empty although the tool reads EEPROM 0x300 to 0x304 (h493 stays open). An access violation of the
+  tool at the opening: a restart, which needs the owner's key, comes before the Development windows.
+- **Larger installations, bench**: files for WTC-A and WTC-OB as boilers B to E, boiler E and room units #5 to #8; every profile passes on both ebusd builds
+  (72 runs).
 - **Code**: boiler windows ([record](../evidence/boiler-code-reading-2026-12-25.md), batch 12) and controllers with the Development windows
   ([record](../evidence/controller-code-reading-2026-12-25.md)).
