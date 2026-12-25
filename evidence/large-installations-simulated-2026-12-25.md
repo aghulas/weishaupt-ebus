@@ -97,3 +97,11 @@ before the Write, though the device had answered none of them. Field 383 showed 
 `1c`, 80 to 90. Nothing at the module `53`. So the other writes of step 40 came from registers without a value, or with one the tool does not take.
 
 Field 316 showed "Radiator 75 °C" here while register 296 held "no value": this field's text is not proof of the register's value, here nor in step 40.
+
+### Writes on the five mixed boilers (steps 42 to 44)
+
+One field each, the normal room temperature of the End user tab. The Write goes to the master address of the boiler (`f3` for `f8`), service `50 01`.
+
+**Step 42, boiler E (`f8`, 03.15), 23 to 24 °C.** `50 01 04 18 02 41 18`, `50 01 04 13 02 43 ab`, `50 01 07 c3 01 aa 18 01 ac ab`: EEPROM `0x41` and its check byte `0x43`, then the same two in RAM, `0xaa` and
+`0xac`. The bytes are those computed beforehand. On the 12.00 the copies in RAM are at `0xd3` and `0xd5` (step 32: 21 to 22 °C, `16` and `b7`, the same three telegrams, at `03`). No other
+boiler changed.
