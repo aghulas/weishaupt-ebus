@@ -353,6 +353,48 @@ def log_errors(log, allowed):
     return out
 
 
+def check_finds(ebusd, finds):
+    """The problems of a list of finds: the number of messages listed, or the exact answer."""
+    bad = []
+    for f in finds:
+        answer = ebusd.ask(f["query"]) or ""
+        if "answer" in f:  # the exact answer instead: a write ebusd must refuse
+            if answer.strip() != f["answer"]:
+                bad.append(f"{f['query']}: answered {answer.strip()!r}, expected {f['answer']!r}")
+            continue
+        lines = [line for line in answer.splitlines() if line.strip() and not line.startswith("ERR")]
+        if len(lines) != f["lines"]:
+            bad.append(f"{f['query']}: {len(lines)} messages listed, expected {f['lines']}")
+    return bad
+
+
+def check_steps(ebusd, profile, steps, pause=2):
+    """The steps of a run, in order: a device answers a request differently from now on, ebusd reads the
+    message, then the finds of the step. The answers of the profile are put back at the end."""
+    bad, before = [], []
+    try:
+        for step in steps:
+            dev = profile.devices[int(step["slave"], 16)]
+            key = tuple(busim.hexbytes(step["request"]))
+            before.append((dev, key, dev.answers.get(key)))
+            # ebusd keeps the time of a change and of a condition's last check in whole seconds: a change
+            # in the second of a check would not be seen
+            time.sleep(pause)
+            dev.answers[key] = busim.hexbytes(step["answer"])
+            answer = ebusd.ask(f"read -f {step['read']}") or ""
+            if not answer or answer.startswith("ERR"):
+                bad.append(f"step {step['what']}: read {step['read']}: {answer or 'no answer'}")
+            time.sleep(pause)
+            bad += [f"step {step['what']}: {b}" for b in check_finds(ebusd, step["finds"])]
+    finally:
+        for dev, key, answer in reversed(before):
+            if answer is None:
+                dev.answers.pop(key, None)
+            else:
+                dev.answers[key] = answer
+    return bad
+
+
 def check_run(ebusd, profile, run, tree, msgs):
     """Returns (result dict, problems)."""
     want = {a.lower(): f for a, f in run.get("files", {}).items()}
@@ -393,15 +435,8 @@ def check_run(ebusd, profile, run, tree, msgs):
             read_bad.append(f"{circuit}/{message} ({r['evidence']}): {'; '.join(diff)}")
     bad += read_bad
     # finds: an ebusd find and the number of messages it must list (a condition resolved or not)
-    for f in run.get("finds", []):
-        answer = ebusd.ask(f["query"]) or ""
-        if "answer" in f:  # the exact answer instead: a write ebusd must refuse
-            if answer.strip() != f["answer"]:
-                bad.append(f"{f['query']}: answered {answer.strip()!r}, expected {f['answer']!r}")
-            continue
-        lines = [line for line in answer.splitlines() if line.strip() and not line.startswith("ERR")]
-        if len(lines) != f["lines"]:
-            bad.append(f"{f['query']}: {len(lines)} messages listed, expected {f['lines']}")
+    bad += check_finds(ebusd, run.get("finds", []))
+    bad += check_steps(ebusd, profile, run.get("steps", []))
     # status broadcast from f1
     status = run.get("status", {}).get("message")
     holders = []

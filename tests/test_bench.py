@@ -410,6 +410,38 @@ class Cache(unittest.TestCase):
                          "image sha256:abc")
 
 
+class Steps(unittest.TestCase):
+    """The steps of a run: an answer that changes while ebusd runs."""
+
+    REQUEST, ANSWER = "50 00 05 f3 32 4b 02 23", "00 c2 02 15 45 00"
+
+    def setUp(self):
+        self.dev = mock.Mock(answers={tuple(busim.hexbytes(self.REQUEST)): busim.hexbytes(self.ANSWER)})
+        self.profile = mock.Mock(devices={0x18: self.dev})
+        self.step = {"what": "not valid", "slave": "18", "request": self.REQUEST, "answer": "05 00 00 00 00 00",
+                     "read": "-c bc2 InstallerParameters8", "finds": [{"query": "find x", "lines": 0}]}
+
+    def ebusd(self, find):
+        seen = []
+
+        def ask(command):
+            seen.append((command, list(self.dev.answers[tuple(busim.hexbytes(self.REQUEST))])))
+            return find if command.startswith("find") else "5;x"
+        return mock.Mock(ask=ask), seen
+
+    def test_the_answer_changes_then_comes_back(self):
+        ebusd, seen = self.ebusd("ERR: element not found")
+        self.assertEqual(bench.check_steps(ebusd, self.profile, [self.step], pause=0), [])
+        self.assertEqual(seen[0], ("read -f -c bc2 InstallerParameters8", [5, 0, 0, 0, 0, 0]))
+        self.assertEqual(self.dev.answers, {tuple(busim.hexbytes(self.REQUEST)): busim.hexbytes(self.ANSWER)})
+
+    def test_a_message_listed_against_the_step_is_a_problem(self):
+        ebusd, _ = self.ebusd("bc2 InstallerParameters9 = 0")
+        bad = bench.check_steps(ebusd, self.profile, [self.step], pause=0)
+        self.assertEqual(len(bad), 1)
+        self.assertIn("step not valid: find x: 1 messages listed, expected 0", bad[0])
+
+
 class Selection(unittest.TestCase):
     """--select affected: which changed files can reach a run."""
 

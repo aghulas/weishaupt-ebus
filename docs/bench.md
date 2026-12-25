@@ -114,6 +114,9 @@ profile; where a record has only a scan result, the profile says the answer is c
 - **Finds.** Each `finds` entry of a run: an ebusd `find` query and the number of messages it
   must list (an `ERR` answer counts as none), for what a condition makes available or not. With
   `answer` in place of `lines`, the exact answer: a write that ebusd must refuse.
+- **Steps.** Each `steps` entry of a run, in order, after the finds: from now on the device `slave`
+  gives `answer` to `request`, ebusd reads the message named by `read`, then the step's own `finds`
+  are checked. For a condition that must follow, or not follow, a changed answer.
 - **Status broadcast.** The message that holds the status from `f1` (`find -d -p Status`), the
   one the run names and no other (`""`: none).
 - **No ERR line.** Every error line of ebusd fails the run, unless the run lists it in
@@ -144,7 +147,7 @@ profile; where a record has only a scan result, the profile says the answer is c
 | `mixed-cascade-manager` | WTC-A 12.00 at A and B, WTC-A 03.15 at C, WTC-OB 05.20 at D, system manager; composed | `--scanconfig`: `08.w.ga12.SW1200`, `18.w.ga12_2.SW1200`, `38.w.ga315_3.SW0315`, `78.w.ob_4.HW5103`, `15.w.ka`; `ka/Status`; the conditional heat demand and status of boilers C and D available (`finds`) |
 | `wtc25a-0315-wrsol` | WTC 25-A (03.15), WRSol 2.0 (TEM), WCM-EM, WCM-FS, no system manager | `--scanconfig`: `08.w.ga315.SW0315`, room unit and module files, `ga315/Status`; at `15` the WRSol's `tem/15..wrsol.SW2522` (from 3.4.0; `15..sol` up to 3.6.x) and its seven reads |
 | `wtc25a-0315-wrsol240-fc` | `wtc25a-0315-wrsol` with a WRSol 2.40 (software 2422) at `fc` in place of the 2.0 at `15`; composed (identification from the scan result and the vendor document) | `--scanconfig`: `fc` scanned as TEM and `tem/fc..wrsol.SW2422` loaded (from 3.7.0), no read answered (none on record) |
-| `two-wtc-gb-one-damper` | 2 x WTC-GB (11.04), one without and one with a flue gas damper; those of the first composed | `--scanconfig`: 2 files; `InstallerParameters9` listed for the first boiler only |
+| `two-wtc-gb-one-damper` | 2 x WTC-GB (11.04), one without and one with a flue gas damper; those of the first composed | `--scanconfig`: 2 files; `InstallerParameters9` listed for the first boiler only, and not on an answer that is not valid (steps) |
 | `two-wtc-gb-manager-two-em-wrsol-16` | the test installation plus a WRSol 2.0 at `16` (setting 7, inferred: `evidence/sol-identification.md`, "eBUS address") | `--scanconfig`: the 9 files of the test installation, the WRSol identified at `16` with no file, `ka/Status` |
 | `wtc45a-1200-fs` | WTC 45-A (12.00 / HW 04.01), WCM-FS (master `30`), no system manager; third-party capture | `--scanconfig`: `08.w.ga12.SW1200`, `ga12/Status`; `35` not on record (timeout allowed) |
 | `wtc60-1200-three-em` | WTC-60 (12.00 / HW 04.01), modules 72.03 at `51`, `52`, `53`, room units 27.26 at `75`, `f5`, module #4 also at `1c`, no system manager; third-party scan and log (`aghulas/weishaupt-ebus#18`) | `--scanconfig`: `08.w.ga12.SW1200`, `51.w.em2`, `52.w.em3`, `75.w.fs2`, `f5.w.fs3`, `ga12/Status`; `1c.w.fs4` with only the 11 messages of a module (`finds`), `53` not found (known limit); `--scanconfig=53`: `53.w.em4` |
