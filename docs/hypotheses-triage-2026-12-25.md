@@ -48,5 +48,6 @@ the gain for one exchange: what a panel shows at the same moment comes first.
 | 11 | room unit beside a solar controller | `SolarYieldDHW`, `SolarYieldDHWCondition` | parameter 611 | h531, h532 |
 
 The manufacturer settings of the WTC-A (h512 to h515) have no panel value: one read whose check byte fits settles the place, not the scales.
-On the test installation: h010, h012, h019 to h021 and h026 to h028 wait for a state, h523 for a burner stop, h494 for a counter that is not 0.
+Settled later the same day: h019, h020 and h421 ([record](../evidence/heating-run-readings-2026-12-25.md)).
+On the test installation: h010, h012, h021 and h026 to h028 wait for a state, h523 for a burner stop, h494 for a counter that is not 0.
 

@@ -327,7 +327,7 @@ answered in the register survey of 2026-11-19 (all 0, burners off):
 
 | Id | Message | Register | Read here | To compare |
 |---|---|---|---|---|
-| h439 | `em2`, `em3` `MixerPumpPWM` | 645 | 0 % | speed of the mixer-circuit pump, against `PumpSpeedMin` / `PumpSpeedMax` |
+| h439 | `em2`, `em3` `MixerPumpPWM` | 645 | 0 % | PWM signal of a speed-controlled mixer-circuit pump, against `PumpSpeedMin` / `PumpSpeedMax`; 0 with a pump switched in steps, even running (2026-12-25) |
 | h440 | `em2`, `em3` `ChargingPump` | 83 | 0 | the hot-water charging pump running |
 | h441 | `em2`, `em3` `CirculationPump` | 100 | 0 | the circulation pump running |
 

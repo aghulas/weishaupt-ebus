@@ -305,7 +305,8 @@ back, read 86 and 87 while `HcMode` of the same module shows an opening, then a 
 lasts about 60 to 80 s): 86 = 1 and 87 = 0 while opening, the reverse while closing, confirm both;
 anything else refutes them. No temperature to follow. Movements are most likely at the start and
 the end of heating; input H1 of `51` gives both for circuit 2, circuit 3 follows its program. Read
-only, on the owner's word; the same window reads 83 and 100 (h440, h441).
+only, on the owner's word; the same window reads 83 and 100 (h440, h441). **Done 2026-12-25**, both
+confirmed, h421 with them ([record](../evidence/heating-run-readings-2026-12-25.md)).
 
 Extended: h021 (65019) and h022 (12) to em2; h023 (register 1) to fs2; h025 (315) to fs1 and fs2.
 

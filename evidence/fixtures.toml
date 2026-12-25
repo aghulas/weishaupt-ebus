@@ -3579,3 +3579,21 @@ where = "row"
 readings = [
   { message = "LegionellaStartTime", master = "d5 f4 fd", slave = "58 00", expect = { value = "22:00" } },
 ]
+
+[[block]]
+evidence = "heating-run-readings-2026-12-25"
+date = "2026-11-19"
+circuit = "bc1"
+where = "row"
+readings = [
+  { message = "ShortCycleLock", master = "9d 43 01", slave = "00 00", expect = { value = 0 } },
+]
+
+[[block]]
+evidence = "heating-run-readings-2026-12-25"
+date = "2026-11-19"
+circuit = "bc2"
+where = "row"
+readings = [
+  { message = "ShortCycleLock", master = "9d 43 01", slave = "00 00", expect = { value = 0 } },
+]

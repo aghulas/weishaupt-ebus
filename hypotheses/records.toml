@@ -339,7 +339,7 @@ outcome = { date = "2026-12-23", evidence = "vendor-tool-settings-coding-2026-12
 
 [[hypothesis]]
 id = "h019"
-status = "open"
+status = "confirmed"
 batch = 2
 circuits = ["em2", "em3"]
 message = "MixerOpening"
@@ -348,14 +348,16 @@ claim = "Register 86 of a WCM-EM module is 1 while its mixer motor is driven ope
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "b5-35-86: room unit form with its modules, mixer opening, UIN, an output state read at the module" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-19.md", note = "modules 51 and 52 answered 00 00 (0); module 52 also on 2026-12-18" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "decoded values: on while the mixer opened, off at rest and while it closed, 51 and 52" },
 ]
 expect = { values = { 0 = "Off", 1 = "On" }, read_here = "0 on both modules" }
 compare = { what = "whether the mixer of the circuit is moving open at the same moment", level = "display", menu = "room unit, info, heating circuit" }
 targets = { devices = ["WCM-EM heating module behind a WCM-FS room unit"], software = ["any"], note = "a reading while the mixer opens (after a raise of the flow setpoint) settles it" }
+outcome = { date = "2026-12-25", evidence = "heating-run-readings-2026-12-25", by = "owner", summary = "equal to HcMode valveopening at rest, with one valve opening, both opening and both closing, on both modules, and to what the operator saw; one software (7203)" }
 
 [[hypothesis]]
 id = "h020"
-status = "open"
+status = "confirmed"
 batch = 2
 circuits = ["em2", "em3"]
 message = "MixerClosing"
@@ -364,10 +366,12 @@ claim = "Register 87 of a WCM-EM module is 1 while its mixer motor is driven clo
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "b5-35-87: room unit form with its modules, mixer closing (not captioned on the form; the register after mixer opening), UIN, an output state read at the module" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-19.md", note = "modules 51 and 52 answered 00 00 (0); module 52 also on 2026-12-18" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "decoded values: on while the mixer closed, off at rest and while it opened, 51 and 52" },
 ]
 expect = { values = { 0 = "Off", 1 = "On" }, read_here = "0 on both modules" }
 compare = { what = "whether the mixer of the circuit is moving closed at the same moment", level = "display", menu = "room unit, info, heating circuit" }
 targets = { devices = ["WCM-EM heating module behind a WCM-FS room unit"], software = ["any"], note = "a reading while the mixer closes settles it" }
+outcome = { date = "2026-12-25", evidence = "heating-run-readings-2026-12-25", by = "owner", summary = "equal to HcMode valveclosing at rest, with one valve opening, both opening and both closing, on both modules, and to what the operator saw; one software (7203)" }
 
 [[hypothesis]]
 id = "h021"
@@ -381,6 +385,7 @@ sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "b5-52-65019: room unit form with its modules, 'voltage', UIN, 0 manual off, 1 manual on, 2 Auto off, 3 Auto on, read at the module" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "module 52 answered 02 00 (2) in two rounds; room unit 35 answered no value (00 80)" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "51 (em2), survey pass 2 of 2026-11-19: single read 51 50 22 03 45 fb fd, the message's own request; answer bytes `02 00` = 2" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "automatic off on 51 and 52 while the circuit pumps ran: not the output of this pump" },
 ]
 expect = { values = { 0 = "Manual off", 1 = "Manual on", 2 = "Automatic off", 3 = "Automatic on" }, read_here = "2 on module 52; 2 on 51 (survey 2026-11-19)" }
 compare = { what = "which output of the module this is, and its state in the room unit's info or relay test", level = "display", menu = "room unit, info" }
@@ -491,6 +496,7 @@ claim = "Bit 1 of RAM byte 0x25 of the R5 boiler automat is set while the boiler
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "r5-ram-25: boiler window, process values, heating release, symbol HZ_frei, symbol file WH11928" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "boilers 08 and 18 answered 80 (bit 1 clear) in three rounds" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "18: off at rest, on during the chimney-sweep operation, one read, nothing on the panel to compare" },
 ]
 expect = { values = { 0 = "no heating release", 1 = "heating release" }, read_here = "0 on 08 and 18" }
 compare = { what = "heating release (effective heat demand) shown on the boiler display, at the same moment", level = "display" }
@@ -3526,7 +3532,7 @@ outcome = { date = "2026-12-23", evidence = "start-optimisation-and-p32", by = "
 
 [[hypothesis]]
 id = "h421"
-status = "open"
+status = "confirmed"
 batch = 6
 circuits = ["bc1", "bc2"]
 message = "ShortCycleLock"
@@ -3537,10 +3543,12 @@ sources = [
   { kind = "bus-read", ref = "evidence/register-survey/README.md", note = "how a survey row is read: single requests are the message's own; grouped ones answer eight bytes in request order" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "08 (bc1), survey pass 1 of 2026-11-19: single read 08 50 22 03 9d 43 01, the message's own request; answer bytes `00 00` = 0 min" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "18 (bc2), survey pass 2 of 2026-11-19: single read 18 50 22 03 9d 43 01, the message's own request; answer bytes `00 00` = 0 min" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "panel P34 --- on both boilers (off, manual 83251704 p. 47), 0 on the bus" },
 ]
 expect = { range = [0, 30], unit = "min", read_here = "0 min on 08; 0 min on 18" }
 compare = { what = "the short-cycle lock P34 of the boiler, on its display", level = "installer", menu = "boiler parameters", code = "P34" }
 targets = { devices = ["WTC-GB boiler automat"], software = ["1104"], note = "the display of P34 beside a reading settles it; 0 on both test boilers" }
+outcome = { date = "2026-12-25", evidence = "heating-run-readings-2026-12-25", by = "owner", summary = "P34 shows off on both boilers and both answer 0; only off was seen, the unit is that of the vendor's register list" }
 note = "Read here only in the register survey of 2026-11-19, not with ebusd's own message: the boilers' answers are to the message's own request. "
 
 [[hypothesis]]
@@ -3556,6 +3564,7 @@ sources = [
   { kind = "bus-read", ref = "evidence/register-survey/README.md", note = "how a survey row is read: single requests are the message's own; grouped ones answer eight bytes in request order" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "08 (bc1), survey pass 1 of 2026-11-19: single read 08 50 22 03 cd 59 01, the message's own request; answer bytes `e8 03` = 100.0 %" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "18 (bc2), survey pass 2 of 2026-11-19: single read 18 50 22 03 cd 59 01, the message's own request; answer bytes `e8 03` = 100.0 %" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "P38 is not in the menu of 18, nor in that of 08 (2026-12-23): not comparable on these panels" },
 ]
 expect = { range = [0.0, 100.0], unit = "%", read_here = "100.0 % on 08; 100.0 % on 18" }
 compare = { what = "the maximum hot-water load P38 of the boiler, on its display", level = "installer", menu = "boiler parameters", code = "P38" }
@@ -3898,13 +3907,14 @@ batch = 8
 circuits = ["em2", "em3"]
 message = "MixerPumpPWM"
 register = 645
-claim = "Register 645 of a WCM-EM module is the speed of its mixer-circuit pump in percent (the PWM signal), 0 when the pump is off."
+claim = "Register 645 of a WCM-EM module is the PWM signal of its mixer-circuit pump in percent; it stays 0 where the pump is switched in steps (PumpControl 0), even while the pump runs."
 sources = [
   { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit FS 2.0 with its modules: register 645, UIN, field EdtMischerPWM without a caption, display level, read at the module" },
   { kind = "bus-read", ref = "evidence/register-survey/README.md", note = "how a survey row is read: single requests are the message's own; grouped ones answer eight bytes in request order" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "51 (em2), survey pass 1 of 2026-11-19: grouped read 51 50 22 09 32 85 02 86 02 87 02 88 02 of 4 registers, this register is number 1; not the message's own request; answer bytes `00 00` = 0" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "52 (em3), survey pass 2 of 2026-11-19: grouped read 52 50 22 09 4e f1 01 f2 01 85 02 8a 02 of 4 registers, this register is number 3; not the message's own request; answer bytes `00 00` = 0" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "52 (em3), read alone with 09 02: `00 00` twice = 0" },
+  { kind = "bus-read", ref = "evidence/heating-run-readings-2026-12-25.md", note = "0 on 51 and 52 while MixerPump was on and both pumps turned, PumpControl stepped: the first wording, the speed of the pump, does not hold there" },
 ]
 expect = { range = [0, 100], unit = "%", read_here = "0 on 51; 0 on 52" }
 compare = { what = "the speed of the heating-circuit pump of the module, or its MixerPump state at the same moment", level = "display", menu = "room unit, info" }

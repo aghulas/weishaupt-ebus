@@ -50,3 +50,4 @@ Filled as they run.
   ([record](../evidence/confirmed-hypotheses-bus-answers-2026-12-25.md)); places 3 and 4 of the boiler sequences; two settings of the WCM-FB. Modules at `75` and `f5`: looked at again, the limit stays.
 - **Code**: boiler windows ([record](../evidence/boiler-code-reading-2026-12-25.md), batch 12) and controllers with the Development windows
   ([record](../evidence/controller-code-reading-2026-12-25.md)).
+- **From a heating run on site** ([record](../evidence/heating-run-readings-2026-12-25.md)): h019, h020 and h421 confirmed; h439 reworded, h021, h027 and h422 stay open.
