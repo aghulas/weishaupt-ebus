@@ -1,0 +1,26 @@
+# Vendor tool on the simulator and its code: campaign from 2026-12-25
+
+Two study tools: the vendor's service tool (build `b`) against `scripts/toolsim.py`, and the static
+reading of its code (installer build). Rules: [vendor-tool-write-tests.md](vendor-tool-write-tests.md),
+with the owner's decision of 2026-12-25 (Development menu and all writes allowed, simulator only).
+Raw files: `out/toolsim/<series>/` of the main copy, not versioned.
+
+The simulator proves what the tool sends and shows. A **setting** may be confirmed from it when a real
+device has already answered that register at that address; a **state** or a **measured value** never.
+
+## Order, by expected gain
+
+| # | Work | Means | Expected | Status |
+|---|---|---|---|---|
+| 1 | Sort the open hypotheses: tool or code, real device, contradicted | desk | one class each | open |
+| 2 | Code: 5105 / 5107, P70 `---` of the WTC-GB and WTC-OB, S-code scales of the WTC-GB and WTC-A, fault counter keys, user settings, `ff ff` of the WCM-FB | code | codings to check on the simulator | open |
+| 3 | Code: the Development windows, what each reads and writes | code | list of requests, new places | open |
+| 4 | Series A, installation profile: 5105 / 5107, module and manager values | tool | settings confirmed | open |
+| 5 | Series B, Development windows on a WTC-GB | tool | every window opened or a reason | open |
+| 6 | Series C, WTC-A 12.00 and 03.15, WTC-OB: user settings, statistics, manufacturer tab | tool | coding of batch 11 | open |
+| 7 | Series D, larger installations: cascades, address E, modules, remote controls, WCM-FB with modules | tool and bench | windows, addresses asked, profiles | open |
+| 8 | Records, hypotheses, definitions, bench, checks | desk | local branches ready | open |
+
+## Series
+
+Filled as they run.

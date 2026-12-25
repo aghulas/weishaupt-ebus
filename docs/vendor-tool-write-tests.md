@@ -24,8 +24,16 @@ simulator runs: [vendor-tool-simulator.md](vendor-tool-simulator.md).
 - **No approval per batch on the simulator (owner, 2026-12-22).** A write step that runs only
   against `scripts/toolsim.py` goes on the simulator side's "go" alone; the owner's yes is no
   longer asked for it. Everything else in these rules stays: the connection proof, the real-bus
-  check above, the steps never run (the Manufacturer Write, the Development menu), the stop on
-  any write not in the plan. A write to a real device still needs the operator (rule 7).
+  check above, the stop on any write not in the plan. A write to a real device still needs the
+  operator (rule 7).
+- **Development menu and the writes excluded so far: allowed on the simulator (owner,
+  2026-12-25).** The windows of the Development menu, and Clear, Reset, Load, Save all, the
+  Io-parameter Write and the Writes of the boiler windows may run, **against
+  `scripts/toolsim.py` only**, without a yes per step. The limit is the simulator: none of this
+  ever runs on the PC that holds the real adapter, and none of these writes is copied into the
+  definitions. Still the owner's alone: a password, access-level, hardware-key, PC-key or COM
+  dialog (Cancel, note it, go on with something else). The Manufacturer Write asks for the
+  hardware key: if its dialog comes, that path ends there.
 - **Before and after.** At the console: `save`, then the state file is copied to
   `out/toolsim/state-before-W<n>.json`. After the batch: `save`, then
   `scripts/toolsim_statediff.py state-before-W<n>.json toolsim-state.json` lists every register
@@ -41,16 +49,17 @@ simulator runs: [vendor-tool-simulator.md](vendor-tool-simulator.md).
   cannot see the simulator's log, so it waits after step 0 and after every Write step: it reports
   what the tool shows; the session that runs the simulator reads that step's log and answers
   "go" or "stop". Only after "go" does the next step start.
-- **A write not in the plan stops the batch.** Any `WRITE` or `MEM WRITE` line in the step's log
+- **A write not in the plan stops the step** (since 2026-12-25 it is a finding to understand, then
+  the batch goes on; before, the batch waited for the owner). Any `WRITE` or `MEM WRITE` line in the step's log
   that the step's table does not list (as planned or as expected) is a "stop": recorded, and the
   batch waits for the owner. The tool is known to write other fields of a tab
   ([vendor-tool-writes-room-unit.md](../evidence/vendor-tool-writes-room-unit.md), behaviour 1);
   the writes already seen are listed in the tables as expected, the others stop the batch.
 - **Dialogs.** An access-level, PC-key, password or COM dialog stops the batch: it is the owner's.
   A range or "out of limits" dialog is a result: note its text, press OK, send nothing more.
-- **Never in a batch:** Reset history, Clear statistic, Clear history, Activate, Deactivate, Load
-  (from a file), Save all, the Io-parameter Write of a boiler, and any Write of a boiler window
-  until batch W6 is approved on its own.
+- **Never in a batch, until 2026-12-25:** Reset history, Clear statistic, Clear history, Activate,
+  Deactivate, Load (from a file), Save all, the Io-parameter Write of a boiler, and any Write of a
+  boiler window. Lifted on the simulator by the decision above; still never on a real bus.
 
 ## Before the series: one restart onto the new code (needs the main session's OK)
 
