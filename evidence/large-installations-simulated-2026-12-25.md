@@ -111,3 +111,6 @@ The address is the one read in the code beforehand: the user block of the EEPROM
 
 The Read that follows takes the EEPROM block at `0xc3` again. The simulator does not copy one to the other, so it still answered `19`. Whether, and when, a real oil boiler copies the value to its EEPROM and
 renews the check byte `0xce` is not shown here. No other boiler changed.
+
+On the screen the field went back to 25 °C after the Read, with no message: on the simulator the tool gives no sign that the value it reads back is not the one it sent. "Unterschiedliche Firmware" did not
+appear on this tab.
