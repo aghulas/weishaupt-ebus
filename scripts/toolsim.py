@@ -72,6 +72,7 @@ import busim  # noqa: E402
 from busim import ACK, BROADCAST, ESC, NAK, SYN, crc, part, unescape  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FIXTURES = os.path.join(ROOT, "evidence", "fixtures.toml")
 DEFAULT_PORT = 63154  # fixed in the tool, connection type "Mobile", with the host name cocopc
 SYN_INTERVAL = 0.04
 TOOL_QUIET = 0.15  # a cyclic telegram starts only when the tool has sent nothing for this long
@@ -874,7 +875,7 @@ CONSOLE_HELP = ("mark <screen> | set <slave> reg <n> <value> | set <slave> mem <
                 "profile <file> [<state file>] | save [<state file>] | quit")
 
 
-def switch_profile(bus, devices, path, state=None, fixtures=os.path.join(ROOT, "evidence", "fixtures.toml")):
+def switch_profile(bus, devices, path, state=None, fixtures=FIXTURES):
     """Another installation on the running bus, in its recorded state (then a saved state on top).
     The tool keeps its connection: a restart leaves it on a dead one, which only its own restart ends.
     Nothing is replaced unless the profile and the state both load."""
