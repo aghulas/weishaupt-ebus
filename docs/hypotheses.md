@@ -281,6 +281,13 @@ another circuit): the hot-water and circulation programs read at the system mana
 `em1/CircProgram…` (the same device's circuit at `50`, read and written there), the same bytes on
 42 of 42 slots, evidence `modules-programs`.
 
+## Batch 12 (2026-12-25)
+
+33 records (h498 to h530), from a static reading of the boiler windows
+([record](../evidence/boiler-code-reading-2026-12-25.md)): the fault history and the manufacturer settings of the WTC-A, the user
+settings, system parameters and status bits of the WTC-OB, the burner cycle lock, and a few live values. None of these
+places has an answer on record. The fault history is the easiest to settle: the panel shows the same values.
+
 ## Batch 11 (2026-12-24)
 
 h458 to h497: what the vendor tool still reads in the memory of the automats WTC-A 12.00 and 03.15, WTC-OB and WTC-GB, and the two
