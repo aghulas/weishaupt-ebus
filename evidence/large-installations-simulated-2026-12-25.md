@@ -117,3 +117,7 @@ appear on this tab.
 
 **Step 44, boiler D (`78`, 12.00), first try: no write.** After the Read the whole End user tab was greyed, with the right values (normal room 22 °C). The simulator held 19 bytes for this boiler and answered 0 for
 the others; in step 32, with 210 bytes, the field of the same software could be edited.
+
+**Second try: no write either.** With the 210 bytes of step 32 at `78`, this boiler's own settings kept, the tool read them all and the tab was still greyed, with no message. So the missing bytes are not the
+cause. What still differs from step 32 is the installation: there the boiler was alone at `08`, here it is the fourth of five without a manager. Boiler E (03.15) could be edited in the same installation. Not
+explained; the write to a 12.00 is known from step 32 only, at boiler A.
