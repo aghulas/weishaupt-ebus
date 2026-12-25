@@ -82,3 +82,10 @@ section 1), without its boiler and controller.
 
 **Step 39, `EM#3`, Expert, field 351, 9.0 to 10.0 °C.** One telegram: register 299 at `52`, 90 to 100. Nothing at `f5`, where the module answers the scan. 265 and 272 held 0, entries of the tool's
 lists, and were not sent.
+
+**Step 40, `FS#8`, Engineer HC, field 341, 9.5 to 10.5 °C.** The field changed went out first: register 299 at `24`, 95 to 105, and nothing at the module `57`. Then, unasked, 14 more registers at `24`:
+
+- thirteen that held no value: 1711 = 0, 2578 = 0, 443 = 250, 444 = 3, 2204 = 450, 2205 = 4, 2206 = 4, 2207 = 3, 2208 = 550, 2209 = 13, 2210 = 3, 315 = `0xffff`, 2417 = 255;
+- 296, from 1 to `0x8000`, "no value".
+
+The tool fills what it could not read with values of its own. They are not readings of a device.
