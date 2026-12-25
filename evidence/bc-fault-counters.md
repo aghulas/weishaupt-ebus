@@ -259,6 +259,25 @@ The name and the comment of the field say what was seen and nothing else: `00` i
 the data, the number of bytes asked for in front of zeros. The comment is shared by every
 memory read, so its wording is general ("the data read 0"), not specific to the counters.
 
+### Number 57 reported live, counter unchanged, 2026-12-25
+
+The first boiler reported 57 with the error bit set, from 12:08:48 to 12:09:12 at least, and was
+back to normal at 12:09:18 ([outputs-and-faults-history.md](outputs-and-faults-history.md)). Its
+counters and its history were read before and after:
+
+| Read | After the start of the event | Code57 | FaultHistoryPointer | Slots 1 to 6 |
+|---|---|---|---|---|
+| 2026-11-17 / 18 | before | 20 | 561 | W12, W12, W12, W12, F11, W12 |
+| 12-25, published 12:31:36 (forced read) | 23 min | 20 | 561 | the same, no 57 |
+| 12-25, 13:30:03 (counter), 13:30:05 (pointer), 13:32:41 to 13:32:43 (slots) | 81 to 84 min | 20 | 561 | the same, no 57 |
+
+The last row is from the log of ebusd, which had restarted at 13:29: these are reads on the bus, not
+values from its cache. The other counters of the boiler are those of November too.
+
+So an event that the boiler reports on the bus with its number and the error bit can leave both
+its counter and its history unchanged, at least for 84 minutes. The reads do not say why: the automat may
+not record this event at all, or may record it later. They do not tell W57 from F57 either.
+
 ### Level of proof
 
 | Statement | Counters | Level |
@@ -289,7 +308,8 @@ Two WTC condensing boilers in cascade, automat scanned `MF=Kromschroeder;SW=1104
 
 ## Date
 
-2026-11-17 (two-byte reads), 2026-11-18 (the six requests as written, control reads).
+2026-11-17 (two-byte reads), 2026-11-18 (the six requests as written, control reads), 2026-12-25
+(reads after the number 57).
 
 ## Not verified
 
@@ -302,7 +322,8 @@ Two WTC condensing boilers in cascade, automat scanned `MF=Kromschroeder;SW=1104
   over a longer time, and whether the second boiler sends them. The earlier statement that
   the first byte is a status byte `00` rests on answers that all had `00`.
 - **No counter was seen to step.** The observation that would close this: a new entry in the
-  fault history of a boiler with the counter of its number one higher than before.
+  fault history of a boiler with the counter of its number one higher than before. The 57 of
+  2026-12-25 did not give it: neither the counter nor the history had moved 84 minutes later.
 - **Which event a counter counts** when the manual lists the number both as a warning and as a
   fault (15, 18, 21, 48, 57): warnings, lockouts or both. Same observation as above, with the kind
   of the new history entry.
