@@ -5528,12 +5528,12 @@ memory = { area = "xram", address = 0x07, length = 1 }
 claim = "XRAM 0xff07 of the automat, asked by the low byte 0x07 without the page (its default page), holds the burner load in percent."
 sources = [
   { kind = "vendor-tool", ref = "evidence/wtc-a-0315-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
-  { kind = "report", ref = "evidence/wtc25a-sw0315-pump-and-load.md", answer = "00 20", note = "WTC 25-A 03.15, its owner, 2026-12-26: 32 while the panel showed I11 32; 00 00 with the burner off; 00 41 and 00 4e at the start, no panel value" },
+  { kind = "report", ref = "evidence/wtc25a-sw0315-pump-and-load.md", answer = "00 20", note = "WTC 25-A 03.15, its owner, 2026-12-26: 32 in burner runs, the panel showed I11 32 during one of them, time not recorded; 00 00 with the burner off; 00 41 and 00 4e at the start, no panel value" },
 ]
 expect = { range = [0, 100], unit = "%" }
 compare = { what = "the burner load on the boiler display at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one comparison with I11" }
-outcome = { date = "2026-12-26", evidence = "wtc25a-sw0315-pump-and-load", by = "BoomWizardry", summary = "32 beside I11 32, one comparison; second path to ga315/Status at 08, public at the addresses of boilers 2 to 5" }
+outcome = { date = "2026-12-26", evidence = "wtc25a-sw0315-pump-and-load", by = "BoomWizardry", summary = "32 in burner runs, I11 32 on the panel during one of them, one comparison; second path to ga315/Status at 08, public at the addresses of boilers 2 to 5" }
 
 [[hypothesis]]
 id = "h538"

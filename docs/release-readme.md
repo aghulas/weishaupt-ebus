@@ -364,7 +364,8 @@ reads of their EEPROM. One owner of a WTC 15-A reports that those of `ga12` answ
 with the status broadcast. On `ga315` the owner of a WTC 25-A read ten of them and the total counters (EEPROM) beside the panel: five and the
 counters are confirmed from 4.7.1, the actual fan speed, the pump signal, its range and the burner load from 4.8.0, the outputs in part. An eleventh, the fan PWM signal, has bytes but no value to
 compare; the others were never read. If you own one, your raw bytes beside the
-panel are wanted, above all while it shows a fault: no fault number of a WTC-A has been read yet, neither in `AutomatFaultCode` nor in the status broadcast. The same holds for the `Fb` reads of
+panel are wanted, above all while it shows a fault: one fault number of a WTC-A is on record, 33 (outside sensor), in the phase of the status
+broadcast of a 03.15 while `Ukn2_8` is set; none has been read in `AutomatFaultCode`. The same holds for the `Fb` reads of
 the remote controls WCM-FB (in `35.w.fs1` and `75.w.fs2`, for hardware `0000` only): no remote control has
 answered them; the FS 2.0 room units answer the same `09 02` requests. ebusd hides them from every client
 not granted that level (`find`, `read`, MQTT, Home Assistant discovery), so an installation sees
@@ -753,8 +754,8 @@ The history of every release is in
   discovery may offer them as new entities.
   **Holiday dates that are not set, room units:** the vendor service tool writes 0 when the dates are cleared; ebusd would have refused that 0 as out of range and now shows it.
   Not yet seen on a real unit. Over MQTT the value is the number 0: no date. What can be written stays.
-  **Room units, level `service`, read only:** `DHWSetValue` (hot-water setpoint in force) and `CirculationRequest` (3 off, 4 on), second paths to `PowerDemand`, from the readings of BoomWizardry. They have a value only
-  on a unit that handles the hot water itself; behind a system manager they read `-`.
+  **Room units, level `service`, read only:** `DHWSetValue` (hot-water setpoint in force) and `CirculationRequest` (3 off, 4 on), second paths to `PowerDemand`, from the readings of BoomWizardry. A unit 96.22 that
+  handles the hot water itself gave values; a unit 27.26 behind a system manager gave none and reads `-`. Whether the role or the software decides is not known.
   **Hidden, read only:** the fifth place of the boiler sequences (`ka`), the screed drying programme of the room units
   and 25 more reads of the remote control WCM-FB (`fs1`, `fs2`).
 - **New in 4.7.1, compatible with 4.7.0 for ebusd itself:** nothing public is renamed or removed, and no write is added.

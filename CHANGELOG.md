@@ -30,9 +30,12 @@ from `UIN` to `SIN` again. The MQTT bridge with the ebusd it brings along is not
   `AutomatPumpSignalRange`, the lowest and highest signal (P42 and P43), and `AutomatPumpSignal`, the signal sent to the heating pump, no measured speed, are public on `ga315` to `ga315_5`. The lowest value and the
   signal followed P42; the highest, 70, was compared with P43 as read from the settings. `AutomatLoad`, the burner load, rests on one panel comparison (32, I11 32): on `ga315` at the level `service`,
   as a second path to `Status`; public on `ga315_2` to `ga315_5`. No 03.15 has been read at those four addresses.
+- **Status broadcast of the WTC-A**: one fault number is on record, 33 (outside sensor), in the phase of a 03.15 while `Ukn2_8` is set
+  ([record](evidence/broadcast-kastatus.md)). Comments only.
 - **Room units: the hot-water setpoint in force and the circulation request**, `DHWSetValue` and `CirculationRequest` (registers 3 and 2575), read only on `fs1` to `fs8`, at the level `service`: second
   paths to `dhwsettemp` and `ukn2` of `PowerDemand`, which ebusd receives and cannot ask for. BoomWizardry read both through a hot-water push on a WCM-FS 96.22 without a system manager
-  ([record](evidence/ww-push-room-unit.md)). They have a value only on a unit that handles the hot water itself: ours, behind a manager, answered "no value".
+  ([record](evidence/ww-push-room-unit.md)). That unit handles the hot water itself; ours, a 27.26 behind a manager, answered "no value".
+  Whether the role or the software decides is not known.
 - **Remote control WCM-FB: 25 more hidden hypotheses** per unit (`fs1`, `fs2`), read only, h554 to h578 ([record](evidence/remote-control-registers.md)). No remote control of software 26.xx has answered yet.
 - **`AutomatFaultCode` of the WTC-GB** (`bc1` to `bc5`, hidden) names the code list `wtc-gb-faults` in the metadata.
 - **Fixed: a range error for holiday dates that are not set.** `HolidayStartDay`, `HolidayStartMonth`, `HolidayEndDay` and `HolidayEndMonth` of the room units:

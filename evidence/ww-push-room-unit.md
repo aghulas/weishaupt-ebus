@@ -53,16 +53,17 @@ Registers of the unit compared before and during a push, by the same owner: `DHW
 ## Registers 3 and 2575, through a third push
 
 The same owner read six registers every 30 s, 90 rounds from 13:46 CET on 2026-12-26, beside a passive capture of the bus. The hot-water programme went from the normal period (50 °C) to the reduced
-one (40 °C) shortly after 14:00; the key was pressed at about 14:04:30. Each row: the first telegram `30` → `f1`, `05 07`, seen with these values, and the first round that read the registers so.
+one (40 °C) shortly after 14:00; the key was pressed at about 14:04:30. Each row: the first telegram `30` → `f1`, `05 07`, seen with these values, and the first read of the registers after it, register 2575 3 s after register 3.
+The first row is the start of the capture: there the read came 8 s before the telegram.
 Answers as ebusd prints them: the length `02`, then the low and the high byte.
 
-| Telegram | Second byte | Eighth byte | Round | Register 3 | Register 2575 | Phase |
+| Telegram | Second byte | Eighth byte | Register 3 read at | Register 3 | Register 2575 | Phase |
 |---|---|---|---|---|---|---|
-| 13:46:25 | `03` | `64`, 50.0 | 13:46:36 | `02 f4 01`, 50.0 | `02 03 00`, 3 | normal period |
-| 14:01:04 | `03` | `50`, 40.0 | 14:01:35 | `02 90 01`, 40.0 | `02 03 00`, 3 | reduced period |
-| 14:04:44 | `04` | `64`, 50.0 | 14:05:05 | `02 f4 01`, 50.0 | `02 04 00`, 4 | push, circulation run |
-| 14:07:43 | `03` | `64`, 50.0 | 14:08:05 | `02 f4 01`, 50.0 | `02 03 00`, 3 | push, circulation over |
-| 14:19:04 | `03` | `50`, 40.0 | 14:19:35 | `02 90 01`, 40.0 | `02 03 00`, 3 | push over |
+| 13:46:25 | `03` | `64`, 50.0 | 13:46:17 | `02 f4 01`, 50.0 | `02 03 00`, 3 | normal period |
+| 14:01:04 | `03` | `50`, 40.0 | 14:01:17 | `02 90 01`, 40.0 | `02 03 00`, 3 | reduced period |
+| 14:04:44 | `04` | `64`, 50.0 | 14:04:47 | `02 f4 01`, 50.0 | `02 04 00`, 4 | push, circulation run |
+| 14:07:43 | `03` | `64`, 50.0 | 14:07:47 | `02 f4 01`, 50.0 | `02 03 00`, 3 | push, circulation over |
+| 14:19:04 | `03` | `50`, 40.0 | 14:19:17 | `02 90 01`, 40.0 | `02 03 00`, 3 | push over |
 
 The four answers with their requests, without the length byte:
 
@@ -73,9 +74,10 @@ The four answers with their requests, without the length byte:
 | `CirculationRequest` | `9a 0f 0a` | `03 00` | 3, no request |
 | `CirculationRequest` | `9a 0f 0a` | `04 00` | 4, circulation requested |
 
-- **Register 3 is the hot-water setpoint in force, register 2575 the second byte of the telegram**: both followed every change within one round. The second byte is a register of its own, one that can be asked for.
+- **Register 3 is the hot-water setpoint in force, register 2575 the second byte of the telegram**: both had followed every change at the next read, 3 to 14 s after the telegram. The second byte is a register of its own, one that can be asked for.
 - The system manager has register 3 with the same meaning ([ka-reads.md](ka-reads.md)). It answered 3 to 2575 the one time it was asked, and was not seen to change there: no message for it.
-- **Only a unit that handles the hot water itself holds them.** Our unit 27.26 at `35`, behind a system manager, answered `0x8000`, no value, to both ([register survey](register-survey/README.md)).
+- **Not every unit holds them.** This one, 96.22, handles the hot water itself and gave values. Our unit 27.26 at `35`, behind a system manager, answered `0x8000`, no value, to both
+  ([register survey](register-survey/README.md)). The two differ in role and in software: which of them decides is not known.
 - P609 was 180 s: `04` stood for 179 s, the raised setpoint for 860 s.
 - The four others: 2574 (`c6 0e 0a`) answered `bb 00` throughout, the first byte of the telegram, which never changed either; 2577 (`e6 11 0a`), 100 (`68 64 00`) and 83 (`2c 53 00`) had no value.
   None is defined.

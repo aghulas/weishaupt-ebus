@@ -9,7 +9,7 @@ log its owner (BoomWizardry) attached; recorded with the reporter's consent. Not
 |---|---|---|---|---|---|
 | `AutomatPumpSignalRange` | RAM `0x89`, `0x8a` | `65 11 89` | `SCH`, `UCH`, % | h538 | confirmed: the lowest value followed P42 set at the panel; the highest equals P43 as read from the settings |
 | `AutomatPumpSignal` | RAM `0xb3` | `ef 01 b3` | `UCH`, % | h530 | confirmed: at its low value it followed P42 set at the panel |
-| `AutomatLoad` | XRAM `0xff07` | `e3 03 07` | `UCH`, % | h537 | confirmed by one panel comparison, I11 32 |
+| `AutomatLoad` | XRAM `0xff07` | `e3 03 07` | `UCH`, % | h537 | confirmed by one panel comparison, I11 32 during a burner run |
 
 ## Equipment
 
@@ -18,7 +18,7 @@ The boiler of [wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md): WTC 
 ## How it was read
 
 31 rounds of the same requests, about every 35 s, from 15:29:35 to 15:47:23 CET on 2026-12-26 (the last round is cut short). At about 15:37:03 the owner set P42 from 40 to 45 % at the
-panel. The burner ran twice. The panel's I11 and I23 were read by hand during a burner run. The length byte ebusd prints in front of an answer is left out.
+panel. The burner ran twice. The panel's I11 and I23 were read by hand during a burner run; which of the two, and when, is not recorded. The length byte ebusd prints in front of an answer is left out.
 
 ## Bytes beside the panel and the settings
 
@@ -70,8 +70,8 @@ Every answer began with `00`. The load was read about 13 s after the pump signal
 ## Established
 
 - **The range is P42 and P43 as in force**, first the lowest, then the highest.
-- **The pump signal is the lowest value with the burner off** and the highest in each of the three rounds with the burner in operation. At the two starts (15:34:22, 15:40:54) it was still the lowest. It is what the automat asks of the pump, in percent, not a measured speed.
-- **The load**: 32 beside I11 32, 0 with the burner off.
+- **The pump signal is the lowest value with the burner off**, except in the first two rounds (60 and 0, see "Inferred"), and the highest in each of the three rounds with the burner in operation. At the two starts (15:34:22, 15:40:54) it was still the lowest. It is what the automat asks of the pump, in percent, not a measured speed.
+- **The load**: 32 in both burner runs, and I11 32 on the panel during one of them; 0 with the burner off.
 - **Load and `Status` field `load`: the same quantity, in agreement at rest and in steady operation, never read at the same moment.** This log does not prove them identical:
 
   | `AutomatLoad` | Status in ebusd's cache |
@@ -82,7 +82,7 @@ Every answer began with `00`. The load was read about 13 s after the pump signal
   | 32 at 15:41:44 | 32, phase 6, at 15:42:02 |
   | 0, burner off | 0 |
 
-  They differ around the starts and the stop, where the load moves within seconds and the telegram is older than its reading: no contradiction. The agreement rests on the panel (I11 32 beside 32 here), on the
+  They differ around the starts and the stop, where the load moves within seconds and the telegram is older than its reading: no contradiction. The agreement rests on the panel (I11 32 during a burner run, 32 read here), on the
   broadcast of the evening before (32 in phase 6, I11 32; [wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md)) and on the last run above.
 - **Fan, for `AutomatFanSpeed`** ([wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md)): I23 144 beside 1440 1/min once more. Twice the first byte was 0 while the second still read 510 and
   1110 1/min, just after the burner had stopped: the second is the turning fan, the first the request.
@@ -90,7 +90,8 @@ Every answer began with `00`. The load was read about 13 s after the pump signal
 ## Inferred
 
 - **60 % at 15:29:35** is P45, the pump rating for hot water (slot `2d`: 12 x 5 %). The changeover valve and the reason for this one round are not on record.
-- **0 at 15:30:13** came while bit `40` of `AutomatOutputs`, the pump, was set: the two do not go together at every moment.
+- **0 at 15:30:13**: the pump may have been off for a moment. The Status in the cache at 15:30:08 had it off; bit `40` of `AutomatOutputs`, the pump, was read set at 15:30:22, 9 s after the signal.
+  No disagreement between the signal and the bit was seen.
 
 ## The slots of `50 03`: the lower bound of P43 follows P42
 
@@ -109,7 +110,7 @@ The owner also found at the panel that P42 moves in steps of 1 % and P45 in step
 
 - One boiler, 18 minutes. No automat 03.15 was read at `18`, `38`, `78` or `f8`.
 - The load and the Status read at the same moment.
-- The load beside the panel: one value. The values of the start, 65 and 78, have none.
+- The load beside the panel: one value, its time not recorded. The values of the start, 65 and 78, have none.
 - The pump signal beside I22: not compared at the same moment.
 - P43 changed at the panel; a boiler whose pump has no speed control.
 - `AutomatFanPWM` (h451) was read too, `00`, `2d`, `31` and `7b`; nothing stands beside it, and it stays a hypothesis.
