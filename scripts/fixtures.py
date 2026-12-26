@@ -689,11 +689,26 @@ def coverage(items, msgs, resolved):
 LOAD_ERROR = re.compile(r"error reading config|ERR: duplicate|\[main error\]")
 
 
+def pair_sets(tree):
+    """As file_sets, but only as many sets as it takes for every two files of two addresses to meet."""
+    import scancheck
+    by_addr = {}
+    for name in sorted(os.listdir(os.path.join(tree, md.LOT))):
+        if re.fullmatch(r"..\.w\..*\.csv", name):
+            by_addr.setdefault(name[:2], []).append(name)
+    every = {n for fs in by_addr.values() for n in fs}
+    return [(every - set(pick.values()), {n.split(".")[2] for n in pick.values() if len(by_addr[n[:2]]) > 1})
+            for pick in scancheck.combinations(by_addr)]
+
+
 def load_check(tree, binary):
-    """Problems of a plain load (no --checkconfig) of every set of files a scan loads together."""
-    sets, _ = file_sets(tree)
+    """Problems of a plain load (no --checkconfig) of the lot files as a scan loads them, one per
+    address: sets in which every two files of two addresses meet (scancheck.combinations). A
+    duplicate opposes two files, never three, so the pairs are enough; PLAIN_LOAD=full loads the
+    full product (1280 sets with five boiler addresses)."""
+    sets = file_sets(tree)[0] if os.environ.get("PLAIN_LOAD") == "full" else pair_sets(tree)
     bad = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(sets))) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=jobs()) as pool:
         logs = list(pool.map(lambda x: run_ebusd(binary, tree, [], x[0]), sets))
     for (_exclude, chosen), log in zip(sets, logs, strict=True):
         if "ebusd stopped" not in log and "started" not in log:

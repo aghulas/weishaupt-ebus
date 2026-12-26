@@ -638,6 +638,30 @@ class TestPlainLoad(unittest.TestCase):
                 bad, _ = fixtures.load_check(tmp, "/bin/ebusd")
                 self.assertTrue(any("duplicate ID" in b for b in bad), bad)
 
+    def test_every_two_files_of_two_addresses_are_loaded_together(self):
+        sys.path.insert(0, SCRIPTS)
+        import fixtures
+        with tempfile.TemporaryDirectory() as tmp:
+            lot = os.path.join(tmp, "wolf")
+            os.makedirs(lot)
+            files = {a: [f"{a}.w.c{a}{i}.csv" for i in range(n)]
+                     for a, n in (("08", 5), ("15", 1), ("18", 4), ("38", 4), ("78", 4), ("f8", 4))}
+            names = {n for fs in files.values() for n in fs}
+            for n in names | {"broadcast.csv", "08..hc.csv"}:
+                open(os.path.join(lot, n), "w").close()
+            with patch.object(fixtures.md, "LOT", "wolf"):
+                pairs, (full, _) = fixtures.pair_sets(tmp), fixtures.file_sets(tmp)
+            loaded = [names - gone for gone, _ in pairs]
+            self.assertEqual(len(full), 1280)
+            self.assertLess(len(pairs), 45)
+            for a in files:
+                self.assertTrue(all(len(s & set(files[a])) == 1 for s in loaded))  # one per address
+                for b in files:
+                    if a < b:
+                        for x in files[a]:
+                            for y in files[b]:
+                                self.assertTrue(any({x, y} <= s for s in loaded), (x, y))
+
 
 class TestReportSection(unittest.TestCase):
     """The section `hypotheses` the bridge (0.5.0 and later, `hypotheses.py`) adds to the installation report: the

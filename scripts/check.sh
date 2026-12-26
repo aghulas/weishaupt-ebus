@@ -368,13 +368,15 @@ job_scan() {
 }
 # Plain load: --checkconfig skips ebusd's duplicate check, so a second message on the ID of
 # another (a twin at another level, AGENTS.md rule 3) passes above and stops every real ebusd
-# from loading its files. Every set of lot files a scan loads together, with the root and own
-# files, loaded as an installation does, every level granted (scripts/fixtures.py load). Local only.
+# from loading its files. The lot files as a scan loads them, one per address, in sets where every
+# two files of two addresses meet (PLAIN_LOAD=full: every set), with the root and own files,
+# loaded as an installation does, every level granted (scripts/fixtures.py load). Local only.
 job_load() {
   local rc=0
   t=$SECONDS
   ebusd_binary "$RELEASE" >/dev/null
-  cached_run plainload "${WB_IN[@]}" -- \
+  cached_run plainload --path "$ROOT/scripts/metadata.py" --path "$ROOT/scripts/meta" \
+    --path "$ROOT/scripts/scancheck.py" --image debian:trixie-slim --env LOT_DIR --env OWN_FILES --env PLAIN_LOAD -- \
     python3 "$ROOT/scripts/fixtures.py" load "$csv" --ebusd "$EBUSD_BIN" || rc=1
   lap "plain load" "$t"
   return "$rc"

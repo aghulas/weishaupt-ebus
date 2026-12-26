@@ -36,6 +36,11 @@ runs. Each scan container gets the port Docker chooses, a unique name and the la
 `weishaupt-scancheck.session`, so that two checks running at once (two sessions, two checkouts)
 do not meet; each fixtures run gets a config folder of its own under `out/`.
 
+The plain load starts one ebusd per set of files, one file per address, in as many sets as it
+takes for every two files of two addresses to meet (20 on 2026-12-26; `combinations` of
+`scancheck.py`): a duplicate opposes two files, never three. `PLAIN_LOAD=full` loads the full product
+(1280 sets with five boiler addresses).
+
 A check that is stopped (Ctrl-C, SIGTERM, SIGHUP) stops its jobs and what they started; the scan
 check removes its containers, and the next one removes those older than ten minutes that a check
 killed outright left (label `weishaupt-scancheck.started`).
@@ -49,7 +54,8 @@ checkout (`CHECK_CACHE_DIR`):
 |---|---|
 | each checkconfig (English on both builds, each language) | the config folder as ebusd reads it, the binary, the image ID of `debian:trixie-slim`, `check.sh` |
 | scan check | every path its command names (`scancheck.py`, `out/cfg`, the binary), the image ID |
-| plain load, fixtures | every path the command names (the script, the CSV tree, the sidecar, the binary, `fixtures.toml`, the TypeSpec folder of `--examples` where given), `evidence/`, `bench/profiles/`, `hypotheses/`, `metadata.py`, `hypotheses.py`, the image ID, and the environment those scripts read (`LOT_DIR`, `LOT_BROADCAST`, `OWN_FILES`, `EVIDENCE_DIR`, `BENCH_PROFILES`, `DEFS_CHANNEL`, `HYPOTHESES_FILE`) |
+| plain load | every path its command names (`fixtures.py`, the CSV tree, the binary), `scancheck.py`, `metadata.py`, `scripts/meta/`, the image ID, `LOT_DIR`, `OWN_FILES`, `PLAIN_LOAD` |
+| fixtures | every path the command names (the script, the CSV tree, the sidecar, the binary, `fixtures.toml`, the TypeSpec folder of `--examples` where given), `evidence/`, `bench/profiles/`, `hypotheses/`, `metadata.py`, `hypotheses.py`, the image ID, and the environment those scripts read (`LOT_DIR`, `LOT_BROADCAST`, `OWN_FILES`, `EVIDENCE_DIR`, `BENCH_PROFILES`, `DEFS_CHANNEL`, `HYPOTHESES_FILE`) |
 
 Every key also holds `check_cache.py` itself. A folder is hashed file by file (relative path and
 content), so the same tree hashes the same anywhere. A run whose key passed before is not run
