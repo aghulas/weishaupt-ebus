@@ -3,6 +3,36 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## 4.8.0 (unreleased)
+
+4.8.0: a setting without a value reads "no value" instead of an error, the actual fan speed of the WTC-A 03.15 is public, and the WTC-A 02.16 has its own file.
+Nothing Weishaupt is renamed or removed; no write is added. Integration connected directly to ebusd: 2.14.0 or later, as for 4.7.1, because settings change type
+from `UIN` to `SIN` again. The MQTT bridge with the ebusd it brings along is not concerned; one connected to another ebusd needs this release on both sides: until then
+54 settings (setpoints, flow limits, holiday dates, manager settings) are read only.
+
+- **Fixed: a range error where a setting has no value.** BoomWizardry's room unit WCM-FS 96.22 answered `00 80` to `SupplyMinTemp`, and ebusd reported a value out of
+  range. The two-byte settings with a range of the system manager, the heating modules and the room units now have the signed type `SIN`, and ebusd shows `-`
+  ([record](evidence/no-value-registers.md)). 199 lines of 12 files change, in the type alone: names, requests, units and ranges stay (except the read range of the holiday dates, below), and every allowed value is written with the same bytes.
+- **New file for the gas boiler automat WTC-A 02.16**, `08.w.ga216.SW0216`, circuit `ga216`, read only, address `08` ([record](evidence/wtc15a-sw0216-forum-reads.md)).
+  `UserSettings` is public: one such boiler answered this very request. 44 more reads are hidden hypotheses (h579 to h619, h622 to h624): live values, fault and total counters, fault history,
+  heating-specialist settings, demand and state of the heating circuits. The status broadcast stays with `KaStatus`.
+  In the metadata the boiler is a device of its own type, `gas_boiler_a_early`: its fault numbers differ from those of the later WTC-A, so none gets a label. A client that validates
+  against a copy of the JSON Schema needs the one of 4.8.0.
+  **It replaces upstream's `08..hc` for this software**, whose 28 reads and 12 writes are no longer offered there. No answer of a 02.16 to one of them is on record.
+- **`UserSettings` of the WTC-A 03.15 and 12.00 is public, read only** (h479, h468): summer/winter changeover, room setpoints, the hot-water setpoint on 03.15, the flow setpoints on 12.00.
+  At `08` only. The vendor tool showed and wrote each in this coding on a simulated boiler ([record](evidence/wtc-a-user-settings-simulated-2026-12-26.md)); the bytes of real boilers come
+  from other requests. What the tool did not send is not in the message: the flow setpoints on 03.15, the hot-water setpoint on 12.00, the summer/winter flag on both.
+  On boilers B to E the whole block stays a hidden hypothesis (h620, h621): no such automat was read there.
+- **`AutomatFanSpeed` of the WTC-A 03.15 is public** (`ga315` to `ga315_5`): the actual fan speed, 1440 and 0 1/min beside I23 144 and 0, read by BoomWizardry
+  ([record](evidence/wtc25a-sw0315-live-values.md)). The set speed is not on the panel and is no longer in the message, which was a hidden hypothesis until now.
+- **Remote control WCM-FB: 25 more hidden hypotheses** per unit (`fs1`, `fs2`), read only, h554 to h578 ([record](evidence/remote-control-registers.md)). No remote control of software 26.xx has answered yet.
+- **`AutomatFaultCode` of the WTC-GB** (`bc1` to `bc5`, hidden) names the code list `wtc-gb-faults` in the metadata.
+- **Fixed: a range error for holiday dates that are not set.** `HolidayStartDay`, `HolidayStartMonth`, `HolidayEndDay` and `HolidayEndMonth` of the room units:
+  the vendor service tool writes 0 when the dates are cleared; ebusd would have refused that 0 as out of range and now shows it ([record](evidence/holiday-dates-zero.md)). Not yet seen on a
+  real unit. The metadata gives 0 as `off`, on `fs1` to `fs8`. What can be written stays: 1 to 31 and 1 to 12.
+- **System manager: the fifth place of the boiler sequences**, `BoilerSequence1Fifth` and `BoilerSequence2Fifth`, hidden, read only (h625, h626).
+- **Room units: the screed drying programme** (P443 to P451, P483 to P491), nine hidden, read-only hypotheses on `fs1` to `fs8` (h627 to h635). The units read so far answer "no value".
+
 ## 4.7.1 (2026-12-26)
 
 4.7.1: wrong numbers for registers without a value are gone, six readings of the WTC-A 03.15 are confirmed, and the fault codes of

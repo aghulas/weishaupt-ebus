@@ -99,7 +99,8 @@ reviews from their own installations; what they provided is marked as third-part
   ([ebusd-configuration-weishaupt](https://github.com/J0EK3R/ebusd-configuration-weishaupt))
   that most Weishaupt setups started from, and the check byte of the Weishaupt requests
   (CRC-8, polynomial `0x5C`), found on the FHEM forum in January 2017; every request of
-  these definitions uses it.
+  these definitions uses it; and the answer of a WTC 15-A (automat software 02.16) that the
+  file for this software rests on.
 - [@francisdb](https://github.com/francisdb): reads and checks on an oil boiler WTC-OB 35-B
   (automat software 05.20) against its panel, which the WTC-OB file rests on, and a review of
   the Dutch terms against the vendor's Dutch WTC-OB manual
@@ -128,7 +129,7 @@ reviews from their own installations; what they provided is marked as third-part
 - [@BoomWizardry](https://github.com/BoomWizardry): the memory blocks of a WTC 25-A (automat
   software 03.15) compared with its recorded settings and its panel, 28 installer settings, which
   showed how a service interval switched off is stored; and its live values and counters read beside the
-  panel with the burner off and in operation, which confirmed six of them; and the report that a
+  panel with the burner off and in operation, which confirmed seven of them; and the report that a
   room unit WCM-FS 96.22 reads 32768 for a value it does not hold, with the right guess why
   ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)); and two captures of a hot-water
   push on that unit, which showed what the heat demand says meanwhile and what P609 times

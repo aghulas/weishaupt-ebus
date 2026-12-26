@@ -66,12 +66,23 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
-### On `weishaupt` since 4.7.1, for the next release
+### On `weishaupt` since 4.7.1, for 4.8.0
 
 - **`0x8000` is no value for a setting with a range too**: `UIN` to `SIN` on 199 lines of 12 files (32 messages of the manager, the modules, the room
   units and their hypotheses), in the type alone. A room unit WCM-FS 96.22 answered `00 80` to `SupplyMinTemp`: ebusd gave a range error, and shows `-` now
   ([record](../evidence/no-value-registers.md)). The integration connected directly to ebusd needs 2.14.0 or later, as for 4.7.1: say so in the notes.
 - Comments of the WTC-A status: the fault number in the phase ([record](../evidence/broadcast-kastatus.md)).
+- **WTC-A 03.15: actual fan speed** (`AutomatFanSpeed`, h450): public, 1440 and 0 beside I23 144 and 0. The set speed, RAM `0x70`, is not on the panel and stays out
+  ([record](../evidence/wtc25a-sw0315-live-values.md)).
+- **Remote control WCM-FB**: 25 more hidden, read-only hypotheses per unit, h554 to h578 ([record](../evidence/remote-control-registers.md), "Second list").
+- **WTC-A 02.16: new file `08.w.ga216.SW0216`**, in place of upstream's `08..hc`: `UserSettings` public, 44 hidden hypotheses h579 to h619 and h622 to h624
+  ([record](../evidence/wtc15a-sw0216-forum-reads.md)). Device type of its own, `gas_boiler_a_early`: no fault label. Open: a boiler's own answers, the raw status broadcast, a list of its fault codes.
+- **`UserSettings` of the WTC-A 03.15 and 12.00 public at `08`** (h479, h468), without the fields the vendor tool did not send: the flow setpoints of the 03.15, the hot-water setpoint
+  of the 12.00, the summer/winter flag of both ([record](../evidence/wtc-a-user-settings-simulated-2026-12-26.md)). Boilers B to E: hidden, h620 and h621.
+- **`AutomatFaultCode` of `bc1` to `bc5`** (h028, hidden) has the code list `wtc-gb-faults`.
+- **Holiday dates: 0 is no date** on the read lines of day and month ([record](../evidence/holiday-dates-zero.md)). Open: a unit's own answer 0, and clearing the dates by a write.
+- **Batch 18**: `BoilerSequence1Fifth`, `BoilerSequence2Fifth` (`ka`) and the screed drying programme (`fs1` to `fs8`), h625 to h635. Left out: 65006 of the manager (refuted there), 2417 of
+  the room units (no value, no caption on an FS 2.0), and the WCM-SOL: no identification answer of one is on record, so no file can be tied to it.
 
 ### Definitions 4.7.1: released 2026-12-26
 
@@ -83,8 +94,7 @@ day, takes `UIN` and `SIN` as equal, asks again after a refused answer and reads
 know the key.
 
 Open from the third topic: a fault number read from a WTC-A beside its panel (`AutomatFaultCode`, the fault history, or the raw status broadcast), and
-whether a manager or a room unit passes the number of a WTC-A or a WTC-OB on unchanged. `AutomatFaultCode` of `bc1` to `bc5` (h028) has no code list
-either; `wtc-gb-faults` would fit.
+whether a manager or a room unit passes the number of a WTC-A or a WTC-OB on unchanged.
 
 Open from the fourth topic:
 
@@ -118,7 +128,7 @@ Open from the fourth topic:
   their place and coding in the tool; `28` `08` is the changeover valve, `21` `08` chimney sweep. Open: a real boiler in each state. Both are named
   so, and the other values are hypotheses h445 to h457.
   **03.15, in 4.7.1**: flow, flue gas, outside and hot-water temperature, ionisation and the total counters confirmed beside the panel of a WTC 25-A
-  ([record](../evidence/wtc25a-sw0315-live-values.md)): h039, h040, h043, h445, h448, h478. Open: h450 (set fan speed; the actual one is proven), h036 (valve 1 against valve 2, MFA, VA);
+  ([record](../evidence/wtc25a-sw0315-live-values.md)): h039, h040, h043, h445, h448, h478. h450, the actual fan speed, in 4.8.0. Open: h036 (valve 1 against valve 2, MFA, VA);
   the phases 7 to 9 ([record](../evidence/broadcast-kastatus.md), "Two lists for the WTC-A"); nothing of 12.00 has bytes on record.
 - **WCM-FB** ([record](../evidence/vendor-tool-wcm-fb-simulated-2026-12-24.md)): read with `09 02` only; nine single registers confirmed
   in the tool, programme slots at the predicted places, start and end swapped; the program does so on purpose

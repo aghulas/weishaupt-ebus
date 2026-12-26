@@ -36,8 +36,8 @@ room units, one of them addressed for heating circuits 1 and 2; three heating ci
 equipment may answer differently. The file of the oil boiler WTC-OB (`08.w.ob.HW5103`, from
 2.4.0, read only) rests on third-party data: the reads one owner of a WTC-OB 35-B reported, see
 "Known limits". So do the files of the gas boilers of the WTC-A series (`08.w.ga12.SW1200`,
-`08.w.ga315.SW0315`, from 3.1.0, and `08.w.ga306.SW0306`, from 4.0.0, read only): captures and
-reads of four other installations.
+`08.w.ga315.SW0315`, from 3.1.0, `08.w.ga306.SW0306`, from 4.0.0, and `08.w.ga216.SW0216`, from 4.8.0, read only): captures and
+reads of other installations.
 
 **Your responsibility.** Reading changes nothing. Writing changes the settings of a gas heating
 appliance: do it only if you understand the setting, note its value first, and expect no help
@@ -362,7 +362,7 @@ gas automats have **no recorded bytes behind them** on `ga12` (software 12.00), 
 installation has these automats, and the ground is that they answer the established `50 00`
 reads of their EEPROM. One owner of a WTC 15-A reports that those of `ga12` answer, most of them in step
 with the status broadcast. On `ga315` the owner of a WTC 25-A read seven of them and the total counters (EEPROM) beside the panel: five and the
-counters are confirmed from 4.7.1, the outputs and the fan speed in part; the others were never read. If you own one, your raw bytes beside the
+counters are confirmed from 4.7.1, the actual fan speed from 4.8.0, the outputs in part; the others were never read. If you own one, your raw bytes beside the
 panel are wanted, above all while it shows a fault: no fault number of a WTC-A has been read yet, neither in `AutomatFaultCode` nor in the status broadcast. The same holds for the `Fb` reads of
 the remote controls WCM-FB (in `35.w.fs1` and `75.w.fs2`, for hardware `0000` only): no remote control has
 answered them; the FS 2.0 room units answer the same `09 02` requests. ebusd hides them from every client
@@ -433,7 +433,7 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   scan with software `1104`; `SW1104` in the name makes ebusd load them for that software only.
   A WTC 25-A (software `0315`) is reported to answer the memory reads of `InstallerParameters1`
   to `5` with other contents, and the registers of other software are not established. An
-  automat with another software (except 1200, 0315 and 0306, below) gets, at `08`, the upstream Wolf file `08..hc` (Wolf
+  automat with another software (except 1200, 0315, 0306 and 0216, below) gets, at `08`, the upstream Wolf file `08..hc` (Wolf
   definitions, which decode nothing of a Weishaupt automat), at `18` no file. Renaming the file
   to drop `SW1104` loads it again, unchecked: compare each value with the boiler's display first,
   and report it (see "Report a problem"). From the vendor service tool's symbol tables (static
@@ -479,7 +479,8 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   and, from 3.5.0, P20 and P30 from memory too, compared with the display of one WTC 25-A; from
   3.6.0 also P31 and P41 from memory, compared with the same display; from 4.6.0 30 more settings, coded
   as the vendor tool shows them: a third WTC 25-A answered every request for stored settings, and 22 of the 30
-  were compared with a panel or recorded settings (not P18, P44, P71, A7, A8, A9, A12 and A13); from 4.7.1 the flue gas
+  were compared with a panel or recorded settings (not P18, P44, P71, A7, A8, A9, A12 and A13); from 4.8.0 `UserSettings` on both, coded as the vendor tool shows and writes
+  them, the request itself not seen answered; without the flow setpoints on 0315, the hot-water setpoint on 1200 and the summer/winter flag on both, which the tool was not seen sending; for the boiler at `08` only; from 4.7.1 the flue gas
   temperature, the ionisation signal and the total counters, read beside the panel of that third WTC 25-A.
   Phases 7, 8 and 9: later manuals of the series (2013, 2020) give 7 as the check of the gas valve relays and 8 as the post-purge, without 9; the names here follow the manual of 2005. The flue gas byte of the broadcast is not established on these boilers.
 - **Gas boiler automat software 03.06 (`08.w.ga306.SW0306`, from 4.0.0), read only, third-party
@@ -495,6 +496,13 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   device, and the reads of this file would go to it; do not read them there. ebusd cannot hold them back safely. On a single boiler without a device that addresses `08`,
   ebusd may not scan `08` at all and so not load the file: start it with `--scanconfig=08` there
   (the same holds for the other WTC-A files).
+- **Gas boiler automat software 02.16 (`08.w.ga216.SW0216`, from 4.8.0), read only, third-party data.** Loaded at `08` for software
+  `0216` (seen on a WTC 15-A and a WTC 25-A), in place of upstream's `08..hc`. One read is public, `UserSettings`: flow, hot-water and room setpoints and the
+  summer/winter changeover, a request one such boiler answered, coded as the vendor tool shows it. The other 44 reads are hidden hypotheses from the vendor tool's
+  table for this software; none has been compared with a panel. Three of them (`CircuitDemands`, `CircuitStates`, `SystemSetpoint`) go to `f6`: for a single boiler only, since with
+  a system manager or a WCM-SOL on the bus `f6` is that device. The status broadcast is still decoded as `KaStatus`. The reads and
+  writes of `08..hc` are gone for this boiler: they are Wolf registers with a check byte this automat does not expect, and no answer to one
+  is on record. If one of them gave you a value, please report it. Software 02.15 and 01.40 still get `08..hc`.
 - **Oil boiler WTC-OB (`08.w.ob.HW5103`), read only, third-party data.** This project has no
   oil boiler. The file rests on the reads that the owner of one WTC-OB 35-B (automat software
   05.20, hardware 5103, single boiler without system manager) reported on
@@ -621,7 +629,8 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   read only, from 2.4.0), `08.w.ga12.SW1200` and `08.w.ga315.SW0315` (gas boiler automats of the
   WTC-A series, software 12.00 and 03.15, read only, third-party data, from 3.1.0),
   `08.w.ga306.SW0306` (gas boiler automat of the WTC-A series, software 03.06, its reads sent to
-  the second participant `f6`, read only, third-party data, from 4.0.0), `15.w.ka`
+  the second participant `f6`, read only, third-party data, from 4.0.0), `08.w.ga216.SW0216` (the same series, software 02.16,
+  read only, third-party data, from 4.8.0), `15.w.ka`
   (system manager), `50.w.em1` (heating circuit 1, the system manager's own direct
   circuit), `51.w.em2`, `52.w.em3` (heating modules EM#2 and EM#3, circuits 2 and 3), `53.w.em4` to
   `57.w.em8` (heating modules EM#4 to EM#8, circuits 4 to 8, settings read only, from 3.3.0), `35.w.fs1`,
@@ -725,6 +734,21 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.8.0, compatible with 4.7.1 except for a WTC-A 02.16:** nothing of the Weishaupt files is renamed or removed, and no write is added. The Home Assistant
+  integration connected directly to ebusd must be 2.14.0 or later, as for 4.7.1. The MQTT bridge with the ebusd it brings along is not concerned; one connected to another
+  ebusd needs the same release on both sides: until then 54 settings (setpoints, flow limits, holiday dates, manager settings) are read only.
+  **Fixed:** a setting without a value gave a range error on the system manager, the heating modules and the room units, as BoomWizardry reported; it reads `-` now.
+  For this these settings change type from `UIN` to `SIN`, which is why an integration connected directly to ebusd must be 2.14.0 or later: an older one drops them.
+  **Gas boilers WTC-A, software 02.16:** new file `08.w.ga216.SW0216` in place of upstream's `08..hc`, whose reads and writes disappear for this boiler. `UserSettings` is
+  public, the rest hidden (see "Known limits"). The metadata has a new device type for it, `gas_boiler_a_early`, without fault labels, since its fault numbers differ: a client that
+  validates against a copy of the JSON Schema needs the 4.8.0 one.
+  **Gas boilers WTC-A, software 03.15:** the actual fan speed (I23) is public, from the readings of BoomWizardry.
+  **Software 03.15 and 12.00:** `UserSettings` is public, read only: summer/winter changeover and room setpoints, the hot-water setpoint on 03.15, the flow setpoints on 12.00, for the boiler at `08`. Home Assistant
+  discovery may offer them as new entities.
+  **Holiday dates that are not set, room units:** the vendor service tool writes 0 when the dates are cleared; ebusd would have refused that 0 as out of range and now shows it.
+  Not yet seen on a real unit. Over MQTT the value is the number 0: no date. What can be written stays.
+  **Hidden, read only:** the fifth place of the boiler sequences (`ka`), the screed drying programme of the room units
+  and 25 more reads of the remote control WCM-FB (`fs1`, `fs2`).
 - **New in 4.7.1, compatible with 4.7.0 for ebusd itself:** nothing public is renamed or removed, and no write is added.
   **Home Assistant integration connected directly to ebusd: update it to 2.14.0 or later too**, before or after these definitions.
   Up to 2.13.1 it drops every message whose type differs from its own metadata: with 4.7.1 in ebusd, most readings of the system manager, the heating modules
@@ -1090,7 +1114,8 @@ reviews from their own installations; what they provided is marked as third-part
   ([ebusd-configuration-weishaupt](https://github.com/J0EK3R/ebusd-configuration-weishaupt))
   that most Weishaupt setups started from, and the check byte of the Weishaupt requests
   (CRC-8, polynomial `0x5C`), found on the FHEM forum in January 2017; every request of
-  these definitions uses it.
+  these definitions uses it; and the answer of a WTC 15-A (automat software 02.16) that the
+  file for this software rests on.
 - [francisdb](https://github.com/francisdb): reads and checks on an oil boiler WTC-OB 35-B
   (automat software 05.20) against its panel, which the WTC-OB file rests on, and a review of
   the Dutch terms against the vendor's Dutch WTC-OB manual
@@ -1119,7 +1144,7 @@ reviews from their own installations; what they provided is marked as third-part
 - [BoomWizardry](https://github.com/BoomWizardry): the memory blocks of a WTC 25-A (automat
   software 03.15) compared with its recorded settings and its panel, 28 installer settings, which
   showed how a service interval switched off is stored; and its live values and counters read beside the
-  panel with the burner off and in operation, which confirmed six of them; and the report that a
+  panel with the burner off and in operation, which confirmed seven of them; and the report that a
   room unit WCM-FS 96.22 reads 32768 for a value it does not hold, with the right guess why
   ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)); and two captures of a hot-water
   push on that unit, which showed what the heat demand says meanwhile and what P609 times
