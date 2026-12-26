@@ -3,7 +3,7 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## 4.7.1 (2026-12-26, prepared, not released)
+## 4.7.1 (2026-12-26)
 
 4.7.1: wrong numbers for registers without a value are gone, six readings of the WTC-A 03.15 are confirmed, and the fault codes of
 the WTC-A have their own list. Nothing public is renamed or removed; no write is added or removed. **With the Home Assistant integration connected directly to ebusd, read the last item first.**
