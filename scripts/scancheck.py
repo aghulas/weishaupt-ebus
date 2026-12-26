@@ -352,6 +352,7 @@ def docker_port(name, p):
 
 
 STARTED_LABEL = "weishaupt-scancheck.started"
+LOAD_TIMEOUT = 30  # s: for ebusd to load the files, then to resolve their conditions, on a loaded machine
 STALE = 600  # s: a run takes seconds; an older container is left by a check that was killed
 
 
@@ -397,6 +398,36 @@ def _exit_on_signal(signum, _frame):
     os._exit(128 + signum)
 
 
+def wait_loaded(sock, expected, timeout=LOAD_TIMEOUT, pause=2):
+    """Waits until ebusd has loaded a file for each of the `expected` scan answers injected, as its `info` says:
+    a fixed wait is too short on a loaded machine and reports files as missing. The conditions are resolved after
+    the last file, hence one more `pause` (and the repeats of status_holder()). After `timeout` seconds the check goes on with what is loaded, and
+    problems() names what is missing."""
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        listed = [line for line in ask(sock, "info").splitlines() if line.startswith("address ")]
+        done = sum(1 for line in listed if ', loaded "' in line) >= expected
+        time.sleep(pause)
+        if done:
+            return True
+    return False
+
+
+def status_holder(sock, timeout=LOAD_TIMEOUT, pause=1):
+    """Injects the status broadcast and returns the messages that took it, as circuit/name. Repeated while none
+    did: ebusd resolves the conditions some time after it read the files, and until then the conditional messages
+    are not available. Empty when none took it within `timeout` seconds."""
+    end = time.monotonic() + timeout
+    while True:
+        ask(sock, f"inject {STATUS_TELEGRAM}")
+        found = ask(sock, "find -d -p Status")
+        holder = [f"{line.split()[0].lower()}/{line.split()[1]}" for line in found.splitlines()
+                  if " = " in line and line.split()[1] in ("Status", "KaStatus")]
+        if holder or time.monotonic() >= end:
+            return holder
+        time.sleep(pause)
+
+
 def run(binary, cfg, injects, queries=None):
     """Starts ebusd without a bus in scan mode, the scan answers injected, then injects the status
     broadcast once the files are loaded. Returns (log, circuit/name of the message holding it, and
@@ -432,11 +463,8 @@ def run(binary, cfg, injects, queries=None):
                     sock = None
                 time.sleep(0.5)
             if sock:
-                time.sleep(2)  # the scan files load right after the start
-                ask(sock, f"inject {STATUS_TELEGRAM}")
-                found = ask(sock, "find -d -p Status")
-                holder = [f"{line.split()[0].lower()}/{line.split()[1]}" for line in found.splitlines()
-                          if " = " in line and line.split()[1] in ("Status", "KaStatus")]
+                wait_loaded(sock, len(injects))
+                holder = status_holder(sock)
                 answers = {key: ask(sock, command) for key, command in (queries or {}).items()}
                 sock.close()
         finally:

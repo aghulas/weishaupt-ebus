@@ -8,6 +8,7 @@ import importlib.util
 import os
 import tempfile
 import unittest
+import unittest.mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("scancheck", os.path.join(HERE, "..", "scripts", "scancheck.py"))
@@ -161,6 +162,38 @@ class ScanCheck(unittest.TestCase):
                                          "kromschroeder/15.w.ka.csv"], "run")
         self.assertEqual(got, ["run: kromschroeder/15.w.ka.csv not loaded for its own scan answer",
                                "run: tem/15..sol.SW2522.csv cut at line 3 of 3: duplicate entry, duplicate ID"])
+
+
+class WaitLoaded(unittest.TestCase):
+    """The status broadcast is injected once every file is loaded, however long ebusd takes."""
+
+    def wait(self, answers, expected, **kw):
+        asked = []
+
+        def ask(_sock, command):
+            asked.append(command)
+            return answers[min(len(asked), len(answers)) - 1]
+        with unittest.mock.patch.object(sc, "ask", ask):
+            return sc.wait_loaded(None, expected, pause=0, **kw), len(asked)
+
+    LINE = 'address %s: slave, scanned "MF=Kromschroeder;ID=W;SW=1104;HW=0102", loaded "kromschroeder/%s.w.bc.csv"'
+
+    def test_waits_for_the_last_file(self):
+        half = self.LINE % ("08", "08") + '\naddress 18: slave, scanned "MF=Kromschroeder"'
+        full = "\n".join(self.LINE % (a, a) for a in ("08", "18"))
+        self.assertEqual(self.wait(["version: ebusd", half, half, full], 2), (True, 4))
+
+    def test_gives_up_on_a_file_never_loaded(self):
+        self.assertFalse(self.wait([self.LINE % ("08", "08")], 2, timeout=0.05)[0])
+
+    def test_status_repeated_until_the_conditions_are_resolved(self):
+        answers = iter(["done", "", "done", "ka Status = heating"])
+        with unittest.mock.patch.object(sc, "ask", lambda _sock, _command: next(answers)):
+            self.assertEqual(sc.status_holder(None, pause=0), ["ka/Status"])
+
+    def test_status_taken_by_nothing(self):
+        with unittest.mock.patch.object(sc, "ask", lambda _sock, _command: ""):
+            self.assertEqual(sc.status_holder(None, timeout=0.05, pause=0), [])
 
 if __name__ == "__main__":
     unittest.main()
