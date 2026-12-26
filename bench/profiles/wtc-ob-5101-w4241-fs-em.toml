@@ -111,7 +111,7 @@ scanned = { "08" = "Kromschroeder", "15" = "Kromschroeder", "f6" = "Kromschroede
 message = "ka/Status"                         # 15.w.ka holds it; 03 -> 10 decodes as ka/Boiler1Status, no error
 [[run.finds]]                                 # known limit: a module gets every message and write of a room unit
 query = "find -f -l * -c fs2"
-lines = 178
+lines = 187
 [[run.finds]]
 query = "find -f -w -l * -c fs2"
 lines = 17
