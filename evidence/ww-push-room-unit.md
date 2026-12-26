@@ -1,9 +1,11 @@
 # WW-Push on a room unit WCM-FS without a system manager: what the bus shows
 
-Third-party data, [aghulas/ha-weishaupt#1](https://github.com/aghulas/ha-weishaupt/issues/1), two comments by BoomWizardry of 2026-12-26
+Third-party data, [aghulas/ha-weishaupt#1](https://github.com/aghulas/ha-weishaupt/issues/1), three comments by BoomWizardry of 2026-12-26
 ([captures](https://github.com/aghulas/ha-weishaupt/issues/1#issuecomment-8082370328),
-[registers](https://github.com/aghulas/ha-weishaupt/issues/1#issuecomment-8082659356)), recorded with the reporter's consent. Nothing was read by this project.
-The two complete logs attached there have not been opened: everything below rests on the text of the comments.
+[registers](https://github.com/aghulas/ha-weishaupt/issues/1#issuecomment-8082659356),
+[two registers and a third push](https://github.com/aghulas/ha-weishaupt/issues/1#issuecomment-8094361760)), recorded with the reporter's consent. Nothing was read by this project.
+The two logs of the first comment have not been opened: what is said of the first two pushes rests on the text of the comments. The two logs of the third push were read, and the section
+"Registers 3 and 2575" rests on their bytes.
 
 ## What
 
@@ -16,6 +18,8 @@ circulation pump (user manual 83277704, p. 10); the run time of the pump is P609
 | `fs1/PowerDemand`, second byte (`Ukn2`) | `30` → `f1`, `05 07`, passive | `04` during the circulation run of a push, `03` before and after |
 | `fs1/PowerDemand`, eighth byte (`DHWSetTemp`) | the same | the unit's hot-water setpoint in force, raised for the whole push |
 | `fs1/LegionellaCirculationTime` | `50 22`, `29 b1 09` | P609 in seconds, by a second value; it times the circulation run of a push too |
+| `fs1/DHWSetValue`, register 3 | `50 22`, `e4 03 00` | the setpoint in force, the same as the eighth byte |
+| `fs1/CirculationRequest`, register 2575 | `50 22`, `9a 0f 0a` | the same as the second byte |
 | `fs1/DHWSetpointEnable` (hypothesis) | `50 22`, `be 19 0a` | answers 2: refutes h432, which took it for off / on |
 
 ## How it was established
@@ -46,6 +50,36 @@ Around the key press and at the end of the run, no other telegram of the unit wa
 Registers of the unit compared before and during a push, by the same owner: `DHWSetpointEnable` answers `02 00`, 2, in both states. `DHWCircuit`, `Presence`,
 `ReducedOperation`, `DHWLoadingPriority` and the two stored hot-water setpoints do not change either.
 
+## Registers 3 and 2575, through a third push
+
+The same owner read six registers every 30 s, 90 rounds from 13:46 CET on 2026-12-26, beside a passive capture of the bus. The hot-water programme went from the normal period (50 °C) to the reduced
+one (40 °C) shortly after 14:00; the key was pressed at about 14:04:30. Each row: the first telegram `30` → `f1`, `05 07`, seen with these values, and the first round that read the registers so.
+Answers as ebusd prints them: the length `02`, then the low and the high byte.
+
+| Telegram | Second byte | Eighth byte | Round | Register 3 | Register 2575 | Phase |
+|---|---|---|---|---|---|---|
+| 13:46:25 | `03` | `64`, 50.0 | 13:46:36 | `02 f4 01`, 50.0 | `02 03 00`, 3 | normal period |
+| 14:01:04 | `03` | `50`, 40.0 | 14:01:35 | `02 90 01`, 40.0 | `02 03 00`, 3 | reduced period |
+| 14:04:44 | `04` | `64`, 50.0 | 14:05:05 | `02 f4 01`, 50.0 | `02 04 00`, 4 | push, circulation run |
+| 14:07:43 | `03` | `64`, 50.0 | 14:08:05 | `02 f4 01`, 50.0 | `02 03 00`, 3 | push, circulation over |
+| 14:19:04 | `03` | `50`, 40.0 | 14:19:35 | `02 90 01`, 40.0 | `02 03 00`, 3 | push over |
+
+The four answers with their requests, without the length byte:
+
+| Message | Request | Answer | Value |
+|---|---|---|---|
+| `DHWSetValue` | `e4 03 00` | `f4 01` | 50.0 °C |
+| `DHWSetValue` | `e4 03 00` | `90 01` | 40.0 °C |
+| `CirculationRequest` | `9a 0f 0a` | `03 00` | 3, no request |
+| `CirculationRequest` | `9a 0f 0a` | `04 00` | 4, circulation requested |
+
+- **Register 3 is the hot-water setpoint in force, register 2575 the second byte of the telegram**: both followed every change within one round. The second byte is a register of its own, one that can be asked for.
+- The system manager has register 3 with the same meaning ([ka-reads.md](ka-reads.md)). It answered 3 to 2575 the one time it was asked, and was not seen to change there: no message for it.
+- **Only a unit that handles the hot water itself holds them.** Our unit 27.26 at `35`, behind a system manager, answered `0x8000`, no value, to both ([register survey](register-survey/README.md)).
+- P609 was 180 s: `04` stood for 179 s, the raised setpoint for 860 s.
+- The four others: 2574 (`c6 0e 0a`) answered `bb 00` throughout, the first byte of the telegram, which never changed either; 2577 (`e6 11 0a`), 100 (`68 64 00`) and 83 (`2c 53 00`) had no value.
+  None is defined.
+
 ## Established
 
 - **The second byte is `04` for the time of P609** at the start of a push: two values of P609, two durations. With one telegram every 20 s, 299 s and 300 s are the same.
@@ -64,14 +98,13 @@ Registers of the unit compared before and during a push, by the same owner: `DHW
 ## Open
 
 - **What starts the push from the bus.** No register or telegram is known for it, and nothing here was written. The remaining time is not known either.
-- **Two registers to read at such a unit**, before, during and after a push, from the comparison of our own reads. 3 (`e4 03 00`) is the hot-water setpoint in force on the system manager. 2575 (`9a 0f 0a`) held `03 00`
-  on the manager, a value that it sends as second byte. Our unit at `35`, behind that manager, answered "no value" to both ([register survey](register-survey/README.md)); one that handles the hot
-  water itself may not.
-- **With a cold tank.** It was at 52 °C in both captures, above the setpoint, and the burner had nothing to do. Whether the push then ends at the setpoint or after a time is not known.
+- **Registers 3 and 2575 at another unit** that handles the hot water, and at `75` or `f5`: one unit at `35` was read.
+- **Register 2574**: the first byte of the telegram would be the guess; it has to be seen to change.
+- **With a cold tank.** It was at 52 °C in all three captures, above the setpoint, and the burner had nothing to do. Whether the push then ends at the setpoint or after a time is not known.
 - **What 2585 means.** 2 on this unit, 0 on three units 27.26 behind a system manager, no value on a heating module 72.03. The only source of its name is a caption without
   a type or values ([wcm-com.md](wcm-com.md)). It is not a flag of the push. The new hypothesis h553 expects 0 behind a manager and another number on a unit that handles the hot
   water; a unit 27.26 without a manager would tell the software apart from the role.
-- **Other units.** One unit, software 96.22, twice. That a circulation pump runs: none is fitted there.
+- **Other units.** One unit, software 96.22, three pushes. That a circulation pump runs: none is fitted there.
 
 ## The second byte on record elsewhere
 
@@ -94,6 +127,8 @@ On a system manager, a push started at its own panel shows in the same way: no t
 
 ## Definitions
 
+- `DHWSetValue` and `CirculationRequest` of the room units (`fs1` to `fs8`), read only: alternate paths at the level `service`, twins the fields `dhwsettemp` and `ukn2` of `PowerDemand`, which ebusd receives
+  and cannot ask for. Read at `35` only; the requests carry a check byte over the register number alone, as every read of these units.
 - `PowerDemand`: comments of the second and the eighth byte. Field names and types stay in 4.7.1; a name for `Ukn2` is proposed for 5.0.0 in [the plan](../docs/plan.md).
 - `LegionellaCirculationTime` of the room units: comment. Name and label stay.
 - `DHWSetpointEnable`: h432 (0 off, 1 on) refuted; under the new hypothesis h553 a number without a value list, still hidden at the level `NOT_YET_CONFIRMED`.

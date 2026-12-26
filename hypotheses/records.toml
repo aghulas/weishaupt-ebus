@@ -5407,19 +5407,20 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 
 [[hypothesis]]
 id = "h530"
-status = "open"
+status = "confirmed"
 batch = 12
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatPumpSignal"
 memory = { area = "ram", address = 0xb3, length = 1 }
-unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
 claim = "RAM 0xb3 of the automat holds the signal of the heating pump in percent."
 sources = [
   { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table 0003362: place, order, coding" },
+  { kind = "report", ref = "evidence/wtc25a-sw0315-pump-and-load.md", answer = "00 2d", note = "WTC 25-A 03.15, its owner, 2026-12-26: burner off, after P42 was set from 40 to 45 at the panel; 00 28 before; 00 46 with the burner on (P43 70); 00 3c and 00 00 once each" },
 ]
 expect = { range = [0, 100], unit = "%" }
 compare = { what = "the pump speed between P42 and P43 on a boiler with a speed-controlled pump", level = "display" }
-targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "P42 set at the panel moved the value" }
+outcome = { date = "2026-12-26", evidence = "wtc25a-sw0315-pump-and-load", by = "BoomWizardry", summary = "the low value went from 40 to 45 with P42 set at the panel; 70 (P43) with the burner on; a signal, not a measured speed; I22 not compared at the same moment" }
 
 [[hypothesis]]
 id = "h531"
@@ -5519,35 +5520,37 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 
 [[hypothesis]]
 id = "h537"
-status = "open"
+status = "confirmed"
 batch = 13
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatLoad"
 memory = { area = "xram", address = 0x07, length = 1 }
-unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
 claim = "XRAM 0xff07 of the automat, asked by the low byte 0x07 without the page (its default page), holds the burner load in percent."
 sources = [
   { kind = "vendor-tool", ref = "evidence/wtc-a-0315-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc25a-sw0315-pump-and-load.md", answer = "00 20", note = "WTC 25-A 03.15, its owner, 2026-12-26: 32 while the panel showed I11 32; 00 00 with the burner off; 00 41 and 00 4e at the start, no panel value" },
 ]
 expect = { range = [0, 100], unit = "%" }
 compare = { what = "the burner load on the boiler display at the same moment", level = "display" }
-targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one comparison with I11" }
+outcome = { date = "2026-12-26", evidence = "wtc25a-sw0315-pump-and-load", by = "BoomWizardry", summary = "32 beside I11 32, one comparison; second path to ga315/Status at 08, public at the addresses of boilers 2 to 5" }
 
 [[hypothesis]]
 id = "h538"
-status = "open"
+status = "confirmed"
 batch = 13
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatPumpSignalRange"
 memory = { area = "ram", address = 0x89, length = 2 }
-unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
 claim = "RAM 0x89 and 0x8a of the automat hold the lowest (signed in the tool) and the highest signal of the heating pump in percent."
 sources = [
   { kind = "vendor-tool", ref = "evidence/wtc-a-0315-windows-simulated-2026-12-25.md", note = "boiler window of the tool on a simulated bus, the value set in these bytes shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc25a-sw0315-pump-and-load.md", answer = "00 2d 46", note = "WTC 25-A 03.15, its owner, 2026-12-26: after P42 was set from 40 to 45 at the panel; 00 28 46 before" },
 ]
 expect = { range = [0, 100], unit = "%" }
 compare = { what = "P42 and P43, on a boiler with a speed-controlled pump", level = "display" }
-targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel settles it" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "P42 set at the panel moved the lowest value" }
+outcome = { date = "2026-12-26", evidence = "wtc25a-sw0315-pump-and-load", by = "BoomWizardry", summary = "the lowest value went from 40 to 45 with P42 set at the panel; the highest, 70, equals P43 as InstallerParameters reads it, not read at the panel that day" }
 
 [[hypothesis]]
 id = "h539"

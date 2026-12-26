@@ -82,7 +82,7 @@ message = "broadcast/KaStatus"                # no manager, a boiler without a f
                                               # (status-broadcast-owner, "08..hc or bc1": KaStatus)
 [[run.finds]]                                 # room unit 96.31, known from 70's broadcast only: every message
 query = "find -f -l * -c fs2"
-lines = 187
+lines = 189
 [[run.finds]]
 query = "find -f -w -l * -c fs2"
 lines = 17

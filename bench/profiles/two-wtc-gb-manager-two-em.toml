@@ -116,13 +116,13 @@ query = "find -f InstallerParameters9"
 lines = 0
 [[run.finds]]                                 # room units 27.26 at 75 and f5 keep every message and every write
 query = "find -f -l * -c fs2"
-lines = 187
+lines = 189
 [[run.finds]]
 query = "find -f -w -l * -c fs2"
 lines = 17
 [[run.finds]]
 query = "find -f -l * -c fs3"
-lines = 188
+lines = 190
 [[run.finds]]
 query = "find -f -w -l * -c fs3"
 lines = 124

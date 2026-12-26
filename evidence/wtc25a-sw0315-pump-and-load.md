@@ -1,0 +1,106 @@
+# WTC 25-A (automat 03.15): pump signal, its range and the burner load, with P42 changed at the panel
+
+Third-party data, `aghulas/weishaupt-ebus#21`, [comment of 2026-12-26, 15:01 UTC](https://github.com/aghulas/weishaupt-ebus/issues/21#issuecomment-8096008380), and the
+log its owner (BoomWizardry) attached; recorded with the reporter's consent. Nothing was read by this project. The owner changed one setting by hand at the panel; nothing was written on the bus.
+
+## What
+
+| Message (`ga315`) | Memory | Request | Coding | Hypothesis | Result |
+|---|---|---|---|---|---|
+| `AutomatPumpSignalRange` | RAM `0x89`, `0x8a` | `65 11 89` | `SCH`, `UCH`, % | h538 | confirmed: the lowest value followed P42 set at the panel; the highest equals P43 as read from the settings |
+| `AutomatPumpSignal` | RAM `0xb3` | `ef 01 b3` | `UCH`, % | h530 | confirmed: at its low value it followed P42 set at the panel |
+| `AutomatLoad` | XRAM `0xff07` | `e3 03 07` | `UCH`, % | h537 | confirmed by one panel comparison, I11 32 |
+
+## Equipment
+
+The boiler of [wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md): WTC 25-A, software `0315`, hardware `0301`; room unit WCM-FS `9622` at `35`; no system manager. Definitions 4.7.1.
+
+## How it was read
+
+31 rounds of the same requests, about every 35 s, from 15:29:35 to 15:47:23 CET on 2026-12-26 (the last round is cut short). At about 15:37:03 the owner set P42 from 40 to 45 % at the
+panel. The burner ran twice. The panel's I11 and I23 were read by hand during a burner run. The length byte ebusd prints in front of an answer is left out.
+
+## Bytes beside the panel and the settings
+
+| Message | Request | Answer | When | Decoded | Compared with |
+|---|---|---|---|---|---|
+| `AutomatPumpSignalRange` | `65 11 89` | `00 28 46` | P42 at 40 | 40, 70 | P42 40, P43 70 |
+| `AutomatPumpSignalRange` | `65 11 89` | `00 2d 46` | P42 set to 45 at the panel | 45, 70 | P42 45, P43 70 |
+| `AutomatPumpSignal` | `ef 01 b3` | `00 28` | burner off, P42 at 40 | 40 | P42 40 |
+| `AutomatPumpSignal` | `ef 01 b3` | `00 2d` | burner off, P42 at 45 | 45 | P42 45 |
+| `AutomatPumpSignal` | `ef 01 b3` | `00 46` | burner in operation | 70 | P43 70 |
+| `AutomatLoad` | `e3 03 07` | `00 00` | burner off | 0 | Status 0 |
+| `AutomatLoad` | `e3 03 07` | `00 20` | burner in operation | 32 | I11 32 |
+
+## P42 changed at the panel
+
+| | Before (15:29:35 to 15:36:45) | After (15:37:22 to 15:46:47) |
+|---|---|---|
+| P42 at the panel | 40 % | 45 % |
+| `InstallerParameters`, P42 / P43 | 40 / 70 | 45 / 70 |
+| `AutomatPumpSignalRange` | `00 28 46`: 40, 70 | `00 2d 46`: 45, 70 |
+| `AutomatPumpSignal`, burner off, pump on | `00 28`: 40 | `00 2d`: 45 |
+| slot `2a` (P42), `50 03` | `35 28 29 2b 14 14` | `35 2d 29 2b 14 14` |
+| slot `2b` (P43), `50 03` | `35 46 2a 2d 28 28` | `35 46 2a 2d 2d 2d` |
+| slot `2d` (P45), `50 03` | `35 0c 2b 32 04 04` | the same |
+
+In the round of 15:36:45 the slots still gave 40 and `InstallerParameters`, read last, already 45. P43 was not read at the panel that day. The settings of this boiler that its owner had recorded give 70
+([wtc25a-sw0315-third-party-reads.md](wtc25a-sw0315-third-party-reads.md), section 12), and I22 showed 70 with the burner in operation the evening before.
+
+## Every state of the pump signal and of the load
+
+| CET | Pump signal | Load | `2b` | `70 71` | Phase, load in the Status ebusd had cached |
+|---|---|---|---|---|---|
+| 15:29:35 | `3c`, 60 | `00` | `c4` | `00 00` | 0, 0 |
+| 15:30:13 | `00`, 0 | `00` | `40` | `00 00` | 0, 0 |
+| 15:30:47 to 15:33:45, 6 times | `28`, 40 | `00` | `40` | `00 00` | 0, 0 |
+| 15:34:22 | `28`, 40 | `41`, 65 | `60` | `00 00` | 2, 72 |
+| 15:34:57 | `46`, 70 | `20`, 32 | `63` | `33 48` | 6, 36 |
+| 15:35:36 | `46`, 70 | `20`, 32 | `63` | `30 30` | 8, 82 |
+| 15:36:10 | `28`, 40 | `00` | `40` | `00 11` | 0, 0 |
+| 15:36:45 | `28`, 40 | `00` | `40` | `00 00` | 0, 0 |
+| 15:37:22 to 15:40:20, 6 times | `2d`, 45 | `00` | `40` | `00 00` | 0, 0 |
+| 15:40:54 | `2d`, 45 | `4e`, 78 | `63` | `7b 76` | 0, 0 |
+| 15:41:31 | `46`, 70 | `20`, 32 | `63` | `30 30` | 6, 32 |
+| 15:42:06 | `2d`, 45 | `00` | `40` | `00 25` | 0, 0 |
+| 15:42:42 to 15:46:47, 8 times | `2d`, 45 | `00` | `40` | `00 00` | 0, 0 |
+
+Every answer began with `00`. Requests of one round are up to 15 s apart, and the cached Status can be older than the round.
+
+## Established
+
+- **The range is P42 and P43 as in force**, first the lowest, then the highest.
+- **The pump signal is the lowest value with the burner off** and the highest in each of the three rounds with the burner in operation. At the two starts (15:34:22, 15:40:54) it was still the lowest. It is what the automat asks of the pump, in percent, not a measured speed.
+- **The load**: 32 beside I11 32, 0 with the burner off, and 32 in the Status of the second run. It leads the Status, which comes every 30 s.
+- **Fan, for `AutomatFanSpeed`** ([wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md)): I23 144 beside 1440 1/min once more. Twice the first byte was 0 while the second still read 510 and
+  1110 1/min, just after the burner had stopped: the second is the turning fan, the first the request.
+
+## Inferred
+
+- **60 % at 15:29:35** is P45, the pump rating for hot water (slot `2d`: 12 x 5 %). The changeover valve and the reason for this one round are not on record.
+- **0 at 15:30:13** came while bit `40` of `AutomatOutputs`, the pump, was set: the two do not go together at every moment.
+
+## The slots of `50 03`: the lower bound of P43 follows P42
+
+The last two bytes of slot `2b` (P43) went from `28 28` to `2d 2d` when P42 went from 40 to 45, while P43 stayed at 70. So the automat gives with P43 its lower bound, and that bound is the P42 in force.
+In slot `2a` (P42) they are 20, in slot `2d` (P45) 4 x 5 = 20 %: neither moved. Why the byte comes twice is not known.
+The owner also found at the panel that P42 moves in steps of 1 % and P45 in steps of 5 %, which fits the coding of P45 in five bits. No definition follows from this: the settings are read from the EEPROM blocks.
+
+## Definitions
+
+- `AutomatPumpSignalRange` and `AutomatPumpSignal`: public, read only, `ga315` to `ga315_5`.
+- `AutomatLoad`: at `08` the public `Status` gives the load already, so the read is an alternate path at the level `service` (twin `Status`, field `load`). Public on `ga315_2` to `ga315_5`, where the
+  broadcast is the manager's.
+- The same names on `ga12` and `ga216` read other addresses or another software and stay hypotheses.
+
+## Not verified
+
+- One boiler, 18 minutes. No automat 03.15 was read at `18`, `38`, `78` or `f8`.
+- The load beside the panel: one value. The values of the start, 65 and 78, have none.
+- The pump signal beside I22: not compared at the same moment.
+- P43 changed at the panel; a boiler whose pump has no speed control.
+- `AutomatFanPWM` (h451) was read too, `00`, `2d`, `31` and `7b`; nothing stands beside it, and it stays a hypothesis.
+
+## Date
+
+2026-12-26.

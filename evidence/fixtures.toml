@@ -3763,6 +3763,22 @@ readings = [
   { message = "ShortCycleLock", master = "9d 43 01", slave = "00 00", expect = { value = 0 } },
 ]
 
+# wtc25a-sw0315-pump-and-load: the same WTC 25-A (03.15), P42 set from 40 to 45 at its panel, two burner runs. Third-party data.
+[[block]]
+evidence = "wtc25a-sw0315-pump-and-load"
+date = "2026-12-26"
+circuit = "ga315"
+where = "row"
+readings = [
+  { message = "AutomatPumpSignalRange", master = "65 11 89", slave = "00 28 46", expect = { firstbyte = 0, lowest = 40, highest = 70 }, note = "P42 40, P43 70" },
+  { message = "AutomatPumpSignalRange", master = "65 11 89", slave = "00 2d 46", expect = { firstbyte = 0, lowest = 45, highest = 70 }, note = "P42 set to 45 at the panel" },
+  { message = "AutomatPumpSignal", master = "ef 01 b3", slave = "00 28", expect = { firstbyte = 0, value = 40 }, note = "burner off, P42 40" },
+  { message = "AutomatPumpSignal", master = "ef 01 b3", slave = "00 2d", expect = { firstbyte = 0, value = 45 }, note = "burner off, P42 45" },
+  { message = "AutomatPumpSignal", master = "ef 01 b3", slave = "00 46", expect = { firstbyte = 0, value = 70 }, note = "burner on, P43 70" },
+  { message = "AutomatLoad", master = "e3 03 07", slave = "00 00", expect = { firstbyte = 0, load = 0 }, note = "burner off" },
+  { message = "AutomatLoad", master = "e3 03 07", slave = "00 20", expect = { firstbyte = 0, load = 32 }, note = "I11 32, burner in operation" },
+]
+
 # ww-push-room-unit: the four phases of a hot-water push, a room unit without a system manager
 # (the telegram before the push and the one after it are the same)
 [[block]]
@@ -3777,4 +3793,17 @@ readings = [
   { message = "PowerDemand", master = "bb 03 1b 03 00 80 ff 50 ff", expect = { status = 187, ukn2 = 3, heatdemandtemp = 49.69, modulation = "-", dhwsettemp = 40.0 }, case = "not-available" },
   { message = "PowerDemand", master = "bb 04 1b 03 00 80 ff 64 ff", expect = { status = 187, ukn2 = 4, heatdemandtemp = 49.69, dhwsettemp = 50.0 } },
   { message = "PowerDemand", master = "bb 03 1b 03 00 80 ff 64 ff", expect = { status = 187, ukn2 = 3, heatdemandtemp = 49.69, dhwsettemp = 50.0 } },
+]
+
+# ww-push-room-unit: the two registers of the same unit through a scheduled reduction, a push and its end
+[[block]]
+evidence = "ww-push-room-unit"
+date = "2026-12-26"
+circuit = "fs1"
+where = "row"
+readings = [
+  { message = "DHWSetValue", master = "e4 03 00", slave = "90 01", expect = { value = 40.0 }, note = "reduced period, before and after the push" },
+  { message = "DHWSetValue", master = "e4 03 00", slave = "f4 01", expect = { value = 50.0 }, note = "normal period, and during the push" },
+  { message = "CirculationRequest", master = "9a 0f 0a", slave = "03 00", expect = { value = 3 }, note = "no request" },
+  { message = "CirculationRequest", master = "9a 0f 0a", slave = "04 00", expect = { value = 4 }, note = "circulation run of the push" },
 ]

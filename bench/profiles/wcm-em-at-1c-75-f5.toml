@@ -49,13 +49,13 @@ query = "write -c fs4 RoomNormalTemp 20"
 answer = "ERR: element not found"
 [[run.finds]]                                 # known limit: a module gets every message and write of a room unit
 query = "find -f -l * -c fs2"
-lines = 187
+lines = 189
 [[run.finds]]
 query = "find -f -w -l * -c fs2"
 lines = 17
 [[run.finds]]                                 # known limit: a module gets every message and write of a room unit
 query = "find -f -l * -c fs3"
-lines = 188
+lines = 190
 [[run.finds]]
 query = "find -f -w -l * -c fs3"
 lines = 124
