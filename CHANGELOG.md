@@ -3,6 +3,16 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## 4.7.1 (not released)
+
+- **Fixed: 32768 or 3276.8 where a device has no value.** The system manager, the heating modules and the room units answer `0x8000`
+  for a register they do not have or whose value they do not hold. A room unit WCM-FS 96.22 without solar panels or circulation did so
+  for `LegionellaSolar`, `CircWithLegionella` and `LegionellaSetpoint`. Their two-byte values without a range now have the signed
+  type `SIN`, and ebusd shows `-` ([record](evidence/no-value-registers.md)). Names, requests, units, value lists and ranges are
+  unchanged, and every allowed value is written with the same bytes. 588 lines of 22 files change, in the type alone.
+- **The Home Assistant integration connected directly to ebusd needs the metadata of the same release.** It compares the types,
+  and up to 2.13.1 refuses every message whose type differs. Through the MQTT bridge nothing is to be done.
+
 ## 4.7.0 (2026-12-25)
 
 **4.7.0 withdraws a few reads that 4.5.0 and 4.6.0 had made public the day before, because no device has answered

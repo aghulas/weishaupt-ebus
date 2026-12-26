@@ -502,7 +502,7 @@ prints for it and a label; the field names the lists its value is read in.
   "wcm-faults": { "scheme": "wcm", …, "entries": { "181": { "codes": ["181"], … }, … } }
 },
 "messages": {
-  "em1/ErrorCode": { …, "fields": [ { "name": "value", "type": "UIN", …,
+  "em1/ErrorCode": { …, "fields": [ { "name": "value", "type": "SIN", …,
       "code_lists": ["wtc-gb-faults", "wcm-faults"] } ] }
 }
 ```
