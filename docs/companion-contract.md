@@ -305,6 +305,8 @@ messages of a module for software 23.xx and 67.xx at `1c`). A client that made a
   off. Read line -40 to 30, write line and `min` / `max` 8 to 30. `fs4` to `fs8` and `em4` to `em8` have no write line, so
   their read has no range and the field no `min` / `max`, only `off`. A client that computes with it (the `changeover`
   of a heating curve) must take `off` as "no changeover", not as a limit of -40 °C.
+  Third case, from 4.8.0: the day and the month of the holiday dates (`HolidayStartDay`, `HolidayStartMonth`, `HolidayEndDay`, `HolidayEndMonth` of `fs1` to `fs8`, and
+  their hidden `Fb…` reads), 0: no date is set. `fs1` to `fs3`: read lines 0 to 31 and 0 to 12, write lines and `min` / `max` from 1. `fs4` to `fs8` and the `Fb…` reads: no range, no `min` / `max`, only `off`. A client that builds a date from them must take 0 as "no date".
 - A field matched by a pattern carries `group`, the numbers of its name (`code57` gives
   `{ "n": 57 }`).
 - `vendor_codes` (from 1.4.0) on a field: the numbers a vendor manual prints for this field,
