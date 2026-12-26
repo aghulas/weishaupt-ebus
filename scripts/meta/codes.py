@@ -6,7 +6,7 @@ STATUS = ("proposed", "accepted")
 VENDOR_OPEN = ("circuit-pair", "display", "mismatch", "manual")
 VENDOR_CODE_KEYS = {"circuits", "message", "field", "code", "scheme", "source", "evidence"}
 CODE_LIST_KEYS = {"scheme", "label", "source", "evidence", "status", "entries"}
-CODE_LIST_USE_KEYS = {"circuits", "messages", "field", "lists", "evidence"}
+CODE_LIST_USE_KEYS = {"circuits", "messages", "field", "lists", "by_boiler", "evidence"}
 CURVE_FORMULA_KEYS = {"label", "expression", "c0", "a", "b", "c", "established", "chart", "not_established",
                       "evidence", "status", "date"}
 CURVE_INPUTS_REQUIRED = ("slope", "outside", "room", "computed")
@@ -130,8 +130,29 @@ def vendor_codes(side, msgs, *, evidence_dir, root, langs, has_langs):
     return on_msg, on_field, opened, records, bad
 
 
+def boiler_lists(use, lists, types, where):
+    """The checks of by_boiler of a use: device type -> the list its boiler numbers are read in."""
+    by = use["by_boiler"]
+    if not isinstance(by, dict) or not by:
+        return [f"{where}: by_boiler, a table of device type -> list"]
+    bad = [f"{where}: by_boiler: no device of type '{t}'" for t in by if t not in types]
+    unknown = [x for x in by.values() if not isinstance(x, str) or x not in lists]
+    if unknown:
+        return bad + [f"{where}: by_boiler: '{x}' is not in [vendor_code_lists]" for x in unknown]
+    ids = use["lists"]
+    if not set(by.values()) & set(ids):
+        bad.append(f"{where}: by_boiler: none of its lists is in lists, which a consumer without the key reads")
+    # A number is looked up first in the lists that hold for every installation: it must be in no boiler's.
+    fixed = {str(raw): lid for lid in ids if lid not in by.values() for raw in (lists[lid].get("entries") or {})}
+    for lid in dict.fromkeys(by.values()):
+        bad += [f"{where}: by_boiler: {lid} and {fixed[str(raw)]} both have {raw}"
+                for raw in (lists[lid].get("entries") or {}) if str(raw) in fixed]
+    return bad
+
+
 def code_lists(side, msgs, *, evidence_dir, root, langs, has_langs):
-    """The code lists of the sidecar ([vendor_code_lists], [[vendor_code_list_use]])."""
+    """The code lists of the sidecar ([vendor_code_lists], [[vendor_code_list_use]]): the published
+    lists, the lists of each field, the records, the problems, and the lists by boiler type of a field."""
     bad, texts = [], {}
     schemes = side.get("vendor_schemes", {})
     lists, published = side.get("vendor_code_lists", {}), {}
@@ -189,7 +210,8 @@ def code_lists(side, msgs, *, evidence_dir, root, langs, has_langs):
                 bad.append(f"{where}: evidence record '{rec}' does not name {', '.join(missing)}")
         published[lid] = {"scheme": sid, "label": cl.get("label"), "source": cl.get("source"),
                           "status": cl.get("status"), "entries": out}
-    on_field, records = {}, {}
+    on_field, records, on_boiler = {}, {}, {}
+    types = {d.get("type") for d in side.get("devices", {}).values()}
     for n, u in enumerate(side.get("vendor_code_list_use", []), 1):
         where = f"vendor_code_list_use {n} ({u.get('field')})"
         extra = set(u) - CODE_LIST_USE_KEYS
@@ -205,13 +227,18 @@ def code_lists(side, msgs, *, evidence_dir, root, langs, has_langs):
                 if str(raw) in seen_raw:
                     bad.append(f"{where}: {lid} and {seen_raw[str(raw)]} both have {raw}")
                 seen_raw[str(raw)] = lid
+        by = u.get("by_boiler")
+        if by is not None:
+            wrong = boiler_lists(u, lists, types, where)
+            if wrong:
+                bad += wrong; continue
         rec, fld = u.get("evidence"), u.get("field")
         text = record_text(rec, texts, evidence_dir) if isinstance(rec, str) and rec else None
         if text is None:
             bad.append(f"{where}: evidence record '{rec}' is not under {os.path.relpath(evidence_dir, root)}/"); continue
         if not u.get("circuits") or not u.get("messages") or not isinstance(fld, str):
             bad.append(f"{where}: needs circuits, messages and field"); continue
-        missing = names_all(text, list(u["messages"]) + [fld] + ids)
+        missing = names_all(text, list(u["messages"]) + [fld] + list(dict.fromkeys(ids + list((by or {}).values()))))
         if missing:
             bad.append(f"{where}: evidence record '{rec}' does not name {', '.join(missing)}")
         for c in u["circuits"]:
@@ -227,11 +254,13 @@ def code_lists(side, msgs, *, evidence_dir, root, langs, has_langs):
                 if fld in on_field.get(key, {}):
                     bad.append(f"{where}: {key} {fld} already has code lists"); continue
                 on_field.setdefault(key, {})[fld] = list(ids)
+                if by:
+                    on_boiler.setdefault(key, {})[fld] = dict(by)
                 if rec not in records.setdefault(key, []):
                     records[key].append(rec)
     if lists and not schemes:
         bad.append("code lists without [vendor_schemes]")
-    return published, on_field, records, bad
+    return published, on_field, records, bad, on_boiler
 
 
 def curves(side, msgs, *, evidence_dir, langs, has_langs):

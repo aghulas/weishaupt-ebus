@@ -63,7 +63,9 @@ check fails (exit 1) when
     or whose codes are not spelled as the scheme prints them, or its record does not name the
     list and each code; a use ([[vendor_code_list_use]]) names a message or field that does
     not exist, a field with a value list of the CSV, an unknown list, two lists that share a
-    number, or a record that does not name the message, the field and the list;
+    number, or a record that does not name the message, the field and the list; its by_boiler
+    (from 4.7.1: device type -> list) names an unknown type or list, no list of the use, or a
+    list that shares a number with one that is not a boiler's;
   - a curve formula ([curve_formulas], from 3.0.1) lacks a label in every language, its
     expression, a coefficient (c0 below and from slope 10, a, b, c), a range (established and
     chart, each a slope and an x pair in ascending order), its list of what is not established,
@@ -660,7 +662,7 @@ def absent_below_fits(key, f, threshold):
     return []
 
 
-def _assemble_fields(key, m, e, langs, fieldsets, days, vlabels, vfield, clfield, target_langs):
+def _assemble_fields(key, m, e, langs, fieldsets, days, vlabels, vfield, clfield, clboiler, target_langs):
     """Build the published field list for one message."""
     fields = []
     real = [f for f in m["fields"] if not f["type"].startswith("IGN")]
@@ -707,6 +709,8 @@ def _assemble_fields(key, m, e, langs, fieldsets, days, vlabels, vfield, clfield
             o["vendor_codes"] = vfield[key][f["name"]]
         if f["name"] in clfield.get(key, {}):
             o["code_lists"] = clfield[key][f["name"]]
+        if f["name"] in clboiler.get(key, {}):
+            o["boiler_code_lists"] = clboiler[key][f["name"]]
         fields.append(o)
     return fields
 
@@ -718,7 +722,7 @@ def assemble(side, msgs, resolved, langs):
     fieldsets = side.get("fields", {})
     vlabels, vprovisional, _ = value_labels(side, msgs)
     vmsg, vfield, vopen, vrecords, _ = vendor_codes(side, msgs)
-    clists, clfield, clrecords, _ = code_lists(side, msgs)
+    clists, clfield, clrecords, _, clboiler = code_lists(side, msgs)
     out_msgs, groups, open_poll, open_range, open_step, open_hyp = {}, {}, [], [], [], []
     alternates = {}
     for key, m in msgs.items():
@@ -734,7 +738,7 @@ def assemble(side, msgs, resolved, langs):
         else:
             poll, basis = None, None
         description = {lang: tree[key]["comment"] for lang, tree in langs.items()}
-        fields = _assemble_fields(key, m, e, langs, fieldsets, days, vlabels, vfield, clfield, target_langs)
+        fields = _assemble_fields(key, m, e, langs, fieldsets, days, vlabels, vfield, clfield, clboiler, target_langs)
         o = {
             "circuit": m["circuit"], "name": m["name"], "address": m["address"], "device": r["device"],
             "menu": e["menu"], "kind": e["kind"], "label": r["label"], "description": description,

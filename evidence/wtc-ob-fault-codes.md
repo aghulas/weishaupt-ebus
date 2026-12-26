@@ -176,6 +176,8 @@ the four labels of `wtc-gb-faults` are reused word for word (15, 16, 21, 22, 23,
 - The WTC-OB 45 has its own manual (83313905); not compared, so the list is not claimed for it.
 - On an oil installation the gas list stays attached to the WCM fault logs (`ErrorCode` of
   `em1`, `fs1`, `fs2`, `fs3`, `ErrorStatus` of `ka`): a boiler code relayed there would be read
-  in `wtc-gb-faults` (F41 as a leaking gas valve). Not changed here: whether a WCM log carries
-  the oil automat's number unchanged is not known; it needs a relayed oil fault seen on the bus,
-  or a choice of list per installation.
+  in `wtc-gb-faults` (F41 as a leaking gas valve). **From 4.7.1** these fields also name the list of
+  each type of boiler (`boiler_code_lists`, [vendor-codes.md](vendor-codes.md), "The list by type
+  of boiler"), this list for an oil boiler. A client that does not know the key still shows the gas
+  label. Still open: whether a WCM log carries the oil automat's number unchanged; it needs a
+  relayed oil fault seen on the bus.

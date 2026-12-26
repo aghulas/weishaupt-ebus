@@ -58,8 +58,35 @@ lists = ["boiler-faults", "wcm-faults"]
 evidence = "codes"
 """
 
+# A second boiler family, whose numbers mean something else, and the use that names the list of each.
+OTHER_LIST = """
+[vendor_code_lists.oil-faults]
+scheme = "wtc-gb"
+label = { en = "Oil boiler fault codes", fr = "Codes défauts de la chaudière fioul" }
+source = "manual, p. 1"
+evidence = "codes"
+status = "proposed"
+
+[vendor_code_lists.oil-faults.entries]
+15 = { codes = ["F15"], label = { en = "Something else", fr = "Autre chose" } }
+"""
+
+USE_BY_BOILER = USE + 'by_boiler = { boiler = "boiler-faults", oil_boiler = "oil-faults" }\n'
+
+DEVICES = """
+[devices.boiler1]
+type = "boiler"
+circuits = []
+label = { en = "Boiler", fr = "Chaudière" }
+
+[devices.oil-boiler]
+type = "oil_boiler"
+circuits = []
+label = { en = "Oil boiler", fr = "Chaudière fioul" }
+"""
+
 EVIDENCE = """# Codes
-Lists boiler-faults (F11, W15, F15) and wcm-faults (181).
+Lists boiler-faults (F11, W15, F15), oil-faults (F15) and wcm-faults (181).
 | message | field |
 |---|---|
 | Limits | lower |
@@ -175,6 +202,56 @@ class TestCodeLists(unittest.TestCase):
         lists = LISTS + '182 = { codes = ["182"], label = { en = "x", fr = "x" } }\n'
         lists = lists.replace('181 = { codes = ["181"]', '15 = { codes = ["015"]')
         self.assertProblem(SCHEMES + lists + USE, "both have 15")
+
+    def assemble(self, extra):
+        with open(self.sidecar, "w", encoding="utf-8") as f:
+            f.write(SAMPLE_SIDECAR + SIDECAR_PAIR + extra)
+        msgs, _, _ = md.read_tree(self.en_tree)
+        side = md.load(self.sidecar)
+        resolved, bad = md.resolve(side, msgs)
+        # DEVICES gives the two boilers no circuit and no menu
+        self.assertEqual([x for x in bad if not x.startswith("devices.")], [])
+        return md.assemble(side, msgs, resolved, {"en": msgs})
+
+    def test_by_boiler_is_published_beside_unchanged_lists(self):
+        base = SCHEMES + LISTS + OTHER_LIST + DEVICES
+        plain = self.assemble(base + USE)
+        keyed = self.assemble(base + USE_BY_BOILER)
+        field = keyed["messages"]["ka/Limits"]["fields"][0]
+        self.assertEqual(field["code_lists"], ["boiler-faults", "wcm-faults"])
+        self.assertEqual(field.pop("boiler_code_lists"), {"boiler": "boiler-faults", "oil_boiler": "oil-faults"})
+        self.assertEqual(plain, keyed)
+
+    def test_by_boiler_matches_schema(self):
+        with open(os.path.join(SCHEMAS, "metadata.schema.json"), encoding="utf-8") as f:
+            schema = json.load(f)
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest("jsonschema is not installed")
+        v = jsonschema.Draft202012Validator({"$ref": "#/$defs/field", "$defs": schema["$defs"]})
+        data = self.assemble(SCHEMES + LISTS + OTHER_LIST + DEVICES + USE_BY_BOILER)
+        field = data["messages"]["ka/Limits"]["fields"][0]
+        self.assertEqual([e.message for e in v.iter_errors(field)], [])
+        self.assertFalse(v.is_valid(dict(field, boiler_code_lists={})))
+        self.assertFalse(v.is_valid(dict(field, boiler_code_lists={"boiler": ["boiler-faults"]})))
+        self.assertFalse(v.is_valid({k: x for k, x in field.items() if k != "code_lists"}))
+
+    def test_by_boiler_checks_types_and_lists(self):
+        base = SCHEMES + LISTS + OTHER_LIST + DEVICES
+        self.assertProblem(base + USE_BY_BOILER.replace("oil_boiler =", "heat_pump ="), "no device of type 'heat_pump'")
+        self.assertProblem(base + USE_BY_BOILER.replace('= "oil-faults"', '= "other"'),
+                           "'other' is not in [vendor_code_lists]")
+        self.assertProblem(base + USE_BY_BOILER.replace('boiler = "boiler-faults", ', ""), "none of its lists is in lists")
+        self.assertProblem(base + USE + "by_boiler = {}\n", "a table of device type")
+        # a WCM number in a boiler's list would be read as a WCM code on every installation
+        shared = OTHER_LIST + '181 = { codes = ["F181"], label = { en = "x", fr = "x" } }\n'
+        self.assertProblem(SCHEMES + LISTS + shared + DEVICES + USE_BY_BOILER, "both have 181")
+
+    def test_by_boiler_lists_are_named_in_the_record(self):
+        with open(os.path.join(self.ev_dir, "codes.md"), "w", encoding="utf-8") as f:
+            f.write(EVIDENCE.replace("oil-faults", "another list"))
+        self.assertProblem(SCHEMES + LISTS + OTHER_LIST + DEVICES + USE_BY_BOILER, "does not name oil-faults")
 
 
 if __name__ == "__main__":

@@ -383,8 +383,16 @@
           "minItems": 1,
           "uniqueItems": true,
           "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+        },
+        "boiler_code_lists": {
+          "description": "From 4.7.1: device type of a boiler -> the list its fault numbers are read in, for a field that relays the number of whatever boiler is installed. Only beside code_lists, which keeps its content.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+          "additionalProperties": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
         }
-      }
+      },
+      "dependentRequired": { "boiler_code_lists": ["code_lists"] }
     },
     "message": {
       "type": "object",

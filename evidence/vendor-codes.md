@@ -521,6 +521,24 @@ takes the range's label. The room-unit manual stops 191 … 198; the system mana
   (W15 / F15) or the number with the label. Of the boiler-history values read, W12, F11
   (`bc1`) and F36 (`bc2`) match the letters the manual gives those numbers.
 
+### The list by type of boiler (4.7.1, 2026-12-26)
+
+The two WCM fields, `ErrorCode` and `ErrorStatus` (`value`), hold the number of whatever boiler is installed. Its meaning depends on the boiler:
+15, 30, 35, 37, 38 and 55 are other faults on a WTC-A, F30, W35, F37, F41, F47 and F55 on a WTC-OB. The fields therefore name one list per device type:
+
+| Device type | Circuits | List | Record |
+|---|---|---|---|
+| `boiler` | `bc1` to `bc5` | `wtc-gb-faults` | above |
+| `gas_boiler_a` | `ga12`, `ga315`, `ga306` and those of boilers B to E | `wtc-a-faults` | [wtc-a-fault-codes.md](wtc-a-fault-codes.md) |
+| `oil_boiler` | `ob` to `ob_5` | `wtc-ob-faults` | [wtc-ob-fault-codes.md](wtc-ob-fault-codes.md) |
+
+- Published as `boiler_code_lists`, a key beside `code_lists`; `code_lists` keeps `wtc-gb-faults` and `wcm-faults`, so nothing changes for a client that does
+  not know the new key. That client still shows the gas label on a site with a WTC-A or a WTC-OB.
+- **Seen on the bus: the WTC-GB only** (F36 of a boiler in `ErrorStatus` of `ka`, `fs1`, `fs2` and `fs3`,
+  [outputs-and-faults-history.md](outputs-and-faults-history.md)). For the two other types the relay is inferred from it.
+- **Several types of boiler in one cascade**: the number alone does not say whose it is, and what `ErrorDevice` means is not established. A label is shown
+  only when the lists of all the types present agree on it; otherwise the number.
+
 ### Left open in lot 3
 
 - **`ErrorDevice`**: no value list. The tool shows device 0 as *KA* in the window of `35` and

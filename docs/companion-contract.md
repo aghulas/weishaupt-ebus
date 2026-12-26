@@ -306,6 +306,8 @@ messages of a module for software 23.xx and 67.xx at `1c`). A client that made a
   P30, P18, P70 and P35). See "Vendor codes".
 - `code_lists` (from 1.6.0) on a field: ids of `vendor_code_lists` in which its raw value is
   read (a fault number), see "Code lists".
+- `boiler_code_lists` (from 4.7.1) on a field, only beside `code_lists`: device type of a boiler ->
+  the list its numbers are read in, see "Code lists", "The list by type of boiler".
 - `renamed_from` (from 0.6.0) on a field: its former name, when a release renames a field and
   keeps the message. Kept in later releases. A consumer that identifies an entity by circuit,
   message and field moves the entity of the former field name to the new one. In the sidecar
@@ -531,17 +533,46 @@ prints for it and a label; the field names the lists its value is read in.
 - Not given: what the origin field `ErrorDevice` and the field `ErrorType` mean, and which unit
   or automat a number of a range (181 … 188, 191 … 199) stands for. The fault counters'
   `group.n` (`Code36`: 36) is a number of `wtc-gb-faults`; a consumer may join them.
-- `wtc-gb-faults` holds for a WTC-GB only: a WTC 15-A … 32-A gives some numbers other meanings.
+- `wtc-gb-faults` holds for a WTC-GB only: a WTC-A gives some numbers other meanings (`wtc-a-faults`, below).
 - **List of 3.8.0** (labels accepted 2026-12-18). `wtc-ob-faults` (scheme `wtc-ob`, 55
   numbers 11–89: the oil automat WTC-OB's warnings and faults, manual 83314005) on `number` of
   `FaultHistoryEntry1`–`16` on `ob`; the letter is the entry's field `kind` (bit 7 set = F, the
   opposite of the WTC-GB). Several numbers mean other things than in `wtc-gb-faults` (F30, W35,
   F37, F38, F41, F47, F55): never look an oil code up in the gas list. Not on `ob/ErrorStatus`.
+- **List of 4.7.1** (labels proposed 2026-12-26). `wtc-a-faults` (scheme `wtc-a`, 45 numbers 11–88:
+  the gas automats WTC-A from version 3.0) on `faultcode` of `AutomatFaultCode` and `number` of
+  `FaultHistoryEntry1`–`6` on `ga315`, `ga12` and the same automats as boilers B to E. These messages are
+  hypotheses: only a client granted `NOT_YET_CONFIRMED` sees them. No letter is known, so 15 is
+  `["W15", "F15"]`. Record: [wtc-a-fault-codes.md](../evidence/wtc-a-fault-codes.md).
 - In the sidecar: `[vendor_code_lists.<id>]` (`scheme`, `label`, `source`, `evidence`,
   `status`, `entries`) and `[[vendor_code_list_use]]` (`circuits`, `messages`, `field`,
-  `lists`, `evidence`); the record is added to the message's `evidence`. The CSV is not
+  `lists`, `by_boiler` (from 4.7.1, published as `boiler_code_lists`), `evidence`); the record is added to the message's `evidence`. The CSV is not
   changed: the fields stay numbers in ebusd and MQTT.
 - A consumer that ignores unknown keys is not affected (schema 1 unchanged).
+
+**The list by type of boiler** (from 4.7.1). `ErrorCode` of `em1`, `fs1` to `fs3` and `ErrorStatus` of `ka`, `fs1` to `fs3` hold
+the number of whatever boiler is installed, and a WTC-A or a WTC-OB means other faults by some numbers than a WTC-GB. These
+fields carry one more key:
+
+```
+"code_lists": ["wtc-gb-faults", "wcm-faults"],
+"boiler_code_lists": { "boiler": "wtc-gb-faults", "gas_boiler_a": "wtc-a-faults", "oil_boiler": "wtc-ob-faults" }
+```
+
+The keys are values of `devices.<id>.type`. `code_lists` is unchanged: a consumer that does not know the new key does what it did,
+and so shows the label of the WTC-GB on every site. One that knows it:
+
+1. looks the number up in the lists of `code_lists` that are no value of `boiler_code_lists` (the WCM codes). Found: done;
+2. otherwise takes the types of the boilers present ("present" as above: ebusd loaded the file of the circuit at its address). One
+   type: it uses the list of that type only. A number that is not in it is shown as the number, not looked up in another list;
+3. with boilers of several types, shows the codes and the label only when the list of every type present has the number with the
+   same codes and the same label, otherwise the number. `ErrorDevice` does not help: its meaning is not established;
+4. with no boiler known, a present type that is no key of `boiler_code_lists`, or a boiler address (`08`, `18`, `38`, `78`,
+   `f8`) that answers without a loaded file, shows the number.
+
+`scripts/metadata.py check` fails when a key is no device type, a value no list, none of the lists is in `lists`, one of them shares
+a number with a list that is no boiler's, or the record does not name them all. That a WTC-A or a WTC-OB number is passed on
+unchanged is inferred from the WTC-GB ([record](../evidence/vendor-codes.md), "The list by type of boiler").
 
 ### Curves
 
