@@ -740,6 +740,9 @@ The history of every release is in
   **Fault codes of the WTC-A** in the metadata (list `wtc-a-faults`, automats from version 3.0). For the fault fields of the system manager
   and the room units (`ErrorCode`, `ErrorStatus`) the metadata names the list of each type of boiler, `boiler_code_lists`. ebusd shows the number as before.
   A client that does not know this key yet still gives a WTC-A or a WTC-OB the label of a WTC-GB: compare with the manual of your boiler.
+  **Hot-water push (WW-Push), room unit without a system manager**, from two captures by BoomWizardry: `ukn2` of `fs1/PowerDemand` reads 4 for the time of P609 at the
+  start of a push, as for any other circulation request, and `dhwsettemp` shows the raised setpoint until the push ends. No way to start a push from the bus is known.
+  `LegionellaCirculationTime` of the room units is P609. Only descriptions change. The hidden hypothesis `DHWSetpointEnable` is a plain number now: one unit answers 2.
 - **New in 4.7.0. Six reads are hidden again and one condition is narrower; everything else is compatible with 4.6.0**,
   and no write is added or removed.
   **Withdrawn, because no device has answered them there:** `fs4/DHWSwitchDiff`, `fs4/LegionellaStartTime`,
@@ -1118,7 +1121,9 @@ reviews from their own installations; what they provided is marked as third-part
   showed how a service interval switched off is stored; and its live values and counters read beside the
   panel with the burner off and in operation, which confirmed six of them; and the report that a
   room unit WCM-FS 96.22 reads 32768 for a value it does not hold, with the right guess why
-  ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)).
+  ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)); and two captures of a hot-water
+  push on that unit, which showed what the heat demand says meanwhile and what P609 times
+  ([issue 1 of the integration](https://github.com/aghulas/ha-weishaupt/issues/1)).
 - [DanielKnoop](https://github.com/DanielKnoop): the scan result of a WRSol 2.40 solar
   controller (software 2422) at `fc` and a file of its values
   ([ebusd-configuration-weishaupt](https://github.com/DanielKnoop/ebusd-configuration-weishaupt)),

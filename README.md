@@ -130,7 +130,9 @@ reviews from their own installations; what they provided is marked as third-part
   showed how a service interval switched off is stored; and its live values and counters read beside the
   panel with the burner off and in operation, which confirmed six of them; and the report that a
   room unit WCM-FS 96.22 reads 32768 for a value it does not hold, with the right guess why
-  ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)).
+  ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)); and two captures of a hot-water
+  push on that unit, which showed what the heat demand says meanwhile and what P609 times
+  ([issue 1 of the integration](https://github.com/aghulas/ha-weishaupt/issues/1)).
 - [@DanielKnoop](https://github.com/DanielKnoop): the scan result of a WRSol 2.40 solar
   controller (software 2422) at `fc` and a file of its values
   ([ebusd-configuration-weishaupt](https://github.com/DanielKnoop/ebusd-configuration-weishaupt)),
