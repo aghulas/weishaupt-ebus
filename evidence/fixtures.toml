@@ -114,6 +114,34 @@ readings = [
   { message = "LegionellaSetpoint", master = "3d 87 05", slave = "00 80", expect = { value = "-" }, case = "not-available" },
 ]
 
+# room-unit-or-module: register 99 01 of two room units WCM-FS (96.22, 96.33) and of a module 23.05, third-party data
+[[block]]
+evidence = "room-unit-or-module"
+date = "2026-12-25"
+circuit = "fs1"
+where = "row"
+readings = [
+  { message = "VersionMajor", master = "45 99 01", slave = "c4 00", expect = { value = 196 }, note = "room units WCM-FS 96.22 and 96.33" },
+]
+
+[[block]]
+evidence = "room-unit-or-module"
+date = "2026-12-25"
+circuit = "fs2"
+where = "row"
+readings = [
+  { message = "VersionMajor", master = "45 99 01", slave = "c4 00", expect = { value = 196 }, note = "room unit WCM-FS 96.33" },
+]
+
+[[block]]
+evidence = "room-unit-or-module"
+date = "2026-12-25"
+circuit = "em2"
+where = "row"
+readings = [
+  { message = "VersionMajor", master = "45 99 01", slave = "43 01", expect = { value = 323 }, note = "heating module 23.05" },
+]
+
 # wtc60-sw1200-third-party-log: a WTC-60 (automat 12.00) with three mixed circuits, third-party
 # log given by its owner (aghulas/weishaupt-ebus#18). First in this file on purpose: the bench
 # answers with the last reading of a message, so the test installation keeps its own.

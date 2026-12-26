@@ -41,12 +41,30 @@ lines, 11 for any device and 166 under the condition; only the condition differs
   in place of 178, no write in place of 17, on both builds. Whether it happens depends on what ebusd hears first.
 - **By hardware**: module 72.03 and unit 27.26 both answer `ff ff`, and the answer filed is the same wrong one.
 - **By the version register** (`99 01`, `VersionMajor`): the device at the address answers it itself, so the broadcast does not matter. On record: 327 for
-  the unit 27.26, 372 for the module 72.03. Not on record: the units 96.xx and 27.30, the remote control WCM-FB, the modules 32.34 and 23.xx.
+  the unit 27.26, 372 for the module 72.03, and since 2026-12-25 196 for the units 96.22 and 96.33 and 323 for a module 23.05 (below). Not on record: the unit 27.30,
+  the remote control WCM-FB, the module 32.34.
   ebusd takes a condition on a register that is not answered as false: a unit that does not answer would lose its writes. Not tried on the bench.
-  **To settle it, read only: `99 01` from a unit 96.xx, a WCM-FB and a module 32.34.**
+  **To settle it, read only: `99 01` from a unit 27.30, a WCM-FB and a module 32.34.**
 
 The rule has the same weakness in the files of circuits 4 to 8: a real room unit there may be listed as a module. It then lacks reads; no write is
 concerned. It was so in `fs4` before.
+
+## Register `99 01` read by two owners (2026-12-25)
+
+Third-party data, `aghulas/weishaupt-ebus#8` (ThomasPietrzak, 2026-12-25, 19:29 UTC) and `aghulas/weishaupt-ebus#21` (BoomWizardry, 2026-12-25), sent with
+`ebusctl hex`; the length byte of the answers is left out.
+
+| Device | Address | Message | Request | Answer | Value |
+|---|---|---|---|---|---|
+| room unit WCM-FS 96.22 | `35` | `fs1/VersionMajor` | `45 99 01` | `c4 00` | 196 |
+| room unit WCM-FS 96.33 | `35` | `fs1/VersionMajor` | `45 99 01` | `c4 00` | 196 |
+| room unit WCM-FS 96.33 | `75` | `fs2/VersionMajor` | `45 99 01` | `c4 00` | 196 |
+| heating module 23.05 | `51` | `em2/VersionMajor` | `45 99 01` | `43 01` | 323 |
+
+- The value is 100 above the first number of the scan answer for 96.xx (196), 300 above for 23.05, 27.26 and 72.03 (323, 327, 372). It names the device apart from the scan answer.
+- The device at `75` answered the scan (`07 04`) with `0a 50 57 02 00 18 00 96 33 ff ff`: 96.33, the room unit. So the 2305 of its first scan was not its own; a module that
+  answers at the address of a room unit was not seen here.
+- **No condition is written on it yet.** The unit 27.30, the WCM-FB and the module 32.34 are missing, and a unit that does not answer in time would lose its writes.
 
 ## Bench
 
@@ -81,11 +99,11 @@ A write at `75` or `f5` could be held back only by a condition that every real r
 - *Scan answer*: may be the module's, filed under the address of a real room unit. Tried, and a real 27.26 lost 160 of 178 reads and its 17 writes.
 - *A register the device answers itself* (`VersionMajor`, or any other): ebusd takes a missing answer as "not met", and has no condition for "not a module". A unit that
   does not answer, or not at that moment, loses its writes. No WCM-FB 26.xx has answered anything but the scan, one of software 96.34 a single register
-  ([record](wcm-fb-sw9634-2026-12-23.md)); no 96.xx and no 27.30 has answered `99 01`.
+  ([record](wcm-fb-sw9634-2026-12-23.md)); no 27.30 has answered `99 01` (96.22 and 96.33 have, see above).
 - *The type byte* of the scan answer: ebusd does not keep it.
 
 So nothing safe can be written today, and the writes at `75` and `f5` stay as they are. What is right for a module there exists already: `em2` (`51`) and
-`em3` (`52`) read and write the module's own address, as the tool does. What would settle it: `99 01` answered by a 96.xx, a 27.30, a WCM-FB and a module 32.34, or a condition on
+`em3` (`52`) read and write the module's own address, as the tool does. What would settle it: `99 01` answered by a 27.30, a WCM-FB and a module 32.34, or a condition on
 the type byte in ebusd.
 
 ## Not verified
@@ -96,4 +114,4 @@ the type byte in ebusd.
 
 ## Date
 
-2026-12-25.
+2026-12-25; register `99 01` of two more installations added 2026-12-26.
