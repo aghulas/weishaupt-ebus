@@ -129,20 +129,40 @@ Three manuals of the series give the phases of info value I10, and they differ f
 - Whether the automat changed or only the manual, and which list holds for 03.06, 03.15 and 12.00, is not known. **So nothing is renamed.** It would take the
   panel's I10 and the gas valves, or the fan speed, during one shutdown of each software.
 
-## A fault number in the phase of a WTC-A (2026-12-26, open)
+## A fault number in the phase of a WTC-A (2026-12-26)
 
-- **Established on the WTC-GB only**: while its `Error` bit is set, the phase is the number of the fault or warning (36, 57 and 80 seen,
+- **WTC-GB**: while its `Error` bit is set, the phase is the number of the fault or warning (36, 57 and 80 seen,
   [outputs-and-faults-history.md](outputs-and-faults-history.md)).
-- **Said of a WTC-A 03.15**: its owner wrote on a public forum (2026-12-25, [post 25](https://community.simon42.com/t/81667/25)) that `operatingphase` gives the fault code, with 33, "outside sensor", as the
-  example. He posted the decoded status byte 1 and phase 33 (definitions 3.3.0), no other field and no raw bytes, and does not say that the panel showed a
-  fault. 33 is W33, outside sensor, in the list of these automats ([wtc-a-fault-codes.md](wtc-a-fault-codes.md)).
-- **The bit that is `Error` on the WTC-GB** (`80` of the byte after the phase) has no name in `GasAStatus` (`Ukn2_8`). No telegram of a WTC-A with that bit
-  set is on record.
+- **WTC-A 03.15, seen for 33**: the owner of a WTC 15-A unplugged the outside sensor at the boiler and posted the status broadcast decoded, with and
+  without the fault (public forum, 2026-12-26, [post 27](https://community.simon42.com/t/81667/27), definitions 3.3.0). 33 is W33, outside sensor, in the list of
+  these automats ([wtc-a-fault-codes.md](wtc-a-fault-codes.md)):
+
+  | Field | Sensor unplugged | No fault |
+  |---|---|---|
+  | `Status1` | 1 | 1 |
+  | `OperatingPhase` | **33** | `BurnerOff` |
+  | `Ukn2_8` (bit `80` of the byte after the phase, `Error` on the WTC-GB) | **1** | 0 |
+  | `Ukn2_1`, `Ukn2_2`, `Ukn2_3`, `Pump` | set | set |
+  | `Flame`, `GasValve1`, `GasValve2` | on | off |
+  | `Ukn3_2`, `Ukn3_4`, `Ukn3_8` | 1 | 1 |
+  | `Ukn3_5` | 1 | 0 |
+  | `Ukn3_1`, `Ukn3_3`, `Ukn3_6`, `BurnerRunning` | 0 | 0 |
+  | `Load` | 78 | 0 |
+  | `SupplyTemp`, `StorageTemp`, `DHWTemp` | 71.0, 38.0, 43.0 | 72.0, 37.0, 45.0 |
+  | `OutsideTemp`, `OutsideWeightedTemp` | not available, 5.074 | 7.0, 5.051 |
+  | `SupplySetTemp` | 51 | 46 |
+
+  All bits of the two bytes are given, so they are known: `21 ff 9a` after `Status1` with the fault, `00 47 8a` without. The owner posted no raw telegram, so
+  there is no fixture. The same boiler in operation without a fault sent
+  `01 06 7f 4a` ([post 21](https://community.simon42.com/t/81667/21), raw): in the byte after the phase, `80` is what the fault adds. `Ukn3_5` is not tied to
+  it: other broadcasts of a 03.15 have it set and clear without a fault ([wtc15a-sw0315-third-party-data.md](wtc15a-sw0315-third-party-data.md)).
+- **33 is a warning: the burner was firing.** While the number is there, the phase does not say what the burner does; `Flame` and the valves do.
 - **A phase above 9 is not a fault by itself**: a 04.10 broadcast 13, 14 and 16 with the bit clear, two of them with the flame on
   ([third-party-forum-and-repositories.md](third-party-forum-and-repositories.md)), and a 03.15 sent 19 at a burner start. 13, 14 and 16 are fault numbers too.
+  Take the phase as a fault number only while the bit is set.
 
-So no name, value or code list is added to the phase of a WTC-A. One raw `50 0a` telegram taken while the panel shows a fault would settle it: for 33 the
-second data byte would be `21`, and the byte after it would have bit `80` set.
+One number, on one boiler of software 03.15, unplugged on purpose. Not seen: another number, a fault that locks the boiler, the end of the fault, another
+software, and what the panel showed. The name `Error` for the bit is a candidate for 5.0.0: names are frozen until then.
 
 ## Equipment
 

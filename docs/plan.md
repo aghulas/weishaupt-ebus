@@ -90,6 +90,8 @@ Open from the fourth topic:
 - **`Ukn2` of `PowerDemand`, a real name: `Action`**, with the values 3 `CirculationOff`, 4 `CirculationOn`, 5 `HeatingOff`, 6 `HeatingOn`. The generic `05 07` of
   ebusd-configuration calls the same byte `action`, with 3 and 4 as a consumer switched off and on. `CirculationRequest` would be wrong for the system manager, which sends the heating of its direct
   circuit there too. To settle first: whether other values exist. Needs `renamed_from` in the metadata ([record](../evidence/ww-push-room-unit.md)).
+- **`Ukn2_8` of the WTC-A status (`GasAStatus`), a real name: `Error`**, as on the WTC-GB: set with 33 in the phase on a 03.15 whose outside sensor was
+  unplugged, clear without ([record](../evidence/broadcast-kastatus.md), "A fault number in the phase of a WTC-A"). Also needs `renamed_from`.
 
 ### WTC-A settings and the remote control WCM-FB: read in the vendor tool on the simulated bus (2026-12-24)
 
