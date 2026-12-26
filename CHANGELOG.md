@@ -3,7 +3,10 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## 4.7.1 (not released)
+## 4.7.1 (2026-12-26, prepared, not released)
+
+4.7.1: wrong numbers for registers without a value are gone, six readings of the WTC-A 03.15 are confirmed, and the fault codes of
+the WTC-A have their own list. Nothing public is renamed or removed; no write is added or removed.
 
 - **Fixed: 32768 or 3276.8 where a device has no value.** The system manager, the heating modules and the room units answer `0x8000`
   for a register they do not have or whose value they do not hold. A room unit WCM-FS 96.22 without solar panels or circulation did so
@@ -16,6 +19,15 @@ Release history of the Weishaupt / Kromschröder ebusd definitions published fro
   second paths to `Status`; public on `ga315_2` to `ga315_5`, where the status broadcast is the manager's. No 03.15 has been read at those four addresses.
 - **`TotalCounters` of `ga315` refuses a wrong answer.** One of 25 answers held wrong counters that looked right. `firstbyte` now has the range 0 to 0, and ebusd gives an
   error for such an answer. Names, order and request are those of the hypothesis.
+- **Fault codes of the WTC-A in the metadata**: list `wtc-a-faults`, 45 numbers in six languages, automats from version 3.0
+  ([record](evidence/wtc-a-fault-codes.md)). 15, 30, 35, 37, 38, 39 and 55 mean other faults than on a WTC-GB. The labels are proposed. The list is on the hidden
+  hypotheses `AutomatFaultCode` and `FaultHistoryEntry1` to `6` of `ga12` and `ga315` (boilers A to E); no fault number has been read from a WTC-A yet.
+- **The fault fields of the system manager and the room units name a list per type of boiler**: new optional metadata key `boiler_code_lists` on `ErrorCode`
+  (`em1`, `fs1` to `fs3`) and `ErrorStatus` (`ka`, `fs1` to `fs3`), schema 1 ([contract](docs/companion-contract.md), "Code lists"). `code_lists` is unchanged: a
+  client that does not know the key works as before, and until it is updated shows the WTC-GB label on a site with a WTC-A or a WTC-OB.
+- **Corrected in the evidence**: the old and the new sensor codes of the WTC-A stood the wrong way round ([record](evidence/vendor-codes.md)). No definition rested on it.
+- **WTC-A phases** (source comments only): two manuals of the series differ from phase 7 on, and an owner of a 03.15 gives a fault number in the phase, without
+  bytes ([record](evidence/broadcast-kastatus.md)). Nothing is renamed.
 - **The Home Assistant integration connected directly to ebusd needs the metadata of the same release.** It compares the types,
   and up to 2.13.1 refuses every message whose type differs. Through the MQTT bridge nothing is to be done.
 

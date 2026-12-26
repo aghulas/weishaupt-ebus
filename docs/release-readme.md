@@ -363,7 +363,7 @@ installation has these automats, and the ground is that they answer the establis
 reads of their EEPROM. One owner of a WTC 15-A reports that those of `ga12` answer, most of them in step
 with the status broadcast. On `ga315` the owner of a WTC 25-A read eight beside the panel: six are confirmed from 4.7.1, the
 outputs and the fan speed in part; the others were never read. If you own one, your raw bytes beside the
-panel are wanted. The same holds for the `Fb` reads of
+panel are wanted, above all while it shows a fault: no fault number of a WTC-A has been read yet, neither in `AutomatFaultCode` nor in the status broadcast. The same holds for the `Fb` reads of
 the remote controls WCM-FB (in `35.w.fs1` and `75.w.fs2`, for hardware `0000` only): no remote control has
 answered them; the FS 2.0 room units answer the same `09 02` requests. ebusd hides them from every client
 not granted that level (`find`, `read`, MQTT, Home Assistant discovery), so an installation sees
@@ -732,6 +732,9 @@ The history of every release is in
   hours are public, from the readings of BoomWizardry; Home Assistant discovery may offer them as new entities. The flow, hot-water and outside
   temperatures of the automat are second paths to `Status` (level `service`). `TotalCounters` gives an error instead of wrong counters when the automat answers badly,
   which happened once in 25 reads: read it again.
+  **Fault codes of the WTC-A** in the metadata (list `wtc-a-faults`, automats from version 3.0; labels proposed). For the fault fields of the system manager
+  and the room units (`ErrorCode`, `ErrorStatus`) the metadata names the list of each type of boiler, `boiler_code_lists`. ebusd shows the number as before.
+  A client that does not know this key yet still gives a WTC-A or a WTC-OB the label of a WTC-GB: compare with the manual of your boiler.
 - **New in 4.7.0. Six reads are hidden again and one condition is narrower; everything else is compatible with 4.6.0**,
   and no write is added or removed.
   **Withdrawn, because no device has answered them there:** `fs4/DHWSwitchDiff`, `fs4/LegionellaStartTime`,
