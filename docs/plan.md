@@ -75,8 +75,6 @@ room units ([record](../evidence/no-value-registers.md)); live values and counte
 - the 18 new fault labels, the names of the list and of the scheme ([terms.md](../evidence/terms.md), last section), then `status = "accepted"` on `wtc-a-faults`;
 - the metadata key `boiler_code_lists`, and `wtc-gb-faults` staying in `code_lists` of the WCM fields: a client that does not know the key
   shows the WTC-GB label on a site with a WTC-A or a WTC-OB; taking it out would leave WTC-GB owners with an older client without labels;
-- the number: types are frozen ("Versions" below), and `UIN` to `SIN` changes 583 lines. Values and written bytes stay the same, but a client that compares types
-  stumbles over it. Either an exception for this correction, or another number;
 - the merge into `weishaupt` and `main`, and the release, with the full bench.
 
 **First, or on the same day, a release of the Home Assistant integration** (separate project). Without it an installation connected directly to ebusd loses readings and
@@ -627,7 +625,8 @@ evening; reopen it only if that log turns up).
   and is decoded by the real `ebusd` binary (`--inject=stop`).
 - **Versions.** Up to 0.6.0, breaking changes bumped the second number. Names, types and the
   metadata structure are frozen since 0.6.0: a breaking change now needs a new first number.
-  One exception (owner, 2026-12-24): fields added inside two messages of `ga306`, which move later fields.
+  Exceptions: fields added inside two messages of `ga306`, which move later fields (owner, 2026-12-24); `UIN` to `SIN` on 583
+  lines in 4.7.1, since these registers answer `0x8000` for no value: values and written bytes stay the same (owner, 2026-12-26).
   Renames carry `renamed_from` in metadata.
 - **Notice table.** The table "What can be written" of `docs/release-readme.md` is the output of
   `scripts/settings-table.py` on the release's metadata, pasted between its two markers: run it
