@@ -116,6 +116,16 @@ readings = [
   { message = "LegionellaSetpoint", master = "3d 87 05", slave = "00 80", expect = { value = "-" }, case = "not-available", note = "unit 96.22, value not held" },
 ]
 
+# the same unit, a setting with a range, the telegram as its owner posted it
+[[block]]
+evidence = "no-value-registers"
+date = "2026-12-26"
+circuit = "fs1"
+where = "text"
+readings = [
+  { message = "SupplyMinTemp", master = "81 2b 01", slave = "00 80", expect = { value = "-" }, case = "not-available", note = "unit 96.22, value not held; the range is 8 to 82" },
+]
+
 # room-unit-or-module: register 99 01 of two room units WCM-FS (96.22, 96.33) and of a module 23.05, third-party data
 [[block]]
 evidence = "room-unit-or-module"

@@ -4,7 +4,8 @@
 
 A system manager, heating module or room unit answers `00 80` (`0x8000`) for a register it does not have, or whose value it does
 not hold. ebusd shows that as "no value" (`-`) for the signed type `SIN` only; for the unsigned `UIN` its "no value" is `0xffff`, and `0x8000`
-is a number, 32768 or 3276.8. Up to 4.7.0 most of these registers were `UIN`. From 4.7.1 every one of them without a range is `SIN`.
+is a number, 32768 or 3276.8, or an error where the definition gives a range. Up to 4.7.0 most of these registers were `UIN`. From 4.7.1 every one of
+them without a range is `SIN`; those with a range follow after 4.7.1.
 
 ## How it was established
 
@@ -29,6 +30,19 @@ and agree with its display: `DHWLegionellaDay` Friday, `LegionellaStartTime` 22:
 the test installation (both 27.26, no solar system either) answered `00 00`, off, to `f1 13` and `f3 13` at `35`, `75` and `f5`
 ([register survey](register-survey/README.md), 2026-11-19). It may be the software of the unit, 96.22 against 27.26.
 
+### A setting with a range, on the same unit
+
+The same owner read `fs1/SupplyMinTemp` (range 8 to 82 °C) with 4.7.1 and posted the telegram
+([comment](https://github.com/aghulas/weishaupt-ebus/issues/21#issuecomment-8092770129), 2026-12-26):
+
+```
+3135502203812b01 / 020080
+ERR: argument value out of valid range in decode
+```
+
+The request `81 2b 01` is answered `00 80` again, this time as raw bytes. As `UIN` with a range, ebusd refuses the answer: no wrong number, but an error that does not say that the unit holds no
+value. His boiler's own `ga315/SupplyMinTemp` reads 8 °C. With `SIN` ebusd takes `0x8000` as "no value" before it checks the range, and shows `-`.
+
 ### The same answer elsewhere, as bytes
 
 | Device | Register | Request | Answer | Source |
@@ -49,8 +63,11 @@ the test installation (both 27.26, no solar system either) answered `00 00`, off
 - **`SIN`**: every two-byte value read from the manager, a module or a room unit by `50 22` or `09 02` without a range, and the
   write line of the same message (`DHWLegionellaDay` and `CircWithLegionella` of `ka`, `HolidayTempLevel`, `ControlVariation`,
   `RoomSetbackTemp`, `GradientCurve`). Compiled, 583 lines change in 17 files, each in the type alone.
+- **`SIN` for the settings with a range too, after 4.7.1**: 32 messages of `ka`, the modules, the room units and their hypotheses, read and write lines.
+  Ranges, steps, units and factors do not change, and a value outside its range is refused as before.
+  Read with ebusd v26.1-weishaupt.3 without a bus, 4.7.1 against the change, for `fs1/SupplyMinTemp`: `00 80` a range error, then `-`; `50 00` 8.0 and `34 03` 82.0 with both;
+  4.0, 82.5 and 3276.7 refused by both. `ff ff`, the "no value" of `UIN`, is refused now. Writes of 7.5, 82.5, 90 and -5 are refused by both before anything is sent.
 - **`UIN` stays**:
-  - a setting with a range (`LegionellaSetpoint` of `ka`, 40 to 80): ebusd refuses `0x8000` with an error, and shows no number;
   - `CurrentStartOptimisation`, register 315: it answers `ff ff` for "none" ([record](start-optimisation-and-p32.md)), which `SIN` would show as -1;
   - `ka/ConfigStatus`, a status word whose upper bit may mean something;
   - the memory (`50 00`) and the registers of the boilers. `HeatDemandTemp` of the oil boiler (`b8 02`) was read with the model of the room units and has one of its

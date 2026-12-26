@@ -66,6 +66,13 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### On `weishaupt` since 4.7.1, for the next release
+
+- **`0x8000` is no value for a setting with a range too**: `UIN` to `SIN` on 199 lines of 12 files (32 messages of the manager, the modules, the room
+  units and their hypotheses), in the type alone. A room unit WCM-FS 96.22 answered `00 80` to `SupplyMinTemp`: ebusd gave a range error, and shows `-` now
+  ([record](../evidence/no-value-registers.md)). The integration connected directly to ebusd needs 2.14.0 or later, as for 4.7.1: say so in the notes.
+- Comments of the WTC-A status: the fault number in the phase ([record](../evidence/broadcast-kastatus.md)).
+
 ### Definitions 4.7.1: released 2026-12-26
 
 [Changelog](../CHANGELOG.md). Four topics: `0x8000` is no value in the registers of manager, modules and
@@ -626,7 +633,8 @@ evening; reopen it only if that log turns up).
 - **Versions.** Up to 0.6.0, breaking changes bumped the second number. Names, types and the
   metadata structure are frozen since 0.6.0: a breaking change now needs a new first number.
   Exceptions: fields added inside two messages of `ga306`, which move later fields (owner, 2026-12-24); `UIN` to `SIN` on 583
-  lines in 4.7.1, since these registers answer `0x8000` for no value: values and written bytes stay the same (owner, 2026-12-26).
+  lines in 4.7.1, since these registers answer `0x8000` for no value: values and written bytes stay the same (owner, 2026-12-26);
+  the same on the 199 lines with a range, for the release after 4.7.1 (owner, 2026-12-26).
   Renames carry `renamed_from` in metadata.
 - **Notice table.** The table "What can be written" of `docs/release-readme.md` is the output of
   `scripts/settings-table.py` on the release's metadata, pasted between its two markers: run it
