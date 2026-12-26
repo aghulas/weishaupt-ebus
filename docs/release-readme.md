@@ -358,11 +358,11 @@ the workbench.
 Some read-only messages are in the archive at the ebusd access level `NOT_YET_CONFIRMED`: their
 meaning comes from the vendor's service tool alone (its forms and symbol files), and no display
 comparison has established it. Most answered on the test installation. The RAM bytes of the older
-gas automats (`ga315`, software 03.15; `ga12`, 12.00) have **no recorded bytes behind them**: no test
+gas automats have **no recorded bytes behind them** on `ga12` (software 12.00), and on `ga315` (03.15) but for the seven below: no test
 installation has these automats, and the ground is that they answer the established `50 00`
 reads of their EEPROM. One owner of a WTC 15-A reports that those of `ga12` answer, most of them in step
-with the status broadcast. On `ga315` the owner of a WTC 25-A read eight beside the panel: six are confirmed from 4.7.1, the
-outputs and the fan speed in part; the others were never read. If you own one, your raw bytes beside the
+with the status broadcast. On `ga315` the owner of a WTC 25-A read seven of them and the total counters (EEPROM) beside the panel: five and the
+counters are confirmed from 4.7.1, the outputs and the fan speed in part; the others were never read. If you own one, your raw bytes beside the
 panel are wanted, above all while it shows a fault: no fault number of a WTC-A has been read yet, neither in `AutomatFaultCode` nor in the status broadcast. The same holds for the `Fb` reads of
 the remote controls WCM-FB (in `35.w.fs1` and `75.w.fs2`, for hardware `0000` only): no remote control has
 answered them; the FS 2.0 room units answer the same `09 02` requests. ebusd hides them from every client
