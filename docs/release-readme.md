@@ -725,10 +725,13 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
-- **New in 4.7.1, compatible with 4.7.0:** nothing public is renamed or removed, and no write is added.
+- **New in 4.7.1, compatible with 4.7.0 for ebusd itself:** nothing public is renamed or removed, and no write is added.
+  **Home Assistant integration connected directly to ebusd: update these definitions and the integration together**, to a version of it that names 4.7.1.
+  Up to 2.13.1 it drops every message whose type differs from its own metadata. With 4.7.1 on one side and 4.7.0 on the other, whichever is the older, most
+  readings of the system manager, the heating modules and the room units disappear and some settings can no longer be changed, until both match. If
+  no such version is out yet, stay on 4.7.0. The MQTT bridge with the ebusd it brings along is not concerned; one connected to another ebusd is.
   **Fixed:** a register without a value read 32768 or 3276.8 on the system manager, the heating modules and the room units, as
-  BoomWizardry reported; it reads `-` now. The
-  Home Assistant integration connected directly to ebusd needs the metadata of this release.
+  BoomWizardry reported; it reads `-` now.
   **Gas boilers WTC-A, software 03.15:** the flue gas temperature (I31), the ionisation signal (I32) and the total burner starts, burner hours and operating
   hours are public, from the readings of BoomWizardry; Home Assistant discovery may offer them as new entities. The flow, hot-water and outside
   temperatures of the automat are second paths to `Status` (level `service`). `TotalCounters` gives an error instead of wrong counters when the automat answers badly,

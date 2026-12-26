@@ -6,7 +6,7 @@ Release history of the Weishaupt / Kromschröder ebusd definitions published fro
 ## 4.7.1 (2026-12-26, prepared, not released)
 
 4.7.1: wrong numbers for registers without a value are gone, six readings of the WTC-A 03.15 are confirmed, and the fault codes of
-the WTC-A have their own list. Nothing public is renamed or removed; no write is added or removed.
+the WTC-A have their own list. Nothing public is renamed or removed; no write is added or removed. **With the Home Assistant integration connected directly to ebusd, read the last item first.**
 
 - **Fixed: 32768 or 3276.8 where a device has no value.** The system manager, the heating modules and the room units answer `0x8000`
   for a register they do not have or whose value they do not hold. BoomWizardry found it on a room unit WCM-FS 96.22 and suggested what it means, for
@@ -32,8 +32,12 @@ the WTC-A have their own list. Nothing public is renamed or removed; no write is
 - **Corrected in the evidence**: the old and the new sensor codes of the WTC-A stood the wrong way round ([record](evidence/vendor-codes.md)). No definition rested on it.
 - **WTC-A phases** (source comments only): two manuals of the series differ from phase 7 on, and an owner of a 03.15 gives a fault number in the phase, without
   bytes ([record](evidence/broadcast-kastatus.md)). Nothing is renamed.
-- **The Home Assistant integration connected directly to ebusd needs the metadata of the same release.** It compares the types,
-  and up to 2.13.1 refuses every message whose type differs. Through the MQTT bridge nothing is to be done.
+- **The Home Assistant integration connected directly to ebusd needs definitions and metadata of the same release: update both together.** It compares the
+  types, and up to 2.13.1 drops every message whose type differs, both ways round: 4.7.1 in ebusd with an integration that carries 4.7.0, and 4.7.0 in ebusd with one that
+  carries 4.7.1. With a system manager and three heating circuits that is 225 readings, and 19 of 87 settings can no longer be changed; nothing is written wrongly,
+  and all come back once both match. A boiler alone is not affected.
+  Through the MQTT bridge with the ebusd it brings along nothing is to be done: its definitions and metadata come together. A bridge connected to another ebusd needs
+  the same release on both sides too.
 
 ## 4.7.0 (2026-12-25)
 

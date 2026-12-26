@@ -77,6 +77,15 @@ room units ([record](../evidence/no-value-registers.md)); live values and counte
   shows the WTC-GB label on a site with a WTC-A or a WTC-OB; taking it out would leave WTC-GB owners with an older client without labels;
 - the merge into `weishaupt` and `main`, and the release, with the full bench.
 
+**First, or on the same day, a release of the Home Assistant integration** (separate project). Without it an installation connected directly to ebusd loses readings and
+settings. Its own comparison (2.13.1), run on `find -f` of ebusd with a manager and three circuits, drops 225 readings and refuses 19 of 87 settings when one side is 4.7.0 and
+the other 4.7.1, either way round, and none when both match. It should:
+
+- take `UIN` against `SIN` as equal when name, divisor, values and unit are, as it does already for a setting with a negative "off";
+- take the error `argument value out of valid range` of a message with a guard like a first byte that is not 0: keep the last value, count no failure, ask again
+  with `read -f` (contract, `guard`). Otherwise the counters of a WTC-A 03.15 read unknown for up to an hour after a bad answer, one in 25 on the only boiler read;
+- carry the metadata of 4.7.1.
+
 After the release: the integration reads `boiler_code_lists` (contract, "The list by type of boiler"). The bridge puts no label on these two fields and
 needs no change for them.
 
