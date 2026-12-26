@@ -7,7 +7,9 @@ The two complete logs attached there have not been opened: everything below rest
 
 ## What
 
-WW-Push is the key of the room unit that heats the hot water once outside its programme.
+WW-Push is the key of the room unit that heats the hot water once outside its programme. The manuals, as read in
+[vendor-documentation.md](../docs/vendor-documentation.md), section 10: offered while the hot water runs in reduced mode, it starts one load up to the normal setpoint and runs the
+circulation pump (user manual 83277704, p. 10); the run time of the pump is P609, 30 s to 20 min, factory 3 min (83277504, p. 94).
 
 | Message | Request or telegram | What this record shows |
 |---|---|---|
@@ -47,6 +49,7 @@ Registers of the unit compared before and during a push, by the same owner: `DHW
 ## Established
 
 - **The second byte is `04` for the time of P609** at the start of a push: two values of P609, two durations. With one telegram every 20 s, 299 s and 300 s are the same.
+  The manual says the same of P609 and the push (83277504, p. 94).
 - **The setpoint in the telegram is the one in force**, not a stored one: it follows the push while the stored setpoints stay. Its 880 s do not depend on P609.
 - **Register 2481 at `35` is P609**, in seconds: until now one value, 180, equal to the factory setting ([survey-reads.md](survey-reads.md)), now also 300.
 
@@ -55,8 +58,8 @@ Registers of the unit compared before and during a push, by the same owner: `DHW
 - **`04` is a request for circulation, not a sign of the push.** It is the same code as during the circulation programme and after a legionella charge (table below), so a client cannot tell a push
   by this byte alone. The setpoint above the reduced value does not tell it alone either: the normal period of the programme gives the same.
 - **The push lasts 15 minutes.** From the key to the setpoint's return: about 903 s and 895 s. The key times are approximate and the telegram adds up to 20 s.
-- **P609 serves every circulation run that has no programme of its own.** The reporter cites the unit's installation manual (6.5.42) for the push and for the input H1 of the
-  heating module. We have not looked the page up, and the H1 case is not on the bus here.
+- **P609 also times the circulation started by the input H1 of the heating module.** This rests on the reporter's citation of the unit's installation manual (6.5.42) alone: we have
+  not checked this case on the page, and it is not on the bus here.
 
 ## Open
 
@@ -78,8 +81,12 @@ Registers of the unit compared before and during a push, by the same owner: `DHW
 | WCM-FB 96.34, no manager | `03` / `04` | circulation request off / on: daily programme, and 180 s after each legionella charge | [wtc15a-sw0306-third-party-reads.md](wtc15a-sw0306-third-party-reads.md), 3c |
 | WCM-FS 96.22, no manager | `03` / `04` | the same request, for P609 at the start of a push | this one |
 | unit at `70`, no manager | `03`, then `04` | seen to change once, cause not known | [wtc60-sw1200-third-party-log.md](wtc60-sw1200-third-party-log.md) |
-| units at `30` and `70` on a WTC-OB 18-B, no manager | `03` | 896 telegrams in one log, never `04` | [report-issue-9.md](report-issue-9.md) |
+| units at `30` and `70` on a WTC-OB 18-B, no manager | `03` | 896 telegrams in one log, never `04` | [log](third-party-logs/wtc-ob-18b-bus-log-2026-12-18.log); the installation: [report-issue-9.md](report-issue-9.md) |
+| unit at `30` on a WTC 45-A without a hot-water tank, no manager | `ff` | nothing sent, the eighth byte `ff` too, 574 telegrams | [wtc45a-third-party-data.md](wtc45a-third-party-data.md) |
+| room unit at `f0` and heating module at `17` on a WTC 60, no manager; the unit at `70` sends the hot-water setpoint | `ff` | nothing sent, the eighth byte `ff` too | [wtc60-sw1200-third-party-log.md](wtc60-sw1200-third-party-log.md) |
 | room units behind a system manager | `ff` | nothing sent, the eighth byte `ff` too | [heat-demand.md](heat-demand.md) |
+
+On these buses without a manager, only a unit that handles the hot water fills the two bytes.
 
 On a system manager, a push started at its own panel shows in the same way: no telegram of its own, and the setpoint in its `05 07` goes from the reduced to the normal value
 ([on-site-displays-2026-11-29.md](on-site-displays-2026-11-29.md), section 11).
