@@ -75,6 +75,8 @@ room units ([record](../evidence/no-value-registers.md)); live values and counte
 - the 18 new fault labels, the names of the list and of the scheme ([terms.md](../evidence/terms.md), last section), then `status = "accepted"` on `wtc-a-faults`;
 - the metadata key `boiler_code_lists`, and `wtc-gb-faults` staying in `code_lists` of the WCM fields: a client that does not know the key
   shows the WTC-GB label on a site with a WTC-A or a WTC-OB; taking it out would leave WTC-GB owners with an older client without labels;
+- the number: types are frozen ("Versions" below), and `UIN` to `SIN` changes 583 lines. Values and written bytes stay the same, but a client that compares types
+  stumbles over it. Either an exception for this correction, or another number;
 - the merge into `weishaupt` and `main`, and the release, with the full bench.
 
 **First, or on the same day, a release of the Home Assistant integration** (separate project). Without it an installation connected directly to ebusd loses readings and
