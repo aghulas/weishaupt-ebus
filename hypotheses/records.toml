@@ -3767,19 +3767,20 @@ batch = 6
 circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
 message = "DHWSetpointEnable"
 register = 2585
-claim = "Register 2585 of a WCM-FS room unit says whether the hot-water setpoints are enabled: 0 off, 1 on (the WCM-COM list gives the caption 'enables the DHW setpoints', no type)."
+claim = "Register 2585 of a WCM-FS room unit has to do with enabling the hot-water setpoints (the WCM-COM list gives the caption 'enables the DHW setpoints', no type and no values). A number: 0 and 2 have been read, so it is not a plain off / on, and what they mean is not known."
 sources = [
   { kind = "vendor-memory-map", ref = "evidence/wcm-com.md", note = "WCM-COM register list, scalings: 2585, enables the DHW setpoints" },
   { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-18.md", note = "the service read 09 02 03 19 0a 02 (31 as source) of the same register answered 00 00 three times on each of 35, 75 and f5 on 2026-12-18 (rows of the register table)" },
   { kind = "bus-read", ref = "evidence/register-survey/README.md", note = "how a survey row is read: single requests are the message's own; grouped ones answer eight bytes in request order" },
-  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: grouped read 35 50 22 09 c6 18 0a 19 0a 1a 0a 1b 0a of 4 registers, this register is number 2; not the message's own request; answer bytes `00 00` = 0 (off)" },
-  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "75 (fs2), survey pass 2 of 2026-11-19: grouped read 75 50 22 09 f2 0e 0a 19 0a 1a 0a 20 0a of 4 registers, this register is number 2; not the message's own request; answer bytes `00 00` = 0 (off)" },
-  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "f5 (fs3), survey pass 2 of 2026-11-19: grouped read f5 50 22 09 f2 0e 0a 19 0a 1a 0a 20 0a of 4 registers, this register is number 2; not the message's own request; answer bytes `00 00` = 0 (off)" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: grouped read 35 50 22 09 c6 18 0a 19 0a 1a 0a 1b 0a of 4 registers, this register is number 2; not the message's own request; answer bytes `00 00` = 0" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "75 (fs2), survey pass 2 of 2026-11-19: grouped read 75 50 22 09 f2 0e 0a 19 0a 1a 0a 20 0a of 4 registers, this register is number 2; not the message's own request; answer bytes `00 00` = 0" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "f5 (fs3), survey pass 2 of 2026-11-19: grouped read f5 50 22 09 f2 0e 0a 19 0a 1a 0a 20 0a of 4 registers, this register is number 2; not the message's own request; answer bytes `00 00` = 0" },
+  { kind = "report", ref = "evidence/ww-push-room-unit.md", answer = "02 00", note = "room unit WCM-FS 96.22 at 35 without system manager, its owner, 2026-12-26: 2 before and during a hot-water push; the earlier reading 0 off, 1 on does not hold" },
 ]
-expect = { values = { 0 = "Off", 1 = "On" }, read_here = "0 (off) on 35; 0 (off) on 75; 0 (off) on f5" }
-compare = { what = "whether the room unit lets the hot-water setpoints be set, on an installation with a hot-water circuit on the unit", level = "installer", menu = "room unit" }
-targets = { devices = ["WCM-FS room unit"], software = ["any"], note = "a unit that answers 1 settles the on side; 0 on the three test units. Only a caption, no form text and no type on record: the on/off reading is a guess" }
-note = "Read here only in the register survey of 2026-11-19, not with ebusd's own message: see each source for single or grouped. Dropped on 2026-12-20 for lack of a caption; lifted on 2026-12-22 on the WCM-COM caption and the survey answers."
+expect = { values = { 0 = "read, meaning not known", 2 = "read, meaning not known" }, read_here = "0 on 35; 0 on 75; 0 on f5" }
+compare = { what = "which hot-water settings the room unit offers, and whether it handles the hot water itself, beside the number read", level = "installer", menu = "room unit" }
+targets = { devices = ["WCM-FS room unit"], software = ["any"], note = "0 on three units 27.26 behind a system manager, 2 on a unit 96.22 without one: a unit whose answer changes with a setting would settle it. Only a caption, no form text and no type on record" }
+note = "Read here only in the register survey of 2026-11-19, not with ebusd's own message: see each source for single or grouped. Dropped on 2026-12-20 for lack of a caption; lifted on 2026-12-22 on the WCM-COM caption and the survey answers. Off / on until 4.7.0; a number without a value list from 4.7.1."
 
 [[hypothesis]]
 id = "h433"

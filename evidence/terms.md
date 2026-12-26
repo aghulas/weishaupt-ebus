@@ -1792,3 +1792,12 @@ word. The names of the list and of the scheme are new too. All were accepted by 
 | W88 | No communication with EM#8 or WCM-FS#8, or no remote setpoint signal | Pas de communication avec EM#8 ou WCM-FS#8, ou pas de signal de consigne à distance | Kommunikation zu EM#8 oder WCM-FS#8 fehlerhaft, oder kein Signal der Temperaturfernsteuerung | Probleem communicatie met EM#8 of WCM-FS#8, of geen signaal van de afstandssturing temperatuur | Brak komunikacji z EM#8 lub WCM-FS#8, lub brak sygnału zdalnej wartości zadanej | Nessuna comunicazione con EM#8 o WCM-FS#8, o nessun segnale di setpoint remoto |
 | list `wtc-a-faults` | WTC-A gas boiler warning and fault codes | Codes d'alarme et de défaut de la chaudière gaz WTC-A | Warn- und Fehlercodes des Gas-Brennwertkessels WTC-A | Waarschuwings- en foutcodes van de gascondensatieketel WTC-A | Kody ostrzeżeń i usterek gazowego kotła WTC-A | Codici di avviso e guasto caldaia a gas WTC-A |
 | scheme `wtc-a` | WTC-A boiler automat | Automate de la chaudière WTC-A | Kesselelektronik WTC-A | Ketelelektronica WTC-A | Automat kotła WTC-A | Centralina caldaia WTC-A |
+
+## `DHWSetpointEnable` of the room units, and the hot-water push in two descriptions (4.7.1, provisional)
+
+Record: [ww-push-room-unit.md](ww-push-room-unit.md). The message is a hypothesis (h432); its label says no longer that something is on. In the descriptions the key of the
+room unit is "hot-water push", "push ECS" in French as on the system manager's display, "WW-Push" in the other languages.
+
+| Where | en | fr | de | nl | pl | it |
+|---|---|---|---|---|---|---|
+| `DHWSetpointEnable` | Hot water setpoint enabling, raw | Activation des consignes ECS, valeur brute | Freigabe der Warmwasser-Sollwerte, Rohwert | Vrijgave warmwaterinstellingen, ruw | Zezwolenie na nastawy CWU, wartość surowa | Abilitazione setpoint ACS, valore grezzo |
