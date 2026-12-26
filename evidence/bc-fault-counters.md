@@ -270,13 +270,19 @@ counters and its history were read before and after:
 | 2026-11-17 / 18 | before | 20 | 561 | W12, W12, W12, W12, F11, W12 |
 | 12-25, published 12:31:36 (forced read) | 23 min | 20 | 561 | the same, no 57 |
 | 12-25, 13:30:03 (counter), 13:30:05 (pointer), 13:32:41 to 13:32:43 (slots) | 81 to 84 min | 20 | 561 | the same, no 57 |
+| 12-26, published 09:57:50 | 21 h 49 min | 20 | 561 | the same, no 57 |
+| 12-26, 12:26:34 (counter), 12:26:37 (pointer) | 24 h 18 min | 20 | 561 | not read again |
 
-The last row is from the log of ebusd, which had restarted at 13:29: these are reads on the bus, not
-values from its cache. The other counters of the boiler are those of November too.
+The rows of 13:30 and 12:26 are from the log of ebusd: reads on the bus, not values from its cache. The
+row of 09:57 is what the MQTT bridge published after it and ebusd had restarted at 09:56, so with an
+empty cache; the log of that minute was no longer available, and the reads themselves were not seen.
+The other counters of the boiler are those of November too.
 
 So an event that the boiler reports on the bus with its number and the error bit can leave both
-its counter and its history unchanged, at least for 84 minutes. The reads do not say why: the automat may
-not record this event at all, or may record it later. They do not tell W57 from F57 either.
+its counter and its history unchanged a day later (22 hours for the history). This was one event of less
+than 60 s, with the burner off, which cleared by itself. What the automat requires before it records
+one (a duration, a lockout, a running burner) is not established, and the reads do not tell W57
+from F57. An unchanged counter is therefore no proof that its number was not reported.
 
 ### Level of proof
 
@@ -309,7 +315,7 @@ Two WTC condensing boilers in cascade, automat scanned `MF=Kromschroeder;SW=1104
 ## Date
 
 2026-11-17 (two-byte reads), 2026-11-18 (the six requests as written, control reads), 2026-12-25
-(reads after the number 57).
+and 2026-12-26 (reads after the number 57).
 
 ## Not verified
 
@@ -323,10 +329,11 @@ Two WTC condensing boilers in cascade, automat scanned `MF=Kromschroeder;SW=1104
   the first byte is a status byte `00` rests on answers that all had `00`.
 - **No counter was seen to step.** The observation that would close this: a new entry in the
   fault history of a boiler with the counter of its number one higher than before. The 57 of
-  2026-12-25 did not give it: neither the counter nor the history had moved 84 minutes later.
+  2026-12-25 did not give it: the counter had not moved 24 hours later, nor the history 22 hours later.
 - **Which event a counter counts** when the manual lists the number both as a warning and as a
   fault (15, 18, 21, 48, 57): warnings, lockouts or both. Same observation as above, with the kind
-  of the new history entry.
+  of the new history entry. The 57 of 2026-12-25 shows that not every reported event is counted; its
+  kind is not known, so it does not say which kind is.
 - The second boiler reads 2352 for number 48 (flue gas damper) and 35 for number 43 (fan
   speed); no other record explains these figures. The later edition of the manual has a
   warning W48 before the lockout F48, so the figure may count warnings; not established.
