@@ -65,13 +65,25 @@ In the round of 15:36:45 the slots still gave 40 and `InstallerParameters`, read
 | 15:42:06 | `2d`, 45 | `00` | `40` | `00 25` | 0, 0 |
 | 15:42:42 to 15:46:47, 8 times | `2d`, 45 | `00` | `40` | `00 00` | 0, 0 |
 
-Every answer began with `00`. Requests of one round are up to 15 s apart, and the cached Status can be older than the round.
+Every answer began with `00`. The load was read about 13 s after the pump signal, the cached Status some 20 s after the load, and the telegram in the cache can be up to 30 s older than that.
 
 ## Established
 
 - **The range is P42 and P43 as in force**, first the lowest, then the highest.
 - **The pump signal is the lowest value with the burner off** and the highest in each of the three rounds with the burner in operation. At the two starts (15:34:22, 15:40:54) it was still the lowest. It is what the automat asks of the pump, in percent, not a measured speed.
-- **The load**: 32 beside I11 32, 0 with the burner off, and 32 in the Status of the second run. It leads the Status, which comes every 30 s.
+- **The load**: 32 beside I11 32, 0 with the burner off.
+- **Load and `Status` field `load`: the same quantity, in agreement at rest and in steady operation, never read at the same moment.** This log does not prove them identical:
+
+  | `AutomatLoad` | Status in ebusd's cache |
+  |---|---|
+  | 65 at 15:34:35 | 72, phase 2, at 15:34:54 |
+  | 32 at 15:35:13 and 15:35:48 | 36, phase 6, at 15:35:33; 82, phase 8, at 15:36:07 |
+  | 78 at 15:41:07 | 0, phase 0, at 15:41:28 |
+  | 32 at 15:41:44 | 32, phase 6, at 15:42:02 |
+  | 0, burner off | 0 |
+
+  They differ around the starts and the stop, where the load moves within seconds and the telegram is older than its reading: no contradiction. The agreement rests on the panel (I11 32 beside 32 here), on the
+  broadcast of the evening before (32 in phase 6, I11 32; [wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md)) and on the last run above.
 - **Fan, for `AutomatFanSpeed`** ([wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md)): I23 144 beside 1440 1/min once more. Twice the first byte was 0 while the second still read 510 and
   1110 1/min, just after the burner had stopped: the second is the turning fan, the first the request.
 
@@ -96,6 +108,7 @@ The owner also found at the panel that P42 moves in steps of 1 % and P45 in step
 ## Not verified
 
 - One boiler, 18 minutes. No automat 03.15 was read at `18`, `38`, `78` or `f8`.
+- The load and the Status read at the same moment.
 - The load beside the panel: one value. The values of the start, 65 and 78, have none.
 - The pump signal beside I22: not compared at the same moment.
 - P43 changed at the panel; a boiler whose pump has no speed control.
