@@ -41,6 +41,9 @@ takes for every two files of two addresses to meet (20 on 2026-12-26; `combinati
 `scancheck.py`): a duplicate opposes two files, never three. `PLAIN_LOAD=full` loads the full product
 (1280 sets with five boiler addresses).
 
+These three share a lock of the machine that a bench holds alone, so a check started during a bench
+waits for its end at that point ([bench.md](bench.md), "One at a time").
+
 A check that is stopped (Ctrl-C, SIGTERM, SIGHUP) stops its jobs and what they started; the scan
 check removes its containers, and the next one removes those older than ten minutes that a check
 killed outright left (label `weishaupt-scancheck.started`).

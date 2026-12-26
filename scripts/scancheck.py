@@ -63,6 +63,9 @@ import threading
 import time
 import uuid
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import docker_lock  # noqa: E402
+
 NAME = re.compile(r"(?P<zz>[0-9a-f]{2})\.w\.(?P<circuit>[^.]+)(?:\.SW(?P<sw>\d{4}))?(?:\.HW(?P<hw>\d{4}))?\.csv")
 # Any scan file: ZZ.<ID>.<circuit>[.SWxxxx][.HWxxxx].csv (ID empty: every ID).
 SCAN_NAME = re.compile(r"(?P<zz>[0-9a-f]{2})\.(?P<id>[^.]*)\.(?P<circuit>[^.]+)(?:\.SW(?P<sw>\d{4}))?(?:\.HW(?P<hw>\d{4}))?\.csv")
@@ -593,7 +596,8 @@ def main():
         signal.signal(sig, _exit_on_signal)
     if not sys.platform.startswith("linux"):
         remove_stale_containers()
-    n, bad = check(a.tree, a.ebusd, a.lot, a.jobs)
+    with docker_lock.held("scan check", shared=True):
+        n, bad = check(a.tree, a.ebusd, a.lot, a.jobs)
     if bad:
         print(f"scan selection: FAIL, {len(bad)} problems in {n} runs")
         for b in bad:

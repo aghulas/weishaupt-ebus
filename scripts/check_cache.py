@@ -163,7 +163,8 @@ def run(step, command, log_path=None, **inputs):
         for line in p.stdout:
             sys.stdout.write(line)
             sys.stdout.flush()
-            lines.append(line)
+            if not line.startswith("[lock] "):  # a wait of this run (scripts/docker_lock.py), not its result
+                lines.append(line)
         rc = p.wait()
     if rc == 0:
         put(key, log_path, "".join(lines))

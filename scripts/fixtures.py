@@ -79,6 +79,7 @@ import threading
 import tomllib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import docker_lock  # noqa: E402
 import metadata as md  # noqa: E402
 
 ROOT = md.ROOT
@@ -727,7 +728,8 @@ def main():
         binary = opt.get("ebusd", [None])[0]
         if len(pos) < 2 or not binary or not os.path.exists(binary):
             sys.exit(__doc__)
-        bad, runs = load_check(pos[1], binary)
+        with docker_lock.held("plain load", shared=True):
+            bad, runs = load_check(pos[1], binary)
         if bad:
             print(f"plain load: FAIL, {len(bad)} problems")
             for b in bad[:40]:
@@ -753,7 +755,8 @@ def main():
     how = ""
     if not bad:
         if binary and os.path.exists(binary):
-            bad = decode(items, binary, pos[2])
+            with docker_lock.held("fixtures", shared=True):
+                bad = decode(items, binary, pos[2])
             how = f"decoded by ebusd {opt.get('release', [os.path.basename(binary)])[0]}"
         elif require or pos[0] == "build":
             bad = [f"no ebusd binary ({binary}): the readings were not decoded"]

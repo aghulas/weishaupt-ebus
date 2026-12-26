@@ -56,6 +56,7 @@ import uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import busim  # noqa: E402
+import docker_lock  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 PROFILES = os.path.join(ROOT, "bench", "profiles")
@@ -760,26 +761,29 @@ def main():
         # longest first: the runs with the most reads
         todo.sort(key=lambda j: -len(profiles[j[1]].expected_reads))
         if todo:
-            import concurrent.futures as cf
-            import multiprocessing as mp
-            pool = cf.ProcessPoolExecutor(max_workers=min(jobs, len(todo)), mp_context=mp.get_context("spawn"),
-                                          initializer=_worker_init)
-            try:
-                futures = {pool.submit(run_job, j[1], j[2], tree, j[0], a.logs): j for j in todo}
-                for fut in cf.as_completed(futures):
-                    job = futures[fut]
-                    result, lines = fut.result()
-                    results[job] = result
-                    print("\n".join(lines), flush=True)
-                    if not result.get("problems") and keys[job]:
-                        cache.store(keys[job], tree_hash, manifest, result)
-                pool.shutdown()
-            finally:
-                for proc in list((getattr(pool, "_processes", None) or {}).values()):
-                    if proc.is_alive():
-                        proc.terminate()
-                pool.shutdown(wait=False, cancel_futures=True)
-                remove_session_containers(session)
+            # alone on the machine: another bench or a check beside it slows the simulated bus
+            with docker_lock.held(f"bench of {len(todo)} runs") as waited:
+                started += waited
+                import concurrent.futures as cf
+                import multiprocessing as mp
+                pool = cf.ProcessPoolExecutor(max_workers=min(jobs, len(todo)), mp_context=mp.get_context("spawn"),
+                                              initializer=_worker_init)
+                try:
+                    futures = {pool.submit(run_job, j[1], j[2], tree, j[0], a.logs): j for j in todo}
+                    for fut in cf.as_completed(futures):
+                        job = futures[fut]
+                        result, lines = fut.result()
+                        results[job] = result
+                        print("\n".join(lines), flush=True)
+                        if not result.get("problems") and keys[job]:
+                            cache.store(keys[job], tree_hash, manifest, result)
+                    pool.shutdown()
+                finally:
+                    for proc in list((getattr(pool, "_processes", None) or {}).values()):
+                        if proc.is_alive():
+                            proc.terminate()
+                    pool.shutdown(wait=False, cancel_futures=True)
+                    remove_session_containers(session)
         ordered = [results[(w, p, n)] for w in builds for p in paths
                    for n in range(1, len(profiles[p].doc.get("run", [{}])) + 1)]
         failures = sum(bool(r.get("problems")) for r in ordered)
@@ -787,10 +791,12 @@ def main():
             import bench_bridge
             metadata = a.metadata or next(iter(sorted(glob.glob(os.path.join(
                 os.path.dirname(os.path.abspath(a.release)), "weishaupt-metadata-*.json")))), None)
-            for which in builds:
-                out, f = bench_bridge.run(a.bridge, tree, metadata, which, log_dir=a.logs)
-                ordered += out
-                failures += f
+            with docker_lock.held("bench, bridge stage") as waited:
+                started += waited
+                for which in builds:
+                    out, f = bench_bridge.run(a.bridge, tree, metadata, which, log_dir=a.logs)
+                    ordered += out
+                    failures += f
             remove_session_containers(session)
     if a.json:
         with open(a.json, "w") as f:

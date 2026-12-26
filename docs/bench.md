@@ -47,6 +47,15 @@ any check less:
   prints its line when it ends (with its duration), then its problems; the scan retries stay
   inside the run, as before; the JSON lists the runs in a fixed order (build, profile, run). Log
   files of `--logs` carry the build (`<profile>-<run>-<build>-bus.log`).
+- **One at a time** (`scripts/docker_lock.py`). The simulated bus keeps the time of a real one, so
+  another bench or a check beside it can fail a run for no fault of the release. A bench with runs
+  to do holds a lock of the machine alone; the plain load, the scan check and the fixtures of
+  `scripts/check.sh` share it. So checks may overlap, a bench never meets a check nor another
+  bench: whoever comes second waits and says for whom (`[lock] … waiting for …`). The lock is
+  `out/docker.lock` of the main checkout, the same for every git worktree, and the system frees it
+  when its holder ends, killed or not. Containers started by anything else are not covered.
+  `DOCKER_LOCK=0` goes without it. For some profiles only, give them all to one command
+  (`--profile a --profile b`): one bench each would run them one after the other.
 - **Result cache** (`scripts/bench_cache.py`, under `out/bench-cache/`, `BENCH_CACHE_DIR`). The key
   of a run: the CSV tree under test (path and content of every `*.csv`, the lot folder as
   `kromschroeder/`, so that `out/cfg` and the archive made from it hash the same), the profile
