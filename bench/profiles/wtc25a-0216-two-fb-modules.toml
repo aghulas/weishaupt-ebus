@@ -2,7 +2,7 @@
 # answer 32.34 / hardware 00.01 at 51, 52 and f5, on a WTC 25-A (automat 02.16) with a WRSol 2.1
 # (third-party data: third-party-forum-and-repositories, section 1, the scan results of
 # msg565978 and msg566995). The bench checks which file ebusd loads at each address
-# (file-layout-proposal): from 4.0.0 the room-unit files 35.w.fs1 and 75.w.fs2, whose 120 Fb
+# (file-layout-proposal): from 4.0.0 the room-unit files 35.w.fs1 and 75.w.fs2, whose 147 Fb
 # hypotheses each are available only where the scan answer gives hardware 0000 (finds).
 #
 # Identification answers: the posts give only ebusd's summary of the scan. Composed as in
@@ -41,7 +41,7 @@ scanned = { "35" = "Kromschroeder" }
 message = ""                                  # no status broadcast on record
 [[run.finds]]                                 # the remote control's hypotheses, at their level
 query = "find -f -l * -c fs1 Fb"
-lines = 122
+lines = 147
 
 [[run]]
 scan = "75"                                   # --scanconfig=75: remote control #2
@@ -52,10 +52,10 @@ scanned = { "75" = "Kromschroeder" }
 message = ""
 [[run.finds]]                                 # the remote control's hypotheses, at their level
 query = "find -f -l * -c fs2 Fb"
-lines = 122
+lines = 147
 [[run.finds]]                                 # and every message and write of a room unit
 query = "find -f -l * -c fs2"
-lines = 300
+lines = 325
 [[run.finds]]
 query = "find -f -w -l * -c fs2"
 lines = 17

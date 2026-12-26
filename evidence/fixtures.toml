@@ -3073,6 +3073,8 @@ readings = [
   { message = "AutomatFlueGasTemp", master = "3c 01 60", slave = "00 3a", expect = { firstbyte = 0, fluegastemp = 58 }, note = "I31 58, burner off" },
   { message = "AutomatIonisation", master = "3d 01 61", slave = "00 3d", expect = { firstbyte = 0, ionisation = 61 }, note = "I32 61, burner in operation" },
   { message = "AutomatIonisation", master = "3d 01 61", slave = "00 03", expect = { firstbyte = 0, ionisation = 3 }, note = "I32 3, burner off" },
+  { message = "AutomatFanSpeed", master = "9c 11 70", slave = "00 00 00", expect = { firstbyte = 0, fanspeedactual = 0 }, note = "I23 0, burner off" },
+  { message = "AutomatFanSpeed", master = "9c 11 70", slave = "00 31 30", expect = { firstbyte = 0, fanspeedactual = 1440 }, note = "I23 144 (x 10), burner in operation" },
   { message = "AutomatOutsideTemp", master = "03 01 5f", slave = "00 09", expect = { firstbyte = 0, outsidetemp = 9 }, note = "I33 9" },
   { message = "AutomatDHWTemp", master = "36 01 6a", slave = "00 40", expect = { firstbyte = 0, dhwtemp = 64 }, note = "I34 64" },
   { message = "TotalCounters", master = "a7 72 eb", slave = "05 fb 77 02 06 7f 42 20 5a", error = "argument value out of valid range", case = "refused", note = "a wrong answer of the automat, refused on purpose: first byte 5, the last five bytes are those of its status broadcast" },

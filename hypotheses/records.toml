@@ -4103,7 +4103,7 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 
 [[hypothesis]]
 id = "h450"
-status = "open"
+status = "confirmed"
 batch = 10
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFanSpeed"
@@ -4115,7 +4115,8 @@ sources = [
 ]
 expect = { range = [0, 7620], unit = "1/min" }
 compare = { what = "the fan speed on the boiler display or in the vendor tool, fan running and at rest", level = "display" }
-targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "the actual speed equals I23 (x 10); open: the set speed, which the panel does not show" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "the actual speed equals I23 (x 10); the set speed is not on the panel" }
+outcome = { date = "2026-12-26", evidence = "wtc25a-sw0315-live-values", by = "BoomWizardry", summary = "actual speed 1440 and 0 beside I23 144 and 0; the set speed, RAM 0x70, has no panel value: the public message skips that byte" }
 
 [[hypothesis]]
 id = "h451"
@@ -5797,3 +5798,455 @@ expect = { values = { 0 = "the hot water is left to a system manager", 2 = "the 
 compare = { what = "whether the room unit shows and sets the hot-water setpoints itself, beside the number read", level = "user", menu = "room unit, hot-water setpoint" }
 targets = { devices = ["WCM-FS room unit"], software = ["any"], note = "0 on a unit that handles the hot water, or another number on a unit behind a system manager, refutes it. So far 0 on three units 27.26 behind a manager and 2 on one unit 96.22 without: a 27.26 without a manager tells the software apart from the role" }
 note = "Follows h432, which claimed off / on for the same register and was refuted on 2026-12-26. Read here only in the register survey of 2026-11-19, not with ebusd's own message: see each source for single or grouped."
+
+# --- batch 16 (2026-12-26): the other registers of the form of the remote control WCM-FB
+
+[[hypothesis]]
+id = "h554"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbDHWSetTemp"
+register = 3
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 3 read with the service 09 02 holds the following: hot-water setpoint in effect; signed tenths of a degree. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 3, DHW setpoint, SIN factor 0.1, level display" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 03 00 02 to a remote control 26.34, asked at 35 only, not at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [8.0, 80.0], "unit" = "°C", "note" = "-100.0 is shown as no value" }
+compare = { what = "hot-water setpoint in effect, as the remote control shows it", level = "display", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h555"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbSupplyHCSetTemp"
+register = 4
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 4 read with the service 09 02 holds the following: flow setpoint of the heating circuit; signed tenths of a degree. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 4, flow setpoint (heating circuit), UIN factor 0.1, level display" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 04 00 02 to a remote control 26.34, asked at 35 and at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [0.0, 90.0], "unit" = "°C", "note" = "plausible range, the form gives none" }
+compare = { what = "flow setpoint of the heating circuit, as the remote control shows it", level = "display", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h556"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbBoilerSupplyTemp"
+register = 13
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 13 read with the service 09 02 holds the following: flow temperature of the boiler; signed tenths of a degree. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 13, flow temperature WTC, UIN factor 0.1, level display" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 0d 00 02 to a remote control 26.34, asked at 35 and at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [0.0, 100.0], "unit" = "°C", "note" = "plausible range, the form gives none" }
+compare = { what = "flow temperature of the boiler, as the remote control shows it", level = "display", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h557"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbDHWTemp"
+register = 14
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 14 read with the service 09 02 holds the following: hot-water temperature; signed tenths of a degree. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 14, DHW temperature, SIN factor 0.1, level display" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 0e 00 02 to a remote control 26.34, asked at 35 only, not at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [0.0, 90.0], "unit" = "°C", "note" = "-100.0 is shown as no value" }
+compare = { what = "hot-water temperature, as the remote control shows it", level = "display", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h558"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbRoomTemp"
+register = 17
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 17 read with the service 09 02 holds the following: room temperature; signed tenths of a degree. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 17, room temperature, UIN factor 0.1, level display" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 11 00 02 to a remote control 26.34, asked at 35 and at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [0.0, 40.0], "unit" = "°C", "note" = "plausible range, the form gives none" }
+compare = { what = "room temperature, as the remote control shows it", level = "display", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h559"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbRoomSetpointTemp"
+register = 18
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 18 read with the service 09 02 holds the following: room setpoint in effect; signed tenths of a degree. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 18, room setpoint, UIN factor 0.1, level display" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 12 00 02 to a remote control 26.34, asked at 35 only, not at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [4.0, 35.0], "unit" = "°C", "note" = "plausible range, the form gives none" }
+compare = { what = "room setpoint in effect, as the remote control shows it", level = "display", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h560"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbMixerRunTime"
+register = 43
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 43 read with the service 09 02 holds the following: maximum mixer run time, in seconds; whole seconds. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 43, maximum mixer run time, UIN factor 0.1, level installer; 25 entries from 0 s to 4 min with the factor 0.1: ten raw units an entry, so whole seconds" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 2b 00 02 to a remote control 26.34, asked at 75 only, not at 35; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [0, 240], "unit" = "s" }
+compare = { what = "maximum mixer run time, in seconds, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h561"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbRoomInfluenceP"
+register = 271
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 271 read with the service 09 02 holds the following: proportional room influence, -1 = off; a whole number. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 271, room influence, UIN factor 1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 0f 01 02 to a remote control 26.34, asked at 35 and at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [-1, 20], "note" = "-1 (raw 65535) is off" }
+compare = { what = "proportional room influence, -1 = off, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h562"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbBoilerMCBoostTemp"
+register = 273
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 273 read with the service 09 02 holds the following: boiler boost above the mixer circuit; signed tenths of a kelvin. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 273, boiler boost above the mixer circuit, UIN factor 0.1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 11 01 02 to a remote control 26.34, asked at 75 only, not at 35; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [0.0, 50.0], "unit" = "K" }
+compare = { what = "boiler boost above the mixer circuit, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h563"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbAdaptation"
+register = 277
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 277 read with the service 09 02 holds the following: adaptation of the heating curve, off or on; a value of the list below. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 277, adaptation, UIN factor 1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 15 01 02 to a remote control 26.34, asked at 35 and at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "values" = { "0" = "off", "1" = "on" } }
+compare = { what = "adaptation of the heating curve, off or on, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h564"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbScreedDryingFunction"
+register = 282
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 282 read with the service 09 02 holds the following: screed drying function; a value of the list below. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 282, screed drying function, UIN factor 1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 1a 01 02 to a remote control 26.34, asked at 75 only, not at 35; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "values" = { "0" = "off", "1" = "functional heating", "2" = "curing heating", "3" = "functional then curing heating" } }
+compare = { what = "screed drying function, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h565"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbBuildingConstruction"
+register = 296
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 296 read with the service 09 02 holds the following: building construction of the heated rooms, heavy or light; a value of the list below. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 296, building construction, UIN factor 1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 28 01 02 to a remote control 26.34, asked at 35 only, not at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "values" = { "0" = "heavy", "1" = "light" } }
+compare = { what = "building construction of the heated rooms, heavy or light, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h566"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbHolidayTempLevel"
+register = 301
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 301 read with the service 09 02 holds the following: temperature level during a holiday period; a value of the list below. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 301, holiday temperature, UIN factor 1, level user" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 2d 01 02 to a remote control 26.34, asked at 35 and at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "values" = { "0" = "frost protection", "1" = "setback" } }
+compare = { what = "temperature level during a holiday period, as the remote control shows it", level = "user", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h567"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbSwitchOffAdvance"
+register = 302
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 302 read with the service 09 02 holds the following: switch-off advance, in minutes, 0 = off; whole minutes, 0 = off. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 302, switch-off advance, UIN factor 0.066667, level installer; 17 entries from 0 to 4 h with the factor 1/15: a quarter hour is 15 raw units, so whole minutes, as h551" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 2e 01 02 to a remote control 26.34, asked at 35 and at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [0, 240], "unit" = "min" }
+compare = { what = "switch-off advance, in minutes, 0 = off, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h568"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbPumpSpeedMax"
+register = 303
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 303 read with the service 09 02 holds the following: maximum speed of the heating-circuit pump, in %; whole percent. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 303, maximum pump speed, UIN factor 1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 2f 01 02 to a remote control 26.34, asked at 75 only, not at 35; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [20, 100], "unit" = "%" }
+compare = { what = "maximum speed of the heating-circuit pump, in %, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h569"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbPumpSpeedMin"
+register = 304
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 304 read with the service 09 02 holds the following: minimum speed of the heating-circuit pump, in %; whole percent. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 304, minimum pump speed, UIN factor 1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 30 01 02 to a remote control 26.34, asked at 75 only, not at 35; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [20, 100], "unit" = "%" }
+compare = { what = "minimum speed of the heating-circuit pump, in %, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h570"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbPumpSpeedVariant"
+register = 305
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 305 read with the service 09 02 holds the following: how the speed of the heating-circuit pump is set, raw value; a whole number. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 305, pump speed variant, UIN factor 0.1, level installer; the factor 0.1 with a list of two entries makes the second one 10, while the module holds 0 or 1 in its own register 3105 and a third-party file takes 0 or 1 here: kept raw" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 31 01 02 to a remote control 26.34, asked at 75 only, not at 35; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [0, 10], "note" = "raw; which numbers a unit holds is open" }
+compare = { what = "how the speed of the heating-circuit pump is set, raw value, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h571"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbReducedOperation"
+register = 306
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 306 read with the service 09 02 holds the following: level outside the heating times: frost protection or setback; a value of the list below. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 306, reduced operation, UIN factor 1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 32 01 02 to a remote control 26.34, asked at 35 and at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "values" = { "0" = "frost protection", "1" = "setback" } }
+compare = { what = "level outside the heating times: frost protection or setback, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h572"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbDHWMinTemp"
+register = 307
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 307 read with the service 09 02 holds the following: minimum hot-water temperature; signed tenths of a degree. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 307, DHW minimum, UIN factor 0.1, level user" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 33 01 02 to a remote control 26.34, asked at 35 only, not at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [8.0, 80.0], "unit" = "°C" }
+compare = { what = "minimum hot-water temperature, as the remote control shows it", level = "user", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h573"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbDHWMaxTemp"
+register = 308
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 308 read with the service 09 02 holds the following: maximum hot-water temperature; signed tenths of a degree. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 308, maximum DHW temperature, UIN factor 0.1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 34 01 02 to a remote control 26.34, asked at 35 only, not at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [8.0, 80.0], "unit" = "°C" }
+compare = { what = "maximum hot-water temperature, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h574"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbDHWMode"
+register = 309
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 309 read with the service 09 02 holds the following: hot-water mode: 0 by the program, 1 all day, 2 before the heating; a whole number. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 309, DHW mode, UIN factor 1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 35 01 02 to a remote control 26.34, asked at 35 only, not at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [0, 2], "note" = "0 hot-water program, 1 all day, 2 before the heating" }
+compare = { what = "hot-water mode: 0 by the program, 1 all day, 2 before the heating, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h575"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbDHWLoadingPriority"
+register = 311
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 311 read with the service 09 02 holds the following: priority of the hot water loading over the heating circuit; a value of the list below. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 311, DHW operation, UIN factor 1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 37 01 02 to a remote control 26.34, asked at 75 only, not at 35; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "values" = { "0" = "priority", "1" = "sliding", "2" = "parallel" } }
+compare = { what = "priority of the hot water loading over the heating circuit, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h576"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbScreedDryingDay"
+register = 2578
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 2578 read with the service 09 02 holds the following: current day of the screed drying program; a whole number. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 2578, screed drying day, UIN factor 1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 12 0a 02 to a remote control 26.34, asked at 75 only, not at 35; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [0, 60], "note" = "plausible range, the form gives none" }
+compare = { what = "current day of the screed drying program, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h577"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbFloorDryingTemp"
+register = 2579
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 2579 read with the service 09 02 holds the following: floor-drying temperature; signed tenths of a degree. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 2579, screed temperature, UIN factor 0.1, level installer" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 13 0a 02 to a remote control 26.34, asked at 75 only, not at 35; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [0.0, 60.0], "unit" = "°C", "note" = "plausible range, the form gives none" }
+compare = { what = "floor-drying temperature, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+[[hypothesis]]
+id = "h578"
+status = "open"
+batch = 16
+circuits = ["fs1", "fs2"]
+message = "FbRoomThermostatFunction"
+register = 2588
+claim = "On a remote control WCM-FB (software 26xx) at 35 or 75, register 2588 read with the service 09 02 holds the following: room thermostat function, raw value; a whole number. No answer of a remote control is on record."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "remote-control form (with module EM): register 2588, room thermostat function, UIN factor 1, level installer; entry 0 to 5 of a list with the factor 1; the module holds tenths of a kelvin in the same register and a third-party file takes whole degrees: kept raw" },
+  { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 1c 0a 02 to a remote control 26.34, asked at 35 and at 75; section Second list" },
+  { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
+  { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+]
+expect = { "range" = [0, 50], "note" = "raw; index of a list 0 to 5 by the form, tenths of a kelvin on a module, whole degrees by a third-party file" }
+compare = { what = "room thermostat function, raw value, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
+targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }

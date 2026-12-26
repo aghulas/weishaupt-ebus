@@ -499,6 +499,7 @@ takes the range's label. The room-unit manual stops 191 … 198; the system mana
 | Circuits | Message | Field | Lists | Why |
 |---|---|---|---|---|
 | `bc1`, `bc2` | FaultHistorySlot1, FaultHistorySlot2, FaultHistorySlot3, FaultHistorySlot4, FaultHistorySlot5, FaultHistorySlot6 | number | `wtc-gb-faults` | the boiler's own history: 7 bits of number, the letter in the field `kind` (`bc-fault-history.md`) |
+| `bc1` to `bc5` | AutomatFaultCode | faultcode | `wtc-gb-faults` | hidden hypothesis h028, the current fault number of the same automat; the list was missing until 4.8.0 |
 | `em1` | ErrorCode | value | `wtc-gb-faults`, `wcm-faults` | the system manager's fault history (608): origin, code, date, time (83258404 p. 110; `em1-fault-log.md`) |
 | `fs1`, `fs2`, `fs3` | ErrorCode | value | `wtc-gb-faults`, `wcm-faults` | the room unit's fault history (P338): the same entry, the manual's example a boiler code 15 with origin *WTC-G#1* (83277504 p. 53) |
 | `ka` | ErrorStatus | value | `wtc-gb-faults`, `wcm-faults` | the pending fault; the vendor service tool's form captions register `01 00` of the system manager "fault code", 0 shown blank (`register-candidates.csv`, row 2); the manager's display shows the faults of the boilers as well as its own (83258404 pp. 31, 33) |

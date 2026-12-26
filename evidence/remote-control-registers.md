@@ -98,6 +98,32 @@ for `fs1` and `fs2`; each says that no answer of a remote control is on record.
 A register that is not on the form may still exist on a remote control: the form shows what
 the vendor chose to show. Left out means not established, not absent.
 
+## Second list (2026-12-26)
+
+25 more of the 45 single registers, `h554` to `h578`, under the same condition, service and level, read only. With registers 265 and 272 (h552, h551) that makes 147 messages a room unit.
+
+- **Values**: 3 hot-water setpoint, 4 flow setpoint, 13 boiler flow, 14 hot water, 17 room, 18 room setpoint, 2578 screed drying day, 2579 screed temperature.
+- **Settings**: 43, 271, 273, 277, 282, 296, 301 to 309, 311, 2588.
+
+On the simulated bus (2026-12-24 and 2026-12-25) the vendor's tool sent `09 02 03 <lo> <hi> 02` for each of the 25 to a remote control 26.34: at `35`, at `75`, or at both. This shows the request, not that a unit answers.
+
+**The reason given above for 4, 17, 18, 273 and 2579 no longer stands**: "unsigned on the form, signed in our file". The two readings agree for every value from 0 to 32767. The signed
+type is the choice for all these registers, because the units on record answer `00 80` for no value ([no-value-registers.md](no-value-registers.md)).
+
+| Register | Coding |
+|---|---|
+| 43 mixer run time | 25 entries from 0 s to 4 min, factor 0.1: ten raw units an entry of 10 s. Raw seconds; the third-party file says seconds too |
+| 302 switch-off advance | 17 entries from 0 to 4 h, factor 1/15: raw minutes, as 272 on this unit; the third-party file says minutes too |
+| 271 room influence | raw 65535 is off: -1 in the signed type |
+| 305 pump speed variant | open: factor 0.1 and two entries give 0 and 10; the module holds 0 or 1 in its register 3105, and the third-party file takes 0 or 1 here. Raw number |
+| 2588 room thermostat | open: entry 0 to 5 on the form, tenths of a kelvin on a module, whole degrees in the third-party file. Raw number |
+| 2579 screed temperature | tenths of a degree by the form, as on the room unit; the third-party file takes whole degrees |
+| 296 building construction | building construction on the form; the third-party file takes it for the hot-water tank |
+
+**Left out:** 15, the flow temperature of the circuit: the tool reads it at the module (`51`, `52`), never at the remote control. 12 (outside) and 274 (program selector): only in the third-party file, not on the form.
+
+The third-party file is that of J0EK3R ([third-party-forum-and-repositories.md](third-party-forum-and-repositories.md)). It confirms the register numbers and gives no answer bytes, so it proves no value.
+
 ## Write refused where the file has no write line (simulated bus, 2026-12-18)
 
 On the simulated bus of the test bench (`scripts/busim.py`, profile

@@ -13,7 +13,7 @@ recorded with the reporter's consent. Nothing was read by this project.
 | `AutomatOutsideTemp` | RAM `0x5f` | `SCH`, °C | h039 | confirmed, one panel value |
 | `AutomatDHWTemp` | RAM `0x6a` | `SCH`, °C | h448 | confirmed, one panel value |
 | `TotalCounters` | EEPROM `0xeb` to `0xf2` | `U3N`, `UIN`, `U3N` | h478 | confirmed: starts and burner hours by the panel; operating hours by one step only |
-| `AutomatFanSpeed` | RAM `0x70`, `0x71` | `UCH` x 30, 1/min | h450 | open: actual speed by the panel, set speed not on the panel |
+| `AutomatFanSpeed` | RAM `0x70`, `0x71` | `UCH` x 30, 1/min | h450 | actual speed confirmed, two panel values; set speed not on the panel, left out |
 | `AutomatOutputs` | RAM `0x2b` | bits | h036 | open: pump, and both gas valves together |
 
 ## Equipment
@@ -95,7 +95,7 @@ byte `00`. RAM `0x5f` was `09` and `0x6a` was `40` in every round, the broadcast
   name for it. `04` and `08` (outputs MFA and VA) were never on.
 - **Fan.** The second byte is the actual speed: `30` x 30 = 1440, I23 144, while the flow and the ionisation were read as well. The first is plausible as
   the set speed: at ignition `63 73` (2970 and 3450 1/min), in operation `30` or `31` beside `30`, and at shutdown `00 06`, already 0 while the fan still turned. The panel does not
-  show a set speed.
+  show a set speed. Public in 4.8.0: the actual speed alone; the message skips the first byte.
 
 ## The counters, and one bad answer
 

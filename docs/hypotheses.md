@@ -282,6 +282,12 @@ another circuit): the hot-water and circulation programs read at the system mana
 `em1/CircProgram…` (the same device's circuit at `50`, read and written there), the same bytes on
 42 of 42 slots, evidence `modules-programs`.
 
+## Batch 16 (2026-12-26)
+
+25 records (h554 to h578), all read only: the other single registers of the form of the remote control WCM-FB, in `35.w.fs1` and `75.w.fs2` behind the same condition as h300 to h419
+([record](../evidence/remote-control-registers.md), "Second list"). Two stay raw numbers, because their coding is open: `FbPumpSpeedVariant` and `FbRoomThermostatFunction`.
+Register 15 stays out: the vendor's tool reads it at the module, not at the remote control.
+
 ## Batch 15 (2026-12-26)
 
 One record (h553), read only: register 2585 of the room units, `DHWSetpointEnable`, as a number. It follows h432 (batch 6), refuted because a unit answered 2 where
