@@ -1765,10 +1765,10 @@ while the pump runs. The new label was accepted by the owner on 2026-12-25. The 
 |---|---|---|---|---|---|---|
 | `MixerPumpPWM` | Mixer circuit pump, PWM signal | Pompe du circuit mélangé, signal PWM | Mischer-Heizkreispumpe, PWM-Signal | Mengkraan-stookkringpomp, PWM-signaal | Pompa obiegu z zaworem mieszającym, sygnał PWM | Pompa circuito miscelato, segnale PWM |
 
-## Fault codes of the WTC-A, list `wtc-a-faults` (4.7.1, proposed 2026-12-26)
+## Fault codes of the WTC-A, list `wtc-a-faults` (4.7.1, labels accepted 2026-12-26)
 
 Record: [wtc-a-fault-codes.md](wtc-a-fault-codes.md). 18 new labels; the other 27 codes take the accepted label of `wtc-gb-faults` or `wtc-ob-faults` word for
-word. Not accepted by the owner yet: the list has the status `proposed`. The names of the list and of the scheme are new too.
+word. The names of the list and of the scheme are new too. All were accepted by the owner on 2026-12-26.
 
 | Number | en | fr | de | nl | pl | it |
 |---|---|---|---|---|---|---|

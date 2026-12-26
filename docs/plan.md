@@ -72,7 +72,6 @@ On the branch `lot-4.7.1` of both repositories (from 4.7.0); [changelog](../CHAN
 room units ([record](../evidence/no-value-registers.md)); live values and counters of a WTC-A 03.15 confirmed
 ([record](../evidence/wtc25a-sw0315-live-values.md)); fault codes of the WTC-A ([record](../evidence/wtc-a-fault-codes.md)). Before the release, the owner's word on:
 
-- the 18 new fault labels, the names of the list and of the scheme ([terms.md](../evidence/terms.md), last section), then `status = "accepted"` on `wtc-a-faults`;
 - the metadata key `boiler_code_lists`, and `wtc-gb-faults` staying in `code_lists` of the WCM fields: a client that does not know the key
   shows the WTC-GB label on a site with a WTC-A or a WTC-OB; taking it out would leave WTC-GB owners with an older client without labels;
 - the merge into `weishaupt` and `main`, and the release, with the full bench.

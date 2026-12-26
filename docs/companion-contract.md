@@ -544,7 +544,7 @@ prints for it and a label; the field names the lists its value is read in.
   `FaultHistoryEntry1`–`16` on `ob`; the letter is the entry's field `kind` (bit 7 set = F, the
   opposite of the WTC-GB). Several numbers mean other things than in `wtc-gb-faults` (F30, W35,
   F37, F38, F41, F47, F55): never look an oil code up in the gas list. Not on `ob/ErrorStatus`.
-- **List of 4.7.1** (labels proposed 2026-12-26). `wtc-a-faults` (scheme `wtc-a`, 45 numbers 11–88:
+- **List of 4.7.1** (labels accepted 2026-12-26). `wtc-a-faults` (scheme `wtc-a`, 45 numbers 11–88:
   the gas automats WTC-A from version 3.0) on `faultcode` of `AutomatFaultCode` and `number` of
   `FaultHistoryEntry1`–`6` on `ga315`, `ga12` and the same automats as boilers B to E. These messages are
   hypotheses: only a client granted `NOT_YET_CONFIRMED` sees them. No letter is known, so 15 is

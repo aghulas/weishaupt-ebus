@@ -134,4 +134,4 @@ The counters carry no list.
   was in `ErrorStatus` of `ka`, `fs1`, `fs2` and `fs3` ([outputs-and-faults-history.md](outputs-and-faults-history.md)), and from the manuals.
 - Whether bit 7 of `number` in the fault history carries the letter, as on the oil automat. Until it is seen, 15 is shown as W15 / F15.
 - The same number in the phase of the status broadcast during a fault: [broadcast-kastatus.md](broadcast-kastatus.md), "A fault number in the phase of a WTC-A".
-- The labels: proposed to the owner on 2026-12-26, with the names of the list and of the scheme ([terms.md](terms.md)). The Dutch, Polish and Italian ones rest on no manual.
+- The labels, with the names of the list and of the scheme, were accepted by the owner on 2026-12-26 ([terms.md](terms.md)): the wording, not the meaning on a real boiler. The Dutch, Polish and Italian ones rest on no manual.
