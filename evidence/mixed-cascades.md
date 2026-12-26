@@ -51,7 +51,7 @@ no claim about it: each depends on its own boiler only.
 
 - **Software 03.06** (`ga306`): its reads were answered at `f6`, the automat's second participant. In a cascade `f6` is the manager, and no
   read of this software at its own address is on record.
-- Software or hardware without a file at `08`: 02.16, 04.24, WTC-OB 51.01 and others.
+- Software or hardware without a file at `08`: 04.24, WTC-OB 51.01 and others. Software 02.16 has a file at `08` from 4.8.0, and none at the other addresses.
 
 ## Not verified
 

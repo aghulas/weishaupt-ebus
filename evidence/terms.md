@@ -1427,6 +1427,7 @@ German- or Dutch-speaking reader, so they stay `provisional` in the sense of thi
 | | Where | English | French | German | Dutch | Source |
 |---|---|---|---|---|---|---|
 | ☑ | device `gas-boiler-a` (type `gas_boiler_a`) | Gas boiler WTC-A | Chaudière gaz WTC-A | Gas-Brennwertkessel WTC-A | Gascondensatieketel WTC-A | proposed |
+| ☑ | device `gas-boiler-a-early` (type `gas_boiler_a_early`, from 4.8.0) and its menus | as `gas-boiler-a` | as `gas-boiler-a` | as `gas-boiler-a` | as `gas-boiler-a` | the same labels |
 | ☑ | menu `gas_boiler_a.info` | Info | Info | Info | Info | manual p. 41 (Info mode) |
 | ☑ | menu `gas_boiler_a.specialist` | Heating specialist parameters | Paramètres chauffagiste | Parameter der Fachmann-Ebene | Parameters van het vakmanmenu | manual pp. 42–44 |
 | ☑ | phase 7, value `GasValve1Check` | Gas valve V1 check | Contrôle de la vanne gaz V1 | Prüfung Gasventil V1 | Controle gasventiel V1 | manual p. 41 |

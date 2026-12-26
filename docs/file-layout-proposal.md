@@ -115,7 +115,8 @@ a bus. Where the record gives only the scan result, the answer is composed (`W` 
 | `08` | WTC-A 03.15 / 03.01 (raw) | `08.w.ga315.SW0315` | |
 | `08` | WTC-A 03.06 / 03.01 | upstream `08..hc` | |
 | `08` | WTC-A 12.00 / 03.02 | `08.w.ga12.SW1200` | |
-| `08` | WTC 32 04.24 / 04.00, WCM 02.16 / 01.01, oil WTO 04.10 / 50.00 | upstream `08..hc` | |
+| `08` | WTC 32 04.24 / 04.00, oil WTO 04.10 / 50.00 | upstream `08..hc` | |
+| `08` | WTC-A 02.16 / 01.01 | upstream `08..hc`, from 4.8.0 `08.w.ga216.SW0216` | |
 | `08` | WTC-OB 04.05 / 51.03 and 05.20 / 51.03 (raw) | `08.w.ob.HW5103` | |
 | `08` | WTC-OB 05.10 / 51.01 | upstream `08..hc` | |
 

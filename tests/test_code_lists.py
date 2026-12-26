@@ -253,6 +253,17 @@ class TestCodeLists(unittest.TestCase):
             f.write(EVIDENCE.replace("oil-faults", "another list"))
         self.assertProblem(SCHEMES + LISTS + OTHER_LIST + DEVICES + USE_BY_BOILER, "does not name oil-faults")
 
+    def test_boiler_type_without_a_list_is_valid(self):
+        """The WTC-A 02.16 has a type of its own that boiler_code_lists does not name: a client shows the number."""
+        early = (DEVICES + '\n[devices.gas-boiler-a-early]\ntype = "gas_boiler_a_early"\ncircuits = []\n'
+                 'label = { en = "Gas boiler", fr = "Chaudière gaz" }\n')
+        data = self.assemble(SCHEMES + LISTS + OTHER_LIST + early + USE_BY_BOILER)
+        self.assertEqual(data["devices"]["gas-boiler-a-early"]["type"], "gas_boiler_a_early")
+        self.assertNotIn("gas_boiler_a_early", data["messages"]["ka/Limits"]["fields"][0]["boiler_code_lists"])
+        with open(os.path.join(SCHEMAS, "metadata.schema.json"), encoding="utf-8") as f:
+            types = json.load(f)["$defs"]["device"]["properties"]["type"]["enum"]
+        self.assertIn("gas_boiler_a_early", types)
+
 
 if __name__ == "__main__":
     unittest.main()

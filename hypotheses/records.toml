@@ -4396,19 +4396,20 @@ note = "Bytes on record without their request: a WTC 45-A holds 9a a7 00 / c9 29
 
 [[hypothesis]]
 id = "h468"
-status = "open"
+status = "confirmed"
 batch = 11
-circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+circuits = ["ga12"]
 message = "UserSettings"
 memory = { area = "eeprom", address = 0x3d, length = 7 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "the source of the WTC 45-A dumps quotes this request with a sample answer, 00 3c 1e 14 32 13 0f 18, not a captured telegram; the automat answers the service in the established read" }
 claim = "EEPROM 0x3d to 0x43 of the gas automat 12.xx holds flow setpoint normal and setback, summer/winter changeover (low five bits; top bit 0 winter, 1 summer operation), hot-water setpoint, room setpoint normal and setback, then the check byte."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+  { kind = "simulator", ref = "evidence/wtc-a-user-settings-simulated-2026-12-26.md", note = "the tool showed every field for known bytes on a simulated 12.00 and wrote all but the hot-water setpoint and a chosen winter operation" },
 ]
 expect = { range = [0, 90], unit = "°C" }
 compare = { what = "the user settings of the boiler panel, each beside its byte", level = "user" }
 targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+outcome = { date = "2026-12-26", evidence = "wtc-a-user-settings-simulated-2026-12-26", by = "owner", summary = "coding shown and written by the vendor tool, but for the hot-water setpoint and the summer/winter flag, not in the public message; at 08 only, for the other addresses see h620; the bytes at these addresses are those of a WTC 45-A dump" }
 note = "Bytes of the dump, equal to the sample answer: a WTC 45-A holds 3c 1e 14 32 13 0f and the check byte 18, which fits the six bytes; no panel value beside them."
 
 [[hypothesis]]
@@ -4582,19 +4583,20 @@ outcome = { date = "2026-12-25", evidence = "wtc25a-sw0315-live-values", by = "B
 
 [[hypothesis]]
 id = "h479"
-status = "open"
+status = "confirmed"
 batch = 11
-circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+circuits = ["ga315"]
 message = "UserSettings"
 memory = { area = "eeprom", address = 0x3d, length = 7 }
-unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; a WTC 25-A gave the whole EEPROM 0x00 to 0xdf without its requests (evidence/second-installation-ebus2mqtt.md), and the automat answers the service in the established read" }
 claim = "EEPROM 0x3d to 0x43 of the gas automat 03.xx holds flow setpoint normal and setback, summer/winter changeover (low five bits; top bit 0 winter, 1 summer operation), hot-water setpoint, room setpoint normal and setback, then the check byte."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+  { kind = "simulator", ref = "evidence/wtc-a-user-settings-simulated-2026-12-26.md", note = "the tool showed every field for known bytes on a simulated 03.15 and wrote changeover, hot-water and room setpoints" },
 ]
 expect = { range = [0, 90], unit = "°C" }
 compare = { what = "the user settings of the boiler panel, each beside its byte", level = "user" }
 targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+outcome = { date = "2026-12-26", evidence = "wtc-a-user-settings-simulated-2026-12-26", by = "owner", summary = "coding shown and written by the vendor tool, but for the two flow setpoints and the summer/winter flag, not in the public message; at 08 only, for the other addresses see h621; two WTC 25-A answered these addresses in longer reads" }
 note = "Bytes on record without their request: a WTC 25-A holds 29 29 14 32 16 0f and the check byte e3, which fits the six bytes; no panel value beside them."
 
 [[hypothesis]]
@@ -6250,6 +6252,760 @@ sources = [
 expect = { "range" = [0, 50], "note" = "raw; index of a list 0 to 5 by the form, tenths of a kelvin on a module, whole degrees by a third-party file" }
 compare = { what = "room thermostat function, raw value, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
 targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+# --- batch 17 (2026-12-26): the boiler automat 02.16 (08.w.ga216), from the vendor tool's table 0002360;
+# the bytes of longer reads that a public forum thread holds are in the notes
+
+[[hypothesis]]
+id = "h579"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatStandby"
+memory = { area = "ram", address = 0x20, length = 1, mask = 0x02 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x20 of the gas automat 02.16 holds standby flag (vendor symbol ESTANDBY), mask 0x02."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { values = { 0 = "off", 1 = "on" } }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): 55, flag off."
+
+[[hypothesis]]
+id = "h580"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatDemandBits"
+memory = { area = "ram", address = 0x21, length = 1, mask = 0x0e }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x21 of the gas automat 02.16 holds hot-water demand (mask 0x02), winter operation (mask 0x04), chimney sweep (mask 0x08)."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { values = { 0 = "off", 1 = "on" } }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): e5, winter operation on, the two others off."
+
+[[hypothesis]]
+id = "h581"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatReleaseBits"
+memory = { area = "ram", address = 0x22, length = 1, mask = 0xf4 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x22 of the gas automat 02.16 holds heating release (mask 0x04) and the flags ThFrS_HZ (0x10), DL_Comfort (0x20), ThFrS_WW (0x40) and DL_Zapfen (0x80)."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { values = { 0 = "off", 1 = "on" } }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): 0e, heating release on, the four flags off. The 03.15 has the release at mask 0x08."
+
+[[hypothesis]]
+id = "h582"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatInputs"
+memory = { area = "ram", address = 0x27, length = 1, mask = 0x0b }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x27 of the gas automat 02.16 holds input H1 (mask 0x01), input H2 (0x02), flame (0x08)."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { values = { 0 = "off", 1 = "on" } }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+note = "The longer read of a 02.16 (evidence/wtc15a-sw0216-forum-reads.md) covers this byte, but its reader shows no value there: ff or no value."
+
+[[hypothesis]]
+id = "h583"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatChangeoverValve"
+memory = { area = "ram", address = 0x28, length = 1, mask = 0x08 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x28 of the gas automat 02.16 holds changeover valve on hot water (vendor symbol PUWWANF), mask 0x08."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { values = { 0 = "off", 1 = "on" } }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): d4, valve not on hot water."
+
+[[hypothesis]]
+id = "h584"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatOutputs"
+memory = { area = "ram", address = 0x2b, length = 1, mask = 0x4f }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x2b of the gas automat 02.16 holds gas valve 1 (mask 0x01), gas valve 2 (0x02), output MFA (0x04), output VA (0x08), pump (0x40)."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { values = { 0 = "off", 1 = "on" } }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): 6f, both gas valves, both outputs and the pump on."
+
+[[hypothesis]]
+id = "h585"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatIgnition"
+memory = { area = "ram", address = 0x2c, length = 1, mask = 0x20 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x2c of the gas automat 02.16 holds ignition, mask 0x20."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { values = { 0 = "off", 1 = "on" } }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): 40, ignition off."
+
+[[hypothesis]]
+id = "h586"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatOutsideTemp"
+memory = { area = "ram", address = 0x5f, length = 1 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x5f of the gas automat 02.16 holds outside temperature, signed, in °C."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [-39, 120], unit = "°C" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h587"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatFlueGasTemp"
+memory = { area = "ram", address = 0x60, length = 1 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x60 of the gas automat 02.16 holds flue gas temperature, signed, in °C."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [-39, 120], unit = "°C" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h588"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatIonisation"
+memory = { area = "ram", address = 0x61, length = 1 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x61 of the gas automat 02.16 holds ionisation signal, raw."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): 46, 70 with the burner on."
+
+[[hypothesis]]
+id = "h589"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatGasSignal"
+memory = { area = "ram", address = 0x62, length = 2 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x62 to 0x63 of the gas automat 02.16 holds gas signal, high byte first, in fifths."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h590"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatFaultCode"
+memory = { area = "ram", address = 0x65, length = 1 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x65 of the gas automat 02.16 holds number of the current fault, 0 without one."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h591"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatSupplyTemp"
+memory = { area = "ram", address = 0x68, length = 1 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x68 of the gas automat 02.16 holds flow temperature, signed, in °C."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [-39, 120], unit = "°C" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h592"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatDHWTemp"
+memory = { area = "ram", address = 0x6a, length = 1 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x6a of the gas automat 02.16 holds hot-water temperature, signed, in °C."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [-39, 120], unit = "°C" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h593"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatSetpoints"
+memory = { area = "ram", address = 0x6e, length = 2 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x6e to 0x6f of the gas automat 02.16 holds flow setpoint and hot-water setpoint, in °C."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [-39, 120], unit = "°C" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h594"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatFanSpeed"
+memory = { area = "ram", address = 0x70, length = 2 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x70 to 0x71 of the gas automat 02.16 holds set and actual fan speed, each byte times 60 in 1/min (times 30 on the 03.15 and the 12.00)."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 15300], unit = "1/min" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h595"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatFanPWM"
+memory = { area = "ram", address = 0x7c, length = 1 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x7c of the gas automat 02.16 holds fan PWM signal, 0.4 % a step."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h596"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatPumpSignalRange"
+memory = { area = "ram", address = 0x89, length = 2 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0x89 to 0x8a of the gas automat 02.16 holds lowest and highest pump signal, in %."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h597"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatPumpSignal"
+memory = { area = "ram", address = 0xb3, length = 1 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0xb3 of the gas automat 02.16 holds signal of the heating pump, in %."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h598"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatIonisationSetpoint"
+memory = { area = "ram", address = 0xc4, length = 1 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "RAM 0xc4 of the gas automat 02.16 holds ionisation setpoint in force, raw."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h599"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatLoad"
+memory = { area = "xram", address = 0x09, length = 1 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "XRAM 0x09 (asked by the low byte, without the page) of the gas automat 02.16 holds burner load, in %."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 100], unit = "%" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h600"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatCycleLock"
+memory = { area = "xram", address = 0x0a, length = 2 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "XRAM 0x0a to 0x0b (asked by the low byte, without the page) of the gas automat 02.16 holds burner cycle lock in seconds, high byte first, shown in minutes."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 255], unit = "min" }
+compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h601"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultCounters1"
+memory = { area = "eeprom", address = 0xa7, length = 10 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0xa7 to 0xb0 of the gas automat 02.16 holds the fault counters of the codes 68, 66, 65, 64, 62, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters of these codes on the statistics tab of the vendor tool", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h602"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultCounters2"
+memory = { area = "eeprom", address = 0xb1, length = 10 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0xb1 to 0xba of the gas automat 02.16 holds the fault counters of the codes 61, 53, 52, 51, 44, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters of these codes on the statistics tab of the vendor tool", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h603"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultCounters3"
+memory = { area = "eeprom", address = 0xbb, length = 10 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0xbb to 0xc4 of the gas automat 02.16 holds the fault counters of the codes 43, 42, 41, 37, 36, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters of these codes on the statistics tab of the vendor tool", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h604"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultCounters4"
+memory = { area = "eeprom", address = 0xc5, length = 10 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0xc5 to 0xce of the gas automat 02.16 holds the fault counters of the codes 35, 34, 33, 32, 31, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters of these codes on the statistics tab of the vendor tool", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h605"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultCounters5"
+memory = { area = "eeprom", address = 0xcf, length = 10 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0xcf to 0xd8 of the gas automat 02.16 holds the fault counters of the codes 24, 23, 22, 21, 16, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters of these codes on the statistics tab of the vendor tool", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h606"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultCounters6"
+memory = { area = "eeprom", address = 0xd9, length = 10 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0xd9 to 0xe2 of the gas automat 02.16 holds the fault counters of the codes 15, 14, 13, 12, 11, two bytes each, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the fault counters of these codes on the statistics tab of the vendor tool", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h607"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatServiceHours"
+memory = { area = "eeprom", address = 0xa3, length = 2 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0xa3 to 0xa4 of the gas automat 02.16 holds the burner hours since the last service, low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the hours since the last service on the statistics tab of the vendor tool", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h608"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "AutomatEventCounters"
+memory = { area = "eeprom", address = 0xe3, length = 4 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0xe3 to 0xe6 of the gas automat 02.16 holds burner hours of the day, ignitions of the day in steps of 4, mains switch-ons (two bytes, low byte first)."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 65535], unit = "" }
+compare = { what = "the counters of the day and the mains switch-ons on the statistics tab of the vendor tool", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h609"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "TotalCounters"
+memory = { area = "eeprom", address = 0xee, length = 8 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0xee to 0xf5 of the gas automat 02.16 holds hours with the mains on (three bytes), burner hours (two) and burner starts (three), low byte first."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 16777214], unit = "" }
+compare = { what = "the counters on the statistics tab of the vendor tool, or the info values I42 and I43 of the panel", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h610"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultHistoryPointer"
+memory = { area = "eeprom", address = 0x9f, length = 1 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0x9f of the gas automat 02.16 holds the place of the newest entry of the fault history, counted from 1; entry 1 stands at 0x63, each next one ten bytes higher, and older entries go downwards and wrap at 6."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [1, 6], unit = "" }
+compare = { what = "the panel's fault memory: number, run time and temperatures", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+note = "Bytes on record from longer reads (evidence/wtc15a-sw0216-forum-reads.md): 06 on 2017-01-06 and 02 eight days later."
+
+[[hypothesis]]
+id = "h611"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultHistoryEntry1"
+memory = { area = "eeprom", address = 0x63, length = 10 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0x63 to 0x6c of the gas automat 02.16 holds entry 1 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the panel's fault memory: number, run time and temperatures", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h612"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultHistoryEntry2"
+memory = { area = "eeprom", address = 0x6d, length = 10 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0x6d to 0x76 of the gas automat 02.16 holds entry 2 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the panel's fault memory: number, run time and temperatures", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h613"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultHistoryEntry3"
+memory = { area = "eeprom", address = 0x77, length = 10 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0x77 to 0x80 of the gas automat 02.16 holds entry 3 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the panel's fault memory: number, run time and temperatures", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h614"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultHistoryEntry4"
+memory = { area = "eeprom", address = 0x81, length = 10 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0x81 to 0x8a of the gas automat 02.16 holds entry 4 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the panel's fault memory: number, run time and temperatures", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h615"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultHistoryEntry5"
+memory = { area = "eeprom", address = 0x8b, length = 10 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0x8b to 0x94 of the gas automat 02.16 holds entry 5 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the panel's fault memory: number, run time and temperatures", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h616"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "FaultHistoryEntry6"
+memory = { area = "eeprom", address = 0x95, length = 10 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0x95 to 0x9e of the gas automat 02.16 holds entry 6 of the fault history: fault number, phase and diverter valve, load, burner run time, flow and flue gas temperature, ionisation, outside and hot-water temperature, gas valve signal."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "the panel's fault memory: number, run time and temperatures", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+note = "Its last four bytes are on record from longer reads of 2017-01-06 (evidence/wtc15a-sw0216-forum-reads.md): 0b 04 33 e4, plausible as ionisation 11, 4 °C outside, 51 °C hot water and gas valve signal 228."
+
+[[hypothesis]]
+id = "h617"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "InstallerParameters17"
+memory = { area = "eeprom", address = 0x17, length = 12 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0x17 to 0x22 of the gas automat 02.16 holds the heating-specialist settings P31, P32, P34 and P11, P36, P37, P41 with P21 and P40, P42, P43, P51 in the coding of the vendor tool for this software."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses (settings: RAM copy, EEPROM 0x69 lower)" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "each of these parameters on the display at the moment of the read", level = "specialist" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h618"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "InstallerParameters18"
+memory = { area = "eeprom", address = 0x23, length = 12 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0x23 to 0x2e of the gas automat 02.16 holds the heating-specialist settings P50, P38, P39, P52, P60, P53, P61 and P62, P22, P20 in the coding of the vendor tool for this software."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses (settings: RAM copy, EEPROM 0x69 lower)" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "each of these parameters on the display at the moment of the read", level = "specialist" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h619"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "InstallerParameters19"
+memory = { area = "eeprom", address = 0x30, length = 12 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
+claim = "EEPROM 0x30 to 0x3b of the gas automat 02.16 holds the heating-specialist settings P35, P17 and P23, P15 and P16, P18, P70, P33, the rating at ignition (no parameter number established for this software), P30, A7, P13 and P14 in the coding of the vendor tool for this software."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses (settings: RAM copy, EEPROM 0x69 lower)" },
+]
+expect = { range = [0, 255], unit = "" }
+compare = { what = "each of these parameters on the display at the moment of the read", level = "specialist" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h620"
+status = "open"
+batch = 17
+circuits = ["ga12_2", "ga12_3", "ga12_4", "ga12_5"]
+message = "UserSettings"
+memory = { area = "eeprom", address = 0x3d, length = 7 }
+unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no automat of this software has been read at 18, 38, 78 or f8; at 08 it answers the service in the established read" }
+claim = "EEPROM 0x3d to 0x43 of the gas automat 12.xx as boiler B, C, D or E of a cascade holds the same user settings as at 08: flow setpoint normal and setback, summer/winter changeover (low five bits; top bit 0 winter, 1 summer operation), hot-water setpoint, room setpoint normal and setback, then the check byte."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+  { kind = "vendor-tool", ref = "evidence/wtc-a-user-settings-simulated-2026-12-26.md", note = "the tool asked for this block and showed every field for known bytes on a simulated boiler at 08; no real automat" },
+]
+expect = { range = [0, 90], unit = "°C" }
+compare = { what = "the user settings of the panel of that boiler, each beside its byte", level = "user" }
+targets = { devices = ["WTC-A with the gas automat 12.xx (board 366), as boiler B, C, D or E of a cascade"], software = ["1200"], note = "one read of this message at 18, 38, 78 or f8 beside the panel settles it" }
+note = "At 08 the coding is confirmed without the fields the tool did not send (h468). A WTC 45-A at 08 holds 3c 1e 14 32 13 0f and the check byte 18."
+
+[[hypothesis]]
+id = "h621"
+status = "open"
+batch = 17
+circuits = ["ga315_2", "ga315_3", "ga315_4", "ga315_5"]
+message = "UserSettings"
+memory = { area = "eeprom", address = 0x3d, length = 7 }
+unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no automat of this software has been read at 18, 38, 78 or f8; at 08 it answers the service in the established read" }
+claim = "EEPROM 0x3d to 0x43 of the gas automat 03.xx as boiler B, C, D or E of a cascade holds the same user settings as at 08: flow setpoint normal and setback, summer/winter changeover (low five bits; top bit 0 winter, 1 summer operation), hot-water setpoint, room setpoint normal and setback, then the check byte."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
+  { kind = "vendor-tool", ref = "evidence/wtc-a-user-settings-simulated-2026-12-26.md", note = "the tool asked for this block and showed every field for known bytes on a simulated boiler at 08; no real automat" },
+]
+expect = { range = [0, 90], unit = "°C" }
+compare = { what = "the user settings of the panel of that boiler, each beside its byte", level = "user" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362), as boiler B, C, D or E of a cascade"], software = ["0315"], note = "one read of this message at 18, 38, 78 or f8 beside the panel settles it" }
+note = "At 08 the coding is confirmed without the fields the tool did not send (h479). Two WTC 25-A at 08 hold 29 29 14 32 16 0f and 3c 1e 14 32 16 0f, with the check bytes e3 and 12."
+
+[[hypothesis]]
+id = "h622"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "CircuitDemands"
+memory = { area = "xram", address = 0xbb, length = 8 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "the automat answers 50 00 in the established read, at 08; no answer of f6 to 50 00 is on record for this software, nor was this very request sent on the simulator" }
+claim = "XRAM 0xbb to 0xc2 of the gas automat 02.16 holds the heat demand of heating circuits 1 to 8, one byte each, in °C."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-user-settings-simulated-2026-12-26.md", note = "42 to 49 shown as 42 to 49 °C for circuits 1 to 8; the tool asked f6 for these bytes together with 0xac and 0xad" },
+]
+expect = { range = [0, 90], unit = "°C" }
+compare = { what = "the flow setpoint each room unit asks for at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16, single boiler"], software = ["0216"], note = "for a single boiler only: with a system manager or a WCM-SOL on the bus, f6 is that device; one read of this message beside the panel settles it" }
+
+[[hypothesis]]
+id = "h623"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "CircuitStates"
+memory = { area = "xram", address = 0xac, length = 8 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "the automat answers 50 00 in the established read, at 08; no answer of f6 to 50 00 is on record for this software, nor was this very request sent on the simulator" }
+claim = "XRAM 0xac to 0xb3 of the gas automat 02.16 holds a byte for each heating circuit 1 to 8: a countdown of half minutes from 30 since the last setpoint command (low five bits, 0 without a command), the hot-water release (mask 0x40) and the heating release (mask 0x80)."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-user-settings-simulated-2026-12-26.md", note = "5e, 9e and de shown as hot water, heating and both released with 0.0 min; 1b, 1c, 1d and 1e as 1.5, 1.0, 0.5 and 0.0 min, 22 as 14.0; a circuit with 0 in the low bits greyed" },
+]
+expect = { range = [0, 30], unit = "" }
+compare = { what = "the operation of each room unit at the same moment, and two reads a minute apart for the countdown", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16, single boiler"], software = ["0216"], note = "for a single boiler only: with a system manager or a WCM-SOL on the bus, f6 is that device; one read of this message beside the panel settles it" }
+note = "Bit 5 changed nothing in the window."
+
+[[hypothesis]]
+id = "h624"
+status = "open"
+batch = 17
+circuits = ["ga216"]
+message = "SystemSetpoint"
+memory = { area = "xram", address = 0xc3, length = 1 }
+unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "the automat answers 50 00 in the established read, at 08; no answer of f6 to 50 00 is on record for this software, nor was this very request sent on the simulator" }
+claim = "XRAM 0xc3 of the gas automat 02.16 holds the flow setpoint of the whole system, in °C."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/wtc-a-user-settings-simulated-2026-12-26.md", note = "50 shown as 50 °C" },
+]
+expect = { range = [0, 90], unit = "°C" }
+compare = { what = "the flow setpoint on the boiler display at the same moment", level = "display" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16, single boiler"], software = ["0216"], note = "for a single boiler only: with a system manager or a WCM-SOL on the bus, f6 is that device; one read of this message beside the panel settles it" }
 
 # --- batch 18 (2026-12-26): registers of the vendor tool's forms still without a message: the fifth place of the
 # boiler sequences and the screed drying programme of a room unit.

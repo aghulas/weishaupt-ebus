@@ -4,7 +4,7 @@
 
 The boiler window of the vendor's tool against one simulated WTC-A automat, software 12.00, at `08`: what each tab asks and what it shows for bytes chosen
 beforehand. It checks the code reading of [boiler-code-reading-2026-12-25.md](boiler-code-reading-2026-12-25.md) and the hypotheses of batches 4, 10, 11 and 12
-for `ga12`. All of them stay open: no real automat answered.
+for `ga12`. All of them stay open: no real automat answered. (h468 was confirmed on [2026-12-26](wtc-a-user-settings-simulated-2026-12-26.md).)
 
 ## Conditions
 

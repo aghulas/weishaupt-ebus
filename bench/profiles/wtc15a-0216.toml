@@ -1,0 +1,32 @@
+# A gas WTC 15-A (automat software 02.16, hardware 01.01), the boiler alone
+# (wtc15a-sw0216-forum-reads, third-party data): the file 08.w.ga216.SW0216 is selected by the
+# software, in place of upstream's 08..hc.
+#
+# What the record does not give, and how the profile handles it:
+# - No answer with its first byte is on record for a request of the file, so there is no fixture
+#   and nothing is read: the run checks the choice of the file and its lines.
+# - The status broadcast: decoded values only, no telegram. Not modelled, so nothing addresses 08,
+#   and the run scans it by name (as wtc15a-0306).
+# - The modules and remote controls of that installation: see wtc25a-0216-two-fb-modules.
+
+name = "wtc15a-0216"
+equipment = "WTC 15-A (automat 02.16, HW 01.01), the boiler alone"
+
+[[device]]
+slave = "08"
+ident = "0a 50 57 0f 00 00 b1 02 16 01 01"   # raw answer on record (msg803760)
+
+[[run]]
+scan = "08"                                   # --scanconfig=08
+scanned = { "08" = "Kromschroeder" }
+allowed_errors = []
+[run.files]
+"08" = "kromschroeder/08.w.ga216.SW0216.csv"  # selected by software 0216
+[run.status]
+message = ""                                  # no status broadcast on record
+[[run.finds]]                                 # one public read, 44 hypotheses
+query = "find -f -l * -c ga216"
+lines = 45
+[[run.finds]]                                 # read only
+query = "find -f -w -l * -c ga216"
+lines = 0

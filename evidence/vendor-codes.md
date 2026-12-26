@@ -531,6 +531,7 @@ The two WCM fields, `ErrorCode` and `ErrorStatus` (`value`), hold the number of 
 |---|---|---|---|
 | `boiler` | `bc1` to `bc5` | `wtc-gb-faults` | above |
 | `gas_boiler_a` | `ga12`, `ga315`, `ga306` and those of boilers B to E | `wtc-a-faults` | [wtc-a-fault-codes.md](wtc-a-fault-codes.md) |
+| `gas_boiler_a_early` (from 4.8.0) | `ga216` | none: the number | [wtc-a-fault-codes.md](wtc-a-fault-codes.md), "The numbering before version 3.0" |
 | `oil_boiler` | `ob` to `ob_5` | `wtc-ob-faults` | [wtc-ob-fault-codes.md](wtc-ob-fault-codes.md) |
 
 - Published as `boiler_code_lists`, a key beside `code_lists`; `code_lists` keeps `wtc-gb-faults` and `wcm-faults`, so nothing changes for a client that does

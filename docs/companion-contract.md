@@ -110,7 +110,8 @@ validate with unknown keys of `status` allowed. The schema accepts any two-lette
 One per controller, not per bus address: `manager` has the circuits `ka` (address `15`) and
 `em1` (address `50`), which are one device. `type` selects the menu tree: `boiler`,
 `oil_boiler` (from 2.4.0, the oil automat WTC-OB, circuit `ob`), `gas_boiler_a` (from 3.1.0, the
-gas automats of the WTC-A series, circuits `ga12` and `ga315`, of which a scan loads one),
+gas automats of the WTC-A series, circuits `ga12`, `ga315` and `ga306`, of which a scan loads one), `gas_boiler_a_early` (from 4.8.0, the automat of
+software 02.16, circuit `ga216`: its fault numbers differ, so it is no key of `boiler_code_lists`),
 `manager`, `module`, `room`, `solar` (from 3.4.0, the WRSol 2.0 solar controller, circuit `wrsol`, `sol` up to 3.6.x,
 file `tem/15..wrsol.SW2522`; from 3.7.0 also the WRSol 2.40, the same circuit `wrsol` at `fc`, file
 `tem/fc..wrsol.SW2422`, of which a scan loads one: `circuits` then lists `wrsol` twice, once per
@@ -575,7 +576,7 @@ and so shows the label of the WTC-GB on every site. One that knows it:
    type: it uses the list of that type only. A number that is not in it is shown as the number, not looked up in another list;
 3. with boilers of several types, shows the codes and the label only when the list of every type present has the number with the
    same codes and the same label, otherwise the number. `ErrorDevice` does not help: its meaning is not established;
-4. with no boiler known, a present type that is no key of `boiler_code_lists`, or a boiler address (`08`, `18`, `38`, `78`,
+4. with no boiler known, a present type that is no key of `boiler_code_lists` (`gas_boiler_a_early`), or a boiler address (`08`, `18`, `38`, `78`,
    `f8`) that answers without a loaded file, shows the number.
 
 `scripts/metadata.py check` fails when a key is no device type, a value no list, none of the lists is in `lists`, one of them shares

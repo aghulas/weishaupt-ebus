@@ -103,8 +103,9 @@ Notes:
 
 Versions 1.0 to 2.1 number the sensors otherwise (83172004, "old" table, the same in 83053005 1/2001 p. 39 and 2/2002 p. 48): F31 boiler sensor,
 F32 flue gas sensor, W33 hot-water sensor, W34 outside sensor, W35 flow meter. The WTC 45-A and 60-A in 83172104: 31 flow, 32 flue gas, 33 hot
-water, 34 outside, 35 safety limiter sensor. No definition matches such an automat, so there is no list for it: on one, `wtc-a-faults` would be wrong
-for 31, 33, 34 and 35.
+water, 34 outside, 35 safety limiter sensor. There is no list for such an automat: on one, `wtc-a-faults` would be wrong
+for 31, 33, 34 and 35. From 4.8.0 one file matches one, `08.w.ga216.SW0216` ([record](wtc15a-sw0216-forum-reads.md)): its device has the type `gas_boiler_a_early`, no key of
+`boiler_code_lists`, so a client shows the bare number.
 
 The range 3.0 to 12.0 is printed for the WTC 15-A to 32-A only (1/2014-10 p. 7). That it covers 03.06, 03.15 and 04.10 follows from the range; no
 manual names these versions.

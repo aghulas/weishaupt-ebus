@@ -287,6 +287,14 @@ another circuit): the hot-water and circulation programs read at the system mana
 11 records (h625 to h635), all read only. h625 and h626: place 5 of both boiler sequences of the system manager, which answered E on an installation with two boilers.
 h627 to h635: the screed drying programme of the room units, registers 443, 444 and 2204 to 2210. Every unit read so far answered "no value" (`0x8000`), the screed function being off.
 
+## Batch 17 (2026-12-26)
+
+46 records (h579 to h624), all read only. h579 to h619 and h622 to h624: the boiler automat WTC-A 02.16, in the new file `08.w.ga216` ([record](../evidence/wtc15a-sw0216-forum-reads.md)).
+Live values, fault counters, total counters, fault history and heating-specialist settings, placed by the vendor tool's table 0002360. They lean on the
+public read `UserSettings` of the same file, which a boiler answered. A few bytes are on record from longer reads; none stands beside a panel value.
+The vendor tool asked a simulated 02.16 for all of them and showed the values foreseen; that run also gave h622 to h624, the demand and the state of the heating circuits, read at `f6` ([record](../evidence/wtc-a-user-settings-simulated-2026-12-26.md)).
+h468 and h479, the user settings of the 12.00 and the 03.15 at `08`, are confirmed by it, but for the fields the tool did not send. h620 and h621 are the same block on boilers B to E, where no such automat was read.
+
 ## Batch 16 (2026-12-26)
 
 25 records (h554 to h578), all read only: the other single registers of the form of the remote control WCM-FB, in `35.w.fs1` and `75.w.fs2` behind the same condition as h300 to h419
