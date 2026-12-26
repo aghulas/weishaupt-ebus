@@ -39,7 +39,11 @@ do not meet; each fixtures run gets a config folder of its own under `out/`.
 The plain load starts one ebusd per set of files, one file per address, in as many sets as it
 takes for every two files of two addresses to meet (20 on 2026-12-26; `combinations` of
 `scancheck.py`): a duplicate opposes two files, never three. `PLAIN_LOAD=full` loads the full product
-(1280 sets with five boiler addresses).
+(1280 sets with five boiler addresses). Not for everyday use: on Docker Desktop for Mac each container
+with a mounted folder left files open in `com.docker.backend`. Measured on 2026-12-26 during a full
+product: 2612 to 4561 open files in 37 s, about 50 per second, so the limit of a process (61440)
+after some twenty minutes; Docker had stopped answering at that limit earlier that evening. Three
+loads by pairs in a row left the count where it was (325, then 320).
 
 These three share a lock of the machine that a bench holds alone, so a check started during a bench
 waits for its end at that point ([bench.md](bench.md), "One at a time").
