@@ -68,9 +68,10 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ### Definitions 4.7.1: prepared 2026-12-26, not released
 
-On the branch `lot-4.7.1` of both repositories (from 4.7.0); [changelog](../CHANGELOG.md). Three topics: `0x8000` is no value in the registers of manager, modules and
+On the branch `lot-4.7.1` of both repositories (from 4.7.0); [changelog](../CHANGELOG.md). Four topics: `0x8000` is no value in the registers of manager, modules and
 room units ([record](../evidence/no-value-registers.md)); live values and counters of a WTC-A 03.15 confirmed
-([record](../evidence/wtc25a-sw0315-live-values.md)); fault codes of the WTC-A ([record](../evidence/wtc-a-fault-codes.md)). Before the release, the owner's word on:
+([record](../evidence/wtc25a-sw0315-live-values.md)); fault codes of the WTC-A ([record](../evidence/wtc-a-fault-codes.md)); a hot-water push on a room unit without a
+system manager, descriptions only ([record](../evidence/ww-push-room-unit.md)). Before the release, the owner's word on:
 
 - the metadata key `boiler_code_lists`, and `wtc-gb-faults` staying in `code_lists` of the WCM fields: a client that does not know the key
   shows the WTC-GB label on a site with a WTC-A or a WTC-OB; taking it out would leave WTC-GB owners with an older client without labels;
@@ -91,6 +92,20 @@ needs no change for them.
 Open from the third topic: a fault number read from a WTC-A beside its panel (`AutomatFaultCode`, the fault history, or the raw status broadcast), and
 whether a manager or a room unit passes the number of a WTC-A or a WTC-OB on unchanged. `AutomatFaultCode` of `bc1` to `bc5` (h028) has no code list
 either; `wtc-gb-faults` would fit.
+
+Open from the fourth topic:
+
+- a clearer label for `LegionellaCirculationTime` of the room units, which also times the push: "Hot water circulation time (stored)" / "Temps de circulation ECS
+  (mémorisé)" proposed, for the owner to accept;
+- `ukn2` and `dhwsettemp` are skipped in the metadata of the room units. Without a system manager they are the two fields that show a push. Publishing them gives an entity
+  that stays empty behind a manager: the owner's choice;
+- reads at a unit without a manager, before, during and after a push: registers 3 and 2575 first.
+
+### Candidates for 5.0.0 (names and types are frozen until then)
+
+- **`Ukn2` of `PowerDemand`, a real name: `Action`**, with the values 3 `CirculationOff`, 4 `CirculationOn`, 5 `HeatingOff`, 6 `HeatingOn`. The generic `05 07` of
+  ebusd-configuration calls the same byte `action`, with 3 and 4 as a consumer switched off and on. `CirculationRequest` would be wrong for the system manager, which sends the heating of its direct
+  circuit there too. To settle first: whether other values exist. Needs `renamed_from` in the metadata ([record](../evidence/ww-push-room-unit.md)).
 
 ### WTC-A settings and the remote control WCM-FB: read in the vendor tool on the simulated bus (2026-12-24)
 
@@ -213,7 +228,7 @@ messages, plus five circuits added to h021, h022, h023 and h025; all read only a
 | h429 | `DHWTemp` | 14 | em2, em3 | -100.0 (no sensor), grouped |
 | h430 | `InputH1Function` (module, P402) | 2661 | em2, em3 | 0, grouped; **confirmed 2026-12-24** ([record](../evidence/module-hot-water-settings.md)) |
 | h431 | `ScreedDryingDay` | 2578 | em2, em3 | 0, grouped |
-| h432 | `DHWSetpointEnable` | 2585 | fs1–fs3 | 0, grouped |
+| h432 | `DHWSetpointEnable` | 2585 | fs1–fs3 | 0, grouped; 2 on a unit without a manager, so no off / on ([record](../evidence/ww-push-room-unit.md)) |
 | h433 | `DHWCircuit` (bit `0x40` of 104 only) | 104 | fs1–fs3 | bit clear, grouped |
 | h434 | `LegionellaStartTime` (P607) | 65012 | fs1–fs3 | 88 = 22:00, single at `75`/`f5`, grouped at `35`; **confirmed 2026-12-24** ([record](../evidence/legionella-start-time-room-units.md)) |
 | h435 | `Presence` | 109 | fs1–fs3 | 0, grouped |
