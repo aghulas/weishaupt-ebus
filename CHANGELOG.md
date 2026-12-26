@@ -20,7 +20,7 @@ the WTC-A have their own list. Nothing public is renamed or removed; no write is
 - **`TotalCounters` of `ga315` refuses a wrong answer.** One of 25 answers held wrong counters that looked right. `firstbyte` now has the range 0 to 0, and ebusd gives an
   error for such an answer. Names, order and request are those of the hypothesis.
 - **Fault codes of the WTC-A in the metadata**: list `wtc-a-faults`, 45 numbers in six languages, automats from version 3.0
-  ([record](evidence/wtc-a-fault-codes.md)). 15, 30, 35, 37, 38, 39 and 55 mean other faults than on a WTC-GB. The labels are proposed. The list is on the hidden
+  ([record](evidence/wtc-a-fault-codes.md)). 15, 30, 35, 37, 38 and 55 mean other faults than on a WTC-GB; a few more differ in detail. The labels are proposed. The list is on the hidden
   hypotheses `AutomatFaultCode` and `FaultHistoryEntry1` to `6` of `ga12` and `ga315` (boilers A to E); no fault number has been read from a WTC-A yet.
 - **The fault fields of the system manager and the room units name a list per type of boiler**: new optional metadata key `boiler_code_lists` on `ErrorCode`
   (`em1`, `fs1` to `fs3`) and `ErrorStatus` (`ka`, `fs1` to `fs3`), schema 1 ([contract](docs/companion-contract.md), "Code lists"). `code_lists` is unchanged: a
