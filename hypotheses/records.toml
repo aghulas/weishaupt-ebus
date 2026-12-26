@@ -6250,3 +6250,191 @@ sources = [
 expect = { "range" = [0, 50], "note" = "raw; index of a list 0 to 5 by the form, tenths of a kelvin on a module, whole degrees by a third-party file" }
 compare = { what = "room thermostat function, raw value, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
 targets = { devices = ["WCM-FB remote control (software 26xx, hardware 0000)"], software = ["2634", "2635"], note = "any answer settles the read service first; a value then compared with the remote control settles the meaning" }
+
+# --- batch 18 (2026-12-26): registers of the vendor tool's forms still without a message: the fifth place of the
+# boiler sequences and the screed drying programme of a room unit.
+
+[[hypothesis]]
+id = "h625"
+status = "open"
+batch = 18
+circuits = ["ka"]
+message = "BoilerSequence1Fifth"
+register = 64974
+claim = "Register 64974 of the system manager holds the boiler at place 5 of boiler sequence 1 (parameter 533): 0 A, 1 B, 2 C, 3 D, 4 E."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "system manager form: register 64974, a place of the boiler sequence" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "15 answered 04 00 (4) on an installation with two boilers" },
+]
+expect = { values = { 0 = "A", 1 = "B", 2 = "C", 3 = "D", 4 = "E" }, read_here = "E (raw 4)" }
+compare = { what = "place 5 of parameter 533 on the manager's display, on an installation with five boilers", level = "installer", code = "533" }
+targets = { devices = ["WCM-KA system manager with five boilers"], software = ["any"], note = "one read beside the display settles E" }
+
+[[hypothesis]]
+id = "h626"
+status = "open"
+batch = 18
+circuits = ["ka"]
+message = "BoilerSequence2Fifth"
+register = 64984
+claim = "Register 64984 of the system manager holds the boiler at place 5 of boiler sequence 2 (parameter 534): 0 A, 1 B, 2 C, 3 D, 4 E."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "system manager form: register 64984, a place of the boiler sequence" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "15 answered 04 00 (4) on an installation with two boilers" },
+]
+expect = { values = { 0 = "A", 1 = "B", 2 = "C", 3 = "D", 4 = "E" }, read_here = "E (raw 4)" }
+compare = { what = "place 5 of parameter 534 on the manager's display, on an installation with five boilers", level = "installer", code = "534" }
+targets = { devices = ["WCM-KA system manager with five boilers"], software = ["any"], note = "one read beside the display settles E" }
+
+[[hypothesis]]
+id = "h627"
+status = "open"
+batch = 18
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedStartTemp"
+register = 443
+claim = "Register 443 of a room unit holds the start temperature of the screed drying (P443 / P483), 0.1 °C."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit form (FS 2.0): register 443, parameters 443 and 483, 15 to 30 °C, factor 0.1" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: 00 80, no value, the screed function being off" },
+]
+expect = { range = [15, 30], unit = "°C", read_here = "no value (0x8000)" }
+compare = { what = "parameter 443 (circuit 1) or 483 (circuit 2) on the display, with the screed function on", level = "installer", code = "443" }
+targets = { devices = ["WCM-FS 2.0 room unit with a screed drying in progress"], software = ["any"], note = "one read of this message beside the display settles it" }
+note = "No real value on record. The tool shows and writes numbers of its own where the unit answers no value (evidence/large-installations-simulated-2026-12-25.md): they are not a reading."
+
+[[hypothesis]]
+id = "h628"
+status = "open"
+batch = 18
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedStartDays"
+register = 444
+claim = "Register 444 of a room unit holds the days at the start temperature of the screed drying, functional heating (P444 / P484), in days."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit form (FS 2.0): register 444, parameters 444 and 484, 2 to 30" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: 00 80, no value, the screed function being off" },
+]
+expect = { range = [2, 30], unit = "", read_here = "no value (0x8000)" }
+compare = { what = "parameter 444 (circuit 1) or 484 (circuit 2) on the display, with the screed function on", level = "installer", code = "444" }
+targets = { devices = ["WCM-FS 2.0 room unit with a screed drying in progress"], software = ["any"], note = "one read of this message beside the display settles it" }
+note = "No real value on record. The tool shows and writes numbers of its own where the unit answers no value (evidence/large-installations-simulated-2026-12-25.md): they are not a reading."
+
+[[hypothesis]]
+id = "h629"
+status = "open"
+batch = 18
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedFunctionalMaxTemp"
+register = 2204
+claim = "Register 2204 of a room unit holds the maximum temperature of the functional heating of the screed (P445 / P485), 0.1 °C."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit form (FS 2.0): register 2204, parameters 445 and 485, 35 to 60 °C, factor 0.1" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: 00 80, no value, the screed function being off" },
+]
+expect = { range = [35, 60], unit = "°C", read_here = "no value (0x8000)" }
+compare = { what = "parameter 445 (circuit 1) or 485 (circuit 2) on the display, with the screed function on", level = "installer", code = "445" }
+targets = { devices = ["WCM-FS 2.0 room unit with a screed drying in progress"], software = ["any"], note = "one read of this message beside the display settles it" }
+note = "No real value on record. The tool shows and writes numbers of its own where the unit answers no value (evidence/large-installations-simulated-2026-12-25.md): they are not a reading."
+
+[[hypothesis]]
+id = "h630"
+status = "open"
+batch = 18
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedFunctionalMaxDays"
+register = 2205
+claim = "Register 2205 of a room unit holds the days at the maximum temperature of the functional heating of the screed (P446 / P486), in days."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit form (FS 2.0): register 2205, parameters 446 and 486, 1 to 30" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: 00 80, no value, the screed function being off" },
+]
+expect = { range = [1, 30], unit = "", read_here = "no value (0x8000)" }
+compare = { what = "parameter 446 (circuit 1) or 486 (circuit 2) on the display, with the screed function on", level = "installer", code = "446" }
+targets = { devices = ["WCM-FS 2.0 room unit with a screed drying in progress"], software = ["any"], note = "one read of this message beside the display settles it" }
+note = "No real value on record. The tool shows and writes numbers of its own where the unit answers no value (evidence/large-installations-simulated-2026-12-25.md): they are not a reading."
+
+[[hypothesis]]
+id = "h631"
+status = "open"
+batch = 18
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedFunctionalCoolingDays"
+register = 2206
+claim = "Register 2206 of a room unit holds the cooling days of the functional heating of the screed (P447 / P487), in days."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit form (FS 2.0): register 2206, parameters 447 and 487, 2 to 30" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: 00 80, no value, the screed function being off" },
+]
+expect = { range = [2, 30], unit = "", read_here = "no value (0x8000)" }
+compare = { what = "parameter 447 (circuit 1) or 487 (circuit 2) on the display, with the screed function on", level = "installer", code = "447" }
+targets = { devices = ["WCM-FS 2.0 room unit with a screed drying in progress"], software = ["any"], note = "one read of this message beside the display settles it" }
+note = "No real value on record. The tool shows and writes numbers of its own where the unit answers no value (evidence/large-installations-simulated-2026-12-25.md): they are not a reading."
+
+[[hypothesis]]
+id = "h632"
+status = "open"
+batch = 18
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedCuringHeatingDays"
+register = 2207
+claim = "Register 2207 of a room unit holds the heating-up days of the curing heating of the screed (P448 / P488), in days."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit form (FS 2.0): register 2207, parameters 448 and 488, 3 to 30" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: 00 80, no value, the screed function being off" },
+]
+expect = { range = [3, 30], unit = "", read_here = "no value (0x8000)" }
+compare = { what = "parameter 448 (circuit 1) or 488 (circuit 2) on the display, with the screed function on", level = "installer", code = "448" }
+targets = { devices = ["WCM-FS 2.0 room unit with a screed drying in progress"], software = ["any"], note = "one read of this message beside the display settles it" }
+note = "No real value on record. The tool shows and writes numbers of its own where the unit answers no value (evidence/large-installations-simulated-2026-12-25.md): they are not a reading."
+
+[[hypothesis]]
+id = "h633"
+status = "open"
+batch = 18
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedCuringMaxTemp"
+register = 2208
+claim = "Register 2208 of a room unit holds the maximum temperature of the curing heating of the screed (P449 / P489), 0.1 °C."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit form (FS 2.0): register 2208, parameters 449 and 489, 35 to 60 °C, factor 0.1" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: 00 80, no value, the screed function being off" },
+]
+expect = { range = [35, 60], unit = "°C", read_here = "no value (0x8000)" }
+compare = { what = "parameter 449 (circuit 1) or 489 (circuit 2) on the display, with the screed function on", level = "installer", code = "449" }
+targets = { devices = ["WCM-FS 2.0 room unit with a screed drying in progress"], software = ["any"], note = "one read of this message beside the display settles it" }
+note = "No real value on record. The tool shows and writes numbers of its own where the unit answers no value (evidence/large-installations-simulated-2026-12-25.md): they are not a reading."
+
+[[hypothesis]]
+id = "h634"
+status = "open"
+batch = 18
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedCuringMaxDays"
+register = 2209
+claim = "Register 2209 of a room unit holds the days at the maximum temperature of the curing heating of the screed (P450 / P490), in days."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit form (FS 2.0): register 2209, parameters 450 and 490, 7 to 60" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: 00 80, no value, the screed function being off" },
+]
+expect = { range = [7, 60], unit = "", read_here = "no value (0x8000)" }
+compare = { what = "parameter 450 (circuit 1) or 490 (circuit 2) on the display, with the screed function on", level = "installer", code = "450" }
+targets = { devices = ["WCM-FS 2.0 room unit with a screed drying in progress"], software = ["any"], note = "one read of this message beside the display settles it" }
+note = "No real value on record. The tool shows and writes numbers of its own where the unit answers no value (evidence/large-installations-simulated-2026-12-25.md): they are not a reading."
+
+[[hypothesis]]
+id = "h635"
+status = "open"
+batch = 18
+circuits = ["fs1", "fs2", "fs3", "fs4", "fs5", "fs6", "fs7", "fs8"]
+message = "ScreedCuringCoolingDays"
+register = 2210
+claim = "Register 2210 of a room unit holds the cooling days of the curing heating of the screed (P451 / P491), in days."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit form (FS 2.0): register 2210, parameters 451 and 491, 3 to 30" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: 00 80, no value, the screed function being off" },
+]
+expect = { range = [3, 30], unit = "", read_here = "no value (0x8000)" }
+compare = { what = "parameter 451 (circuit 1) or 491 (circuit 2) on the display, with the screed function on", level = "installer", code = "451" }
+targets = { devices = ["WCM-FS 2.0 room unit with a screed drying in progress"], software = ["any"], note = "one read of this message beside the display settles it" }
+note = "No real value on record. The tool shows and writes numbers of its own where the unit answers no value (evidence/large-installations-simulated-2026-12-25.md): they are not a reading."

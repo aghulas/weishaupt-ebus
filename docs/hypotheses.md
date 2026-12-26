@@ -282,6 +282,11 @@ another circuit): the hot-water and circulation programs read at the system mana
 `em1/CircProgram…` (the same device's circuit at `50`, read and written there), the same bytes on
 42 of 42 slots, evidence `modules-programs`.
 
+## Batch 18 (2026-12-26)
+
+11 records (h625 to h635), all read only. h625 and h626: place 5 of both boiler sequences of the system manager, which answered E on an installation with two boilers.
+h627 to h635: the screed drying programme of the room units, registers 443, 444 and 2204 to 2210. Every unit read so far answered "no value" (`0x8000`), the screed function being off.
+
 ## Batch 16 (2026-12-26)
 
 25 records (h554 to h578), all read only: the other single registers of the form of the remote control WCM-FB, in `35.w.fs1` and `75.w.fs2` behind the same condition as h300 to h419
