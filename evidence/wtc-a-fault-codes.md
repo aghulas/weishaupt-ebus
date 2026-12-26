@@ -93,7 +93,8 @@ Notes:
   sensor, as on the WTC-GB. The labels of 30 and 35 name both cases; those of 11, 12, 15, 38, 39, 41 and 88 are worded to hold for every model.
 - **W35 and W37.** A prints 35 as the warning of the flow meter, although its other sensor codes (30, 31, 33, 34) are the new ones. All three
   editions of the addendum give the flow meter 37 from the new generation on, so the list follows the addendum.
-- **The list of an owner.** The owner of a boiler with automat 03.15 posted the codes of his manual, in German, on a public forum (2026-12-25): 35 numbers,
+- **The list of an owner.** The owner of a boiler with automat 03.15 posted the codes of his manual, in German, on a public forum (2026-12-25,
+  [post 25](https://community.simon42.com/t/81667/25)): 35 numbers,
   each with the meaning given here, W37 (flow sensor of the hot water) among them; 35 and 36 are not in it, and 15 stands as W15 only.
 - **Letters.** 83172104 prints 30 as a warning and 88 as a fault; L, the later document, prints F30 and W88, which the list follows.
 - **Two causes behind one number.** W36 is also the thermostat of the heat exchanger, F53 also the fuse F2.
@@ -119,7 +120,7 @@ manual names these versions.
 
 - **Another meaning**: 15 (there flow against return), 30 and 35 (on the 15-A to 32-A), 37 (return sensor), 38 (flue gas pressure switch), 55 (reset too often),
   39 (separator only, and a warning).
-- **Another letter**: 24 (W on the WTC-GB), 36 (F on the WTC-GB).
+- **Another letter, same meaning**: 24 (W on the WTC-GB), 36 (F on the WTC-GB); 18 (W only) and 21 (F only), where the WTC-GB has both letters.
 - **Not in it**: 13, 42, 56, 61, 62, 64, 65, 66, 67.
 - **Only in it**: 32, 45 to 49, 57, 89.
 

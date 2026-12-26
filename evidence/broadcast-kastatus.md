@@ -133,7 +133,7 @@ Three manuals of the series give the phases of info value I10, and they differ f
 
 - **Established on the WTC-GB only**: while its `Error` bit is set, the phase is the number of the fault or warning (36, 57 and 80 seen,
   [outputs-and-faults-history.md](outputs-and-faults-history.md)).
-- **Said of a WTC-A 03.15**: its owner wrote on a public forum (2026-12-25) that `operatingphase` gives the fault code, with 33, "outside sensor", as the
+- **Said of a WTC-A 03.15**: its owner wrote on a public forum (2026-12-25, [post 25](https://community.simon42.com/t/81667/25)) that `operatingphase` gives the fault code, with 33, "outside sensor", as the
   example. He posted the decoded status byte 1 and phase 33 (definitions 3.3.0), no other field and no raw bytes, and does not say that the panel showed a
   fault. 33 is W33, outside sensor, in the list of these automats ([wtc-a-fault-codes.md](wtc-a-fault-codes.md)).
 - **The bit that is `Error` on the WTC-GB** (`80` of the byte after the phase) has no name in `GasAStatus` (`Ukn2_8`). No telegram of a WTC-A with that bit

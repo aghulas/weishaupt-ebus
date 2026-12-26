@@ -524,7 +524,7 @@ takes the range's label. The room-unit manual stops 191 … 198; the system mana
 ### The list by type of boiler (4.7.1, 2026-12-26)
 
 The two WCM fields, `ErrorCode` and `ErrorStatus` (`value`), hold the number of whatever boiler is installed. Its meaning depends on the boiler:
-15, 30, 35, 37, 38 and 55 are other faults on a WTC-A, F30, W35, F37, F41, F47 and F55 on a WTC-OB. The fields therefore name one list per device type:
+15, 30, 35, 37, 38 and 55 are other faults on a WTC-A, F30, W35, F37, F38, F41, F47 and F55 on a WTC-OB. The fields therefore name one list per device type:
 
 | Device type | Circuits | List | Record |
 |---|---|---|---|
