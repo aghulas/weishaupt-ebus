@@ -326,7 +326,8 @@ class ProfileRuns(unittest.TestCase):
             self.assertNotIn(0x15, devices)
             self.assertEqual(devices[0x08].dev.ident[-4:], [0x12, 0x00, 0x04, 0x01])
             toolsim.console_command(bus, devices, ["profile", PROFILE])
-            self.assertNotIn(5105, devices[0x35].regs)
+            # the changed value is forgotten: back to the recorded answer, 0x8000 (no value)
+            self.assertEqual(devices[0x35].regs[5105], 0x8000)
             toolsim.console_command(bus, devices, ["profile", PROFILE, state])
             self.assertEqual(devices[0x35].regs[5105], 1)
             # a file that does not load leaves the running installation alone
