@@ -411,6 +411,8 @@ above; the panel has no P44 on this boiler, so it stays not compared. The report
 
 ## Not verified
 
+- A fault number in the phase of the status broadcast (section 5): said by the owner of another 03.15, no bytes
+  ([broadcast-kastatus.md](broadcast-kastatus.md), "A fault number in the phase of a WTC-A").
 - Nothing was read here. Addresses, versions and display values are as posted; the panel values
   were read by the reporter, not photographed.
 - The extra data byte of the `-n` requests (section 3) is derived from ebusd's source, not from a
