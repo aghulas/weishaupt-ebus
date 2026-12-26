@@ -3,7 +3,7 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## 4.8.0 (unreleased)
+## 4.8.0 (2026-12-26)
 
 4.8.0: a setting without a value reads "no value" instead of an error, fan speed and pump signal of the WTC-A 03.15 are public, and the WTC-A 02.16 has its own file.
 Nothing public of the Weishaupt files is renamed or removed; no write is added. Two messages that were hidden hypotheses until now lose fields on their way to the public: `UserSettings` (03.15, 12.00)
