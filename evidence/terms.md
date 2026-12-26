@@ -1793,7 +1793,7 @@ word. The names of the list and of the scheme are new too. All were accepted by 
 | list `wtc-a-faults` | WTC-A gas boiler warning and fault codes | Codes d'alarme et de défaut de la chaudière gaz WTC-A | Warn- und Fehlercodes des Gas-Brennwertkessels WTC-A | Waarschuwings- en foutcodes van de gascondensatieketel WTC-A | Kody ostrzeżeń i usterek gazowego kotła WTC-A | Codici di avviso e guasto caldaia a gas WTC-A |
 | scheme `wtc-a` | WTC-A boiler automat | Automate de la chaudière WTC-A | Kesselelektronik WTC-A | Ketelelektronica WTC-A | Automat kotła WTC-A | Centralina caldaia WTC-A |
 
-## `DHWSetpointEnable` of the room units, and the hot-water push in two descriptions (4.7.1, provisional)
+## `DHWSetpointEnable` of the room units, and the hot-water push in two descriptions (4.7.1)
 
 Record: [ww-push-room-unit.md](ww-push-room-unit.md). The message is a hypothesis (h553, after h432 was refuted); its label says no longer that something is on. In the descriptions the key of the
 room unit is "hot-water push", "push ECS" in French as on the system manager's display, "WW-Push" in the other languages.
@@ -1801,3 +1801,7 @@ room unit is "hot-water push", "push ECS" in French as on the system manager's d
 | Where | en | fr | de | nl | pl | it |
 |---|---|---|---|---|---|---|
 | `DHWSetpointEnable` | Hot water setpoint enabling, raw | Activation des consignes ECS, valeur brute | Freigabe der Warmwasser-Sollwerte, Rohwert | Vrijgave warmwaterinstellingen, ruw | Zezwolenie na nastawy CWU, wartość surowa | Abilitazione setpoint ACS, valore grezzo |
+| `LegionellaCirculationTime` of `fs1` to `fs8` | Circulation run time, legionella protection and hot-water push (stored) | Durée de circulation ECS, anti-légionelle et charge rapide (mémorisée) | Laufzeit Zirkulation, Legionellenschutz und Warmwasser-Push (gespeichert) | Looptijd circulatie, legionellenbescherming en warmwater-push (opgeslagen) | Czas cyrkulacji, ochrona przed legionellą i szybkie ładowanie CWU (zapisany) | Tempo di ricircolo, antilegionella e carica rapida ACS (memorizzato) |
+
+The label of `LegionellaCirculationTime` was accepted by the owner on 2026-12-26; that of `DHWSetpointEnable`, a hidden message, is provisional. `LegionellaCirculationTime` of `ka` keeps its label: no
+test shows that it times a push too.

@@ -31,18 +31,17 @@ the WTC-A have their own list. Nothing public is renamed or removed; no write is
   `em2` or `em3` ([record](evidence/room-unit-or-module.md)). No definition changes.
 - **Hot-water push (WW-Push) on a room unit without a system manager**, from two captures by BoomWizardry on a WCM-FS 96.22 ([record](evidence/ww-push-room-unit.md)):
   - the second byte of `PowerDemand` (`ukn2`) is 4 for the time of P609 at the start of a push. It is the general circulation request, not a sign of the push alone. Description only: name and type stay;
-  - `LegionellaCirculationTime` of the room units is P609, confirmed by a second value (300 s), and times that run too. Description only.
+  - `LegionellaCirculationTime` of the room units is P609, confirmed by a second value (300 s), and times that run too. Its label says so now (`fs1` to `fs8`); the name stays.
 - **`DHWSetpointEnable` (hidden) is a number without off / on**: the same unit answers 2, which refutes the hypothesis h432. The new hypothesis h553 expects 0 behind a system
   manager and another number on a unit that handles the hot water itself.
 - **Corrected in the evidence**: the old and the new sensor codes of the WTC-A stood the wrong way round ([record](evidence/vendor-codes.md)). No definition rested on it.
 - **WTC-A phases** (source comments only): two manuals of the series differ from phase 7 on, and an owner of a 03.15 gives a fault number in the phase, without
   bytes ([record](evidence/broadcast-kastatus.md)). Nothing is renamed.
-- **The Home Assistant integration connected directly to ebusd needs definitions and metadata of the same release: update both together.** It compares the
-  types, and up to 2.13.1 drops every message whose type differs, both ways round: 4.7.1 in ebusd with an integration that carries 4.7.0, and 4.7.0 in ebusd with one that
-  carries 4.7.1. With a system manager and three heating circuits that is 225 readings, and 19 of 87 settings can no longer be changed; nothing is written wrongly,
-  and all come back once both match. A boiler alone is not affected.
+- **Home Assistant integration connected directly to ebusd: update it to 2.14.0 too.** From 2.14.0 on it reads either release of the definitions, so the order does not matter.
+  Up to 2.13.1 it compares the types and drops every message whose type differs, both ways round: with a system manager and three heating circuits that is 225 readings,
+  and 19 of 87 settings can no longer be changed. Nothing is written wrongly, and all come back once the integration is updated. A boiler alone is not affected.
   Through the MQTT bridge with the ebusd it brings along nothing is to be done: its definitions and metadata come together. A bridge connected to another ebusd needs
-  the same release on both sides too.
+  the same release on both sides: until then the settings whose type changed are read only.
 
 ## 4.7.0 (2026-12-25)
 

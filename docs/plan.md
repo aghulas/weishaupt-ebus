@@ -95,8 +95,6 @@ either; `wtc-gb-faults` would fit.
 
 Open from the fourth topic:
 
-- a clearer label for `LegionellaCirculationTime` of the room units, which also times the push: "Hot water circulation time (stored)" / "Temps de circulation ECS
-  (mémorisé)" proposed, for the owner to accept;
 - `ukn2` and `dhwsettemp` are skipped in the metadata of the room units. Without a system manager they are the two fields that show a push. Publishing them gives an entity
   that stays empty behind a manager: the owner's choice;
 - reads at a unit without a manager, before, during and after a push: registers 3 and 2575 first.
