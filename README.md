@@ -113,7 +113,8 @@ reviews from their own installations; what they provided is marked as third-part
   broadcast of a second WTC 25-A (automat software 03.15) with its display values, which showed
   byte 6 of the status to be a temperature in half degrees, and the reads of a WRSol 2.0 solar
   controller compared with its display (temperatures, yields, pump speeds, collector power),
-  which the WRSol file rests on
+  which the WRSol file rests on; and the version register of two room units WCM-FS 96.33 and
+  of a heating module 23.05, which tells one from the other
   ([issue 8](https://github.com/aghulas/weishaupt-ebus/issues/8)).
 - [@Acemach1ne](https://github.com/Acemach1ne): the captures of a WTC 15-A (automat software
   03.15) with a WCM-FS, and the reading of the room unit's `HcMode` telegram that showed its
@@ -127,7 +128,8 @@ reviews from their own installations; what they provided is marked as third-part
 - [@BoomWizardry](https://github.com/BoomWizardry): the memory blocks of a WTC 25-A (automat
   software 03.15) compared with its recorded settings and its panel, 28 installer settings, which
   showed how a service interval switched off is stored; and its live values and counters read beside the
-  panel with the burner off and in operation, which confirmed six of them
+  panel with the burner off and in operation, which confirmed six of them; and the report that a
+  room unit WCM-FS 96.22 reads 32768 for a value it does not hold, with the right guess why
   ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)).
 - [@DanielKnoop](https://github.com/DanielKnoop): the scan result of a WRSol 2.40 solar
   controller (software 2422) at `fc` and a file of its values
