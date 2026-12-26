@@ -16,7 +16,7 @@ circulation pump (user manual 83277704, p. 10); the run time of the pump is P609
 | `fs1/PowerDemand`, second byte (`Ukn2`) | `30` → `f1`, `05 07`, passive | `04` during the circulation run of a push, `03` before and after |
 | `fs1/PowerDemand`, eighth byte (`DHWSetTemp`) | the same | the unit's hot-water setpoint in force, raised for the whole push |
 | `fs1/LegionellaCirculationTime` | `50 22`, `29 b1 09` | P609 in seconds, by a second value; it times the circulation run of a push too |
-| `fs1/DHWSetpointEnable` (hypothesis h432) | `50 22`, `be 19 0a` | answers 2: not the off / on it was taken for |
+| `fs1/DHWSetpointEnable` (hypothesis) | `50 22`, `be 19 0a` | answers 2: refutes h432, which took it for off / on |
 
 ## How it was established
 
@@ -69,7 +69,8 @@ Registers of the unit compared before and during a push, by the same owner: `DHW
   water itself may not.
 - **With a cold tank.** It was at 52 °C in both captures, above the setpoint, and the burner had nothing to do. Whether the push then ends at the setpoint or after a time is not known.
 - **What 2585 means.** 2 on this unit, 0 on three units 27.26 behind a system manager, no value on a heating module 72.03. The only source of its name is a caption without
-  a type or values ([wcm-com.md](wcm-com.md)). It is not a flag of the push.
+  a type or values ([wcm-com.md](wcm-com.md)). It is not a flag of the push. The new hypothesis h553 expects 0 behind a manager and another number on a unit that handles the hot
+  water; a unit 27.26 without a manager would tell the software apart from the role.
 - **Other units.** One unit, software 96.22, twice. That a circulation pump runs: none is fitted there.
 
 ## The second byte on record elsewhere
@@ -95,7 +96,7 @@ On a system manager, a push started at its own panel shows in the same way: no t
 
 - `PowerDemand`: comments of the second and the eighth byte. Field names and types stay in 4.7.1; a name for `Ukn2` is proposed for 5.0.0 in [the plan](../docs/plan.md).
 - `LegionellaCirculationTime` of the room units: comment. Name and label stay.
-- `DHWSetpointEnable`: a number without a value list, still hidden at the level `NOT_YET_CONFIRMED`.
+- `DHWSetpointEnable`: h432 (0 off, 1 on) refuted; under the new hypothesis h553 a number without a value list, still hidden at the level `NOT_YET_CONFIRMED`.
 
 ## Equipment
 

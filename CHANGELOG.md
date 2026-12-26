@@ -32,7 +32,8 @@ the WTC-A have their own list. Nothing public is renamed or removed; no write is
 - **Hot-water push (WW-Push) on a room unit without a system manager**, from two captures by BoomWizardry on a WCM-FS 96.22 ([record](evidence/ww-push-room-unit.md)):
   - the second byte of `PowerDemand` (`ukn2`) is 4 for the time of P609 at the start of a push. It is the general circulation request, not a sign of the push alone. Description only: name and type stay;
   - `LegionellaCirculationTime` of the room units is P609, confirmed by a second value (300 s), and times that run too. Description only.
-- **`DHWSetpointEnable` (hypothesis h432, hidden) is a number without off / on**: the same unit answers 2. What the numbers mean is not known.
+- **`DHWSetpointEnable` (hidden) is a number without off / on**: the same unit answers 2, which refutes the hypothesis h432. The new hypothesis h553 expects 0 behind a system
+  manager and another number on a unit that handles the hot water itself.
 - **Corrected in the evidence**: the old and the new sensor codes of the WTC-A stood the wrong way round ([record](evidence/vendor-codes.md)). No definition rested on it.
 - **WTC-A phases** (source comments only): two manuals of the series differ from phase 7 on, and an owner of a 03.15 gives a fault number in the phase, without
   bytes ([record](evidence/broadcast-kastatus.md)). Nothing is renamed.

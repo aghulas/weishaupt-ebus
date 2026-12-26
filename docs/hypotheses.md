@@ -282,6 +282,11 @@ another circuit): the hot-water and circulation programs read at the system mana
 `em1/CircProgram…` (the same device's circuit at `50`, read and written there), the same bytes on
 42 of 42 slots, evidence `modules-programs`.
 
+## Batch 15 (2026-12-26)
+
+One record (h553), read only: register 2585 of the room units, `DHWSetpointEnable`, as a number. It follows h432 (batch 6), refuted because a unit answered 2 where
+0 off and 1 on were claimed ([record](../evidence/ww-push-room-unit.md)). The claim now: 0 behind a system manager, not 0 on a unit that handles the hot water itself.
+
 ## Batch 14 (2026-12-25)
 
 Twelve records (h541 to h552), all read only.

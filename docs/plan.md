@@ -228,7 +228,7 @@ messages, plus five circuits added to h021, h022, h023 and h025; all read only a
 | h429 | `DHWTemp` | 14 | em2, em3 | -100.0 (no sensor), grouped |
 | h430 | `InputH1Function` (module, P402) | 2661 | em2, em3 | 0, grouped; **confirmed 2026-12-24** ([record](../evidence/module-hot-water-settings.md)) |
 | h431 | `ScreedDryingDay` | 2578 | em2, em3 | 0, grouped |
-| h432 | `DHWSetpointEnable` | 2585 | fs1–fs3 | 0, grouped; 2 on a unit without a manager, so no off / on ([record](../evidence/ww-push-room-unit.md)) |
+| h432 | `DHWSetpointEnable` | 2585 | fs1–fs3 | 0, grouped; **refuted 2026-12-26**: 2 on a unit without a manager, so no off / on ([record](../evidence/ww-push-room-unit.md)); claimed anew as a number, h553 |
 | h433 | `DHWCircuit` (bit `0x40` of 104 only) | 104 | fs1–fs3 | bit clear, grouped |
 | h434 | `LegionellaStartTime` (P607) | 65012 | fs1–fs3 | 88 = 22:00, single at `75`/`f5`, grouped at `35`; **confirmed 2026-12-24** ([record](../evidence/legionella-start-time-room-units.md)) |
 | h435 | `Presence` | 109 | fs1–fs3 | 0, grouped |

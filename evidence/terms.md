@@ -1795,7 +1795,7 @@ word. The names of the list and of the scheme are new too. All were accepted by 
 
 ## `DHWSetpointEnable` of the room units, and the hot-water push in two descriptions (4.7.1, provisional)
 
-Record: [ww-push-room-unit.md](ww-push-room-unit.md). The message is a hypothesis (h432); its label says no longer that something is on. In the descriptions the key of the
+Record: [ww-push-room-unit.md](ww-push-room-unit.md). The message is a hypothesis (h553, after h432 was refuted); its label says no longer that something is on. In the descriptions the key of the
 room unit is "hot-water push", "push ECS" in French as on the system manager's display, "WW-Push" in the other languages.
 
 | Where | en | fr | de | nl | pl | it |
