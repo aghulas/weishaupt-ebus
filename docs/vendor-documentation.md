@@ -209,6 +209,10 @@ number means which device) still needs one fault on the bus; only code 0 has bee
 | 8 | reach post-purge speed, post-purge | gas valve V2 check | post-purge |
 | 9 | – | post-purge speed reached, post-purge | **forced ventilation** |
 
+Two later manuals of the WTC-A give 7 as the check of the gas valve relays and 8 as the post-purge, with no 9: 83247504 p. 52 (2013, WTC 15-A and
+25-A compact) and 83240704 p. 44 (2020, WTC 45-A and 60-A). Which list holds for which software is open
+([broadcast-kastatus.md](../evidence/broadcast-kastatus.md), "Two lists for the WTC-A").
+
 What this changes:
 
 - **`ForcedVenting` (phase 9) has a source now, for the oil boiler only.** The WTC-OB names

@@ -111,13 +111,31 @@ sections 2 and 5); meanings in our words.
   same source reports without a name, are not added: no source names them, and the same byte
   carries fault numbers from 11 (above).
 
+## Two lists for the WTC-A (2026-12-26, open)
+
+Three manuals of the series give the phases of info value I10, and they differ from phase 7 on; meanings in our words.
+
+| Phase | 83053005, 07/2005, p. 41 (WTC 15-A to 32-A) | 83247504, 1/2013-09, p. 52 (WTC 15-A and 25-A compact) | 83240704, 1/2020-08, p. 44 (WTC 45-A and 60-A) |
+|---|---|---|---|
+| 0 to 6 | the same in all three | | |
+| 7 | check of gas valve V1 | check of the gas valve relays | the same as 2013 |
+| 8 | check of gas valve V2 | reach post-purge speed, post-purge | the same as 2013 |
+| 9 | reach post-purge speed, post-purge | – | – |
+
+- The names of `GasAStatus` (`GasValve1Check`, `GasValve2Check`, `PostPurge`) follow the first list. The other two agree with the WTC-GB.
+- **The one phase 8 on record fits the later list**: WTC 45-A, software 12.00, after the flame and both valves went off and 30 s before phase 0
+  ([wtc45a-third-party-data.md](wtc45a-third-party-data.md)). Its owner calls it a check of valve V2, as the first list does.
+- The log of a WTC 25-A 03.15 ([wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md)) has only the phases 0 and 6.
+- Whether the automat changed or only the manual, and which list holds for 03.06, 03.15 and 12.00, is not known. **So nothing is renamed.** It would take the
+  panel's I10 and the gas valves, or the fan speed, during one shutdown of each software.
+
 ## Equipment
 
 Kromschröder WCM/WTC condensing boiler on eBUS, scanning as `MF=Kromschröder`.
 
 ## Date
 
-2026-11-16 and 2026-11-18 (bus); manual pages 2026-11-27.
+2026-11-16 and 2026-11-18 (bus); manual pages 2026-11-27, those of the later WTC-A manuals 2026-12-26.
 
 ## Not verified
 

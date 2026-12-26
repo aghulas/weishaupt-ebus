@@ -125,7 +125,9 @@ What differs from the WTC-GB and the WTC-OB:
   `00` with the burner off (`wtc-ob-third-party-reads.md`).
 - **Phase list.** Only 0, 6 and 8 here. The source reports 2 to 5, 6, 8 and 12 to 14 over four
   days, and names 8 "gas valve check V2" where the definition says `PostPurge`; here phase 8
-  appears once, after the flame and both valves went off, 30 s before phase 0. Phases 12 to 14
+  appears once, after the flame and both valves went off, 30 s before phase 0. The manual of the
+  WTC 45-A and 60-A (83240704, p. 44) also gives 8 as the post-purge: two lists exist for the series
+  ([broadcast-kastatus.md](broadcast-kastatus.md), "Two lists for the WTC-A"). Phases 12 to 14
   are outside the value list (ebusd prints the number).
 - **Sender.** `f1` is the boiler (single boiler, `f6` answers with the automat's own software),
   as on the WTC 25-A and the WTC-OB; under a system manager the same telegram carries the
