@@ -5,8 +5,9 @@ Release history of the Weishaupt / Kromschröder ebusd definitions published fro
 
 ## 4.8.0 (unreleased)
 
-4.8.0: a setting without a value reads "no value" instead of an error, the actual fan speed of the WTC-A 03.15 is public, and the WTC-A 02.16 has its own file.
-Nothing Weishaupt is renamed or removed; no write is added. Integration connected directly to ebusd: 2.14.0 or later, as for 4.7.1, because settings change type
+4.8.0: a setting without a value reads "no value" instead of an error, fan speed and pump signal of the WTC-A 03.15 are public, and the WTC-A 02.16 has its own file.
+Nothing public of the Weishaupt files is renamed or removed; no write is added. Two messages that were hidden hypotheses until now lose fields on their way to the public: `UserSettings` (03.15, 12.00)
+and `AutomatFanSpeed` (03.15), see below. Integration connected directly to ebusd: 2.14.0 or later, as for 4.7.1, because settings change type
 from `UIN` to `SIN` again. The MQTT bridge with the ebusd it brings along is not concerned; one connected to another ebusd needs this release on both sides: until then
 54 settings (setpoints, flow limits, holiday dates, manager settings) are read only.
 
@@ -25,12 +26,20 @@ from `UIN` to `SIN` again. The MQTT bridge with the ebusd it brings along is not
   On boilers B to E the whole block stays a hidden hypothesis (h620, h621): no such automat was read there.
 - **`AutomatFanSpeed` of the WTC-A 03.15 is public** (`ga315` to `ga315_5`): the actual fan speed, 1440 and 0 1/min beside I23 144 and 0, read by BoomWizardry
   ([record](evidence/wtc25a-sw0315-live-values.md)). The set speed is not on the panel and is no longer in the message, which was a hidden hypothesis until now.
+- **Pump signal and burner load of the WTC-A 03.15**, read by BoomWizardry with P42 changed from 40 to 45 at the panel ([record](evidence/wtc25a-sw0315-pump-and-load.md)); h530, h537, h538.
+  `AutomatPumpSignalRange`, the lowest and highest signal (P42 and P43), and `AutomatPumpSignal`, the signal sent to the heating pump, no measured speed, are public on `ga315` to `ga315_5`. The lowest value and the
+  signal followed P42; the highest, 70, was compared with P43 as read from the settings. `AutomatLoad`, the burner load, rests on one panel comparison (32, I11 32): on `ga315` at the level `service`,
+  as a second path to `Status`; public on `ga315_2` to `ga315_5`. No 03.15 has been read at those four addresses.
+- **Room units: the hot-water setpoint in force and the circulation request**, `DHWSetValue` and `CirculationRequest` (registers 3 and 2575), read only on `fs1` to `fs8`, at the level `service`: second
+  paths to `dhwsettemp` and `ukn2` of `PowerDemand`, which ebusd receives and cannot ask for. BoomWizardry read both through a hot-water push on a WCM-FS 96.22 without a system manager
+  ([record](evidence/ww-push-room-unit.md)). They have a value only on a unit that handles the hot water itself: ours, behind a manager, answered "no value".
 - **Remote control WCM-FB: 25 more hidden hypotheses** per unit (`fs1`, `fs2`), read only, h554 to h578 ([record](evidence/remote-control-registers.md)). No remote control of software 26.xx has answered yet.
 - **`AutomatFaultCode` of the WTC-GB** (`bc1` to `bc5`, hidden) names the code list `wtc-gb-faults` in the metadata.
 - **Fixed: a range error for holiday dates that are not set.** `HolidayStartDay`, `HolidayStartMonth`, `HolidayEndDay` and `HolidayEndMonth` of the room units:
   the vendor service tool writes 0 when the dates are cleared; ebusd would have refused that 0 as out of range and now shows it ([record](evidence/holiday-dates-zero.md)). Not yet seen on a
   real unit. The metadata gives 0 as `off`, on `fs1` to `fs8`. What can be written stays: 1 to 31 and 1 to 12.
-- **System manager: the fifth place of the boiler sequences**, `BoilerSequence1Fifth` and `BoilerSequence2Fifth`, hidden, read only (h625, h626).
+- **System manager: the fifth place of the boiler sequences**, `BoilerSequence1Fifth` and `BoilerSequence2Fifth`, hidden, read only (h625, h626). The value lists of the third and fourth places,
+  `BoilerSequence1Third`, `1Fourth`, `2Third` and `2Fourth` (hidden too), gain the fifth boiler, `4=E`.
 - **Room units: the screed drying programme** (P443 to P451, P483 to P491), nine hidden, read-only hypotheses on `fs1` to `fs8` (h627 to h635). The units read so far answer "no value".
 
 ## 4.7.1 (2026-12-26)

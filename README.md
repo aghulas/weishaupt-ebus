@@ -129,10 +129,11 @@ reviews from their own installations; what they provided is marked as third-part
 - [@BoomWizardry](https://github.com/BoomWizardry): the memory blocks of a WTC 25-A (automat
   software 03.15) compared with its recorded settings and its panel, 28 installer settings, which
   showed how a service interval switched off is stored; and its live values and counters read beside the
-  panel with the burner off and in operation, which confirmed seven of them; and the report that a
+  panel with the burner off and in operation, which confirmed ten of them; and the report that a
   room unit WCM-FS 96.22 reads 32768 for a value it does not hold, with the right guess why
-  ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)); and two captures of a hot-water
-  push on that unit, which showed what the heat demand says meanwhile and what P609 times
+  ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)); and three captures of a hot-water
+  push on that unit, which showed what the heat demand says meanwhile, what P609 times, and two registers
+  that hold the setpoint and the circulation request
   ([issue 1 of the integration](https://github.com/aghulas/ha-weishaupt/issues/1)).
 - [@DanielKnoop](https://github.com/DanielKnoop): the scan result of a WRSol 2.40 solar
   controller (software 2422) at `fc` and a file of its values

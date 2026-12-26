@@ -358,11 +358,12 @@ the workbench.
 Some read-only messages are in the archive at the ebusd access level `NOT_YET_CONFIRMED`: their
 meaning comes from the vendor's service tool alone (its forms and symbol files), and no display
 comparison has established it. Most answered on the test installation. The RAM bytes of the older
-gas automats have **no recorded bytes behind them** on `ga12` (software 12.00), and on `ga315` (03.15) but for the seven below: no test
+gas automats have **no recorded bytes behind them** on `ga12` (software 12.00), and on `ga315` (03.15) but for the eleven below: no test
 installation has these automats, and the ground is that they answer the established `50 00`
 reads of their EEPROM. One owner of a WTC 15-A reports that those of `ga12` answer, most of them in step
-with the status broadcast. On `ga315` the owner of a WTC 25-A read seven of them and the total counters (EEPROM) beside the panel: five and the
-counters are confirmed from 4.7.1, the actual fan speed from 4.8.0, the outputs in part; the others were never read. If you own one, your raw bytes beside the
+with the status broadcast. On `ga315` the owner of a WTC 25-A read ten of them and the total counters (EEPROM) beside the panel: five and the
+counters are confirmed from 4.7.1, the actual fan speed, the pump signal, its range and the burner load from 4.8.0, the outputs in part. An eleventh, the fan PWM signal, has bytes but no value to
+compare; the others were never read. If you own one, your raw bytes beside the
 panel are wanted, above all while it shows a fault: no fault number of a WTC-A has been read yet, neither in `AutomatFaultCode` nor in the status broadcast. The same holds for the `Fb` reads of
 the remote controls WCM-FB (in `35.w.fs1` and `75.w.fs2`, for hardware `0000` only): no remote control has
 answered them; the FS 2.0 room units answer the same `09 02` requests. ebusd hides them from every client
@@ -383,7 +384,8 @@ publishes: the oil automat's counter registers (thousands and remainder of burne
 hours and oil consumption, from 4.2.0 also both halves in one read, and the time since
 service), its operating phase, flame and flow
 temperature registers, the gas automats' burner hours register, from 4.7.1 the flow, hot-water and
-outside temperatures of the gas automat 03.15 (`ga315`), and the system manager's
+outside temperatures of the gas automat 03.15 (`ga315`), from 4.8.0 its burner load, and the room units' hot-water setpoint in force
+and circulation request (`fs1` to `fs8`), and the system manager's
 hot-water and circulation program slots read at `15`. They carry the ebusd access level `service`
 on every line and are hidden from every client not granted it; the metadata lists them under
 `alternates`, each naming its public twin. Read them with `--accesslevel=service` (added to any
@@ -734,19 +736,25 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
-- **New in 4.8.0, compatible with 4.7.1 except for a WTC-A 02.16:** nothing of the Weishaupt files is renamed or removed, and no write is added. The Home Assistant
+- **New in 4.8.0, compatible with 4.7.1 except for a WTC-A 02.16:** nothing public of the Weishaupt files is renamed or removed, and no write is added. `UserSettings` (03.15, 12.00) and
+  `AutomatFanSpeed` (03.15), hidden until now, become public with fewer fields: see below. The Home Assistant
   integration connected directly to ebusd must be 2.14.0 or later, as for 4.7.1. The MQTT bridge with the ebusd it brings along is not concerned; one connected to another
   ebusd needs the same release on both sides: until then 54 settings (setpoints, flow limits, holiday dates, manager settings) are read only.
-  **Fixed:** a setting without a value gave a range error on the system manager, the heating modules and the room units, as BoomWizardry reported; it reads `-` now.
+  **Fixed:** a setting without a value gave a range error, which BoomWizardry reported for a room unit; it reads `-` now, and so do the same settings of the system manager and the heating modules.
   For this these settings change type from `UIN` to `SIN`, which is why an integration connected directly to ebusd must be 2.14.0 or later: an older one drops them.
   **Gas boilers WTC-A, software 02.16:** new file `08.w.ga216.SW0216` in place of upstream's `08..hc`, whose reads and writes disappear for this boiler. `UserSettings` is
   public, the rest hidden (see "Known limits"). The metadata has a new device type for it, `gas_boiler_a_early`, without fault labels, since its fault numbers differ: a client that
   validates against a copy of the JSON Schema needs the 4.8.0 one.
-  **Gas boilers WTC-A, software 03.15:** the actual fan speed (I23) is public, from the readings of BoomWizardry.
-  **Software 03.15 and 12.00:** `UserSettings` is public, read only: summer/winter changeover and room setpoints, the hot-water setpoint on 03.15, the flow setpoints on 12.00, for the boiler at `08`. Home Assistant
+  **Gas boilers WTC-A, software 03.15:** from the readings of BoomWizardry, the actual fan speed (I23), the signal of the heating pump (`AutomatPumpSignal`, no measured speed) and its
+  range (`AutomatPumpSignalRange`: P42 and P43) are public. The set fan speed is no longer read. The burner load `AutomatLoad`, one panel comparison (I11), is public for boilers 2 to 5; at `08`, where `Status` gives the load
+  already, it is a second path at the level `service`.
+  **Software 03.15 and 12.00:** `UserSettings` is public, read only: summer/winter changeover and room setpoints, the hot-water setpoint on 03.15, the flow setpoints on 12.00, for the boiler at `08`. The flow setpoints on 03.15,
+  the hot-water setpoint on 12.00 and the summer/winter flag, which the hidden message had, are left out: the vendor service tool was not seen to send them. Home Assistant
   discovery may offer them as new entities.
   **Holiday dates that are not set, room units:** the vendor service tool writes 0 when the dates are cleared; ebusd would have refused that 0 as out of range and now shows it.
   Not yet seen on a real unit. Over MQTT the value is the number 0: no date. What can be written stays.
+  **Room units, level `service`, read only:** `DHWSetValue` (hot-water setpoint in force) and `CirculationRequest` (3 off, 4 on), second paths to `PowerDemand`, from the readings of BoomWizardry. They have a value only
+  on a unit that handles the hot water itself; behind a system manager they read `-`.
   **Hidden, read only:** the fifth place of the boiler sequences (`ka`), the screed drying programme of the room units
   and 25 more reads of the remote control WCM-FB (`fs1`, `fs2`).
 - **New in 4.7.1, compatible with 4.7.0 for ebusd itself:** nothing public is renamed or removed, and no write is added.
@@ -1144,10 +1152,11 @@ reviews from their own installations; what they provided is marked as third-part
 - [BoomWizardry](https://github.com/BoomWizardry): the memory blocks of a WTC 25-A (automat
   software 03.15) compared with its recorded settings and its panel, 28 installer settings, which
   showed how a service interval switched off is stored; and its live values and counters read beside the
-  panel with the burner off and in operation, which confirmed seven of them; and the report that a
+  panel with the burner off and in operation, which confirmed ten of them; and the report that a
   room unit WCM-FS 96.22 reads 32768 for a value it does not hold, with the right guess why
-  ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)); and two captures of a hot-water
-  push on that unit, which showed what the heat demand says meanwhile and what P609 times
+  ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)); and three captures of a hot-water
+  push on that unit, which showed what the heat demand says meanwhile, what P609 times, and two registers
+  that hold the setpoint and the circulation request
   ([issue 1 of the integration](https://github.com/aghulas/ha-weishaupt/issues/1)).
 - [DanielKnoop](https://github.com/DanielKnoop): the scan result of a WRSol 2.40 solar
   controller (software 2422) at `fc` and a file of its values

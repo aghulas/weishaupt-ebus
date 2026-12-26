@@ -74,9 +74,12 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 - Comments of the WTC-A status: the fault number in the phase ([record](../evidence/broadcast-kastatus.md)).
 - **WTC-A 03.15: actual fan speed** (`AutomatFanSpeed`, h450): public, 1440 and 0 beside I23 144 and 0. The set speed, RAM `0x70`, is not on the panel and stays out
   ([record](../evidence/wtc25a-sw0315-live-values.md)).
+- **WTC-A 03.15: pump signal, its range, burner load** (h530, h538, h537): P42 changed at the panel. Public; the load at `08` as a second path to `Status` ([record](../evidence/wtc25a-sw0315-pump-and-load.md)).
+- **Room units, registers 3 and 2575**: `DHWSetValue`, `CirculationRequest`, level `service`, twins in `PowerDemand` ([record](../evidence/ww-push-room-unit.md)). Open: 2574, constant so far; another unit.
 - **Remote control WCM-FB**: 25 more hidden, read-only hypotheses per unit, h554 to h578 ([record](../evidence/remote-control-registers.md), "Second list").
 - **WTC-A 02.16: new file `08.w.ga216.SW0216`**, in place of upstream's `08..hc`: `UserSettings` public, 44 hidden hypotheses h579 to h619 and h622 to h624
-  ([record](../evidence/wtc15a-sw0216-forum-reads.md)). Device type of its own, `gas_boiler_a_early`: no fault label. Open: a boiler's own answers, the raw status broadcast, a list of its fault codes.
+  ([record](../evidence/wtc15a-sw0216-forum-reads.md)). Device type of its own, `gas_boiler_a_early`: no fault label. Open: a boiler's own answers, the raw status broadcast, a list of its fault codes. Before one of its hidden messages becomes public, the owner has to accept the new labels:
+  `InstallerParameters17` and `18`, the heating circuits, P16, P60, P61, P62 and the two flags of combi boilers.
 - **`UserSettings` of the WTC-A 03.15 and 12.00 public at `08`** (h479, h468), without the fields the vendor tool did not send: the flow setpoints of the 03.15, the hot-water setpoint
   of the 12.00, the summer/winter flag of both ([record](../evidence/wtc-a-user-settings-simulated-2026-12-26.md)). Boilers B to E: hidden, h620 and h621.
 - **`AutomatFaultCode` of `bc1` to `bc5`** (h028, hidden) has the code list `wtc-gb-faults`.
@@ -100,7 +103,7 @@ Open from the fourth topic:
 
 - `ukn2` and `dhwsettemp` are skipped in the metadata of the room units. Without a system manager they are the two fields that show a push. Publishing them gives an entity
   that stays empty behind a manager: the owner's choice;
-- reads at a unit without a manager, before, during and after a push: registers 3 and 2575 first.
+- registers 3 and 2575 at such a unit, before, during and after a push: read on 2026-12-26, in 4.8.0. A push with a cold tank is still wanted.
 
 ### Candidates for 5.0.0 (names and types are frozen until then)
 
@@ -128,7 +131,7 @@ Open from the fourth topic:
   their place and coding in the tool; `28` `08` is the changeover valve, `21` `08` chimney sweep. Open: a real boiler in each state. Both are named
   so, and the other values are hypotheses h445 to h457.
   **03.15, in 4.7.1**: flow, flue gas, outside and hot-water temperature, ionisation and the total counters confirmed beside the panel of a WTC 25-A
-  ([record](../evidence/wtc25a-sw0315-live-values.md)): h039, h040, h043, h445, h448, h478. h450, the actual fan speed, in 4.8.0. Open: h036 (valve 1 against valve 2, MFA, VA);
+  ([record](../evidence/wtc25a-sw0315-live-values.md)): h039, h040, h043, h445, h448, h478. h450, the actual fan speed, and h530, h537, h538 in 4.8.0. Open: h036 (valve 1 against valve 2, MFA, VA);
   the phases 7 to 9 ([record](../evidence/broadcast-kastatus.md), "Two lists for the WTC-A"); nothing of 12.00 has bytes on record.
 - **WCM-FB** ([record](../evidence/vendor-tool-wcm-fb-simulated-2026-12-24.md)): read with `09 02` only; nine single registers confirmed
   in the tool, programme slots at the predicted places, start and end swapped; the program does so on purpose
