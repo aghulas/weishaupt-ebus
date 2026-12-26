@@ -3750,3 +3750,19 @@ where = "row"
 readings = [
   { message = "ShortCycleLock", master = "9d 43 01", slave = "00 00", expect = { value = 0 } },
 ]
+
+# ww-push-room-unit: the four phases of a hot-water push, a room unit without a system manager
+# (the telegram before the push and the one after it are the same)
+[[block]]
+evidence = "ww-push-room-unit"
+date = "2026-12-26"
+circuit = "fs1"
+type = "passive"
+qq = "30"
+where = "row"
+without = ["ka"]
+readings = [
+  { message = "PowerDemand", master = "bb 03 1b 03 00 80 ff 50 ff", expect = { status = 187, ukn2 = 3, heatdemandtemp = 49.69, modulation = "-", dhwsettemp = 40.0 }, case = "not-available" },
+  { message = "PowerDemand", master = "bb 04 1b 03 00 80 ff 64 ff", expect = { status = 187, ukn2 = 4, heatdemandtemp = 49.69, dhwsettemp = 50.0 } },
+  { message = "PowerDemand", master = "bb 03 1b 03 00 80 ff 64 ff", expect = { status = 187, ukn2 = 3, heatdemandtemp = 49.69, dhwsettemp = 50.0 } },
+]

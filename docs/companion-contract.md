@@ -255,7 +255,8 @@ messages of a module for software 23.xx and 67.xx at `1c`). A client that made a
 - A message with several fields has per field a `label` and a `kind`, or `skip: true` for a
   bit without a known meaning or a field the devices of the entry never fill (they always
   send the replacement value; from 0.5.10, `modulation` and `dhwsettemp` of the room units'
-  `PowerDemand`). `compose: true` on the message means a field label needs the
+  `PowerDemand`; without a system manager a unit does fill `dhwsettemp` and `ukn2`, which stay
+  skipped: [record](../evidence/ww-push-room-unit.md)). `compose: true` on the message means a field label needs the
   message label in front to be unique on the device ("Boiler 1 status" + "Flame");
   `compose: false` means the field label stands alone.
 - `guard: true` (the field `firstbyte` of the memory reads): the reading is valid only when

@@ -23,7 +23,7 @@ file, so these go into the file of the sender. One shared model, `PowerDemand` i
 | byte | field | type | established by |
 |---|---|---|---|
 | 1 | `Status` | `UCH`, no value list | burner starts and stops (below); values not named |
-| 2 | `Ukn2` | `UCH` | since 2026-12-23, `05` / `06` heating of circuit 1 off / on; `03` / `04` circulation of the legionella protection off / on: [outputs-and-faults-history.md](outputs-and-faults-history.md) |
+| 2 | `Ukn2` | `UCH` | since 2026-12-23, `05` / `06` heating of circuit 1 off / on; `03` / `04` circulation of the legionella protection off / on: [outputs-and-faults-history.md](outputs-and-faults-history.md); from a room unit without a manager `03` / `04` circulation request: [ww-push-room-unit.md](ww-push-room-unit.md) |
 | 3–4 | `HeatDemandTemp` | `D2C` (sixteenths), °C, no range | register reads (below) |
 | 5–6 | `Ukn5` | `HEX`, 2 bytes | nothing: unnamed (`00 80` in every telegram seen) |
 | 7 | `Modulation` | `D1C`, % | memory read of the boiler automat (below) |
@@ -223,6 +223,12 @@ Three telegrams went from the cascade manager to `fc` (2026-11-11 14:28, 2026-11
 and 03:30), `00 06 ad 03 00 80 00 10 ff` and similar, byte 1 `00`, as a master-slave telegram
 that no slave answered (timeout): an address no device of the installation has. Not
 explained.
+
+### A room unit without a system manager (2026-12-26)
+
+Everything above about the room units holds behind a system manager. Without one, a unit that handles the hot water also fills byte 2 (`03` / `04`) and
+byte 8 (its hot-water setpoint in force). Seen during a hot-water push on a WCM-FS 96.22, with the other values of byte 2 on record:
+[ww-push-room-unit.md](ww-push-room-unit.md).
 
 ### Unnamed bytes
 
