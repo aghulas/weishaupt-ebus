@@ -13,11 +13,11 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.7.0`, 2026-12-25) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
+| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.8.0`, 2026-12-26) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
-| `aghulas/weishaupt2mqtt` | `v0.6.2` (add-on `0.13.0`) | All-in-one MQTT bridge, definitions 4.6.0, `install` access level |
-| `aghulas/ha-weishaupt` | `v2.12.0` | Home Assistant integration, definitions 4.6.0 in 6 languages |
+| `aghulas/weishaupt2mqtt` | `v0.6.8` (add-on `0.14.4`) | All-in-one MQTT bridge, definitions 4.7.1, `install` access level |
+| `aghulas/ha-weishaupt` | `v2.15.0` | Home Assistant integration, definitions 4.7.1 in 6 languages |
 
 ### Open pull requests
 
@@ -66,11 +66,13 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
-### On `weishaupt` since 4.7.1, for 4.8.0
+### Definitions 4.8.0: released 2026-12-26
+
+[Changelog](../CHANGELOG.md). Not yet in the bridge, the add-on or the integration.
 
 - **`0x8000` is no value for a setting with a range too**: `UIN` to `SIN` on 199 lines of 12 files (32 messages of the manager, the modules, the room
   units and their hypotheses), in the type alone. A room unit WCM-FS 96.22 answered `00 80` to `SupplyMinTemp`: ebusd gave a range error, and shows `-` now
-  ([record](../evidence/no-value-registers.md)). The integration connected directly to ebusd needs 2.14.0 or later, as for 4.7.1: say so in the notes.
+  ([record](../evidence/no-value-registers.md)). The integration connected directly to ebusd needs 2.14.0 or later, as for 4.7.1.
 - Comments of the WTC-A status: the fault number in the phase ([record](../evidence/broadcast-kastatus.md)).
 - **WTC-A 03.15: actual fan speed** (`AutomatFanSpeed`, h450): public, 1440 and 0 beside I23 144 and 0. The set speed, RAM `0x70`, is not on the panel and stays out
   ([record](../evidence/wtc25a-sw0315-live-values.md)).
