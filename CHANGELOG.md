@@ -25,6 +25,9 @@ the WTC-A have their own list. Nothing public is renamed or removed; no write is
 - **The fault fields of the system manager and the room units name a list per type of boiler**: new optional metadata key `boiler_code_lists` on `ErrorCode`
   (`em1`, `fs1` to `fs3`) and `ErrorStatus` (`ka`, `fs1` to `fs3`), schema 1 ([contract](docs/companion-contract.md), "Code lists"). `code_lists` is unchanged: a
   client that does not know the key works as before, and until it is updated shows the WTC-GB label on a site with a WTC-A or a WTC-OB.
+- **More devices told apart by `VersionMajor`**, register `99 01`, read by ThomasPietrzak and BoomWizardry: 196 is a room unit WCM-FS 96.22 or 96.33, 323 a heating
+  module 23.05. The contract and the notice named 327 (unit) and 372 (module) only. Where `fs2` or `fs3` answers 323 or 372, a module answers there: offer no write, use
+  `em2` or `em3` ([record](evidence/room-unit-or-module.md)). No definition changes.
 - **Corrected in the evidence**: the old and the new sensor codes of the WTC-A stood the wrong way round ([record](evidence/vendor-codes.md)). No definition rested on it.
 - **WTC-A phases** (source comments only): two manuals of the series differ from phase 7 on, and an owner of a 03.15 gives a fault number in the phase, without
   bytes ([record](evidence/broadcast-kastatus.md)). Nothing is renamed.
