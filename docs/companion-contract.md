@@ -261,7 +261,12 @@ messages of a module for software 23.xx and 67.xx at `1c`). A client that made a
 - `guard: true` (the field `firstbyte` of the memory reads): the reading is valid only when
   this field reads 0. Otherwise every value of that reading must be discarded. From 4.7.1 `firstbyte` of
   `TotalCounters` of `ga315` to `ga315_5` also has the range 0 to 0: ebusd then refuses such an answer itself, and a
-  client gets an error instead of a reading. The client keeps the last value and reads again.
+  client gets `ERR: argument value out of valid range` instead of a reading. Except a first byte `ff`: ebusd shows it as `-` and
+  passes the counters on, so the guard still applies. **The refused answer stays in ebusd's cache**: `read` and `read -m <age>`
+  give the same error without asking the boiler until the age is over; only `read -f` asks again. A client treats this error on
+  a message with a guard like a first byte that is not 0: it keeps the last value, counts no failure and asks again with `read -f`.
+  The Home Assistant integration up to 2.13.1 does not, when connected directly to ebusd: after three tries it shows the
+  counters as unknown until its next reading, up to an hour later. ebusd's own MQTT publishes nothing for a refused answer.
 - `absent` (from 0.5.12): the decoded value this field reads when its sensor is not fitted,
   -40.0 on the boilers, -100.0 on the system manager and the heating modules. The device sends
   it as an ordinary number, not the eBUS replacement value (which ebusd prints as `-` and the

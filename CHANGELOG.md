@@ -18,7 +18,7 @@ the WTC-A have their own list. Nothing public is renamed or removed; no write is
   (starts I42, burner hours I43, operating hours). `AutomatSupplyTemp` (I30), `AutomatDHWTemp` (I34) and `AutomatOutsideTemp` (I33): on `ga315` at the level `service`, as
   second paths to `Status`; public on `ga315_2` to `ga315_5`, where the status broadcast is the manager's. No 03.15 has been read at those four addresses.
 - **`TotalCounters` of `ga315` refuses a wrong answer.** One of 25 answers held wrong counters that looked right. `firstbyte` now has the range 0 to 0, and ebusd gives an
-  error for such an answer. Names, order and request are those of the hypothesis.
+  error for such an answer. It stays in ebusd's cache: only `read -f` asks the boiler again ([contract](docs/companion-contract.md), `guard`). Names, order and request are those of the hypothesis.
 - **Fault codes of the WTC-A in the metadata**: list `wtc-a-faults`, 45 numbers in six languages, automats from version 3.0
   ([record](evidence/wtc-a-fault-codes.md)). 15, 30, 35, 37, 38 and 55 mean other faults than on a WTC-GB; a few more differ in detail. The labels are proposed. The list is on the hidden
   hypotheses `AutomatFaultCode` and `FaultHistoryEntry1` to `6` of `ga12` and `ga315` (boilers A to E); no fault number has been read from a WTC-A yet.

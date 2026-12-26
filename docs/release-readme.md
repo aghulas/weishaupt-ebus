@@ -731,7 +731,8 @@ The history of every release is in
   **Gas boilers WTC-A, software 03.15:** the flue gas temperature (I31), the ionisation signal (I32) and the total burner starts, burner hours and operating
   hours are public, from the readings of BoomWizardry; Home Assistant discovery may offer them as new entities. The flow, hot-water and outside
   temperatures of the automat are second paths to `Status` (level `service`). `TotalCounters` gives an error instead of wrong counters when the automat answers badly,
-  which happened once in 25 reads: read it again.
+  which happened once in 25 reads. ebusd keeps that answer in its cache: `read -f -c ga315 TotalCounters` asks the boiler again, a plain `read` gives
+  the same error for a while. The Home Assistant integration up to 2.13.1, connected directly to ebusd, may then show the counters as unknown for up to an hour.
   **Fault codes of the WTC-A** in the metadata (list `wtc-a-faults`, automats from version 3.0; labels proposed). For the fault fields of the system manager
   and the room units (`ErrorCode`, `ErrorStatus`) the metadata names the list of each type of boiler, `boiler_code_lists`. ebusd shows the number as before.
   A client that does not know this key yet still gives a WTC-A or a WTC-OB the label of a WTC-GB: compare with the manual of your boiler.

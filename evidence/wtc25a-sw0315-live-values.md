@@ -114,9 +114,12 @@ byte `00`. RAM `0x5f` was `09` and `0x6a` was `40` in every round, the broadcast
 - On the WTC-GB a first byte other than 0 was the number of bytes asked for, with all data at 0
   ([bc-fault-counters.md](bc-fault-counters.md)). Here it is 5 of 8, and five bytes are wrong. "The number of bytes not delivered" would fit both. That is our reading of
   three answers, not a documented meaning.
-- **Hence the range 0 to 0 of `firstbyte` in `TotalCounters`:** ebusd refuses the whole answer (`argument value out of valid range`), and a client keeps the last
-  value and asks again. A counter that jumps from 561442 to 5906498 and back would spoil a statistic for good. The other memory reads keep `guard` in the metadata, which leaves the
-  check to the client.
+- **Hence the range 0 to 0 of `firstbyte` in `TotalCounters`:** ebusd refuses the whole answer (`argument value out of valid range`), and its
+  own MQTT publishes nothing for it. A counter that jumps from 561442 to 5906498 and back would spoil a statistic for good. The other memory reads have `guard` in the metadata alone, which leaves the
+  check to the client; `TotalCounters` has both.
+- **What the range does not do** (tried on 2026-12-26 with telegrams injected into the fork's ebusd, no bus). The refused answer stays in the cache as the newest one:
+  after a good answer and then the bad one above, `read` and `read -m 3600` gave the error each time. Only `read -f` asks the boiler again. And a first byte `ff` is not
+  refused: it is "no value" of the type, tested before the range, so ebusd passes on `-` and the counters behind it. No automat has been seen to send it.
 
 ## Register `99 01` of the room unit
 
