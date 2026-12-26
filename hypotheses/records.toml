@@ -6439,7 +6439,7 @@ claim = "RAM 0x62 to 0x63 of the gas automat 02.16 holds gas signal, high byte f
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
 ]
-expect = { range = [0, 255], unit = "" }
+expect = { range = [0, 13107], unit = "" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
 
@@ -6615,7 +6615,7 @@ claim = "XRAM 0x0a to 0x0b (asked by the low byte, without the page) of the gas 
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
 ]
-expect = { range = [0, 255], unit = "min" }
+expect = { range = [0, 1092], unit = "min" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
 
