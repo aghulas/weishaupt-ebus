@@ -102,8 +102,8 @@ readings = [
   { message = "HcMode", master = "03 00 31 9a 12 00 40", slave = "00 01 b3 2a 00 9c 04 78 10", expect = { supplyhcsettemp = 49.6, roomtemp = 18, supplyhctemp = 42.7, outsidetemp = -100.0, boilermcboosttemp = 2.0, supplyhcmaxtemp = 60.0, supplyhcmintemp = 8.0 }, case = "no-sensor", note = "last byte 40: the hot-water setpoint in force, 32.0" },
 ]
 
-# no-value-registers: a room unit WCM-FS 96.22 without solar panels or circulation answers 0x8000, no value, to three
-# settings; third-party data (aghulas/weishaupt-ebus#21), the bytes worked out from the numbers its owner reported. Placed
+# no-value-registers: a room unit WCM-FS 96.22 answers 0x8000, no value, to three
+# settings (why is open); third-party data (aghulas/weishaupt-ebus#21), the bytes worked out from the numbers its owner reported. Placed
 # before the readings of the test installation for the reason given below.
 [[block]]
 evidence = "no-value-registers"
@@ -111,9 +111,9 @@ date = "2026-12-25"
 circuit = "fs1"
 where = "row"
 readings = [
-  { message = "LegionellaSolar", master = "4b f1 13", slave = "00 80", expect = { value = "-" }, case = "not-available", note = "no solar panels" },
-  { message = "CircWithLegionella", master = "f3 f3 13", slave = "00 80", expect = { value = "-" }, case = "not-available", note = "no circulation loop" },
-  { message = "LegionellaSetpoint", master = "3d 87 05", slave = "00 80", expect = { value = "-" }, case = "not-available" },
+  { message = "LegionellaSolar", master = "4b f1 13", slave = "00 80", expect = { value = "-" }, case = "not-available", note = "unit 96.22, value not held" },
+  { message = "CircWithLegionella", master = "f3 f3 13", slave = "00 80", expect = { value = "-" }, case = "not-available", note = "unit 96.22, value not held" },
+  { message = "LegionellaSetpoint", master = "3d 87 05", slave = "00 80", expect = { value = "-" }, case = "not-available", note = "unit 96.22, value not held" },
 ]
 
 # room-unit-or-module: register 99 01 of two room units WCM-FS (96.22, 96.33) and of a module 23.05, third-party data

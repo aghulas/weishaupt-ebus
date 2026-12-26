@@ -9,10 +9,11 @@ Release history of the Weishaupt / Kromschröder ebusd definitions published fro
 the WTC-A have their own list. Nothing public is renamed or removed; no write is added or removed.
 
 - **Fixed: 32768 or 3276.8 where a device has no value.** The system manager, the heating modules and the room units answer `0x8000`
-  for a register they do not have or whose value they do not hold. A room unit WCM-FS 96.22 without solar panels or circulation did so
-  for `LegionellaSolar`, `CircWithLegionella` and `LegionellaSetpoint`. Their two-byte values without a range now have the signed
+  for a register they do not have or whose value they do not hold. BoomWizardry found it on a room unit WCM-FS 96.22 and suggested what it means, for
+  `LegionellaSolar`, `CircWithLegionella` and `LegionellaSetpoint`. Their two-byte values without a range now have the signed
   type `SIN`, and ebusd shows `-` ([record](evidence/no-value-registers.md)). Names, requests, units, value lists and ranges are
-  unchanged, and every allowed value is written with the same bytes. 588 lines of 22 files change, in the type alone.
+  unchanged, and every allowed value is written with the same bytes. 583 lines of 17 files change, in the type alone.
+  The files of the boilers keep their types.
 - **Hypotheses confirmed on the WTC-A 03.15, read only**: a WTC 25-A read beside its panel by BoomWizardry
   ([record](evidence/wtc25a-sw0315-live-values.md)). Public on `ga315` to `ga315_5`: `AutomatFlueGasTemp` (I31), `AutomatIonisation` (I32) and `TotalCounters`
   (starts I42, burner hours I43, operating hours). `AutomatSupplyTemp` (I30), `AutomatDHWTemp` (I34) and `AutomatOutsideTemp` (I33): on `ga315` at the level `service`, as

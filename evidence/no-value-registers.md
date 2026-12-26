@@ -10,7 +10,7 @@ is a number, 32768 or 3276.8. Up to 4.7.0 most of these registers were `UIN`. Fr
 
 ### Three settings of a room unit WCM-FS 96.22 (third-party data)
 
-WTC 25-A (automat 03.15, hardware 0301) with a room unit WCM-FS at `35`, software `9622`, no solar panels, no circulation loop. Its owner
+WTC 25-A (automat 03.15, hardware 0301) with a room unit WCM-FS at `35`, software `9622`. Its owner
 read the definitions 4.7.0 and reported the numbers ebusd gave
 ([aghulas/weishaupt-ebus#21](https://github.com/aghulas/weishaupt-ebus/issues/21#issuecomment-8077937984), 2026-12-25), and suggested
 himself that `0x8000` stands for an unavailable value.
@@ -24,6 +24,10 @@ himself that `0x8000` stands for an unavailable value.
 The answers are worked out from the reported numbers, not posted as bytes: 4.7.0 read all three as `UIN` (the last in tenths), where
 only `00 80` gives them. None of the three is in the hot-water menus of the unit. The others he reported beside them are ordinary values
 and agree with its display: `DHWLegionellaDay` Friday, `LegionellaStartTime` 22:00, `LegionellaCirculationTime` 180 s (03:00 min).
+
+**Why this unit holds no value is open.** Its installation has no solar panels and no circulation loop, but that alone does not explain it: the room units of
+the test installation (both 27.26, no solar system either) answered `00 00`, off, to `f1 13` and `f3 13` at `35`, `75` and `f5`
+([register survey](register-survey/README.md), 2026-11-19). It may be the software of the unit, 96.22 against 27.26.
 
 ### The same answer elsewhere, as bytes
 
@@ -44,12 +48,13 @@ and agree with its display: `DHWLegionellaDay` Friday, `LegionellaStartTime` 22:
 
 - **`SIN`**: every two-byte value read from the manager, a module or a room unit by `50 22` or `09 02` without a range, and the
   write line of the same message (`DHWLegionellaDay` and `CircWithLegionella` of `ka`, `HolidayTempLevel`, `ControlVariation`,
-  `RoomSetbackTemp`, `GradientCurve`). Compiled, 588 lines change in 22 files, each in the type alone.
+  `RoomSetbackTemp`, `GradientCurve`). Compiled, 583 lines change in 17 files, each in the type alone.
 - **`UIN` stays**:
   - a setting with a range (`LegionellaSetpoint` of `ka`, 40 to 80): ebusd refuses `0x8000` with an error, and shows no number;
   - `CurrentStartOptimisation`, register 315: it answers `ff ff` for "none" ([record](start-optimisation-and-p32.md)), which `SIN` would show as -1;
   - `ka/ConfigStatus`, a status word whose upper bit may mean something;
-  - the memory (`50 00`) and the registers of the boilers.
+  - the memory (`50 00`) and the registers of the boilers. `HeatDemandTemp` of the oil boiler (`b8 02`) was read with the model of the room units and has one of its
+    own from 4.7.1, so that it stays as it was: its two answers on record are ordinary values.
 - **Writes**: every allowed value has the same bytes in both types (21.5 is `d7 00`, "on" is `01 00`).
 
 ## Date
