@@ -661,10 +661,10 @@ def run_job(path, n, tree, which, log_dir):
 
 
 def default_jobs():
-    """BENCH_JOBS, else half the processors, from 1 to 6."""
+    """BENCH_JOBS, else the processors, at most 8: a run waits for its simulated bus nearly all the time."""
     if os.environ.get("BENCH_JOBS"):
         return max(1, int(os.environ["BENCH_JOBS"]))
-    return min(6, max(1, (os.cpu_count() or 2) // 2))
+    return min(8, os.cpu_count() or 2)
 
 
 def remove_session_containers(session):
@@ -683,8 +683,8 @@ def main():
     ap.add_argument("--profile", action="append", help="profile file or name (default: all under bench/profiles)")
     ap.add_argument("--ebusd", action="append", help="stock (default), fork, or the path of an ebusd binary; "
                     "repeat for several builds, run in one pool")
-    ap.add_argument("--jobs", type=int, default=None, help="runs at a time (default: BENCH_JOBS, else half "
-                    "the processors, at most 6)")
+    ap.add_argument("--jobs", type=int, default=None, help="runs at a time (default: BENCH_JOBS, else the "
+                    "processors, at most 8)")
     ap.add_argument("--no-cache", action="store_true", help="run everything again, even runs whose key "
                     "passed before (also BENCH_CACHE=0); passing runs are still stored")
     ap.add_argument("--select", choices=("all", "affected"), default="all",

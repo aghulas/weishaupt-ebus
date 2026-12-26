@@ -539,9 +539,9 @@ class Parallel(unittest.TestCase):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("BENCH_JOBS", None)
             with mock.patch.object(bench.os, "cpu_count", lambda: 32):
-                self.assertEqual(bench.default_jobs(), 6)
+                self.assertEqual(bench.default_jobs(), 8)
             with mock.patch.object(bench.os, "cpu_count", lambda: 2):
-                self.assertEqual(bench.default_jobs(), 1)
+                self.assertEqual(bench.default_jobs(), 2)
 
     def test_cached_line_says_so(self):
         line = bench.summary_lines("p / run 1", {"files": {"08": "x"}, "reads": 2, "problems": [],

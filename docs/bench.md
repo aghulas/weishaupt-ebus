@@ -32,13 +32,15 @@ when the bench ends or is stopped, it removes the containers of its own session,
 
 ## Speed: parallel runs, cache, selection, settle
 
-A full bench is 15 profiles, 24 runs, on two builds: 48 runs, each a whole ebusd start, scan and
-read-out at the bus's real 2400 baud (the three test-site runs read 700 to 860 messages each).
-Run one after the other this took about 20 minutes per build pair. What makes it shorter, without
-any check less:
+A full bench is 31 profiles, 40 runs, on two builds (2026-12-26): 80 runs, each a whole ebusd
+start, scan and read-out at the bus's real 2400 baud (the largest read 700 to 1100 messages). A run
+waits nearly all its time: about 63 % for the scan and its settling, 34 % for the reads, next to no
+processor time. On a Mac with 8 processors the 80 runs took 926 s at 4 at a time, 484 and 524 s at 8
+(archive 4.7.1, 0 failed, 0 scan retries, the same results run by run; the load reached 43 with a
+check of another checkout beside it). What makes it shorter, without any check less:
 
 - **Parallel runs.** One job per (build, profile, run), in a pool of worker processes
-  (`--jobs`, `BENCH_JOBS`; default half the processors, at most 6), both builds in one pool
+  (`--jobs`, `BENCH_JOBS`; default the processors, at most 8), both builds in one pool
   (`--ebusd` given twice; `scripts/bench.sh` does). Each simulated bus is in its own process, so
   that its timing (SYN every 40 ms, the bus released after 300 ms) shares no interpreter lock with
   another's. Each run has its own adapter port (chosen by the system) and its own ebusd container

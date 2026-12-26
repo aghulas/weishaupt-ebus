@@ -7,7 +7,7 @@
 #
 # BENCH_EBUSD  builds to run (default: "stock fork": john30/ebusd:v26.1 and the fork's build that
 #              scripts/check.sh downloads into out/)
-# BENCH_JOBS   runs at a time (default: half the processors, at most 6)
+# BENCH_JOBS   runs at a time (default: the processors, at most 8)
 # BENCH_CACHE=0  run everything again (same as --no-cache)
 # Needs Docker. Nothing is sent to a real bus: the adapter is simulated on the loopback interface.
 set -uo pipefail
