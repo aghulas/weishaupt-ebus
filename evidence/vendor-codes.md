@@ -539,14 +539,20 @@ takes the range's label. The room-unit manual stops 191 … 198; the system mana
 ### WTC-A: codes that moved between automat generations
 
 The WTC 15-A … 32-A (83053005 pp. 55–58) uses the same W / F 11–89 space with partly other
-meanings (13, 38, 39, 42, 56, 61–67, section 4 of `docs/vendor-documentation.md`), and its
-sensor codes moved between automat generations. The addenda 83172004 (WCM-CPU version 3.x,
-edition 1/2006, p. 4; version 12.0, edition 1/2012, p. 4) give the old and the new table: up to
-version 2.x, 30 boiler sensor, 31 flue gas sensor, 33 outside sensor, 34 hot-water sensor,
-37 flow meter; from version 3.x, 31 boiler sensor, 32 flue gas sensor, 33 hot-water sensor,
-34 outside sensor, 35 flow meter. So 33 and 34 are swapped against the WTC-GB, and 31 means
-another sensor in each generation. A WTC-A boiler needs its own scheme and list, per automat
-generation; `wtc-gb-faults` must not be shown for it.
+meanings (section 4 of `docs/vendor-documentation.md`), and its sensor codes moved between automat
+generations. Three editions of the addendum 83172004 give the old and the new table (1/2006 p. 4,
+1/2012 p. 4, 1/2014-10 p. 7; the last one prints the versions):
+
+| Versions | 30 | 31 | 32 | 33 | 34 | 35 | 37 |
+|---|---|---|---|---|---|---|---|
+| old, 1.0 to 2.1 | – | boiler sensor | flue gas sensor | hot-water sensor | outside sensor | flow meter (version C) | – |
+| new, 3.0 to 12.0 | boiler / flow sensor | flue gas sensor | – | outside sensor | hot-water sensor | – | flow meter (version C) |
+
+So 33 and 34 are swapped against the WTC-GB in the old generation only; from 3.0 on, 31, 33 and 34
+mean the same on both. `wtc-gb-faults` must still not be shown for a WTC-A, whose other numbers differ.
+
+*Corrected 2026-12-26:* until then this section had the two rows the wrong way round (read again on the
+rendered pages of the three editions). No definition, label or list rested on it.
 
 ## Codes of the display pass (2026-11-29)
 

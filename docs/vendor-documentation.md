@@ -169,11 +169,14 @@ There is no third, hidden numbering. Two families of codes, with disjoint ranges
    1/2025-01 warnings pp. 84–85, faults pp. 86–87, the same set as the 8/2020 edition used in
    `evidence/bc-fault-counters.md` (W48 and F49 included; W80–W89 eBUS and input N1). WTC 15-A …
    32-A: 83053005 pp. 55–58, the same scheme but **not the same meanings** for some numbers:
-   13 (flue gas over 120 °C), 38 / 39 (buffer sensors B10 / B11, where the WTC-GB has the flue
-   gas pressure switch and the de-coupling sensor), 42 (no PWM pump signal), 56 (ionisation
-   measurement) and 61–67 (combustion control calibration) exist on the WTC-A only; the
-   sensor codes even moved between automat generations (addenda 83172004, p. 4 of each
-   edition). WTC-OB: its own list (83314005, chapter on fault finding; only W80–W88 on p. 108
+   15 (boiler against flue gas, where the WTC-GB compares flow and return), 30 (flow sensor), 35
+   (hot-water draw-off sensor), 37 (flow meter), 38 / 39 (buffer sensors B10 / B11, where the
+   WTC-GB has the flue gas pressure switch and the de-coupling sensor) and 55 (mains frequency)
+   mean something else; 13 (flue gas over 120 °C), 42 (no PWM pump signal), 56 (ionisation
+   measurement) and 61–67 (combustion control calibration) exist on the WTC-A only; the sensor
+   codes even moved between automat generations (addendum 83172004, 1/2006 p. 4, 1/2012 p. 4,
+   1/2014-10 p. 7: versions 1.0 to 2.1, then 3.0 to 12.0). All codes:
+   [wtc-a-fault-codes.md](../evidence/wtc-a-fault-codes.md). WTC-OB: its own list (83314005, chapter on fault finding; only W80–W88 on p. 108
    read).
 2. **WCM device codes, 130–202**, shared by the system manager and the room units / modules:
    sensors 130–139, actuators 142 / 149, internal 154, eBUS communication 180–199 (180 system

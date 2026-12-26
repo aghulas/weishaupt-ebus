@@ -363,12 +363,14 @@ unchanged.
 ### WTC-A note
 
 A WTC 15-A … 32-A (83053005 pp. 55–58) uses W / F 11–89 too, with other meanings for some
-numbers (13, 38, 39, 42, 56, 61–67), and its sensor codes moved between automat generations
-(addenda 83172004, editions 1/2006 and 1/2012, p. 4: up to WCM-CPU 2.x 30 boiler, 31 flue gas,
-33 outside, 34 hot water, 37 flow meter; from 3.x 31 boiler, 32 flue gas, 33 hot water,
-34 outside, 35 flow meter). 33 and 34 are swapped against the WTC-GB. A WTC-A file would need
-its own list, per automat generation; `wtc-gb-faults` must not be applied to it. Nothing for it
-is published now (no installation to check against).
+numbers, and its sensor codes moved between automat generations (addendum 83172004, editions
+1/2006 p. 4, 1/2012 p. 4 and 1/2014-10 p. 7): in versions 1.0 to 2.1, 31 boiler, 32 flue gas,
+33 hot water, 34 outside, 35 flow meter; from 3.0 on, 30 boiler, 31 flue gas, 33 outside,
+34 hot water, 37 flow meter. 33 and 34 are swapped against the WTC-GB in versions 1.0 to 2.1 only.
+(Corrected 2026-12-26: the two generations stood the wrong way round here.)
+`wtc-gb-faults` must not be applied to a WTC-A. Lot 3 published nothing for it; from 4.7.1 the
+automats from version 3.0 on have the list `wtc-a-faults`
+([record](../evidence/wtc-a-fault-codes.md)).
 
 ### Left open
 
