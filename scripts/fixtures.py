@@ -32,8 +32,9 @@ check fails (exit 1) when a reading
   - belongs to a complete parameter block of a boiler (InstallerParameters1 to 5 of one circuit
     in one block of the source) whose check byte, EEPROM 0x51, is not the one the 54 bytes
     before it give (evidence/bc-parameter-block-check-byte.md);
-  - carries `error` (ebusd refuses the telegram with the definitions as they are, a known
-    defect) and ebusd decodes it, or refuses it for another reason;
+  - carries `error` (ebusd refuses the telegram with the definitions as they are: a known
+    defect, or a wrong answer the definition refuses on purpose) and ebusd decodes it, or
+    refuses it for another reason;
   - names a message whose sidecar entry is a hypothesis (docs/hypotheses.md);
   - carries `without` (circuits of lot files the installation of the capture does not have,
     such as ["ka"] for a boiler without a system manager) naming a circuit no lot file has, or

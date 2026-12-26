@@ -401,7 +401,8 @@ and changed nothing:
 | `InstallerParameters16` | `e8 b2 2c` | `00 1c 19 00 96 20 29 60 3c 09 78 d1 08` |
 
 Both equal, byte for byte, what the answers of the first table hold at the same places. Every request for stored
-settings of `08.w.ga315.SW0315` has now been seen answered by a real 03.15. Its reads of live values (RAM, hypotheses) have not.
+settings of `08.w.ga315.SW0315` has now been seen answered by a real 03.15. Of its live values (RAM), eight were
+answered on 2026-12-25, beside the panel: [wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md).
 
 **The published definitions on the same boiler** (4.6.0 with the Home Assistant integration 2.12.0, reported the same day,
 `aghulas/weishaupt-ebus#21`): the 30 settings added in 4.6.0 were enabled and every `InstallerParameters` message returned decoded

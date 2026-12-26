@@ -75,7 +75,8 @@ All as expected but the rounding of the PWM. On 12.00 the gas signal stayed 0.0:
 
 ## Not verified
 
-- No real automat gave these bytes beside its own display. The bits need a boiler heating, making hot water and at rest.
+- No real automat gave these bytes beside its own display at this date. Since then a 03.15 did, for eight of them
+  ([record](wtc25a-sw0315-live-values.md)); none of 12.00 has. The bits need a boiler heating, making hot water and at rest.
 - The other values are hypotheses h445 to h457: seven messages on 03.15, six on 12.00 (no gas signal). `28` `08` and `21` `08` are named after
   what the tool shows. On a real 12.00 the first came on with the hot-water start
   ([third-party reads](wtc15a-sw1200-third-party-reads.md)): it fits, no bytes.

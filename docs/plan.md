@@ -76,13 +76,16 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   (28 of the 31, P32 and P38): 22 at the end of the five messages it had, 8 in `InstallerParameters15` and `16`. Open:
   - the four requests of 12.00 were not seen answered: ask an owner for one read of each beside the panel. 03.06: `InstallerParameters12` and `13` answered on
     2026-12-25 ([record](../evidence/wtc15a-sw0306-third-party-reads.md), section 3e), P44, P45 and P71 not compared, `14` (h444) not answered;
-  - 03.15: every request for stored settings has been seen answered, no live value (RAM) yet (`aghulas/weishaupt-ebus#21`). A third 25-A matched its panel and
+  - 03.15: every request for stored settings has been seen answered, and since 2026-12-25 some of its live values (below). A third 25-A matched its panel and
     its recorded settings ([record](../evidence/wtc25a-sw0315-third-party-reads.md), section 12); P70 raw 9 is `off` (`---`), seen on its owner's installation with 4.6.0;
   - P70 of the WTC-GB and the WTC-OB: how `---` is stored there is not known, the fields stay numbers;
   - `src/wolf/bits_inc.tsp` declares `BI3_5` until the next build of the library has it; then remove the file.
 - **Live values, 03.15 and 12.00** ([record](../evidence/vendor-tool-wtc-a-live-values-2026-12-24.md)): all 25 hypotheses h031 to h055 have
   their place and coding in the tool; `28` `08` is the changeover valve, `21` `08` chimney sweep. Open: a real boiler in each state. Both are named
   so, and the other values are hypotheses h445 to h457.
+  **03.15, in 4.7.1**: flow, flue gas, outside and hot-water temperature, ionisation and the total counters confirmed beside the panel of a WTC 25-A
+  ([record](../evidence/wtc25a-sw0315-live-values.md)): h039, h040, h043, h445, h448, h478. Open: h450 (set fan speed; the actual one is proven), h036 (valve 1 against valve 2, MFA, VA);
+  the phases 7 to 9 ([record](../evidence/broadcast-kastatus.md), "Two lists for the WTC-A"); nothing of 12.00 has bytes on record.
 - **WCM-FB** ([record](../evidence/vendor-tool-wcm-fb-simulated-2026-12-24.md)): read with `09 02` only; nine single registers confirmed
   in the tool, programme slots at the predicted places, start and end swapped; the program does so on purpose
   ([record](../evidence/vendor-tool-write-acknowledge-2026-12-24.md)), and h315 to h419 now have the start in the first byte. Open: one real
@@ -97,7 +100,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 other fault and warning counters of the WTC-OB, two blocks of the WTC-GB, two legionella check boxes. Public:
 `ga306/TotalOperatingHours` ([record](../evidence/wtc15a-sw0306-operating-hours.md)) and `BurnerHoursAtService` of `bc1` to `bc4`
 ([record](../evidence/bc-burner-hours-at-service.md)). Labels accepted by the owner on 2026-12-24. Open:
-- a panel value beside one read of each, from the owners of a 12.00, a 03.15 and a WTC-OB;
+- a panel value beside one read of each, from the owners of a 12.00, a 03.15 (its total counters are done, h478) and a WTC-OB;
 - 5105 and 5107: a short session of the vendor tool on the simulator (both states shown and written);
 - 03.06: the same blocks, once its owner agrees to requests of another length; manufacturer settings of the WTC-A: labels and scales.
 

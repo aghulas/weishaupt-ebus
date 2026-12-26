@@ -36,8 +36,10 @@
 #             "-" is the replacement value (not available). Fields the record does not
 #             state are left out: ebusd's reading of all fields goes into the built file.
 #   error     in place of expect: ebusd refuses this telegram with the definitions as they
-#             are, with this error. A known defect, kept so that it cannot go unnoticed.
-#             No reading carries one since the correction of HcMode (release 0.5.0).
+#             are, with this error. Either a known defect, kept so that it cannot go unnoticed
+#             (none since the correction of HcMode, release 0.5.0), or an answer of the device
+#             that is wrong and that the definition refuses on purpose (from 4.7.1); the note
+#             says which.
 #   case      what the reading is an example of: first-byte-not-zero, not-available,
 #             no-sensor, refused
 #   note      a remark for the reader of the built file
@@ -3044,6 +3046,28 @@ circuit = "ga315"
 where = "text"
 readings = [
   { message = "InstallerParameters", master = "df b2 1b", slave = "00 82 5e 51 ff 03 1e 46 60 14 ff 00 00", expect = { firstbyte = 0, pumploadmin = 30, pumploadmax = 70, dhwswitchdiff = "-3", pumploaddhw = 60, dhwboosttemp = 20, loadmaxdhw = "100", o2correction = 0.0 }, note = "P38, P39, P50 and P51 as on the panel" },
+]
+
+# wtc25a-sw0315-live-values: the same WTC 25-A (03.15) as in section 12 below, live values and counters
+# beside its panel, burner off and in operation. The good answer of the counters stands last: the bench answers
+# with the last reading of a message. Third-party data.
+[[block]]
+evidence = "wtc25a-sw0315-live-values"
+date = "2026-12-25"
+circuit = "ga315"
+where = "row"
+readings = [
+  { message = "AutomatSupplyTemp", master = "34 01 68", slave = "00 2c", expect = { firstbyte = 0, supplytemp = 44 }, note = "I30 44, burner in operation" },
+  { message = "AutomatSupplyTemp", master = "34 01 68", slave = "00 42", expect = { firstbyte = 0, supplytemp = 66 }, note = "I30 66, burner off" },
+  { message = "AutomatFlueGasTemp", master = "3c 01 60", slave = "00 26", expect = { firstbyte = 0, fluegastemp = 38 }, note = "I31 38, burner in operation" },
+  { message = "AutomatFlueGasTemp", master = "3c 01 60", slave = "00 3a", expect = { firstbyte = 0, fluegastemp = 58 }, note = "I31 58, burner off" },
+  { message = "AutomatIonisation", master = "3d 01 61", slave = "00 3d", expect = { firstbyte = 0, ionisation = 61 }, note = "I32 61, burner in operation" },
+  { message = "AutomatIonisation", master = "3d 01 61", slave = "00 03", expect = { firstbyte = 0, ionisation = 3 }, note = "I32 3, burner off" },
+  { message = "AutomatOutsideTemp", master = "03 01 5f", slave = "00 09", expect = { firstbyte = 0, outsidetemp = 9 }, note = "I33 9" },
+  { message = "AutomatDHWTemp", master = "36 01 6a", slave = "00 40", expect = { firstbyte = 0, dhwtemp = 64 }, note = "I34 64" },
+  { message = "TotalCounters", master = "a7 72 eb", slave = "05 fb 77 02 06 7f 42 20 5a", error = "argument value out of valid range", case = "refused", note = "a wrong answer of the automat, refused on purpose: first byte 5, the last five bytes are those of its status broadcast" },
+  { message = "TotalCounters", master = "a7 72 eb", slave = "00 fb 77 02 c3 8e 22 91 08", expect = { firstbyte = 0, operatinghours = 161787, burnerhours = 36547, burnerstarts = 561442 } },
+  { message = "TotalCounters", master = "a7 72 eb", slave = "00 fa 77 02 c3 8e 21 91 08", expect = { firstbyte = 0, operatinghours = 161786, burnerhours = 36547, burnerstarts = 561441 }, note = "I43 365, I42 548" },
 ]
 
 # wtc25a-sw0315-third-party-reads: a third WTC 25-A (03.15) beside its panel, section 12

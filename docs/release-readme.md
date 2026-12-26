@@ -361,7 +361,8 @@ comparison has established it. Most answered on the test installation. The RAM b
 gas automats (`ga315`, software 03.15; `ga12`, 12.00) have **no recorded bytes behind them**: no test
 installation has these automats, and the ground is that they answer the established `50 00`
 reads of their EEPROM. One owner of a WTC 15-A reports that those of `ga12` answer, most of them in step
-with the status broadcast; those of `ga315` were never read. If you own one, your raw bytes beside the
+with the status broadcast. On `ga315` the owner of a WTC 25-A read eight beside the panel: six are confirmed from 4.7.1, the
+outputs and the fan speed in part; the others were never read. If you own one, your raw bytes beside the
 panel are wanted. The same holds for the `Fb` reads of
 the remote controls WCM-FB (in `35.w.fs1` and `75.w.fs2`, for hardware `0000` only): no remote control has
 answered them; the FS 2.0 room units answer the same `09 02` requests. ebusd hides them from every client
@@ -381,7 +382,8 @@ From 4.1.0, some read-only messages are a second, proven path to a value another
 publishes: the oil automat's counter registers (thousands and remainder of burner starts, burner
 hours and oil consumption, from 4.2.0 also both halves in one read, and the time since
 service), its operating phase, flame and flow
-temperature registers, the gas automats' burner hours register, and the system manager's
+temperature registers, the gas automats' burner hours register, from 4.7.1 the flow, hot-water and
+outside temperatures of the gas automat 03.15 (`ga315`), and the system manager's
 hot-water and circulation program slots read at `15`. They carry the ebusd access level `service`
 on every line and are hidden from every client not granted it; the metadata lists them under
 `alternates`, each naming its public twin. Read them with `--accesslevel=service` (added to any
@@ -452,7 +454,7 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   the heating module of circuit 4 answers at `1c` because no room unit is fitted. The messages of a real room unit are those of circuits 1 to 3, not read there.
 - **A circuit without a room unit.** Its heating module then answers at the room unit's address. At `1c`, `3c`, `7c`, `fc` and `24` ebusd lists
   only the values a module answers. **At `75` and `f5` it lists every message of a room unit, writes included: do not write there if circuit 2 or 3
-  has no room unit of its own.** Use the settings of its module instead, `em2` (`51`) or `em3` (`52`), as the vendor's tool does. `VersionMajor` of `fs2` or `fs3` tells: 372 is a module WCM-EM, 327 a room unit WCM-FS 2.0 (other generations not on
+  has no room unit of its own.** Use the settings of its module instead, `em2` (`51`) or `em3` (`52`), as the vendor's tool does. `VersionMajor` of `fs2` or `fs3` tells: 323 and 372 are modules WCM-EM, 196 and 327 room units WCM-FS (other generations not on
   record). The files cannot hold the writes back safely: after a power cut a module announces itself under its room unit's address, and ebusd
   would then take the writes from a real room unit.
 - **Remote control WCM-FB: do not write `SwitchOnRuntime`.** In the vendor's tool, a remote control of software 26.34 holds this setting in minutes, a
@@ -477,7 +479,9 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   and, from 3.5.0, P20 and P30 from memory too, compared with the display of one WTC 25-A; from
   3.6.0 also P31 and P41 from memory, compared with the same display; from 4.6.0 30 more settings, coded
   as the vendor tool shows them: a third WTC 25-A answered every request for stored settings, and 22 of the 30
-  were compared with a panel or recorded settings (not P18, P44, P71, A7, A8, A9, A12 and A13). The flue gas byte of the broadcast is not established on these boilers.
+  were compared with a panel or recorded settings (not P18, P44, P71, A7, A8, A9, A12 and A13); from 4.7.1 the flue gas
+  temperature, the ionisation signal and the total counters, read beside the panel of that third WTC 25-A.
+  Phases 7, 8 and 9: later manuals of the series (2013, 2020) give 7 as the check of the gas valve relays and 8 as the post-purge, without 9; the names here follow the manual of 2005. The flue gas byte of the broadcast is not established on these boilers.
 - **Gas boiler automat software 03.06 (`08.w.ga306.SW0306`, from 4.0.0), read only, third-party
   data.** Loaded at `08` for software `0306` (seen on WTC 15-A), in place of upstream's `08..hc`;
   its reads go to `f6`, the automat's second participant. It first sent only the three memory
@@ -721,6 +725,13 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.7.1, compatible with 4.7.0:** nothing public is renamed or removed, and no write is added.
+  **Fixed:** a register without a value read 32768 or 3276.8 on the system manager, the heating modules and the room units; it reads `-` now. The
+  Home Assistant integration connected directly to ebusd needs the metadata of this release.
+  **Gas boilers WTC-A, software 03.15:** the flue gas temperature (I31), the ionisation signal (I32) and the total burner starts, burner hours and operating
+  hours are public, from the readings of BoomWizardry; Home Assistant discovery may offer them as new entities. The flow, hot-water and outside
+  temperatures of the automat are second paths to `Status` (level `service`). `TotalCounters` gives an error instead of wrong counters when the automat answers badly,
+  which happened once in 25 reads: read it again.
 - **New in 4.7.0. Six reads are hidden again and one condition is narrower; everything else is compatible with 4.6.0**,
   and no write is added or removed.
   **Withdrawn, because no device has answered them there:** `fs4/DHWSwitchDiff`, `fs4/LegionellaStartTime`,
@@ -1095,7 +1106,8 @@ reviews from their own installations; what they provided is marked as third-part
   ([issue 9](https://github.com/aghulas/weishaupt-ebus/issues/9)).
 - [BoomWizardry](https://github.com/BoomWizardry): the memory blocks of a WTC 25-A (automat
   software 03.15) compared with its recorded settings and its panel, 28 installer settings, which
-  showed how a service interval switched off is stored
+  showed how a service interval switched off is stored; and its live values and counters read beside the
+  panel with the burner off and in operation, which confirmed six of them
   ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)).
 - [DanielKnoop](https://github.com/DanielKnoop): the scan result of a WRSol 2.40 solar
   controller (software 2422) at `fc` and a file of its values

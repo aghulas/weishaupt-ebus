@@ -259,7 +259,9 @@ messages of a module for software 23.xx and 67.xx at `1c`). A client that made a
   message label in front to be unique on the device ("Boiler 1 status" + "Flame");
   `compose: false` means the field label stands alone.
 - `guard: true` (the field `firstbyte` of the memory reads): the reading is valid only when
-  this field reads 0. Otherwise every value of that reading must be discarded.
+  this field reads 0. Otherwise every value of that reading must be discarded. From 4.7.1 `firstbyte` of
+  `TotalCounters` of `ga315` to `ga315_5` also has the range 0 to 0: ebusd then refuses such an answer itself, and a
+  client gets an error instead of a reading. The client keeps the last value and reads again.
 - `absent` (from 0.5.12): the decoded value this field reads when its sensor is not fitted,
   -40.0 on the boilers, -100.0 on the system manager and the heating modules. The device sends
   it as an ordinary number, not the eBUS replacement value (which ebusd prints as `-` and the
@@ -782,7 +784,7 @@ readings     list, see below
 | `decoded` | value of every field as ebusd decodes it: a number, the name of a value-list entry or a text (time, hex), `null` for the replacement value (ebusd prints `-`). Field names as in the metadata |
 | `text` | the values as ebusd returns them to `read -c <circuit> <message>`: joined by `;`, in field order |
 | `without` | (from 3.0.0, optional) circuits of lot files the installation of the capture does not have, for example `["ka"]` for a boiler without a system manager: ebusd decoded the telegram with those files left out, as a scan of that installation would load them. A simulated ebusd that replays the reading must leave them out too |
-| `error` | in place of `expect`, `decoded` and `text`: ebusd refuses this telegram with the definitions of this release and returns this error. A known defect, see below; none in 0.5.0 |
+| `error` | in place of `expect`, `decoded` and `text`: ebusd refuses this telegram with the definitions of this release and returns this error: a known defect (none since 0.5.0), or a wrong answer of a device that the definition refuses on purpose (from 4.7.1). See `refused` below |
 | `evidence`, `date` | record under `evidence/` of this repository, day of the capture |
 | `case` | what the reading is an example of, see below |
 | `note` | a remark |
@@ -807,7 +809,9 @@ written). The order of the list has no meaning.
   two `HcMode` readings above were: -100.0 lay outside the range the field then had, and
   ebusd gave `ERR: argument value out of valid range` for the whole message. Corrected in
   0.5.0 (`evidence/em-hcmode.md`); with the definitions of 0.4.3 these two messages still
-  give that error on an installation whose module has no outside sensor.
+  give that error on an installation whose module has no outside sensor. From 4.7.1 one reading is
+  refused on purpose: an answer of `ga315/TotalCounters` with a first byte of 5 and wrong counters
+  (`evidence/wtc25a-sw0315-live-values.md`). `note` says so.
 
 ### What a consumer may rely on
 

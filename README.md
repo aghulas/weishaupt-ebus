@@ -126,7 +126,8 @@ reviews from their own installations; what they provided is marked as third-part
   ([issue 9](https://github.com/aghulas/weishaupt-ebus/issues/9)).
 - [@BoomWizardry](https://github.com/BoomWizardry): the memory blocks of a WTC 25-A (automat
   software 03.15) compared with its recorded settings and its panel, 28 installer settings, which
-  showed how a service interval switched off is stored
+  showed how a service interval switched off is stored; and its live values and counters read beside the
+  panel with the burner off and in operation, which confirmed six of them
   ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)).
 - [@DanielKnoop](https://github.com/DanielKnoop): the scan result of a WRSol 2.40 solar
   controller (software 2422) at `fc` and a file of its values

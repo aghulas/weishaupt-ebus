@@ -10,6 +10,12 @@ Release history of the Weishaupt / Kromschröder ebusd definitions published fro
   for `LegionellaSolar`, `CircWithLegionella` and `LegionellaSetpoint`. Their two-byte values without a range now have the signed
   type `SIN`, and ebusd shows `-` ([record](evidence/no-value-registers.md)). Names, requests, units, value lists and ranges are
   unchanged, and every allowed value is written with the same bytes. 588 lines of 22 files change, in the type alone.
+- **Hypotheses confirmed on the WTC-A 03.15, read only**: a WTC 25-A read beside its panel by BoomWizardry
+  ([record](evidence/wtc25a-sw0315-live-values.md)). Public on `ga315` to `ga315_5`: `AutomatFlueGasTemp` (I31), `AutomatIonisation` (I32) and `TotalCounters`
+  (starts I42, burner hours I43, operating hours). `AutomatSupplyTemp` (I30), `AutomatDHWTemp` (I34) and `AutomatOutsideTemp` (I33): on `ga315` at the level `service`, as
+  second paths to `Status`; public on `ga315_2` to `ga315_5`, where the status broadcast is the manager's. No 03.15 has been read at those four addresses.
+- **`TotalCounters` of `ga315` refuses a wrong answer.** One of 25 answers held wrong counters that looked right. `firstbyte` now has the range 0 to 0, and ebusd gives an
+  error for such an answer. Names, order and request are those of the hypothesis.
 - **The Home Assistant integration connected directly to ebusd needs the metadata of the same release.** It compares the types,
   and up to 2.13.1 refuses every message whose type differs. Through the MQTT bridge nothing is to be done.
 
