@@ -19,7 +19,8 @@ recorded with the reporter's consent. Nothing was read by this project.
 ## Equipment
 
 The third WTC 25-A of [wtc25a-sw0315-third-party-reads.md](wtc25a-sw0315-third-party-reads.md), section 12: `08` = `W`, software `0315`, hardware
-`0301`; room unit WCM-FS at `35`, software `9622`; no system manager. ebusd 26.1.weishaupt.3 with the definitions 4.7.0.
+`0301`; room unit WCM-FS at `35`, software `9622`; no system manager. ebusd 26.1.weishaupt.3, as given when he opened the issue
+(2026-12-24); the definitions were 4.6.0 for these reads, 4.7.0 for the settings he reported afterwards. The raw answers depend on neither.
 
 ## How it was read
 
