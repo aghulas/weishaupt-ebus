@@ -208,6 +208,8 @@ have the ranges given there, with one exception in the table.
 
 ## Not verified
 
+A [third session](write-tests-3-2026-12-27.md) on the same day tried 15 settings more: functions of inputs and outputs, the sequence change, the type of a heating circuit, the mode of the system manager.
+
 - The ends of the ranges, and the entries of the lists that were not written: one other value per setting was tried.
 - The effect on the heating or the hot water: only the stored value was compared.
 - `Adaptation` of `em3`: left out, as `em2` had not taken it. `DHWSwitchDiff` of the room units: not tried.

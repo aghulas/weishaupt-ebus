@@ -80,10 +80,13 @@ heating up a floor base, and floor heating. This screen does not. The names of t
 The manual gives the reason (83277504 p. 48): the type limits the range of the maximum flow temperature, to 50 °C for the two
 floor types, 75 °C for the radiators, 80 °C for convectors, 82 °C for universal, and brings factory settings of its own.
 
-**On real units** the type was only read. On the test installation: 2 at `35`, 3 at `75` and `f5`, each with a maximum flow
+**On real units** the type had only been read when this session took place. On the test installation: 2 at `35`, 3 at `75` and `f5`, each with a maximum flow
 temperature of 75.0 °C ([survey-reads.md](survey-reads.md), [room-units-reads.md](room-units-reads.md)). On another
-installation: 5 (universal) at `35` and 2 at `75`, both with a maximum of 60.0 °C ([report-issue-9.md](report-issue-9.md)). None was seen while its type changed.
-So whether a unit that gets the type alone lowers the temperature by itself is not known. The definitions do not write the
+installation: 5 (universal) at `35` and 2 at `75`, both with a maximum of 60.0 °C ([report-issue-9.md](report-issue-9.md)).
+
+**Since then, the same evening** ([record](write-tests-3-2026-12-27.md), lines 12 to 14): three real circuits got the type alone, Universal and then their own again. Afterwards the slope of the
+heating curve read the factory value of the restored type on all three, and the maximum flow temperature of one had gone from 75.0 to 65.0 °C. So a unit rewrites settings by itself; which of
+the two writes did it was not read. No floor type was written: whether a unit then lowers the maximum to 50.0 °C by itself is not known. The definitions do not write the
 type; its description says to check the maximum flow temperature after a change.
 
 ## Adaptation, register 277, remote control with a module
@@ -118,10 +121,10 @@ in [major-5.0.0.md](../docs/major-5.0.0.md).
 
 ## Not verified
 
-- `BoilerLock` (5), and 0, 1, 2 and 4, on a real manager: the only one read holds 3.
+- `BoilerLock` (5), and 0, 1 and 4, on a real manager: the only one read holds 3. It took 2 and gave it back ([record](write-tests-3-2026-12-27.md), line 5).
 - 240 in a boiler sequence of a real manager.
 - What a manager does while both positions hold the same boiler.
-- What a room unit does by itself when its circuit type is written or changed at its panel.
+- What a room unit does by itself when its circuit type becomes a floor type or the convector, or is changed at its panel.
 - The WTC-OB lists on a real boiler beyond the values its owner read (P11 0, P13 4, P14 1, P15 4, P16 0, P17 0, P46 1;
   [wtc-ob-third-party-reads.md](wtc-ob-third-party-reads.md)). That boiler has software 05.20, the simulated one 04.10.
   P17 = 3 is the one text on which tool and manual differ.

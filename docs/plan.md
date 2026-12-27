@@ -116,8 +116,11 @@ Open:
   the lower end 30 s of `LegionellaCirculationTime` (`ka` starts at 180); `DHWLoadingPriority` of `fs1`, which the panel hides for a direct circuit.
 - Sharing not tried on `75`: `DHWSetbackTemp`, `DHWMaxTemp`, `LegionellaStartTime`.
 - `Adaptation`: the vendor tool writes the unit, then its module, with the telegram known ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)). Whether a module takes it after its unit is not tried.
-- `HeatingCircuitType`, before it gets a write line: read `SupplyMaxTemp` before and after the change. The vendor tool lowers it to 50.0 for a floor type and does not raise it again; what a unit does by itself is not known (same record).
-- Boiler sequences, before they get a write line: the two positions are written one after the other, so both hold the same boiler for a moment (same record).
+- **Third session, 15 settings** ([record](../evidence/write-tests-3-2026-12-27.md)): all taken and restored, none has a write line. For the owner: which of them get one.
+- `HeatingCircuitType`, before it gets a write line: the change and the way back reset `GradientCurve` to a factory value on three circuits, and lowered `SupplyMaxTemp` from 75.0 to 65.0 on one (third session). A client has to read both before and write them again. The vendor tool
+  lowers `SupplyMaxTemp` to 50.0 for a floor type and does not raise it again ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)); what a unit does by itself then is not known.
+- `InputH1Function` of `fs1` and `fs2` is one value (third session): `shared_with` on the message of `fs2`, together with register `5b0a` in the bench profile's shared store.
+- Boiler sequences, before they get a write line: the two positions are written one after the other, so both hold the same boiler for a moment ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)).
 - The ends of the ranges were not tried on a device: one neighbouring value per setting was written.
 
 ### Definitions 4.8.0: released 2026-12-26

@@ -19,7 +19,8 @@ with the seven values of the table (list `operatingModeWritten`):
 | 13 | `HeatingProgram3` | heating program 3 |
 
 The register is the one `docs/discoveries.md` (2026-11-17) and the earlier records call the
-program selector. It is not defined on the system manager (`15`, `ka`) nor on its direct
+program selector. On the system manager (`15`, `ka`) it is defined too, read only: 11 is its automatic mode
+([service-tool-pass-2026-11-29.md](service-tool-pass-2026-11-29.md)), 5 was written and read back on 2026-12-27 (below). It is not defined on the manager's direct
 circuit (`50`, `em1`): at `50` the answer changes from read to read
 ([modules-programs.md](modules-programs.md), "Program selector `12 01`").
 
@@ -100,6 +101,9 @@ The entry only names a 20 if a unit sends one; without it ebusd showed the numbe
 values, their names and the message are unchanged. The message was read only then; the write
 lines added after 4.8.0 have a list without 20, so no write can send it. Chosen over leaving the value unnamed to serve the 8002 installation now.
 
+**Value 5 on the system manager (2026-12-27).** Written to `15` (`5c 12 01 05 00`), read back (`05 00`), then 11 again ([record](write-tests-3-2026-12-27.md), line 15). While it stood, the room setpoint and the flow setpoint of the
+three heating circuits read 5.0; the modes stored in the room units and modules were the same before and after. The vendor tool calls 5 summer on the manager. The message of `ka` has no write line.
+
 ## Equipment
 
 Three WCM-FS 2.0 room units (software 2726), two WCM-EM heating modules (software 7203), a
@@ -114,11 +118,11 @@ Bus reads 2026-11-17 and 2026-11-19; manual pages read 2026-11-27.
 
 - That `12 01` is the register of the gateway's operating mode (one read of a unit in
   standby or reduced, above).
-- Values 3, 5 and 13 on this installation; 12 only on the modules, where it is not in
+- Values 3 and 13 on this installation, and 5 on a room unit or module (it was written to and read from the system manager only); 12 only on the modules, where it is not in
   effect. 1 and 4 were read on `fs1` and `fs3` in the write tests of 2026-12-27; the panel was not looked at.
 - Whether a value outside the list occurs (the third-party bridge names 255, "control centre",
   which no vendor page lists).
 - Value 20, named `BoilerStandby` from 3.7.0 (below): never read on this bus.
 - The vendor code P111 on a screen (published from the service tool's form, 3.7.0).
 - Writing: tested by the operator on 2026-12-27 on `fs1` and `em2` ([record](write-tests-2026-12-27.md)), `fs3` and `em3` ([record](write-tests-2-2026-12-27.md)), written there since. Standby and back
-  clears the years of the holiday dates of a room unit. Not tried on `fs2`.
+  clears the years of the holiday dates of a room unit. Not tried on `fs2`. On `ka` 5 and 11 were written ([record](write-tests-3-2026-12-27.md)), and it stays read only.

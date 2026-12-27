@@ -173,8 +173,9 @@ exchanger, three WCM-FS room units (327.26), two WCM-EM heating modules (372.03)
 
 ## Not verified
 
-- A change of any of these values: all were read at their current value only.
-- The circuit types 0, 1, 4, 5; the summer-time registers on the room units (read by the tool,
+- A change of any of these values: all were read at their current value only. Since then `HeatingCircuitType`
+  was changed and restored on the three units ([record](write-tests-3-2026-12-27.md), 2026-12-27).
+- The circuit types 0, 1, 4 (5 was written and read back on 2026-12-27, same record); the summer-time registers on the room units (read by the tool,
   `25 / 3`, `25 / 10` on `35`, not yet by the survey; not defined there).
 - `RoomSetpointTemp` while a unit is in normal operation (its normal setpoint expected).
 
