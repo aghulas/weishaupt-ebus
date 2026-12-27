@@ -36,6 +36,33 @@ Looked at, no change proposed:
 - `BI3_5` in `src/wolf/bits_inc.tsp`: goes with the next build of the library, no effect on the CSV files.
 - Hidden hypotheses: their names are not frozen.
 
+### Value lists of the oil boiler WTC-OB, proposed
+
+Published as numbers today (`InstallerParameters1` to `3` of `ob` to `ob_5`); a list changes what they decode to, hence 5.0.0. Codes shown by
+the vendor tool on a simulated bus and compared with the manual ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)).
+**All names exist already, with accepted labels**, for the same functions of the WTC-GB (`bc`) and the WTC-A (`ga`): no new text.
+
+| Field | Code | Proposed | Same function elsewhere |
+|---|---|---|---|
+| `FlueGasDamper` (P11) | 0, 1 | `off`, `on` | `FlueGasDamper` of the WTC-GB |
+| `FunctionMFA1`, `FunctionMFA2`, `FunctionVA1` (P13, P14, P15) | 0 | `OperationSignal` | WTC-GB 0; the WTC-A has another function at 0 |
+| | 1 | `FaultSignal` | WTC-GB 1; the WTC-A has `LockoutSignal`, another function |
+| | 2 | `FeedPump` | WTC-GB 2; before the hydraulic separator here. Not `FeedPumpBeforeDHW` of the WTC-A, which is about the hot-water branch |
+| | 3 | `HeatingPump` | WTC-GB 3 |
+| | 4 | `DHWPump` | WTC-GB and WTC-A 4 |
+| | 5 | `CirculationPump` | WTC-A 5; not in the WTC-GB list. Switched by the input H2 with P17 = 4 |
+| | 6 | `CirculationPumpByRoomUnit` | WTC-GB 6; the WTC-A has the heating pump at 6 |
+| | 7 | `HeatingPumpByRoomUnit` | WTC-GB 7; the WTC-A calls its 7 `PumpByRoomUnit1` |
+| `FunctionH1` (P16) | 0, 1, 2, 3 | `HeatingRelease`, `HeatingReducedNormal`, `NotUsed`, `StandbyFrostProtection` | WTC-A P15, the same four codes; the WTC-GB stores the last one as 2. A stored 4 has no text: it stays a number |
+| `FunctionH2` (P17) | 0, 1, 2 | `DHWRelease`, `DHWReducedNormal`, `SpecialLevel` | WTC-A P17, the same codes |
+| | 3 | `BurnerLock` | the manual's text (83314005 p. 48), and the name of that function on the WTC-GB. The tool says emergency stop, `EmergencyStop` on the WTC-A. **To decide** |
+| | 4 | `CirculationPump` | the outputs above |
+| `PumpControlMode` (P46) | 0 | `NotUsed` | dashes: no variable-speed pump |
+| | 1, 2 | `BurnerRating`, `FlowReturnDifference` | P43 of the WTC-GB, stored there as 0 and 1. The tool shows only the numbers, the meaning is the manual's (p. 49). A stored 3 stays a number |
+
+**Stay numbers**: P19, P21, P38, P40 and P71, which the tool shows as numbers. The manual has texts for P19, P21, P38 and P40; they can be
+added later in the same way.
+
 ## Clients
 
 Neither client takes a 5.0.0 today.
