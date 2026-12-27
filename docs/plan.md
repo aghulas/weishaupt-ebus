@@ -74,8 +74,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   `service` on `bc1` to `bc4` ([record](../evidence/heat-demand.md)). Removed from `bc5`, hidden there until now: no system manager drives that boiler and none was read. No fixture: the request of this
   one byte has not been sent. Of the open ones, eight can be settled on an installation with a system manager
   (h010, h012, h021, h026, h027, h028, h435, h494), two wait for a decision (h422, h429), the others need another owner or other equipment. The WCM-FB 26.xx alone holds 147. h523 needs a WTC-GB with P34 set.
-- **Next read-only session**: [prepared](ebusd-test-session-next/README.md), not dated, about 35 minutes without the bridge with the operator on site. It takes over the hot-water push of the session of 2026-12-26, whose
-  burner run can be done at the same visit.
+- **Next read-only session**: [prepared](ebusd-test-session-next/README.md), not dated, about 35 minutes without the bridge with the operator on site. It takes over the hot-water push of the session of 2026-12-26.
 - **WRSol**: `YieldTotalLow` (h660) is hidden in both WRSol files; two reads a few kWh apart, beside the partial yield, settle it. `ErrorBits` (h443) needs one read beside a listed fault number: an old
   fault 1 stays stored until reset, so no fault has to be provoked. On software 2522 the error word is not placed (`0xf436` answered `06 01`, `0xf43c` not read). File selection checked with the scan answers on
   record: 2522 at `15` and 2422 at `fc` load their file, the 2.1 and 1.x none. WCM-SOL: still no file, no identification answer of one is on record; ask for that first ([record](../evidence/sol-identification.md)).

@@ -42,6 +42,8 @@ Nothing public is renamed, retyped or removed. 97 settings that were read only c
   named above, `DHWLoadingPriority` the two values tested, the two outputs the list of the vendor tool.
 - **Setting a room unit to `Standby` and back clears its holiday period**: both years read 0 afterwards, day and month stay. Read the two years before, write them again once the unit has left Standby, and read them back. To clear a period on purpose, write 0 to the two years;
   the unit acknowledges a month 0 and keeps the old one. The description of the written `OperatingMode` of `fs1` and `fs3` says so.
+- **Legionella protection of the system manager: day and start time act.** `DHWLegionellaDay` and `LegionellaStartTime` of `ka`, changed over the bus, started a charge the same day at the quarter of an hour written, by the
+  manager's own clock; 7 is Sunday. Setting them back did not stop the charge in the ten seconds logged after it ([record](evidence/hot-water-start-2026-12-27.md)). No definition changes.
 - **Room unit for circuits 1 and 2: ten more settings are one value (metadata).** `LegionellaSolar`, `CircWithLegionella`, `DHWLegionellaDay`, `LegionellaCirculationTime`, `LegionellaSetpoint`, the four `SummerTime…` and `WTCDelay` of `fs2` carry `shared_with`:
   they are read there and written on `fs1`. A client may drop the `fs2` entity of each.
 - **Metadata**: a new optional key `write.values`, the entries that may be written when they are fewer than those of the field. A client that validates against a copy of the JSON Schema needs the new one.
