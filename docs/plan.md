@@ -13,11 +13,11 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.8.0`, 2026-12-26) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
+| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.9.0`, 2026-12-27) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
-| `aghulas/weishaupt2mqtt` | `v0.6.9` (add-on `0.15.0`) | All-in-one MQTT bridge, definitions 4.8.0, `install` access level |
-| `aghulas/ha-weishaupt` | `v2.16.0` | Home Assistant integration, definitions 4.8.0 in 6 languages |
+| `aghulas/weishaupt2mqtt` | `v0.7.0` (add-on `0.16.0`) | All-in-one MQTT bridge, definitions 4.9.0, `install` access level |
+| `aghulas/ha-weishaupt` | `v2.17.0` | Home Assistant integration, definitions 4.9.0 in 6 languages |
 
 ### Open pull requests
 
@@ -66,9 +66,10 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
-### Next definitions release: batch of 2026-12-27, local, not released
+### Definitions 4.9.0: released 2026-12-27
 
-[Changelog](../CHANGELOG.md), "4.9.0". To do before a release: the full bench (`scripts/release.sh`), push and tag (rule 8).
+[Changelog](../CHANGELOG.md), "4.9.0". In the bridge 0.7.0, the add-on 0.16.0 and the integration 2.17.0 (2026-12-27). Next: short versions 4.9.x, one per
+batch of what contributors prove, compatible with 4.9.0; what renames or retypes waits for 5.0.0, which has no date ([major-5.0.0.md](major-5.0.0.md)).
 
 - **Hypotheses**: 392 records, 343 open, 46 confirmed, 3 refuted. h526 (`AutomatDHWSetpoint` of the WTC-GB) confirmed from reads already on record: second path to `PowerDemand` at the level
   `service` on `bc1` to `bc4` ([record](../evidence/heat-demand.md)). Removed from `bc5`, hidden there until now: no system manager drives that boiler and none was read. No fixture: the request of this
