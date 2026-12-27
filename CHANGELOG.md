@@ -5,7 +5,23 @@ Release history of the Weishaupt / Kromschröder ebusd definitions published fro
 
 ## Unreleased
 
-Nothing public is renamed, retyped or removed; no write is added. One French label changes.
+Nothing public is renamed, retyped or removed. 37 settings that were read only can now be written. One French label and one description change.
+
+- **37 settings can be written**: 14 of the system manager (`ka`), 10 of the room unit of circuit 1 (`fs1`), 13 of the heating module of circuit 2 (`em2`). Each was changed on an installation,
+  read back changed, and set back on 2026-12-27 ([record](evidence/write-tests-2026-12-27.md)). As for every such write, ebusd with the run-time checksum is needed, and the source address `ff`.
+  - `ka`, all at the level `install`: `DHWSetbackTemp`, `DHWMaxTemp`, `DHWExcessTemp`, `DHWMaxLoad`, `DHWLoadingPriority`, `LegionellaStartTime`, `LegionellaSolar`, `CalorifierExcessTemp`, `DeCoupleExcessTemp`,
+    `ModulationDiffTemp`, `SummerTimeStartDay`, `SummerTimeStartMonth`, `SummerTimeEndDay`, `SummerTimeEndMonth`.
+  - `fs1`: `OperatingMode`, `DHWSetbackTemp`, `RoomSensorCorrection`, `SwitchOnAdvance`; at the level `install` `DHWMaxTemp`, `LegionellaStartTime`, `LegionellaSolar`, `WTCDelay`, `ReducedOperation`, `BuildingConstruction`.
+  - `em2`: `OperatingMode`, `SolarSetpointReduction`; at the level `install` `NormalSupplyTemp`, `SetbackSupplyTemp`, `FrostProtectionTemp`, `PumpSpeedMax`, `PumpSpeedMin`, `PumpSpeedVariant`, `RoomThermostatFunction`,
+    `RoomInfluenceP`, `OutsideSensorCorrection`, `ReducedOperation`, `SolarYieldHC`. The two flow setpoints are on the panel's user level; they have the level `install` because
+    `SupplyMaxTemp` and `SupplyMinTemp`, which bound them, have it: bridge 0.6.9 and integration 2.16.0 drop such a bound without a word when ebusd does not grant `install`.
+  - **Ranges are those of the vendor service tool**, which differ from the printed manuals in places: the reduced hot-water setpoint goes to 80 °C on `ka` and 85 °C on `fs1`, never above the hot-water setpoint (printed: 50), the maximum pump speed starts at 20 % (50), the
+    maximum hot-water temperature of `fs1` at 8 °C (40); that of `ka` ends at 65 °C (80). ebusd refuses a write outside the range; reads have none and show whatever the device holds.
+  - **Five of them need a newer client**: bridge 0.6.9 refuses to write `LegionellaStartTime` (`ka`, `fs1`), `OperatingMode` (`fs1`, `em2`) and `DHWLoadingPriority` (`ka`), and so does integration 2.16.0 connected directly to ebusd.
+    Nothing is sent. Behind the bridge, integration 2.16.0 with this metadata would show the last three as a choice, with every entry of the read list, and the bridge would refuse each write. All five are read as before. `OperatingMode` and `DHWLoadingPriority` write fewer entries than they read: the choices of the panel, and the two values tested.
+  - **Not writable**: `Adaptation` of `em2` acknowledged the write and kept its value. The same settings on the other room units and modules stay read only until they are tested there.
+- **Metadata**: a new optional key `write.values`, the entries that may be written when they are fewer than those of the field. A client that validates against a copy of the JSON Schema needs the new one.
+- **Description**: `DHWExcessTemp` of `ka` names its parameter, 576.
 
 - **WTC-GB: the hot-water setpoint in force**, `AutomatDHWSetpoint` (RAM `0x6f`), is no longer a hypothesis (h526). It equalled the hot-water setpoint in the heat demand of the system manager in 102 of 102 pairs on two
   boilers (50 °C), and again at 8 °C on another day ([record](evidence/heat-demand.md)). On `bc1` to `bc4` it is a second path to `PowerDemand`, read only, at the level `service`. The byte was read inside longer requests;

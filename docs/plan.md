@@ -68,7 +68,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ### Next definitions release: batch of 2026-12-27, local, not released
 
-[Changelog](../CHANGELOG.md), "Unreleased". To do before a release: the owner's word on the labels, the full bench (`scripts/release.sh`), push and tag (rule 8).
+[Changelog](../CHANGELOG.md), "Unreleased". To do before a release: the full bench (`scripts/release.sh`), push and tag (rule 8).
 
 - **Hypotheses**: 392 records, 343 open, 46 confirmed, 3 refuted. h526 (`AutomatDHWSetpoint` of the WTC-GB) confirmed from reads already on record: second path to `PowerDemand` at the level
   `service` on `bc1` to `bc4` ([record](../evidence/heat-demand.md)). Removed from `bc5`, hidden there until now: no system manager drives that boiler and none was read. No fixture: the request of this
@@ -81,23 +81,29 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   record: 2522 at `15` and 2422 at `fc` load their file, the 2.1 and 1.x none. WCM-SOL: still no file, no identification answer of one is on record; ask for that first ([record](../evidence/sol-identification.md)).
 - **Outside owners' data** recorded, six new fixtures, no definition changed. To ask for: register 2585 on a WCM-FS 27.26 without a manager (h553), the WRSol clock and fault page beside their bytes, I38 and I39
   beside byte 6 of the status.
-- **French name of the circulation request**: "Demande de bouclage" everywhere, to be accepted by the owner.
+- **French name of the circulation request**: "Demande de bouclage" everywhere, accepted by the owner on 2026-12-27.
 - **`Broadcast/Error`** loads and decodes; no metadata entry, because it is one message for all senders and only `E000` is on record from these devices. Open: the text during a real fault.
 - **"Compatibility"** in `docs/companion-contract.md` now matches "Versions" below.
 - **Audit of the evidence on 4.8.0, by script**: every public message cites an existing record. 43 groups cite none that quotes their exact request; the 13 whose records did not name the message were read and are
   supported, and 12 of them are now named in [the record of the settings' coding](../evidence/vendor-tool-settings-coding-2026-12-23.md). The other 30 were not read again one by one.
 
-### Write lines of 38 settings: prepared, not merged (2026-12-27)
+### Write lines of 37 settings: tested 2026-12-27, in the next release
 
-System manager 14, room unit 1 10, heating module 2 14, on the local branch `suite/ecritures` of both repositories. They wait for the results of the write tests, which are the operator's (rule 7); nothing is proven yet. Then:
-complete the record, drop the settings that were not taken (write line, metadata, evidence key, any `above` / `below` that names them), add the write fixtures, reword the commit messages, run the checks and the bench.
-Before a merge, from an independent check:
+System manager 14, room unit 1 10, heating module 2 13 ([record](../evidence/write-tests-2026-12-27.md)). All 38 settings of the test were back at their first value at the end. `Adaptation` of `em2` acknowledged
+the write and did not take it: read only. The owner's decisions of the same day: the ranges of the vendor service tool's form, not the narrower printed ones; write lists with the choices of the panel only; the other
+room units and modules stay read only until they are tested themselves.
 
-- the write lines of `DHWSetbackTemp`, `DHWMaxTemp` and `WTCDelay` of `fs1` and of the two summer-time days of `ka` have no range in the CSV, so ebusd itself does not bound them: put the ranges there, or have the owner accept it;
-- two ranges are wider than the printed manual (pump speed from 20 %, reduced hot-water setpoint up to 60 °C);
-- clients: a write list shorter than the read list (`OperatingMode`, `DHWLoadingPriority`) and a time-of-day write (`LegionellaStartTime`) are refused by the bridge today.
+Open:
 
-The other room units and modules stay read only until they are tested themselves.
+- **Clients**: `LegionellaStartTime` (`ka`, `fs1`), `OperatingMode` (`fs1`, `em2`) and `DHWLoadingPriority` (`ka`) are refused by the bridge 0.6.9 and by the integration 2.16.0 on a direct connection until a new version writes the type `TTQ` and reads
+  `write.values`. Behind the bridge the integration 2.16.0 builds its choices from the metadata alone: it would offer `OperatingMode` and `DHWLoadingPriority` with every entry of the read list, and the bridge would refuse
+  the write. So the new versions come before, or with, the integration that brings this metadata. Both published versions also drop `below` / `above` when ebusd does not grant the level of
+  the sibling's own write. So `NormalSupplyTemp` and `SetbackSupplyTemp` of `em2` are written at `install`, as the flow limits that bound them: without that level they are refused, with it the bounds hold.
+- `DHWSetpoint` of `ka`: the vendor form bounds it by `DHWSetbackTemp` and `DHWMaxTemp`; our setting, written since the first releases, is not bounded by them.
+- `DHWLoadingPriority` of `ka`: the manual says the direct circuit always has "priority" and hides the parameter, so the panel offers no choice there; the register took Parallel, an effect was not observed. The owner confirms the write line or drops it.
+- `DHWMaxTemp` of `fs1` has the form's lower end, the reduced hot-water setpoint: it can be set below the hot-water setpoint.
+- `Adaptation`: the vendor tool's own write of it on the simulator would show whether the telegram differs.
+- The ends of the ranges were not tried on a device: one neighbouring value per setting was written.
 
 ### Definitions 4.8.0: released 2026-12-26
 

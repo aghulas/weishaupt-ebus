@@ -242,7 +242,8 @@ itself, without sending anything: the attribute `run_time_checksum` of its write
 
 **Access levels (from 4.0.0).** The settings the room unit, the heating module and the system
 manager show only on their installer level (menu key held 3 s) have their write line at the
-ebusd access level `install`: the column *Level* of the table below, 41 write lines. ebusd
+ebusd access level `install`: the column *Level* of the table below, 72 write lines, among them
+`NormalSupplyTemp` and `SetbackSupplyTemp` of `em2`, which are on the user level but bounded by two of these settings. ebusd
 hides a line with a level from every client not granted it, so without it `ebusctl find -w`
 does not list these settings and `ebusctl write` answers `ERR: element not found` and sends
 nothing (also `write -h` with the bytes). Reading them needs no level. To write them, start
@@ -300,10 +301,10 @@ address, read-back, a confirmation for the settings that act on the regulation).
 
 ### What can be written
 
-The 87 settings by circuit and message name (the six holiday dates of `fs2` are those of `fs1`,
+The 124 settings by circuit and message name (the six holiday dates of `fs2` are those of `fs1`,
 one period for both, written on `fs1`; their write lines stay in the CSV). *Values*: the range ebusd refuses to leave (`ERR:
-argument value out of valid range`, nothing sent), or the value list (an unknown entry: `ERR:
-element not found`). `*`: the range is in the metadata only (the CSV cannot carry it); ebusd does
+argument value out of valid range`, nothing sent), or the value list (an entry
+that is not in it is refused too). `none` for `LegionellaStartTime`: a time of day in quarter hours, 00:00 to 23:45, which ebusd does not check. `*`: the range is in the metadata only (the CSV cannot carry it); ebusd does
 not refuse a value outside it. Until 3.8.0 the holiday years had no range (`none`); the Home
 Assistant integration did not offer these six in its 2.x versions. *Step*: the step of
 the setting; ebusd does not refuse a value off the step. *Source*: `ff` = `-s ff`, `31` = ebusd's
@@ -315,21 +316,35 @@ the workbench.
 | Circuits | Message | Values | Step | Unit | Source | Level |
 |---|---|---|---|---|---|---|
 | ka | `BlockingTime` | 0 to 30 | 1 | min | `ff` | `install` |
+| ka | `CalorifierExcessTemp` | 0 to 10 | 0.5 | K | `ff` | `install` |
 | ka | `CalorifierSwitchDiff` | 1 to 7 | 0.5 | K | `ff` | `install` |
 | ka | `ChangeOverTime` | 0 to 250 | 1 | h | `ff` | `install` |
 | ka | `CircWithLegionella` | off, on |  |  | `ff` | `install` |
+| ka | `DHWExcessTemp` | 10 to 30 | 0.5 | K | `ff` | `install` |
 | ka | `DHWLegionellaDay` | off, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday |  |  | `ff` | `install` |
 | ka | `DHWLoadTime` | 0 to 180 | 10 | min | `ff` | `install` |
+| ka | `DHWLoadingPriority` | Priority, Parallel |  |  | `ff` | `install` |
+| ka | `DHWMaxLoad` | 10 to 100 | 1 | % | `ff` | `install` |
+| ka | `DHWMaxTemp` | 8 to 65 | 0.5 | °C | `ff` | `install` |
+| ka | `DHWSetbackTemp` | 8 to 80 | 0.5 | °C | `ff` | `install` |
 | ka | `DHWSetpoint` | 40 to 60 | 0.5 | °C | `ff` | `install` |
 | ka | `DHWSwitchDiff` | -10 to -1 | 0.5 | K | `ff` | `install` |
+| ka | `DeCoupleExcessTemp` | 1 to 10 | 0.5 | K | `ff` | `install` |
 | ka | `DeCoupleMaxTemp` | 8 to 78 | 0.5 | °C | `ff` | `install` |
 | ka | `DeCoupleMinTemp` | 8 to 78 | 0.5 | °C | `ff` | `install` |
 | ka | `LegionellaCirculationTime` | 180 to 1200 | 60 | s | `ff` | `install` |
 | ka | `LegionellaSetpoint` | 40 to 80 | 0.5 | °C | `ff` | `install` |
+| ka, fs1 | `LegionellaSolar` | off, on |  |  | `ff` | `install` |
+| ka, fs1 | `LegionellaStartTime` | none |  |  | `ff` | `install` |
+| ka | `ModulationDiffTemp` | 5 to 20 | 0.5 | K | `ff` | `install` |
 | ka | `ModulationMax` | 30 to 100 | 1 | % | `ff` | `install` |
 | ka | `ModulationMin` | 30 to 100 | 1 | % | `ff` | `install` |
 | ka | `RegulationI` | 10 to 200 | 1 |  | `ff` | `install` |
 | ka | `RegulationP` | 10 to 300 | 1 |  | `ff` | `install` |
+| ka | `SummerTimeEndDay` | 1 to 31 | 1 |  | `ff` | `install` |
+| ka | `SummerTimeEndMonth` | January, February, March, April, May, June, July, August, September, October, November, December |  |  | `ff` | `install` |
+| ka | `SummerTimeStartDay` | 1 to 31 | 1 |  | `ff` | `install` |
+| ka | `SummerTimeStartMonth` | January, February, March, April, May, June, July, August, September, October, November, December |  |  | `ff` | `install` |
 | ka, em1, fs1, fs2, fs3 | `SupplyMaxTemp` | 8 to 82 | 0.5 | °C | `ff` | `install` |
 | em1, em2, em3, fs1, fs2, fs3 | `GradientCurve` | 2.5 to 40 * | 0.5 |  | `ff` |  |
 | em1, em2, em3, fs1, fs3 | `RoomFrostProtectionTemp` | 4 to 16 | 0.5 | °C | `ff` |  |
@@ -337,10 +352,26 @@ the workbench.
 | em1, em2, em3, fs1, fs3 | `RoomSetbackTemp` | 10 to 21.5 * | 0.5 | °C | `ff` |  |
 | em1, em2, em3, fs1, fs2, fs3 | `SummerWinterChangeOverTemp` | 8 to 30 | 0.5 | °C | `ff` |  |
 | em1, fs1, fs2, fs3 | `SupplyMinTemp` | 8 to 82 | 0.5 | °C | `ff` | `install` |
+| em2 | `FrostProtectionTemp` | -10 to 10 | 0.5 | °C | `ff` | `install` |
+| em2 | `NormalSupplyTemp` | 8 to 85 | 0.5 | °C | `ff` | `install` |
+| em2, fs1 | `OperatingMode` | Standby, HeatingOperation, SetbackOperation, HolidaySummer, HeatingProgram1, HeatingProgram2, HeatingProgram3 |  |  | `ff` |  |
+| em2 | `OutsideSensorCorrection` | -4 to 4 | 0.5 | K | `ff` | `install` |
+| em2 | `PumpSpeedMax` | 20 to 100 | 1 | % | `ff` | `install` |
+| em2 | `PumpSpeedMin` | 20 to 100 | 1 | % | `ff` | `install` |
+| em2 | `PumpSpeedVariant` | ByOperatingLevel, ByCurve |  |  | `ff` | `install` |
+| em2, fs1 | `ReducedOperation` | Antifreeze, Setback |  |  | `ff` | `install` |
+| em2 | `RoomInfluenceP` | 1 to 20 | 1 |  | `ff` | `install` |
+| em2 | `RoomThermostatFunction` | -1 to 3 | 1 | K | `ff` | `install` |
+| em2 | `SetbackSupplyTemp` | 8 to 85 | 0.5 | °C | `ff` | `install` |
+| em2 | `SolarSetpointReduction` | 0 to 10 | 0.1 | K | `ff` |  |
+| em2 | `SolarYieldHC` | Off, HeatingProgram3, SupplyMax |  |  | `ff` | `install` |
 | em2, em3 | `SupplyMaxTemp` | 8 to 82 | 0.5 | °C | `31` | `install` |
 | em2, em3 | `SupplyMinTemp` | 8 to 82 | 0.5 | °C | `31` | `install` |
 | fs1, fs2, fs3 | `BoilerMCBoostTemp` | 0 to 20 | 0.5 | K | `ff` | `install` |
+| fs1 | `BuildingConstruction` | Heavy, Light |  |  | `ff` | `install` |
 | fs1, fs2, fs3 | `ControlVariation` | ConstantFlow, Outside, OutsideAndRoom, Room |  |  | `ff` | `install` |
+| fs1 | `DHWMaxTemp` | 8 to 80 | 0.5 | °C | `ff` | `install` |
+| fs1 | `DHWSetbackTemp` | 8 to 85 | 0.5 | °C | `ff` |  |
 | fs1, fs2, fs3 | `DHWSetpoint` | 40 to 60 | 0.5 | °C | `ff` |  |
 | fs1, fs2, fs3 | `FrostProtectionLimitTemp` | -20 to 0 | 0.5 | °C | `ff` | `install` |
 | fs1, fs3 | `HolidayEndDay` | 1 to 31 | 1 |  | `ff` |  |
@@ -350,7 +381,10 @@ the workbench.
 | fs1, fs3 | `HolidayStartMonth` | 1 to 12 | 1 |  | `ff` |  |
 | fs1, fs3 | `HolidayStartYear` | 0 to 99 | 1 |  | `ff` |  |
 | fs1, fs2, fs3 | `HolidayTempLevel` | Antifreeze, Setback |  |  | `ff` |  |
+| fs1 | `RoomSensorCorrection` | -5 to 5 | 0.1 | K | `ff` |  |
+| fs1 | `SwitchOnAdvance` | 0 to 270 | 5 | min | `ff` |  |
 | fs1, fs2, fs3 | `SwitchOnRuntime` | 0 to 240 | 15 | min | `ff` | `install` |
+| fs1 | `WTCDelay` | 0 to 240 | 10 | s | `ff` | `install` |
 <!-- SETTINGS-TABLE-END -->
 
 ### Hypotheses (level NOT_YET_CONFIRMED)
@@ -590,13 +624,13 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   a room unit took and returned 0, but its display was not read with 0 set). The upper limit:
   4 h set in the vendor service tool read raw 16 (240 min); through ebusd, raw values above 10 (150 min)
   were not written on the test installation.
-- **`OperatingMode` (`12 01`), read only:** the value list is the one the vendor's eBUS /
+- **`OperatingMode` (`12 01`):** written on `fs1` and `em2` only, with the seven choices of the panel; read only elsewhere. The value list is the one the vendor's eBUS /
   Modbus gateway manual gives for the operating mode (83272304, p. 46). That it is the list of
-  this register rests on the value 11 (heating program 1), seen on the bus; the other values
-  have not been read. Not defined on `15.w.ka` and `50.w.em1`.
+  this register rests on the value 11 (heating program 1), seen on the bus; 1, 4 and 12 were written and read back
+  since, the others are taken from the list. Not defined on `15.w.ka` and `50.w.em1`.
 - **`DHWLoadingPriority`:** `0` (`Priority`) and `2` (`Parallel`) are established; `1`
-  (`Sliding`) follows by elimination. Read only.
-- **`DHWExcessTemp`:** which vendor parameter it is, is not established.
+  (`Sliding`) follows by elimination. On `ka` the first two can be written; read only elsewhere.
+- **`DHWExcessTemp`:** parameter 576 of the system manager.
 - **`ForcedVenting` (operating phase 9):** never seen on the bus. The name is the phase 9 of the
   oil boiler WTC-OB (its manual, 83314005); a WTC-GB lists phases 0 to 8 only, and a WTC 15-A …
   32-A uses 9 for its post-purge.
