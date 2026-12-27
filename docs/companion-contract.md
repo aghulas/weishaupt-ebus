@@ -201,6 +201,14 @@ Up to 3.1.2, with a system manager and a WTC-A 12.00 / 03.15 or a WTC-OB, ebusd 
 consumer still serving those releases should not read the manager's state from the boiler's
 status message in that case.
 
+**Messages of the broadcast files that are not in the metadata.** Of the broadcast files only
+`broadcast/KaStatus` and `broadcast/Datetime` have an entry. The others load too and `find` lists them:
+`Error` (`fe 01` to `fe`), `Id`, `IdQuery`, `IdAnswer`, `Queryexistence`, `Signoflife` and the messages for room
+controllers. A client makes no entity of them. `Error` decodes on these buses, but it is one ebusd
+message for every sender: it holds the text of whichever device sent last. All those on
+record from the boiler, the system manager and the room units are `E000`; which text a real fault gives is not known. The faults to show are the
+fault messages of each device ("Code lists").
+
 ### Menu
 
 A tree per device type, as a flat list with `parent` (empty at the root). `source` names the
@@ -771,11 +779,14 @@ rejects a file that has them.
 
 ## Compatibility
 
-The rule is in `docs/plan.md`, "Conventions", "Versions". In short: the second number of a
-definitions version changes when a message or a field is renamed, removed, retyped or
-inserted, or when `schema` changes; the third for additions. A consumer states the range it
-accepts and still compares, message by message, with what ebusd loaded (`find -f`), because
-ebusd cannot tell which release it runs.
+The rule is in `docs/plan.md`, "Conventions", "Versions". In short, since 1.0.0 the first number of a
+definitions version changes when a published message or field is renamed, removed, retyped or
+inserted before others, or when `schema` changes; the second for additions; the third for corrections
+and small additions. (Up to 0.6.0 the second number marked a breaking change.) The exceptions
+the owner made within a first number are named in `docs/plan.md` and in the release notes. An
+addition can be a new optional key in the metadata: a consumer ignores the keys it does not know. A
+consumer states the range it accepts and still compares, message by message, with what ebusd
+loaded (`find -f`), because ebusd cannot tell which release it runs.
 
 ## Fixtures
 
