@@ -126,6 +126,8 @@ Three manuals of the series give the phases of info value I10, and they differ f
 - **The one phase 8 on record fits the later list**: WTC 45-A, software 12.00, after the flame and both valves went off and 30 s before phase 0
   ([wtc45a-third-party-data.md](wtc45a-third-party-data.md)). Its owner calls it a check of valve V2, as the first list does.
 - The log of a WTC 25-A 03.15 ([wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md)) has only the phases 0 and 6.
+- A WTC-G shows the same split: 0 to 9 in the manual of 2005, 0 to 8 in that of 2016, and its owner sees 8 right after the burner and never 9
+  ([wcm-com.md](wcm-com.md), "Operating phase 373 of a WTC-G"; a statement, another series).
 - Whether the automat changed or only the manual, and which list holds for 03.06, 03.15 and 12.00, is not known. **So nothing is renamed.** It would take the
   panel's I10 and the gas valves, or the fan speed, during one shutdown of each software.
 

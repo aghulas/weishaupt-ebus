@@ -290,6 +290,11 @@ re-verified byte by byte.
   - 18 for about a minute at a burner start, on the other installation.
 
   Our phase list stops at 9.
+
+  The owner of the first of these, software 61491, wrote later (2026-12-21,
+  [comment](https://github.com/sebastianrak/ha-weishaupt-wcm-com/issues/2#issuecomment-7908256525)): 8 follows the burner's operation directly, 9 never occurs, and a value above 8
+  shows for one poll just before a burner start, with no fault. Two editions of the manual differ in their lists, they write: 0 to 9 in 2005, 0 to 8 in 2016. So 8 fits the
+  post-purge on that boiler. The statement has no bytes, and we have not read the two editions for it.
 - **The gateway's data logger:** `GET /x.csv?a=&b=`, 8 channels at one value per minute, kept for
   years.
 - **Server quirks:**
