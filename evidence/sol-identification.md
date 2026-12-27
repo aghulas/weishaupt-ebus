@@ -477,12 +477,33 @@ speed 1 % at 16:06):
 | `0xf544` | TK2, collector 2 | `0xf550` | `00 00` | one collector field |
 | `0xf56c` / `0xf56e` | TKV / TKR, collector flow/return | `0xf578` / `0xf57a` | `c8 00` / `00 00` | 20.0 / 0; sensors not known to be fitted |
 | `0xf58c` | VolumStrom, flow ×10 l/h | `0xf598` | `00 00` | 0, pump off |
-| `0xf430` | ErrorBits | `0xf43c` (or `0xf436`) | not dumped | — |
-| `0xf5b4` | WE_sperre | `0xf5c0` | not dumped | — |
-| `0xfc00` | time and weekday | `0xfc00` or shifted | not dumped | — |
+| `0xf430` | ErrorBits | `0xf43c` (or `0xf436`) | not dumped; 2026-12-18: `06 01` at `0xf436` | not compared, see below |
+| `0xf5b4` | WE_sperre | `0xf5c0` | not dumped; 2026-12-18: `01` | not compared, see below |
+| `0xfc00` | time and weekday | `0xfc00` or shifted | not dumped; 2026-12-18: `e3 18 11 0b` | not compared, see below |
 
 None of these was defined on that dump: zeros fit any address, and `0xf53e` is one point.
 `0xf53c` was established on 2026-12-18 with the pump running (section "Pump speed").
+
+**The three places the first dump left out** (added 2026-12-27). The owner of the 2522 unit read them on 2026-12-18
+([comment of 09:16 UTC](https://github.com/aghulas/weishaupt-ebus/issues/8#issuecomment-7836021467), pump at rest), service `09 00`, length byte of the answers left out:
+
+| Request at `15` | Answer | What it holds |
+|---|---|---|
+| `30 f4 0c` | `00 00 00 00 00 00 06 01 80 00 00 00` | `0xf436` = `06`, `0xf437` = `01`, `0xf438` = `80`, the rest of `0xf430` to `0xf43b` zero |
+| `00 fc 04` | `e3 18 11 0b` | four bytes from `0xfc00` |
+| `48 f5 02` | `19 00` | 25, as in the dump of the day before; the total yield was the same too |
+| `a0 f5 0c` | `00 00 00 00 00 00 00 00 00 00 00 00` | |
+| `ac f5 0c` | `00 00 00 00 00 00 00 00 00 00 00 01` | `0xf5b4` = `00`, `0xf5b7` = `01` |
+| `b8 f5 0c` | `00 0e 00 00 00 ff 03 00 01 19 37 06` | `0xf5c0` = `01` |
+| `c4 f5 0c` | `00 00 00 00 00 ff 03 00 00 00 00 00` | |
+| `d0 f5 0c` | `03 04 01 02 b0 00 00 00 00 80 00 00` | |
+
+- **Error bits.** With the shift of `0x06` of the hot-water sensors, `0xf436` would be the error word, and it is not zero. The owner reported no fault, and
+  the panel's fault page is not in the post. So either the place is another one or some bits are set in normal operation. `0xf43c`, the place with the
+  shift of `0x0c`, was not read. No message.
+- **Clock.** `0b` = 11 and `11` = 17 could be 11:17 and `18` = 24 the seconds, on a controller left on summer time: the comment was posted at 10:16 local time. That is
+  a guess from one answer, at least a minute fast, without the controller's own clock beside it; `e3` is not explained. No message.
+- **Heat source blocked.** `0xf5c0` = `01` with the pump at rest: one value, nothing beside it. No message.
 
 **Not verified.** The vendor document itself (a transcription, version 8_16, 2007) and which
 software versions besides v2.40 it covers. The map at v2.40 on a bus: no panel comparison has been
