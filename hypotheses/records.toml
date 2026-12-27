@@ -654,10 +654,11 @@ sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0003362-ram-2b-v1, wtc-0003362-ram-2b-v2, wtc-0003362-ram-2b-vv, wtc-0003362-ram-2b-vm, wtc-0003362-ram-2b-puhz: symbol file 0003362, boiler window; the simulator did not answer these items" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
   { kind = "report", ref = "evidence/wtc25a-sw0315-live-values.md", answer = "00 63", note = "WTC 25-A 03.15, its owner, 2026-12-25: both gas valves and the pump in operation; 00 40 with the pump alone, 00 00 at rest. Bit 20 on with the valves, not named by the tool" },
+  { kind = "report", ref = "evidence/wtc25a-sw0315-pump-and-load.md", answer = "00 c4", note = "the same boiler, 2026-12-26, one read: output MFA and pump on, burner off, pump signal 60 as set for hot water (P45); bit 80, not named by the tool, on as well. 00 60 at a start before the valves opened: bit 20 is not a valve" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
-targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "open: valve 1 against valve 2 (only seen together), the outputs MFA and VA (never on)" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "open: valve 1 against valve 2 (only seen together), the output MFA (on once, nothing seen at the output) and VA (never on)" }
 
 [[hypothesis]]
 id = "h037"
@@ -4144,14 +4145,14 @@ batch = 10
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatFanPWM"
 memory = { area = "ram", address = 0x77, length = 1 }
-unread = { established = "InstallerParameters", evidence = "wtc25a-sw0315-third-party-reads", note = "no answer to this very request is on record; the automat answers other RAM addresses (evidence/wtc25a-sw0315-live-values.md) and the service in the established read, the 50 00 read of EEPROM 0x1b to 0x26 that another WTC 25-A answered (request df b2 1b), P42 and P43 equal to its display" }
-claim = "RAM byte 0x77 of the gas automat 03.xx holds fan PWM signal, raw, 0.4 % a step; never read on any bus."
+claim = "RAM byte 0x77 of the gas automat 03.xx holds fan PWM signal, raw, 0.4 % a step."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: two values set in this byte, both shown as claimed (03.15); no real automat" },
+  { kind = "report", ref = "evidence/wtc25a-sw0315-pump-and-load.md", answer = "00 2d", note = "WTC 25-A 03.15, its owner, 2026-12-26: 45 twice in steady operation; 00 31 and 00 7b near a start; 00 00 with the burner off. Nothing beside it" },
 ]
 expect = { range = [0, 255], unit = "" }
 compare = { what = "the fan PWM in the vendor tool, 0.4 % a step", level = "display" }
-targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "a read of this automat by its owner settles it; reports through the add-on's GitHub report" }
+targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "read with the burner on, but no window or panel value beside it: the panel shows the speed (I23), not the PWM" }
 
 [[hypothesis]]
 id = "h452"
@@ -5319,14 +5320,14 @@ batch = 12
 circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
 message = "AutomatCycleLock"
 memory = { area = "xram", address = 0xb3, length = 2 }
-unread = { established = "EventCounters", evidence = "survey-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
 claim = "XRAM 0xf0b3 to 0xf0b4 of the automat, asked by the low byte 0xb3 without the page (its default page), holds the burner cycle lock in seconds, high byte first; whether it counts down or up is not known."
 sources = [
   { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table WH11928: place, order, coding" },
+  { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-23.md", note = "08 and 18 answered 00 ff 00 00 on 2026-12-23, burners off: the two bytes read behind XRAM 0x77, request 07 03 77 13 b3; the last two bytes are this field, 0; P34 is off on both boilers" },
 ]
-expect = { range = [0, 1092], unit = "min" }
+expect = { range = [0, 1092], unit = "min", read_here = "0 on 08 and 18, P34 off" }
 compare = { what = "the cycle lock P34 after a burner stop: two reads a minute apart", level = "display" }
-targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note = "one read of this message beside the panel settles it" }
+targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note = "needs a boiler with P34 set, just after a burner stop: with P34 off the value stays 0" }
 
 [[hypothesis]]
 id = "h524"
@@ -5362,19 +5363,21 @@ targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"
 
 [[hypothesis]]
 id = "h526"
-status = "open"
+status = "confirmed"
 batch = 12
-circuits = ["bc1", "bc2", "bc3", "bc4", "bc5"]
+circuits = ["bc1", "bc2", "bc3", "bc4"]
 message = "AutomatDHWSetpoint"
 memory = { area = "ram", address = 0x6f, length = 1 }
-unread = { established = "EventCounters", evidence = "survey-reads", note = "no answer to this very request is on record; the automat answers the service in the established read" }
 claim = "RAM 0x6f of the automat holds the hot-water setpoint in force, signed."
 sources = [
   { kind = "vendor-tool", ref = "evidence/boiler-code-reading-2026-12-25.md", note = "code of the boiler window and its symbol table WH11928: place, order, coding" },
+  { kind = "bus-read", ref = "evidence/heat-demand.md", note = "18 answered 00 20 32 on 2026-11-19: the byte read behind RAM 0x6e, request 93 01 6e 01 6f; 50 in 102 of 102 reads of 08 and 18, 50.0 in the last byte of the manager's heat demand just before each" },
+  { kind = "bus-read", ref = "evidence/ebusd-test-session-2026-12-23.md", note = "08 answered 00 08 04 on 2026-12-23: the byte read before RAM 0x71, request 31 01 6f 01 71; 8 on 08 and 18, 8 in the heat demand to boiler 1 and 8.0 in ka/DHWSetValue within ten minutes" },
 ]
 expect = { range = [-40, 90], unit = "°C" }
-compare = { what = "the hot-water setpoint of a boiler that heats a tank itself", level = "display" }
-targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note = "one read of this message beside the panel settles it" }
+compare = { what = "the last byte of the heat demand the cascade manager sends to the boiler, in half degrees (PowerDemand)", level = "bus" }
+targets = { devices = ["WTC-GB with the R5 automat"], software = ["1104"], note = "read on two boilers behind a system manager, in two longer requests" }
+outcome = { date = "2026-12-27", evidence = "heat-demand", by = "owner", summary = "50 beside 50.0 in the heat demand of the manager in 102 of 102 pairs, 8 beside 8 in the heat demand to boiler 1 five weeks later; second path to PowerDemand at 08, 18, 38 and 78, removed at f8, where no system manager drives the boiler; this request of one byte has not been sent yet" }
 
 [[hypothesis]]
 id = "h527"

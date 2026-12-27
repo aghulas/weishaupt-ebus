@@ -133,6 +133,14 @@ minimum 25 % while asked 2 % (15:04, status telegram of the boiler, lot A). The 
 of the boiler says the info value i13 shows a power setpoint in % when the boiler is driven by
 a cascade (WTC manual 83251704, p. 46).
 
+**`AutomatDHWSetpoint`** (h526, confirmed on 2026-12-27 from these reads) takes RAM `6f` alone, request `33 01 6f`. The second value is of
+2026-12-23: `31 01 6f 01 71` answered `00 08 04` at `08` and `00 08 d8` at `18`, 8 °C, with 8 °C in the heat demand to boiler 1 and
+8.0 in `DHWSetValue` of `ka` within ten minutes ([ebusd-test-session-2026-12-23.md](ebusd-test-session-2026-12-23.md)). So 50 and 8, each equal to the telegram. It is a
+second path to a value ebusd receives (level `service`, twin `PowerDemand`) at `08`, `18`, `38` and `78`. At `f8` the message is removed: boiler E is never under a
+system manager, none was read, and what the byte holds there is not known. Not verified: the
+request of one byte itself, which has not been sent; the value on a boiler without a system manager, or driven by a gateway;
+a setpoint with a half degree, which the telegram can carry and this byte cannot.
+
 ### Byte 1 and the burner (2026-11-18)
 
 Telegram `10 → 13` and the status the second boiler sends to the manager (`Boiler2Status` of

@@ -92,7 +92,8 @@ byte `00`. RAM `0x5f` was `09` and `0x6a` was `40` in every round, the broadcast
   pp. 44 and 45, WTC 45-A and 60-A).
 - **Outputs.** Bit `40` came on alone in the round of 22:52:20 with the burner off, and stayed on after it: the pump. Bits `01` and `02`, the gas valves, only came
   and went together, with the ionisation signal. So which is valve 1 is not shown. Bit `20` came and went with them; the vendor tool has no
-  name for it. `04` and `08` (outputs MFA and VA) were never on.
+  name for it. `04` and `08` (outputs MFA and VA) were never on that evening; the next day `04` was on once, and `20` came on
+  before the valves ([wtc25a-sw0315-pump-and-load.md](wtc25a-sw0315-pump-and-load.md), "Not verified").
 - **Fan.** The second byte is the actual speed: `30` x 30 = 1440, I23 144, while the flow and the ionisation were read as well. The first is plausible as
   the set speed: at ignition `63 73` (2970 and 3450 1/min), in operation `30` or `31` beside `30`, and at shutdown `00 06`, already 0 while the fan still turned. The panel does not
   show a set speed. Public in 4.8.0: the actual speed alone; the message skips the first byte.

@@ -61,8 +61,9 @@ The first byte is the status, `00`.
 
 ## What this does not prove
 
-One moment, with the burners off: the matches of `0x6f` and `0x71` rest on one value each. The names are
-those of the tool's symbol table.
+One moment, with the burners off: the match of `0x71` rests on one value. `0x6f` has a second one, 50 °C, read on 2026-11-19
+beside the heat demand of the manager ([heat-demand.md](heat-demand.md)). The names are those of the tool's symbol table. `0xb3` to `0xb4` at 0
+says nothing of the scale: P34, the cycle lock, is off on both boilers.
 
 ## Date
 

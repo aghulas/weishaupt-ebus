@@ -283,7 +283,9 @@ another circuit): the hot-water and circulation programs read at the system mana
 42 of 42 slots, evidence `modules-programs`.
 
 Further uses: the three temperatures of `ga315` at `08` (4.7.1, twin `Status`) and its burner load (4.8.0, twin `Status` field `load`); `DHWSetValue` and `CirculationRequest` of the room units
-(4.8.0, registers 3 and 2575, twins `PowerDemand` fields `dhwsettemp` and `ukn2`), evidence `ww-push-room-unit`.
+(4.8.0, registers 3 and 2575, twins `PowerDemand` fields `dhwsettemp` and `ukn2`), evidence `ww-push-room-unit`;
+`AutomatDHWSetpoint` of `bc1` to `bc4` (h526, RAM `0x6f`, twin `PowerDemand` field `dhwsettemp`), evidence `heat-demand`. It has no
+fixture yet: the byte was read inside longer requests, and the request of this one byte has not been sent.
 
 ## Batch 19 (2026-12-27)
 
