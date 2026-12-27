@@ -1,11 +1,12 @@
-# Operating mode of the room units and modules (`12 01`, read)
+# Operating mode of the room units and modules (`12 01`)
 
 ## What
 
-`OperatingMode`, read only, on the three room units (`fs1`–`fs3`, slaves `35`, `75`, `f5`) and
+`OperatingMode`, read on the three room units (`fs1`–`fs3`, slaves `35`, `75`, `f5`) and
 the two heating modules (`em2`, `em3`, slaves `51`, `52`): `PBSB 50 22`, ID `09 12 01`
 (precomputed checksum `09`, register `12 01`, number 274 in the vendor service tool), codec
-`UIN` with the value list `operatingMode` in `src/wolf/wtc_inc.tsp`:
+`UIN` with the value list `operatingMode` in `src/wolf/wtc_inc.tsp`. Read only up to 4.8.0; written since on `fs1`, `fs3`, `em2` and `em3`,
+with the seven values of the table (list `operatingModeWritten`):
 
 | value | name | meaning (heating circuit) |
 |---|---|---|
@@ -96,8 +97,8 @@ the list, and the comment of the definition says so:
 - it has never been read on this project's bus.
 
 The entry only names a 20 if a unit sends one; without it ebusd showed the number. The existing
-values, their names and the message are unchanged, and the message stays read only, so no
-write can send 20. Chosen over leaving the value unnamed to serve the 8002 installation now.
+values, their names and the message are unchanged. The message was read only then; the write
+lines added after 4.8.0 have a list without 20, so no write can send it. Chosen over leaving the value unnamed to serve the 8002 installation now.
 
 ## Equipment
 
@@ -113,11 +114,11 @@ Bus reads 2026-11-17 and 2026-11-19; manual pages read 2026-11-27.
 
 - That `12 01` is the register of the gateway's operating mode (one read of a unit in
   standby or reduced, above).
-- Values 1, 3, 4, 5 and 13 on this installation; 12 only on the modules, where it is not in
-  effect.
+- Values 3, 5 and 13 on this installation; 12 only on the modules, where it is not in
+  effect. 1 and 4 were read on `fs1` and `fs3` in the write tests of 2026-12-27; the panel was not looked at.
 - Whether a value outside the list occurs (the third-party bridge names 255, "control centre",
   which no vendor page lists).
 - Value 20, named `BoilerStandby` from 3.7.0 (below): never read on this bus.
 - The vendor code P111 on a screen (published from the service tool's form, 3.7.0).
-- Writing: the gateway writes this mode, but this project does not (rule 7); the definition is
-  read only.
+- Writing: tested by the operator on 2026-12-27 on `fs1` and `em2` ([record](write-tests-2026-12-27.md)), `fs3` and `em3` ([record](write-tests-2-2026-12-27.md)), written there since. Standby and back
+  clears the years of the holiday dates of a room unit. Not tried on `fs2`.

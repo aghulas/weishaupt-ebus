@@ -175,8 +175,8 @@ done, and changing a setting is the operator's (rule 7). The message is read onl
 lot, so no value of the list is ever sent.
 
 **Since then (2026-12-27).** 2 = `Parallel` is established on a room unit
-([register-survey-findings.md](register-survey-findings.md)); 1 = `Sliding` follows by elimination and
-has not been read. The register of the manager took 2 and gave it back in the
+([register-survey-findings.md](register-survey-findings.md)); 1 = `Sliding` was written to the
+three room-unit addresses and read back the same day ([second session](write-tests-2-2026-12-27.md)), its name from the list of the vendor tool; the manager has not held it. The register of the manager took 2 and gave it back in the
 [write tests](write-tests-2026-12-27.md), so `Priority` and `Parallel` can be written since; whether the
 manager acts on it was not observed.
 

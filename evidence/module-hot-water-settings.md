@@ -47,4 +47,5 @@ bytes back and the screen showed the chosen values. 60 min as `3c 00` settles th
   the system manager's register 320, which has this coding.
 - `fs4` to `fs8`: no reading on record; a hypothesis there since 2026-12-25 ([record](confirmed-hypotheses-bus-answers-2026-12-25.md)).
 - The real answers came from grouped requests, not from the messages' own.
-- The range of the tool's lists (-10.0 to -1.0 K; off, 10 to 180 min) is not enforced on reading. No definition writes these registers.
+- The range of the tool's lists (-10.0 to -1.0 K; off, 10 to 180 min) is not enforced on reading. Since 2026-12-27 `em2` and `em3` write 320 and 384 with these
+  ranges ([record](write-tests-2-2026-12-27.md)); 2661 and the 320 of the room units are not written.

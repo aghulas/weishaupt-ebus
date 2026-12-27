@@ -146,6 +146,8 @@ the form**, by the owner's decision of 2026-12-27; where the form gives no limit
 
 ## Not verified
 
+A [second session](write-tests-2-2026-12-27.md) on the same day tried other settings and the room unit and module of circuit 3. It also showed what line 34 did unnoticed: Standby and back clears the years of the holiday dates.
+
 - The ends of the ranges: one neighbouring value was written, not the limits. What a device does with a value outside them was not tried.
 - `OperatingMode`: `fs1` was seen to take Standby and SetbackOperation, `em2` SetbackOperation and HeatingProgram2. The other
   choices of the panel are written on the strength of the value list.

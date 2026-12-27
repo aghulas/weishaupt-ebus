@@ -18,6 +18,10 @@ computed by ebusd at run time (see [register-write-crc.md](register-write-crc.md
 
 Each value is two bytes, low byte first, an unsigned number (`UIN`).
 
+**Since 2026-12-27** ([record](write-tests-2-2026-12-27.md)): after the operating mode of a room unit was set to Standby and back, both years read 0, day and month as before: the period is gone. A unit takes 0 for the day and the year, not for the
+month. So a period is cleared by writing 0 to its two years, and a client that sets Standby
+has to read the years before, write them again once the unit has left Standby, and read them back. Whether entering or leaving Standby clears them is not known.
+
 ## Correction (2026-12-19): `35` and `75` keep one holiday period
 
 `35` (`fs1`) and `75` (`fs2`) are the two bus identities of one room unit, the unit for heating
