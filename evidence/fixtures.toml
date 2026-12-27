@@ -342,6 +342,214 @@ readings = [
   { message = "BoilerMCBoostTemp", master = "a8 11 01 14 00", slave = "", expect = { value = 2.0 } },
 ]
 
+# write-tests-2026-12-27: each setting changed, then set back; acknowledged; source ff
+[[block]]
+evidence = "write-tests-2026-12-27"
+date = "2026-12-27"
+circuit = "ka"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "DHWSetbackTemp", master = "e0 8a 02 55 00", slave = "", expect = { value = 8.5 } },
+  { message = "DHWSetbackTemp", master = "90 8a 02 50 00", slave = "", expect = { value = 8.0 } },
+  { message = "LegionellaStartTime", master = "f8 f4 fd 23 00", slave = "", expect = { value = "08:45" } },
+  { message = "LegionellaStartTime", master = "a4 f4 fd 22 00", slave = "", expect = { value = "08:30" } },
+  { message = "DHWExcessTemp", master = "74 2d 00 69 00", slave = "", expect = { value = 10.5 } },
+  { message = "DHWExcessTemp", master = "5c 2d 00 64 00", slave = "", expect = { value = 10.0 } },
+  { message = "DHWMaxTemp", master = "b6 81 01 53 02", slave = "", expect = { value = 59.5 } },
+  { message = "DHWMaxTemp", master = "0a 81 01 58 02", slave = "", expect = { value = 60.0 } },
+  { message = "DHWMaxLoad", master = "1c f2 13 63 00", slave = "", expect = { value = 99 } },
+  { message = "DHWMaxLoad", master = "d4 f2 13 64 00", slave = "", expect = { value = 100 } },
+  { message = "LegionellaSolar", master = "f8 f1 13 01 00", slave = "", expect = { value = "on" } },
+  { message = "LegionellaSolar", master = "a4 f1 13 00 00", slave = "", expect = { value = "off" } },
+  { message = "CalorifierExcessTemp", master = "08 e3 fd 0f 00", slave = "", expect = { value = 1.5 } },
+  { message = "CalorifierExcessTemp", master = "78 e3 fd 0a 00", slave = "", expect = { value = 1.0 } },
+  { message = "DeCoupleExcessTemp", master = "e4 e8 fd 41 00", slave = "", expect = { value = 6.5 } },
+  { message = "DeCoupleExcessTemp", master = "38 e8 fd 3c 00", slave = "", expect = { value = 6.0 } },
+  { message = "ModulationDiffTemp", master = "88 e9 fd 69 00", slave = "", expect = { value = 10.5 } },
+  { message = "ModulationDiffTemp", master = "a0 e9 fd 64 00", slave = "", expect = { value = 10.0 } },
+  { message = "SummerTimeStartDay", master = "e8 de fd 1c 00", slave = "", expect = { value = 28 } },
+  { message = "SummerTimeStartDay", master = "b4 de fd 1d 00", slave = "", expect = { value = 29 } },
+  { message = "SummerTimeStartMonth", master = "08 df fd 04 00", slave = "", expect = { value = "April" } },
+  { message = "SummerTimeStartMonth", master = "c0 df fd 03 00", slave = "", expect = { value = "March" } },
+  { message = "SummerTimeEndDay", master = "d0 e0 fd 1a 00", slave = "", expect = { value = 26 } },
+  { message = "SummerTimeEndDay", master = "34 e0 fd 19 00", slave = "", expect = { value = 25 } },
+  { message = "SummerTimeEndMonth", master = "8c e1 fd 09 00", slave = "", expect = { value = "September" } },
+  { message = "SummerTimeEndMonth", master = "68 e1 fd 0a 00", slave = "", expect = { value = "October" } },
+  { message = "DHWLoadingPriority", master = "fc 23 00 02 00", slave = "", expect = { value = "Parallel" } },
+  { message = "DHWLoadingPriority", master = "44 23 00 00 00", slave = "", expect = { value = "Priority" } },
+]
+
+# write-tests-2026-12-27: the reads after the change and after the return, the stored value last
+[[block]]
+evidence = "write-tests-2026-12-27"
+date = "2026-12-27"
+circuit = "ka"
+where = "row"
+readings = [
+  { message = "DHWSetbackTemp", master = "12 8a 02", slave = "55 00", expect = { value = 8.5 } },
+  { message = "DHWSetbackTemp", master = "12 8a 02", slave = "50 00", expect = { value = 8.0 } },
+  { message = "LegionellaStartTime", master = "d5 f4 fd", slave = "23 00", expect = { value = "08:45" } },
+  { message = "LegionellaStartTime", master = "d5 f4 fd", slave = "22 00", expect = { value = "08:30" } },
+  { message = "DHWExcessTemp", master = "14 2d 00", slave = "69 00", expect = { value = 10.5 } },
+  { message = "DHWExcessTemp", master = "14 2d 00", slave = "64 00", expect = { value = 10.0 } },
+  { message = "DHWMaxTemp", master = "ad 81 01", slave = "53 02", expect = { value = 59.5 } },
+  { message = "DHWMaxTemp", master = "ad 81 01", slave = "58 02", expect = { value = 60.0 } },
+  { message = "DHWMaxLoad", master = "af f2 13", slave = "63 00", expect = { value = 99 } },
+  { message = "DHWMaxLoad", master = "af f2 13", slave = "64 00", expect = { value = 100 } },
+  { message = "LegionellaSolar", master = "4b f1 13", slave = "01 00", expect = { value = "on" } },
+  { message = "LegionellaSolar", master = "4b f1 13", slave = "00 00", expect = { value = "off" } },
+  { message = "CalorifierExcessTemp", master = "ad e3 fd", slave = "0f 00", expect = { value = 1.5 } },
+  { message = "CalorifierExcessTemp", master = "ad e3 fd", slave = "0a 00", expect = { value = 1.0 } },
+  { message = "DeCoupleExcessTemp", master = "11 e8 fd", slave = "41 00", expect = { value = 6.5 } },
+  { message = "DeCoupleExcessTemp", master = "11 e8 fd", slave = "3c 00", expect = { value = 6.0 } },
+  { message = "ModulationDiffTemp", master = "4d e9 fd", slave = "69 00", expect = { value = 10.5 } },
+  { message = "ModulationDiffTemp", master = "4d e9 fd", slave = "64 00", expect = { value = 10.0 } },
+  { message = "SummerTimeStartDay", master = "09 de fd", slave = "1c 00", expect = { value = 28 } },
+  { message = "SummerTimeStartDay", master = "09 de fd", slave = "1d 00", expect = { value = 29 } },
+  { message = "SummerTimeStartMonth", master = "55 df fd", slave = "04 00", expect = { value = "April" } },
+  { message = "SummerTimeStartMonth", master = "55 df fd", slave = "03 00", expect = { value = "March" } },
+  { message = "SummerTimeEndDay", master = "49 e0 fd", slave = "1a 00", expect = { value = 26 } },
+  { message = "SummerTimeEndDay", master = "49 e0 fd", slave = "19 00", expect = { value = 25 } },
+  { message = "SummerTimeEndMonth", master = "15 e1 fd", slave = "09 00", expect = { value = "September" } },
+  { message = "SummerTimeEndMonth", master = "15 e1 fd", slave = "0a 00", expect = { value = "October" } },
+  { message = "DHWLoadingPriority", master = "d8 23 00", slave = "02 00", expect = { value = "Parallel" } },
+  { message = "DHWLoadingPriority", master = "d8 23 00", slave = "00 00", expect = { value = "Priority" } },
+]
+
+# write-tests-2026-12-27: each setting changed, then set back; acknowledged; source ff
+[[block]]
+evidence = "write-tests-2026-12-27"
+date = "2026-12-27"
+circuit = "fs1"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "RoomSensorCorrection", master = "84 09 01 05 00", slave = "", expect = { value = 0.5 } },
+  { message = "RoomSensorCorrection", master = "f4 09 01 00 00", slave = "", expect = { value = 0.0 } },
+  { message = "DHWSetbackTemp", master = "69 8a 02 95 01", slave = "", expect = { value = 40.5 } },
+  { message = "DHWSetbackTemp", master = "19 8a 02 90 01", slave = "", expect = { value = 40.0 } },
+  { message = "DHWMaxTemp", master = "b6 81 01 53 02", slave = "", expect = { value = 59.5 } },
+  { message = "DHWMaxTemp", master = "0a 81 01 58 02", slave = "", expect = { value = 60.0 } },
+  { message = "LegionellaStartTime", master = "20 f4 fd 57 00", slave = "", expect = { value = "21:45" } },
+  { message = "LegionellaStartTime", master = "b0 f4 fd 58 00", slave = "", expect = { value = "22:00" } },
+  { message = "LegionellaSolar", master = "f8 f1 13 01 00", slave = "", expect = { value = "on" } },
+  { message = "LegionellaSolar", master = "a4 f1 13 00 00", slave = "", expect = { value = "off" } },
+  { message = "SwitchOnAdvance", master = "ec 72 09 19 00", slave = "", expect = { value = 25 } },
+  { message = "SwitchOnAdvance", master = "c4 72 09 14 00", slave = "", expect = { value = 20 } },
+  { message = "WTCDelay", master = "2c 14 06 0a 00", slave = "", expect = { value = 10 } },
+  { message = "WTCDelay", master = "cc 14 06 00 00", slave = "", expect = { value = 0 } },
+  { message = "BuildingConstruction", master = "a0 28 01 00 00", slave = "", expect = { value = "Heavy" } },
+  { message = "BuildingConstruction", master = "fc 28 01 01 00", slave = "", expect = { value = "Light" } },
+  { message = "OperatingMode", master = "70 12 01 01 00", slave = "", expect = { value = "Standby" } },
+  { message = "OperatingMode", master = "00 12 01 04 00", slave = "", expect = { value = "SetbackOperation" } },
+  { message = "ReducedOperation", master = "70 32 01 00 00", slave = "", expect = { value = "Antifreeze" } },
+  { message = "ReducedOperation", master = "2c 32 01 01 00", slave = "", expect = { value = "Setback" } },
+]
+
+# write-tests-2026-12-27: the reads after the change and after the return, the stored value last
+[[block]]
+evidence = "write-tests-2026-12-27"
+date = "2026-12-27"
+circuit = "fs1"
+where = "row"
+readings = [
+  { message = "RoomSensorCorrection", master = "05 09 01", slave = "05 00", expect = { value = 0.5 } },
+  { message = "RoomSensorCorrection", master = "05 09 01", slave = "00 00", expect = { value = 0.0 } },
+  { message = "DHWSetbackTemp", master = "12 8a 02", slave = "95 01", expect = { value = 40.5 } },
+  { message = "DHWSetbackTemp", master = "12 8a 02", slave = "90 01", expect = { value = 40.0 } },
+  { message = "DHWMaxTemp", master = "ad 81 01", slave = "53 02", expect = { value = 59.5 } },
+  { message = "DHWMaxTemp", master = "ad 81 01", slave = "58 02", expect = { value = 60.0 } },
+  { message = "LegionellaStartTime", master = "d5 f4 fd", slave = "57 00", expect = { value = "21:45" } },
+  { message = "LegionellaStartTime", master = "d5 f4 fd", slave = "58 00", expect = { value = "22:00" } },
+  { message = "LegionellaSolar", master = "4b f1 13", slave = "01 00", expect = { value = "on" } },
+  { message = "LegionellaSolar", master = "4b f1 13", slave = "00 00", expect = { value = "off" } },
+  { message = "SwitchOnAdvance", master = "45 72 09", slave = "19 00", expect = { value = 25 } },
+  { message = "SwitchOnAdvance", master = "45 72 09", slave = "14 00", expect = { value = 20 } },
+  { message = "WTCDelay", master = "9a 14 06", slave = "0a 00", expect = { value = 10 } },
+  { message = "WTCDelay", master = "9a 14 06", slave = "00 00", expect = { value = 0 } },
+  { message = "BuildingConstruction", master = "65 28 01", slave = "00 00", expect = { value = "Heavy" } },
+  { message = "BuildingConstruction", master = "65 28 01", slave = "01 00", expect = { value = "Light" } },
+  { message = "OperatingMode", master = "09 12 01", slave = "01 00", expect = { value = "Standby" } },
+  { message = "OperatingMode", master = "09 12 01", slave = "04 00", expect = { value = "SetbackOperation" } },
+  { message = "ReducedOperation", master = "35 32 01", slave = "00 00", expect = { value = "Antifreeze" } },
+  { message = "ReducedOperation", master = "35 32 01", slave = "01 00", expect = { value = "Setback" } },
+]
+
+# write-tests-2026-12-27: each setting changed, then set back; acknowledged; source ff
+[[block]]
+evidence = "write-tests-2026-12-27"
+date = "2026-12-27"
+circuit = "em2"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "SolarSetpointReduction", master = "54 81 00 05 00", slave = "", expect = { value = 0.5 } },
+  { message = "SolarSetpointReduction", master = "24 81 00 00 00", slave = "", expect = { value = 0.0 } },
+  { message = "RoomInfluenceP", master = "50 0f 01 06 00", slave = "", expect = { value = 6 } },
+  { message = "RoomInfluenceP", master = "b4 0f 01 05 00", slave = "", expect = { value = 5 } },
+  { message = "NormalSupplyTemp", master = "1a 29 01 e9 02", slave = "", expect = { value = 74.5 } },
+  { message = "NormalSupplyTemp", master = "d2 29 01 ee 02", slave = "", expect = { value = 75.0 } },
+  { message = "SetbackSupplyTemp", master = "e5 2a 01 bd 01", slave = "", expect = { value = 44.5 } },
+  { message = "SetbackSupplyTemp", master = "81 2a 01 c2 01", slave = "", expect = { value = 45.0 } },
+  { message = "PumpSpeedMax", master = "38 2f 01 63 00", slave = "", expect = { value = 99 } },
+  { message = "PumpSpeedMax", master = "f0 2f 01 64 00", slave = "", expect = { value = 100 } },
+  { message = "PumpSpeedMin", master = "08 30 01 33 00", slave = "", expect = { value = 51 } },
+  { message = "PumpSpeedMin", master = "54 30 01 32 00", slave = "", expect = { value = 50 } },
+  { message = "SolarYieldHC", master = "30 ae 06 01 00", slave = "", expect = { value = "HeatingProgram3" } },
+  { message = "SolarYieldHC", master = "6c ae 06 00 00", slave = "", expect = { value = "Off" } },
+  { message = "FrostProtectionTemp", master = "a0 00 0a 2d 00", slave = "", expect = { value = 4.5 } },
+  { message = "FrostProtectionTemp", master = "80 00 0a 32 00", slave = "", expect = { value = 5.0 } },
+  { message = "RoomThermostatFunction", master = "c4 1c 0a 0f 00", slave = "", expect = { value = 1.5 } },
+  { message = "RoomThermostatFunction", master = "b4 1c 0a 0a 00", slave = "", expect = { value = 1.0 } },
+  { message = "OutsideSensorCorrection", master = "50 1f 0c 05 00", slave = "", expect = { value = 0.5 } },
+  { message = "OutsideSensorCorrection", master = "20 1f 0c 00 00", slave = "", expect = { value = 0.0 } },
+  { message = "PumpSpeedVariant", master = "d0 21 0c 01 00", slave = "", expect = { value = "ByCurve" } },
+  { message = "PumpSpeedVariant", master = "8c 21 0c 00 00", slave = "", expect = { value = "ByOperatingLevel" } },
+  { message = "OperatingMode", master = "00 12 01 04 00", slave = "", expect = { value = "SetbackOperation" } },
+  { message = "OperatingMode", master = "58 12 01 0c 00", slave = "", expect = { value = "HeatingProgram2" } },
+  { message = "ReducedOperation", master = "70 32 01 00 00", slave = "", expect = { value = "Antifreeze" } },
+  { message = "ReducedOperation", master = "2c 32 01 01 00", slave = "", expect = { value = "Setback" } },
+]
+
+# write-tests-2026-12-27: the reads after the change and after the return, the stored value last
+[[block]]
+evidence = "write-tests-2026-12-27"
+date = "2026-12-27"
+circuit = "em2"
+where = "row"
+readings = [
+  { message = "SolarSetpointReduction", master = "ac 81 00", slave = "05 00", expect = { value = 0.5 } },
+  { message = "SolarSetpointReduction", master = "ac 81 00", slave = "00 00", expect = { value = 0.0 } },
+  { message = "RoomInfluenceP", master = "91 0f 01", slave = "06 00", expect = { value = 6 } },
+  { message = "RoomInfluenceP", master = "91 0f 01", slave = "05 00", expect = { value = 5 } },
+  { message = "NormalSupplyTemp", master = "39 29 01", slave = "e9 02", expect = { value = 74.5 } },
+  { message = "NormalSupplyTemp", master = "39 29 01", slave = "ee 02", expect = { value = 75.0 } },
+  { message = "SetbackSupplyTemp", master = "dd 2a 01", slave = "bd 01", expect = { value = 44.5 } },
+  { message = "SetbackSupplyTemp", master = "dd 2a 01", slave = "c2 01", expect = { value = 45.0 } },
+  { message = "PumpSpeedMax", master = "ad 2f 01", slave = "63 00", expect = { value = 99 } },
+  { message = "PumpSpeedMax", master = "ad 2f 01", slave = "64 00", expect = { value = 100 } },
+  { message = "PumpSpeedMin", master = "8d 30 01", slave = "33 00", expect = { value = 51 } },
+  { message = "PumpSpeedMin", master = "8d 30 01", slave = "32 00", expect = { value = 50 } },
+  { message = "SolarYieldHC", master = "06 ae 06", slave = "01 00", expect = { value = "HeatingProgram3" } },
+  { message = "SolarYieldHC", master = "06 ae 06", slave = "00 00", expect = { value = "Off" } },
+  { message = "FrostProtectionTemp", master = "0a 00 0a", slave = "2d 00", expect = { value = 4.5 } },
+  { message = "FrostProtectionTemp", master = "0a 00 0a", slave = "32 00", expect = { value = 5.0 } },
+  { message = "RoomThermostatFunction", master = "ce 1c 0a", slave = "0f 00", expect = { value = 1.5 } },
+  { message = "RoomThermostatFunction", master = "ce 1c 0a", slave = "0a 00", expect = { value = 1.0 } },
+  { message = "OutsideSensorCorrection", master = "2c 1f 0c", slave = "05 00", expect = { value = 0.5 } },
+  { message = "OutsideSensorCorrection", master = "2c 1f 0c", slave = "00 00", expect = { value = 0.0 } },
+  { message = "PumpSpeedVariant", master = "6c 21 0c", slave = "01 00", expect = { value = "ByCurve" } },
+  { message = "PumpSpeedVariant", master = "6c 21 0c", slave = "00 00", expect = { value = "ByOperatingLevel" } },
+  { message = "OperatingMode", master = "09 12 01", slave = "04 00", expect = { value = "SetbackOperation" } },
+  { message = "OperatingMode", master = "09 12 01", slave = "0c 00", expect = { value = "HeatingProgram2" } },
+  { message = "ReducedOperation", master = "35 32 01", slave = "00 00", expect = { value = "Antifreeze" } },
+  { message = "ReducedOperation", master = "35 32 01", slave = "01 00", expect = { value = "Setback" } },
+]
+
 # settings-writes: the 50 22 read of the same register by ebusd, where a single read was captured
 [[block]]
 evidence = "settings-writes"
