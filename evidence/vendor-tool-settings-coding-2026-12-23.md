@@ -58,6 +58,31 @@ register's bytes in `ff <address> 09 03 04 <register> <bytes>`.
   [vendor-tool-writes-room-unit.md](vendor-tool-writes-room-unit.md); on a real unit this Write would
   put the setting at risk. The second and third Write, with 296 already without a value, did not send it.
 
+## The messages these settings became
+
+The coding above, the message published for it, its request, and what the devices of the test site answered for the
+register (all read only; [survey](register-survey-findings.md) of 2026-11-19 and
+[session](ebusd-test-session-2026-12-19.md) of 2026-12-19, 3105 at the modules by the session only). Added on 2026-12-27: until then this record named
+the settings by the field of the tool and the register only.
+
+| Message | Circuits | Register | Request | Answered at | Bytes |
+|---|---|---|---|---|---|
+| `WTCDelay` | `fs1` to `fs8` | 1556 | `50 22 9a 14 06` | `35`, `75` | `00 00` |
+| `ScreedDryingFunction` | `fs1` to `fs8` | 282 | `50 22 51 1a 01` | `35`, `75` | `00 00` |
+| `FrostProtectionTemp` | `em2`, `em3` | 2560 | `50 22 0a 00 0a` | `51`, `52` | `32 00` |
+| `PumpSpeedMax` | `em2`, `em3` | 303 | `50 22 ad 2f 01` | `51`, `52` | `64 00` |
+| `PumpSpeedMin` | `em2`, `em3` | 304 | `50 22 8d 30 01` | `51`, `52` | `32 00` |
+| `ScreedDryingDay` | `em2`, `em3` | 2578 | `50 22 02 12 0a` | `51`, `52` | `00 00` |
+| `RoomThermostatFunction` | `em2`, `em3` | 2588 | `50 22 ce 1c 0a` | `51`, `52` | `0a 00` |
+| `SolarSetpointReduction` | `em2`, `em3`, `fs4` to `fs8` | 129 | `50 22 ac 81 00` | `51`, `52` | `00 00` |
+| `RoomInfluenceP` | `em2`, `em3` | 271 | `50 22 91 0f 01` | `51`, `52` | `05 00` |
+| `Adaptation` | `em2`, `em3` | 277 | `50 22 c1 15 01` | `51`, `52` | `00 00` |
+| `OutsideSensorCorrection` | `em2`, `em3` | 3103 | `50 22 2c 1f 0c` | `51`, `52` | `00 00` |
+| `PumpSpeedVariant` | `em2`, `em3` | 3105 | `50 22 6c 21 0c` | `51`, `52` | `00 00` |
+
+- For the registers of the modules the unit at `35` answers `00 80` (no value), and so does `75` for 3103 and 3105: they are read at the module.
+- The answers prove that the module holds the register; the scale and the lists come from the table of settings above, not from a panel.
+
 ## Display values
 
 | Hypothesis | Tool field | Register | Shown |
