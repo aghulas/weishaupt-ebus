@@ -3033,6 +3033,31 @@ readings = [
   { message = "InstallerParameters3", master = "f7 b2 33", slave = "00 3c 1e 78 d1 08 2d f0 21 64 33 3c 1e", expect = { firstbyte = 0, supplymintemp = 8, o2correctionlow = "0.2" }, note = "P30 and P72 as on the panel" },
 ]
 
+# wtc15a-sw0315-forum-2026-12-22: a WTC 15-A firing for heating, and its room unit's heat demand (public forum)
+[[block]]
+evidence = "wtc15a-sw0315-forum-2026-12-22"
+date = "2026-12-22"
+circuit = "ga315"
+type = "passive"
+qq = "f1"
+where = "row"
+without = ["ka"]
+readings = [
+  { message = "Status", master = "01 06 7f 4a 22 5e 5a 68 00 03 00 03 2d", expect = { status1 = 1, operatingphase = "BurnerInOperation", burnerrunning = "on", load = 34, supplytemp = 47.0, storagetemp = 45.0, dhwtemp = 52.0, outsidetemp = 3.0, supplysettemp = 45 } },
+]
+
+[[block]]
+evidence = "wtc15a-sw0315-forum-2026-12-22"
+date = "2026-12-22"
+circuit = "fs1"
+type = "passive"
+qq = "30"
+where = "row"
+without = ["ka"]
+readings = [
+  { message = "PowerDemand", master = "bb 03 c5 02 00 80 ff 5a ff", expect = { status = 187, ukn2 = 3, heatdemandtemp = 44.31, modulation = "-", dhwsettemp = 45.0 }, case = "not-available" },
+]
+
 # wtc25a-sw0315-third-party-reads, section 13: the bus log of the same installation, 2026-12-17: boiler at
 # rest, the second circuit's unit 96.33 with its module 23.05
 [[block]]

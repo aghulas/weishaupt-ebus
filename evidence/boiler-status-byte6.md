@@ -127,6 +127,17 @@ Half degrees again, to the tenth (whole degrees would be 82), and with the burne
 stays open: the panel's word is "Calorifer". On 2026-12-17 the same owner lists i38 = 53 and i39 = 48, so both buffer sensors have a
 value there; no broadcast is on record beside them.
 
+### 6. Two more broadcasts without a display value (added 2026-12-27)
+
+| Installation | Burner | Byte 6 | Half degrees | Flow | Record |
+|---|---|---|---|---|---|
+| the same WTC 25-A, 2026-12-17 | off | `56` | 43.0 | 22.0 | [wtc25a-sw0315-third-party-reads.md](wtc25a-sw0315-third-party-reads.md), section 13 |
+| WTC 15-A 03.15 of a public forum, 2026-12-22 | firing for heating, load 34 % | `5a` | 45.0 | 47.0 | [wtc15a-sw0315-forum-2026-12-22.md](wtc15a-sw0315-forum-2026-12-22.md) |
+
+In whole degrees they would be 86 and 90. The first is 21 K above the flow of a cold boiler: there the byte is not the flow. Of the installations with
+automat 03.15 these two send a value and two others `ff`
+([second-installation-ebus2mqtt.md](second-installation-ebus2mqtt.md), [wtc15a-sw0315-third-party-data.md](wtc15a-sw0315-third-party-data.md)): what is fitted decides, not the software.
+
 ## Equipment
 
 - Test site: two WTC-GB 250 condensing boilers, automats `1104` / `0501`, under a WCM-KA system
