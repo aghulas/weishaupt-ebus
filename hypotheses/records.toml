@@ -3999,6 +3999,25 @@ expect = { range = [0, 65535], unit = "", read_here = "not read here (no WRSol o
 compare = { what = "the fault shown on the display, and none when the word is 0", level = "display" }
 targets = { devices = ["WRSol solar controller, internal version 2.40"], software = ["2422"], note = "a read while the controller shows a fault settles a bit" }
 
+# --- batch 19 (2026-12-27): the low word of the WRSol's total yield, in both files (0xf548 on software
+# 2522, 0xf53c on 2422). The address below is the one of the 2522, the unit that answered.
+
+[[hypothesis]]
+id = "h660"
+status = "open"
+batch = 19
+circuits = ["wrsol"]
+message = "YieldTotalLow"
+memory = { area = "ram", address = 0xf548, length = 2 }
+claim = "RAM word 0xf548 of the WRSol 2.0 (software 2522), 0xf53c of the WRSol 2.40 (software 2422), holds the low part of the total collector yield, in kWh."
+sources = [
+  { kind = "vendor-memory-map", ref = "evidence/sol-identification.md", note = "RAM map for internal version 2.40: 0xf53c GewinnTotLow1, 0 to 9999 kWh; on software 2522 the words on both sides are the map's at +0x0c, read beside the display" },
+  { kind = "report", ref = "evidence/sol-identification.md", answer = "19 00", note = "ThomasPietrzak's WRSol 2.0 (software 2522), 2026-12-17 and 18: 25, with a partial yield of 7724 kWh and a total of 107.7 MWh, none of the three moving" },
+]
+expect = { range = [0, 9999], unit = "kWh", read_here = "not read here (no WRSol on this bus)" }
+compare = { what = "its increase over a sunny day against that of the partial yield on the display (kWh), and whether it starts again when the total yield gains 0.1 MWh", level = "display" }
+targets = { devices = ["WRSol 2.0 solar controller, version 2.51", "WRSol solar controller, internal version 2.40"], software = ["2522", "2422"], note = "two reads a few kWh apart settle the unit" }
+
 # --- batch 9 (2026-12-24): the stored settings of the gas automat 03.06 no answer on record holds. One
 # message for the sixteen: the reads on record for this software end at EEPROM 0x2e.
 

@@ -285,6 +285,11 @@ another circuit): the hot-water and circulation programs read at the system mana
 Further uses: the three temperatures of `ga315` at `08` (4.7.1, twin `Status`) and its burner load (4.8.0, twin `Status` field `load`); `DHWSetValue` and `CirculationRequest` of the room units
 (4.8.0, registers 3 and 2575, twins `PowerDemand` fields `dhwsettemp` and `ukn2`), evidence `ww-push-room-unit`.
 
+## Batch 19 (2026-12-27)
+
+One record (h660), read only: `wrsol/YieldTotalLow`, the low word of the WRSol's total yield, in both WRSol files ([record](../evidence/sol-identification.md)).
+The address in the record is that of software 2522, the unit that answered. Two reads a few kWh apart, beside the partial yield, settle it.
+
 ## Batch 18 (2026-12-26)
 
 11 records (h625 to h635), all read only. h625 and h626: place 5 of both boiler sequences of the system manager, which answered E on an installation with two boilers.

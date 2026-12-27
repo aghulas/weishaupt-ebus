@@ -473,13 +473,13 @@ speed 1 % at 16:06):
 | `0xf530` | Drehzahl_K1, pump speed ×10 % | `0xf53c` | `00 00` | 0, pump off (not discriminating); established 2026-12-18 (section "Pump speed") |
 | `0xf532` | MittlDrehz_1, average pump speed ×10 % | `0xf53e` | `07 00` | 0.7 %; panel "1 %" five minutes before (fits if rounded; one point) |
 | `0xf536` | SolarLeistung1, power | `0xf542` | `00 00` | 0; panel 0.0 kW (not discriminating) |
-| `0xf53c` | GewinnTotLow1, total low part, kWh | `0xf548` | `19 00` | 25; not 107 700 mod 10 000 (7 700). Perhaps the kWh above the last 0.1 MWh; open |
+| `0xf53c` | GewinnTotLow1, total low part, kWh | `0xf548` | `19 00` | 25; not 107 700 mod 10 000 (7 700). Perhaps the kWh above the last 0.1 MWh; hypothesis h660 (section "Low part of the total yield") |
 | `0xf544` | TK2, collector 2 | `0xf550` | `00 00` | one collector field |
 | `0xf56c` / `0xf56e` | TKV / TKR, collector flow/return | `0xf578` / `0xf57a` | `c8 00` / `00 00` | 20.0 / 0; sensors not known to be fitted |
 | `0xf58c` | VolumStrom, flow ×10 l/h | `0xf598` | `00 00` | 0, pump off |
-| `0xf430` | ErrorBits | `0xf43c` (or `0xf436`) | not dumped; 2026-12-18: `06 01` at `0xf436` | not compared, see below |
-| `0xf5b4` | WE_sperre | `0xf5c0` | not dumped; 2026-12-18: `01` | not compared, see below |
-| `0xfc00` | time and weekday | `0xfc00` or shifted | not dumped; 2026-12-18: `e3 18 11 0b` | not compared, see below |
+| `0xf430` | ErrorBits | `0xf43c` (or `0xf436`) | not in this dump; `06 01` at `0xf436` on 2026-12-18 | not placed (section "Error word") |
+| `0xf5b4` | WE_sperre | `0xf5c0` | not in this dump; `01 19` on 2026-12-18 | not interpreted, see below |
+| `0xfc00` | time and weekday | `0xfc00` or shifted | not in this dump; `e3 18 11 0b` on 2026-12-18 | not defined (section "Clock") |
 
 None of these was defined on that dump: zeros fit any address, and `0xf53e` is one point.
 `0xf53c` was established on 2026-12-18 with the pump running (section "Pump speed").
@@ -498,12 +498,8 @@ None of these was defined on that dump: zeros fit any address, and `0xf53e` is o
 | `c4 f5 0c` | `00 00 00 00 00 ff 03 00 00 00 00 00` | |
 | `d0 f5 0c` | `03 04 01 02 b0 00 00 00 00 80 00 00` | |
 
-- **Error bits.** With the shift of `0x06` of the hot-water sensors, `0xf436` would be the error word, and it is not zero. The owner reported no fault, and
-  the panel's fault page is not in the post. So either the place is another one or some bits are set in normal operation. `0xf43c`, the place with the
-  shift of `0x0c`, was not read. No message.
-- **Clock.** `0b` = 11 and `11` = 17 could be 11:17 and `18` = 24 the seconds, on a controller left on summer time: the comment was posted at 10:16 local time. That is
-  a guess from one answer, at least a minute fast, without the controller's own clock beside it; `e3` is not explained. No message.
 - **Heat source blocked.** `0xf5c0` = `01` with the pump at rest: one value, nothing beside it. No message.
+- The error word and the clock: sections "Error word" and "Clock" below.
 
 **Not verified.** The vendor document itself (a transcription, version 8_16, 2007) and which
 software versions besides v2.40 it covers. The map at v2.40 on a bus: no panel comparison has been
@@ -730,6 +726,78 @@ record.
   the pump speed would sit at `0xf53c` and the collector power at `0xf542`. Both need a read with
   the pump running.
 
+## Reads of 2026-12-18 09:16 UTC, and what is still open (2026-12-27)
+
+Same unit (software 2522, variant 54, `ThomasPietrzak`); the requests and answers are in the table "The three places the first dump left out"
+above. Third-party data.
+
+### Low part of the total yield (h660)
+
+- **Address.** The vendor's map has three words in a row: Gewinn1 `0xf53a`, GewinnTotLow1 `0xf53c`,
+  GewinnTot1 `0xf53e`. On software 2522 the first and the third sit at +0x0c (`0xf546`, `0xf54a`), both
+  read beside the display; the one between them is `0xf548`.
+- **Answer.** 25 on both days, while the partial yield (7724 kWh) and the total (107.7 MWh) did not move
+  either. The map gives 0 to 9999 kWh. The total modulo 10 MWh would be 7700 to 7799, so on this unit the
+  word is not that; it may be the kWh above the last 0.1 MWh, which would make the total 107 725 kWh.
+  Its last four digits would then be 7725, one off the partial yield: this supports that reading and does not prove it.
+- **On software 2422** DanielKnoop's file reads `0xf53c` in kWh
+  ([file](https://github.com/DanielKnoop/ebusd-configuration-weishaupt/blob/main/tem/fc.wrsol.csv)). Their
+  "combined total yield counter" rose by 29 and 26 kWh, as the partial one did (section "Collector power of
+  software 2422"): steps a word in tenths of a MWh alone cannot show. How the two words were combined is
+  not said, and no raw answer is posted.
+  kneschi2's spreadsheet scans `0xf5xx` byte by byte on a 2422 (section "Software 2422 file"); its value at `0xf53c` has not been looked up.
+- **Definition.** `YieldTotalLow` (UIN, kWh) in both files, hidden: hypothesis h660. Two reads a few kWh
+  apart settle it, beside the partial yield.
+
+### Error word
+
+- **Software 2422** (`0xf430`, h443): zero in every read. **Software 2522: not placed, no definition.** At
+  the two shifts known the word would be `0xf436` (+6), which answered `06 01`, or `0xf43c` (+0x0c), in none of
+  the reads (the block stops one byte before). Below `0xf484` no shift is established at all. Whether
+  the display showed a fault that day is not stated.
+- **What the display can show** (manual 83258305, section 6.9, p. 76, and 8.1, pp. 87 and 88): fault
+  numbers 1, 2, 4 to 11 and 13 to 17. That is the manual of the 2.51; its number 17 fits a 16-bit word neither at
+  bit 17 nor at bit 16, so the bits do not simply follow the numbers, or there is a second word: each bit needs its
+  number beside it. The numbers for the sensors clear by themselves; number 1 stays
+  stored until reset in the menu (the manual's text on 2 is not consistent). **So a controller that worked
+  through a fault 1 long ago may still list it, and one read beside that menu is enough**; no fault has to be
+  provoked.
+
+### Clock
+
+`e3 18 11 0b` read as binary, seconds, minutes, hours after a first byte: 11:17:24, for a comment posted
+at 09:16:40 UTC, one hour ahead of the local winter time. The map gives the order weekday, hours,
+minutes, seconds, the bytes come the other way round, and `e3` is no weekday. One read without the display:
+not defined.
+
+### Which controllers load a file
+
+The scan answers on record, given to ebusd 26.1 with the compiled files (2026-12-27, nothing sent to a bus):
+
+| Address | Answer | File |
+|---|---|---|
+| `15` | `TEM;19146;2522;1112`, `TEM;17929;2522;1112` | `tem/15..wrsol.SW2522` |
+| `fc` | `TEM;WRSol;2422;1112` | `tem/fc..wrsol.SW2422` |
+| `15`, `06` | `TEM;WRSOL;0201;6521` (2.1) | none |
+| `15` | `TEM;WRSOL;0213;6521` | none |
+| `15` | `TEM;21931;0100;0110` (1.x) | none |
+| `fc`, `f6` with software 2522, `15` with 2422 | composed, no such unit on record | none: a file is tied to its address |
+
+A WRSol 2.1 needs its own file: its owners read it with `10 06`, and the two `09 00` answers on record (software 0213) echo the
+address. No raw answer beside a display is posted, so nothing can enter.
+
+### WCM-SOL: no file
+
+An older configuration of the owner of this project lists 20 reads with `50 22` at `f6` under the name of a solar
+module: registers 118, 120, 130, 135 to 137, 475, 753, 1660 to 1665, 1670, 1671 and 2601 to 2604. They are the
+registers of `felixoswald/weishaupt-ebus-reader`
+([record](third-party-forum-and-repositories.md)), taken from the web pages of a WCM-COM, without an answer.
+Nine of them (118, 120, 130, 475, 753, 2601 to 2604) are on the vendor tool's solar form as well; the yield counters and the reset date
+(135 to 137, 1660 to 1665, 1670, 1671) are not. No `07 04` answer of a WCM-SOL is on record, and its addresses
+`15` and `f6` are those of the system manager, which `15.w.ka` is written for; at `f6` a single boiler
+answers too (`WWST`). A read of these registers there would mean something else, or nothing: no
+hypothesis enters before that answer is known.
+
 ## Equipment
 
 Third-party installations only (above). Not on the test installation, which has no solar
@@ -758,7 +826,7 @@ UTC), definition the same day. Average pump speed and collector power: reads bes
   (section "Pump speed"). The average pump speed (`0xf53e`) and the collector power (`0xf542`)
   were read running on 2026-12-19 (section "Average pump speed and collector power"); a collector
   power above 6553.5 kW, or a negative one, cannot occur in UIN ÷ 10 and was not looked for.
-- The collector power on software 2422 (not defined there: its scale is open).
+- The collector power on software 2422 beside a display (its scale rests on the yield counters).
 - `0xf45e` as the device ID: the raw answer `ca 4a` (19146) matches the scan answer
   `TEM;19146;…` on one unit; a second unit would show that it follows the unit's ID.
 - The other variables a variant shows (hot-water tank TSO / TSU, second collector field, …):

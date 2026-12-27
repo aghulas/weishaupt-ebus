@@ -1666,6 +1666,7 @@ Labels from DanielKnoop's pull requests, in the six languages.
 | entry `fs1/RoomSensorCorrection` | Room sensor correction | Correction de la sonde d’ambiance | Raumfühlerkorrektur | Correctie ruimtetemperatuursensor | Korekta czujnika pokojowego | Correzione della sonda ambiente |
 | entry `wrsol/CollectorPowerRaw` (4.4.0 only; then `CollectorPower`, its label unchanged) | Collector power raw value | Puissance capteurs brute | Kollektorleistung (Rohwert) | Collectorvermogen (ruw) | Moc kolektora (surowa) | Potenza collettore (grezza) |
 | entry `wrsol/ErrorBits` | Solar controller error bits | Bits d’erreur du régulateur solaire | Fehlerbits Solarregler | Foutbits zonneregelaar | Bity błędów regulatora solarnego | Bit di errore regolatore solare |
+| entry `wrsol/YieldTotalLow` (2026-12-27, hidden, h660; ours, provisional) | Collector cumulated energy, low part | Énergie cumulée capteur, partie basse | Gesamtertrag Kollektor, niederwertiger Teil | Totale opbrengst collector, laag deel | Uzysk całkowity kolektora, młodsza część | Energia cumulata collettore, parte bassa |
 
 Label of the device at `1c` (2026-12-24), without "room unit": the heating module of the circuit may be the
 one that answers. Accepted by the owner on 2026-12-24.
