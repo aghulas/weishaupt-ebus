@@ -4597,7 +4597,7 @@ expect = { range = [0, 90], unit = "°C" }
 compare = { what = "the user settings of the boiler panel, each beside its byte", level = "user" }
 targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
 outcome = { date = "2026-12-26", evidence = "wtc-a-user-settings-simulated-2026-12-26", by = "owner", summary = "coding shown and written by the vendor tool, but for the two flow setpoints and the summer/winter flag, not in the public message; at 08 only, for the other addresses see h621; two WTC 25-A answered these addresses in longer reads" }
-note = "Bytes on record without their request: a WTC 25-A holds 29 29 14 32 16 0f and the check byte e3, which fits the six bytes; no panel value beside them."
+note = "Bytes on record without their request, no panel value beside them; the check byte fits the six bytes each time: 29 29 14 32 16 0f, e3 on a WTC 25-A; 3c 1e 14 32 16 0f, 12 on a second one (evidence/wtc25a-sw0315-third-party-reads.md, section 11) and on a WTC 15-A (evidence/wtc15a-sw0315-forum-2026-12-22.md)."
 
 [[hypothesis]]
 id = "h480"

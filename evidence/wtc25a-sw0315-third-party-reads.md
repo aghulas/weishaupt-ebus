@@ -338,8 +338,12 @@ All equal. The same bytes give P42 30 %, P43 70 % and P45 60 %, which the list d
 | P14 | `0x3b` bits 4-7 | `64` | 6 | 6 |
 
 All equal. **P70 is the first number on a 03.15 panel beside `ServiceInterval`**: the panel counts in tens of hours. The other boiler of
-section 12 has only the setting without an interval. `fb b2 3f` has no message of its own in the definitions; its first bytes belong to
-the user settings (hypothesis h479).
+section 12 has only the setting without an interval. `fb b2 3f` has no message of its own in the definitions.
+
+**The user settings in the same answers** (added 2026-12-27). The last two bytes of `f7 b2 33` and the first five of `fb b2 3f` are EEPROM `0x3d` to `0x43`:
+`3c 1e 14 32 16 0f`, then `12`. In the coding of `UserSettings` ([record](wtc-a-user-settings-simulated-2026-12-26.md)): flow 60 and 30 °C, changeover 20 °C, hot water 50 °C,
+room 22 and 15 °C. The rule of the check byte ([record](bc-parameter-block-check-byte.md)) gives `12` for the six bytes, and `e3` for the `29 29 14 32 16 0f` of the WTC 25-A of
+[second-installation-ebus2mqtt.md](second-installation-ebus2mqtt.md). So the block is one unit on two real boilers. The owner's list has no user setting, so no panel value stands beside it.
 
 ## 12. A third WTC 25-A next to its panel (added 2026-12-24)
 
