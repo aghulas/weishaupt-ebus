@@ -29,13 +29,9 @@ telegrams of `03`, `13` and `f1` carried no fault.
 
 ## Results
 
-Times are those at which a line was finished. The test write of line 27 ended in a read timeout, with no acknowledge seen, and the new value was read back all the same. No other write is known
-to have lacked its acknowledge `00`, but not each one is on record:
-
-- The log extract kept beside this record holds 690 of the 1134 lines of the log. It has no telegram of the test part for lines 1 to 4, 31 to 39 and 54, and for lines 16, 40 and 55 only some of them.
-- For these 17 lines the bytes are those of the program's table, and the verdict of the log stands for the exchange. The program compares each telegram sent with its table and stops at a difference; it says "taken" only
-  when it has read back the changed value and then the first one, and closes a line only when the restoring write was acknowledged.
-- The acknowledge of their **test** write is therefore not shown, except for line 55, whose verdict names it. That the value was taken does not depend on it.
+Times are those at which a line was finished. The whole log (1134 lines) was compared with the program's table: both writes of each of the 65 lines, the test
+and the restoring one, are in it with the bytes of the table and the acknowledge `00`, with one exception. The test write of line 27 ended in a read timeout,
+with no acknowledge seen, and the new value was read back all the same. The log holds no write that is not in the table.
 
 | no. | time | message | read request | before | test write | read back | restoring write | read back | result |
 |---|---|---|---|---|---|---|---|---|---|
