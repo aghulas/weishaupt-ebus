@@ -28,6 +28,8 @@ Nothing public is renamed, retyped or removed. 37 settings that were read only c
   the request of this one byte has not been sent yet. On `bc5` the hidden message is removed: a boiler E is never under a system manager, and none has been read.
 - **WRSol, one hidden hypothesis**: `wrsol/YieldTotalLow` (h660), read only at the level `NOT_YET_CONFIRMED`, in both WRSol files: the low part of the total collector yield, in kWh, from the vendor's RAM map
   (`0xf53c` on software 2422, `0xf548` on software 2522). It answered 25 on one WRSol 2.0 (reads by ThomasPietrzak); its unit and the point where it starts again are open ([record](evidence/sol-identification.md)).
+- **Correction, `ka/InputH1Function`**: the value 3 is `SystemStandby`, not `SpecialLevel`; 2 is the new `BoilerStandby` and 4 is `SpecialLevel`. The list was that of the first WCM-KA; the 2.0 and the 3.0 have one choice more
+  ([record](evidence/ebusd-test-session-2026-12-18.md)). An automation that compares this text must be changed. The setting stays read only.
 - **French label**: `CirculationRequest` of `fs1` to `fs8` is now "Demande de bouclage", the term already used for the same request at the input H1 of `em2` and `em3`; its French comment follows. Names, types and values are unchanged.
 - **Evidence**: data that owners of other installations had published is now recorded: a bus log of a WTC 25-A with a room unit WCM-FS 96.33 and a module 23.05, a WTC 15-A firing with its stored settings, the hot-water push of a
   WCM-FS 27.26 without a system manager, more memory of the WRSol 2522. Six telegrams of these installations are new fixtures. The records of three hypotheses that stay open cite the answers on record

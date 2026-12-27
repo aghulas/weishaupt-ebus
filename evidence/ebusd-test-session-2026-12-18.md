@@ -71,7 +71,7 @@ them; meaning from the vendor tool's form (`register-candidates.csv`); value by 
 | `15` | 64932 | `31 15 09 02 03 a4 fd 02` | `02 00` ×3 | output MFA 2 function | 2 = circulation pump |
 | `15` | 64962 | `31 15 09 02 03 c2 fd 02` | `00 00` ×3 | input N1 type | 0 = 2–10 V |
 | `15` | 65005 | `31 15 09 02 03 ed fd 02` | `02 00` ×3 | sequence change mode | 2 = by time |
-| `15` | 65007 | `31 15 09 02 03 ef fd 02` | `03 00` ×2 | input H1 function | 3 = special level |
+| `15` | 65007 | `31 15 09 02 03 ef fd 02` | `03 00` ×2 | input H1 function | 3 = standby of the system (corrected 2026-12-27, below) |
 | `15` | 65008 | `31 15 09 02 03 f0 fd 02` | `00 00` ×2 | VA (output state) | 0 |
 | `15` | 65009 | `31 15 09 02 03 f1 fd 02` | `01 00` ×2 | output VA function | 1 = DHW pump |
 | `15` | 65010 | `31 15 09 02 03 f2 fd 02` | `01 00` ×2 | MFA 1 (output state) | 1 |
@@ -161,7 +161,7 @@ them; meaning from the vendor tool's form (`register-candidates.csv`); value by 
 4. **The modules carry the same settings**: `51` and `52` both 75.0 °C normal and 45.0 °C
    setback flow setpoint, setback for reduced operation, 10 for the thermostat function.
 5. **System manager outputs and inputs** (values in the forms' lists): MFA 1 = feed pump (3),
-   MFA 2 = circulation pump (2), VA = DHW pump (1), input H1 = special level (3), input N1 =
+   MFA 2 = circulation pump (2), VA = DHW pump (1), input H1 = standby of the system (3, corrected), input N1 =
    2–10 V (0) with 0.0 V and 0.0 mA, sequence change by time (2), DHW maximum 60.0 °C, maximum
    load for DHW 100 %, "Solar" off. Output states at that moment: MFA 1 on, MFA 2 and VA off,
    H1 off.
@@ -195,7 +195,7 @@ under the same label:
 | `ka` | `DHWMaxTemp` | 385 | 60.0 °C (also by `50 22`: fixture) |
 | `ka` | `DHWMaxLoad` | 5106 | 100 % |
 | `ka` | `OutputMFA1Function`, `OutputMFA2Function`, `OutputVAFunction` | 65011, 64932, 65009 | FeedPump, CirculationPump, DHWPump |
-| `ka` | `InputH1Function`, `InputN1Signal` | 65007, 64962 | SpecialLevel, 2–10 V |
+| `ka` | `InputH1Function`, `InputN1Signal` | 65007, 64962 | SpecialLevel (corrected 2026-12-27 to SystemStandby), 2–10 V |
 | `ka` | `SequenceChange` | 65005 | ByTime |
 | `em2`, `em3` | `NormalSupplyTemp`, `SetbackSupplyTemp` | 297, 298 | 75.0 °C, 45.0 °C |
 | `em2`, `em3`, `fs1`–`fs3` | `ReducedOperation` | 306 | Setback |
@@ -223,3 +223,22 @@ RAM bytes and the constant block's fields, and the "no value" registers.
 ## Date
 
 2026-12-18, 19:43:24 to 19:50:40 (bridge stopped 6 min 45 s).
+
+## Correction of 2026-12-27: the list of the input H1 of the system manager
+
+Register 65007 at `15` holds 3. This record gave it as "special level", from the list of the form for the first WCM-KA (parameter 303). The manager here is a WCM-KA 3.0 (parameter 524), and its list is another one:
+
+| Stored | First WCM-KA (P303) | WCM-KA 2.0 and 3.0 (P523, P524) |
+|---|---|---|
+| 0 | heating release | heating release |
+| 1 | hot-water release | hot-water release |
+| 2 | standby of the system | standby of the boilers |
+| 3 | special level | **standby of the system** |
+| 4 | | special level |
+
+- The vendor tool showed "standby of the system" for this input on 2026-11-29, with the field of the special level empty and greyed ([service-tool-pass-2026-11-29.md](service-tool-pass-2026-11-29.md), Engineer HC). The panel shows that field only when the
+  input is set to the special level (83258404, p. 77), and register 65006, its value, answers "no value".
+- The two lists are in the forms of the tool ([vendor-tool-window-catalogue.toml](vendor-tool-window-catalogue.toml), register 65007), and the manuals give the choices in the same order: 83240604 p. 60 for the first one, 83258405 p. 73 for the 2.0, 83258404
+  p. 75 for the 3.0. Standby of the system is the factory setting of the 2.0 and the 3.0.
+- **Not verified**: the values 2 and 4 on a device; the number of the sixth choice of the 3.0, a lock of the boilers, which the tool's form does not have; any answer of a first WCM-KA. On such a manager the published names of 2 and 3 are those of the newer list
+  and would be wrong.

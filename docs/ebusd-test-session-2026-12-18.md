@@ -91,7 +91,7 @@ simulator log; that is the ID used (`<lo><hi>02`). Answers are two data bytes, l
 | 64932 | `a4 fd 02` | P | `02 00` | Engineer heat. | output MFA 2: 0 fault, 1 DHW pump, 2 circulation pump, 3 feed pump, 4 neutralisation pump | — | panel |
 | 64962 | `c2 fd 02` | P | `00 00` | Engineer heat. | input N1: 0 = 2–10 V, 1 = 4–20 mA | — | panel |
 | 65005 | `ed fd 02` | P | `02 00` | Engineer heat. | sequence change: 0 seq. 1, 1 seq. 2, 2 by time, 3 load | — | panel |
-| 65007 | `ef fd 02` | P | `03 00` | Engineer heat., Configuration | input H1: 0 heating release, 1 DHW release, 2 system standby, 3 special level | — | panel |
+| 65007 | `ef fd 02` | P | `03 00` | Engineer heat., Configuration | input H1: 0 heating release, 1 DHW release, 2 system standby, 3 special level (list of the first WCM-KA; corrected in the record) | — | panel |
 | 65008 | `f0 fd 02` | P | `00 00` | Process values | VA (output state) | — | panel, live |
 | 65009 | `f1 fd 02` | P | `01 00` | Engineer heat. | output VA: 0 fault, 1 DHW pump, 2 circulation pump, 3 feed pump | — | panel |
 | 65010 | `f2 fd 02` | P | `01 00` | Process values | MFA 1 (output state) | — | panel, live |
