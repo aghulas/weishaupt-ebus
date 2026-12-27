@@ -1,10 +1,14 @@
 # What waits for 5.0.0
 
 Names, types and the order of fields are frozen until the first number changes ([plan.md](plan.md), "Versions"). This page
-lists what waits for that, what the data prove, and the order of work. Nothing here is decided or scheduled. State of
-2026-12-27: definitions 4.8.0, bridge 0.6.9, integration 2.16.0.
+lists what waits for that, what the data prove, and the order of work. State of 2026-12-27: definitions 4.8.0, bridge 0.6.9,
+integration 2.16.0.
 
-**Proposal: one break with all of it, and not yet.** `BurnerRunning` is the only name a user sees that says something wrong,
+**Decided on 2026-12-27: 4.9.0 is the last version before 5.0.0.** There is no 4.10. So 4.9.0 says in its notice what will change,
+and the bridge and the integration released with it already accept 5.0.0 (steps 2 and 3 of "Order of work"). Which rows of the table
+enter 5.0.0 is not decided yet; a row without its proof waits for the next first number.
+
+**Proposal: one break with all of it, once `BurnerRunning` is settled.** `BurnerRunning` is the only name a user sees that says something wrong,
 and its new name lacks a raw recording. `Action`, `Error` and byte 6 of `HcMode` are ready or nearly so, but hidden: alone they
 do not justify asking every installation to change the bridge, the integration and ebusd.
 
