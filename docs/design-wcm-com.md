@@ -33,7 +33,7 @@ risk are for closing the gap.
 |---|---|---|---|---|---|---|---|
 | 1 | Process values of boilers, system manager, circuits | `50 22` reads (observed); `50 0a`, `05 07` heard | yes: sensors, binary sensors, status broadcast | room unit #4–#8 pairs (`17`/`1c` …): no file | small per pair, needs a scan answer | none (read) | documented p. 21; observed reads |
 | 2 | Room setpoints normal / setback, hot-water setpoints | `50 23` (observed, 9-byte form to the master) | yes: a number entity for each proven setting, written from the source it is taken from, read back | — | — | — | documented p. 27; observed |
-| 3 | **Operating mode of a circuit** (standby, normal, reduced, summer, program 1–3) | `50 23` of register `0x0112` (`12 01`) to the room unit's **master** address, 9-byte form; all seven values taken and read back at the slave (third party) | **read only** (`OperatingMode`, `09 12 01`, value list from 83272304 p. 46, the same seven values) | a write from ebusd: the operator's write test (rule 7) of the 4-byte form to the slave, from `31` and `ff`; then `[WCRC]` write + metadata write conditions + a select entity | small after the test | medium: standby switches heating off | documented p. 27, expert p. 21 (SMS); bus path observed (third-party description, telegrams not published) |
+| 3 | **Operating mode of a circuit** (standby, normal, reduced, summer, program 1–3) | `50 23` of register `0x0112` (`12 01`) to the room unit's **master** address, 9-byte form; all seven values taken and read back at the slave (third party) | **read only** (`OperatingMode`, `09 12 01`, value list from 83272304 p. 46, the same seven values); after 4.8.0 the definitions write it on `fs1`, `fs3`, `em2`, `em3` | a bridge that writes it and a select entity | small | medium: standby switches heating off | documented p. 27, expert p. 21 (SMS); bus path observed (third-party description, telegrams not published) |
 | 3b | Temporary presence override ("away" until the next switch) | `50 23` of `0x006d` to the master (third party) | **no**: `0x006d` is in no file | a read first (`6c 6d 00` at a room unit), then the same write path; its effect outside scheduled normal operation is not known | small | low | observed (third-party description); not in the manuals read |
 | 4 | Time programs 1–3, hot water, circulation, 15-min steps | inferred `50 23` per slot | yes: 12 weekly programs, written slot by slot through the bridge's guard; the integration's `set_program` service and panel editor | — | — | — | documented p. 22 |
 | 5 | Date and time page | broadcast `fe 07 00` from the clock master | yes: clock read, guarded clock broadcast by the bridge | — | — | — | documented p. 30 |
@@ -56,12 +56,13 @@ Replacement gaps, ranked:
 1. **Operating-mode write** (row 3): the one user function of the WCM-COM, and of its SMS
    control, that the stack cannot do. The bus path is now observed on a third-party WTC-60: the
    WCM-COM writes `0x0112` to the room unit's master address in the 9-byte form, and each of the
-   seven values was read back at the slave (evidence, section 3). Still not proven: that the
-   room unit takes the same write from ebusd in our 4-byte form to the slave. That needs the
-   operator's write test (rule 7): a value away from the current one and back, from `ff` and
-   from `31`, with a read of `09 12 01` after each. If the 4-byte form is refused, the
-   alternative is a write template in the WCM-COM's form to the master, which needs the
-   run-time check byte over eight bytes.
+   seven values was read back at the slave (evidence, section 3). *Since 2026-12-27:* two
+   room units and two heating modules took the write from ebusd in our 4-byte form to the slave,
+   from `ff` ([first](../evidence/write-tests-2026-12-27.md) and
+   [second session](../evidence/write-tests-2-2026-12-27.md)), and the definitions write it. From
+   `31` it was not tried. What is missing is in the bridge and the integration. Standby and back
+   clears the years of the unit's holiday dates
+   ([contract](companion-contract.md)).
    A select would also need the mode a third-party HTTP integration of the WCM-COM offers as
    "as the system manager" (follow the central unit), which has no value in our list (1, 3, 4, 5,
    11–13): its value needs a read on a unit set that way.
