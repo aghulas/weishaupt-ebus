@@ -32,6 +32,8 @@ Nothing public is renamed, retyped or removed. 37 settings that were read only c
 - **Evidence**: data that owners of other installations had published is now recorded: a bus log of a WTC 25-A with a room unit WCM-FS 96.33 and a module 23.05, a WTC 15-A firing with its stored settings, the hot-water push of a
   WCM-FS 27.26 without a system manager, more memory of the WRSol 2522. Six telegrams of these installations are new fixtures. The records of three hypotheses that stay open cite the answers on record
   (h523 `AutomatCycleLock`, h451 `AutomatFanPWM`, h036 `AutomatOutputs`).
+- **Evidence**: the display slots of a WTC-A 03.15 (`50 03`) beside its menu, walked both ways by BoomWizardry: how the automat gives the previous and next parameter, and what a hidden one answers
+  ([record](evidence/wtc25a-sw0315-pump-and-load.md)). No definition changes.
 - **Documentation for clients** ([contract](docs/companion-contract.md)): the compatibility section gives the rule in force (first number: breaking change; second: additions; third: corrections and small additions) and names the
   messages of the broadcast files that have no metadata, `Error` among them.
 

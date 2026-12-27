@@ -99,6 +99,33 @@ The last two bytes of slot `2b` (P43) went from `28 28` to `2d 2d` when P42 went
 In slot `2a` (P42) they are 20, in slot `2d` (P45) 4 x 5 = 20 %: neither moved. Why the byte comes twice is not known.
 The owner also found at the panel that P42 moves in steps of 1 % and P45 in steps of 5 %, which fits the coding of P45 in five bits. No definition follows from this: the settings are read from the EEPROM blocks.
 
+## The slots of `50 03` beside the menu of the panel (added 2026-12-27)
+
+Comments of 2026-12-27, [08:44](https://github.com/aghulas/weishaupt-ebus/issues/21#issuecomment-8116159607) and [09:38 UTC](https://github.com/aghulas/weishaupt-ebus/issues/21#issuecomment-8117120503), same boiler
+and same owner. The length byte is left out. The six bytes are read as: type, value, previous slot, next slot, lower bound twice.
+
+| Slot | Answer | Value | Previous / next | On the panel |
+|---|---|---|---|---|
+| `0c` (P12) | `30 00 0b 0d 00 00` | 0 | P11 / P13 | shows 1 |
+| `12` (P18) | `37 3c 11 15 fc fc` | `3c` | P17 / P21 | skipped |
+| `14` (P20) | `37 00 11 15 fc fc` | 0 | P17 / P21 | P17 before it |
+| `2c` (P44) | `35 04 2b 32 04 04` | 4 | P43 / P50 | skipped |
+| `2d` (P45) | `35 0c 2b 32 04 04` | 12 | P43 / P50 | P43 before it |
+| `47` (P71) | `25 01 46 49 fb fb` | 1 | P70 / slot 73 | skipped |
+| `48` (P72) | `25 ff 46 49 fb fb` | `ff` | P70 / slot 73 | P70 before it, ESC after it |
+| `49` (73) | `30 ff 49 0b 00 00` | `ff` | slot 73 / P11 | no parameter 73 |
+
+The owner walked the menu both ways: P15 ↔ P17 ↔ P20, P43 ↔ P45, P70 ↔ P72 ↔ ESC ↔ P10 ↔ P11. It opens at P10.
+
+- **The two middle bytes are the previous and the next slot of the menu.** They agree with the panel wherever its neighbour is on record: before P20 and P45, on both sides of P72.
+- **A slot the panel skips answers with its own value and the other five bytes of the next visible slot.** Three pairs of three: P18 and P20, P44 and P45, P71 and P72. So the bound in the answer of a skipped slot is not its own.
+- **Slot 73 as the position of ESC is a hypothesis.** Its neighbours, 73 and 11, are those of P10 in the menu, as if the rule above went round to the start. Slot `0a` would then answer `30 xx 49 0b 00 00`; that answer is not on
+  record. The same bytes came for a request of slot 1 ([wtc25a-sw0315-third-party-reads.md](wtc25a-sw0315-third-party-reads.md), section 8), whose next visible slot is P10 too.
+- **P12 is a list, and `00` is its entry 1**, as in the vendor's tool for software 12.00
+  ([vendor-tool-wtc-a-settings-coding-2026-12-24.md](vendor-tool-wtc-a-settings-coding-2026-12-24.md)).
+
+No definition follows: the settings are read from the EEPROM blocks.
+
 ## Definitions
 
 - `AutomatPumpSignalRange` and `AutomatPumpSignal`: public, read only, `ga315` to `ga315_5`.
@@ -119,6 +146,8 @@ The owner also found at the panel that P42 moves in steps of 1 % and P45 in step
   `60` at 15:34:32, before the valves opened: bit `20` came on ahead of them, so it is not a valve.
 - `AutomatFanPWM` (h451) was read too, `00`, `2d`, `31` and `7b`; nothing stands beside it, and it stays a hypothesis.
 
+- Slot `0a` (P10) of `50 03`, and the slots of another software or series beside a panel.
+
 ## Date
 
-2026-12-26.
+2026-12-26; the slots beside the menu 2026-12-27.
