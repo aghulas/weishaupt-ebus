@@ -119,10 +119,60 @@ The owner walked the menu both ways: P15 ↔ P17 ↔ P20, P43 ↔ P45, P70 ↔ P
 
 - **The two middle bytes are the previous and the next slot of the menu.** They agree with the panel wherever its neighbour is on record: before P20 and P45, on both sides of P72.
 - **A slot the panel skips answers with its own value and the other five bytes of the next visible slot.** Three pairs of three: P18 and P20, P44 and P45, P71 and P72. So the bound in the answer of a skipped slot is not its own.
-- **Slot 73 as the position of ESC is a hypothesis.** Its neighbours, 73 and 11, are those of P10 in the menu, as if the rule above went round to the start. Slot `0a` would then answer `30 xx 49 0b 00 00`; that answer is not on
-  record. The same bytes came for a request of slot 1 ([wtc25a-sw0315-third-party-reads.md](wtc25a-sw0315-third-party-reads.md), section 8), whose next visible slot is P10 too.
+- **Slot 73 behaves as the position of ESC.** Its neighbours, 73 and 11, are those of P10 in the menu, as if the rule above went round to the start. Slot `0a` was then expected to answer `30 xx 49 0b 00 00`, and it does:
+  `30 31 49 0b 00 00` (next section). The same bytes as slot 73 came for a request of slot 1 ([wtc25a-sw0315-third-party-reads.md](wtc25a-sw0315-third-party-reads.md), section 8), whose next visible slot is P10 too. That the
+  automat means ESC by 73 is read from this, not stated anywhere.
 - **P12 is a list, and `00` is its entry 1**, as in the vendor's tool for software 12.00
   ([vendor-tool-wtc-a-settings-coding-2026-12-24.md](vendor-tool-wtc-a-settings-coding-2026-12-24.md)).
+
+### All 36 slots the owner read
+
+Comment of 2026-12-27, [10:32 UTC](https://github.com/aghulas/weishaupt-ebus/issues/21#issuecomment-8118151832), read before P42 was changed. The panel column was checked by the owner against a video of the whole menu, P10 to ESC. The
+length byte `06` is left out.
+
+| Slot | Answer | Panel |
+|---|---|---|
+| P10 | `30 31 49 0b 00 00` | 1AP |
+| P11 | `30 01 0a 0c 00 00` | E |
+| P12 | `30 00 0b 0d 00 00` | 1 |
+| P13 | `30 04 0c 0e 00 00` | 4 |
+| P14 | `30 01 0d 0f 00 00` | 1 |
+| P15 | `30 00 0e 11 00 00` | 0 |
+| P17 | `30 01 0f 14 00 00` | 1 |
+| P18 | `37 3c 11 15 fc fc` | skipped |
+| P20 | `37 00 11 15 fc fc` | 0 |
+| P21 | `30 00 14 16 00 00` | 0 |
+| P22 | `f0 19 15 17 04 04` | 12.5 |
+| P23 | `36 05 16 1e f6 f6` | 5 |
+| P30 | `36 08 17 1f 08 08` | 8 |
+| P31 | `36 46 1e 20 0c 0c` | 70 |
+| P32 | `36 04 1f 21 01 01` | 4 |
+| P33 | `36 78 20 22 50 50` | 120 |
+| P34 | `b2 05 21 23 00 00` | 5 |
+| P35 | `75 20 22 24 0a 0a` | 16.0 |
+| P36 | `35 20 23 25 20 20` | 32 |
+| P37 | `35 5a 24 26 20 20` | 90 |
+| P38 | `35 5a 25 27 20 20` | 90 |
+| P39 | `25 ff 26 28 fb fb` | -0.1 |
+| P40 | `30 00 27 29 00 00` | 0 |
+| P41 | `32 03 28 2a 01 01` | 3 |
+| P42 | `35 28 29 2b 14 14` | 40 |
+| P43 | `35 46 2a 2d 28 28` | 70 |
+| P44 | `35 04 2b 32 04 04` | skipped |
+| P45 | `35 0c 2b 32 04 04` | 60 |
+| P50 | `37 14 2d 33 0a 0a` | 20 |
+| P51 | `37 05 32 34 03 03` | -5 |
+| P52 | `32 32 33 35 09 09` | 50 |
+| P53 | `37 0f 34 46 05 05` | -15 |
+| P70 | `53 09 35 48 09 09` | `---` |
+| P71 | `25 01 46 49 fb fb` | skipped |
+| P72 | `25 ff 46 49 fb fb` | -0.1 |
+| 73 | `30 ff 49 0b 00 00` | ESC after P72 |
+
+- **The previous and next bytes give the whole menu.** Followed from P10 they pass through the 32 parameters the panel shows, in its order, then 73, and back to P10. No exception in the 33 visible positions.
+- The last two bytes are equal in all 36.
+- **The type byte alone does not give the scale or the sign.** Its low nibble goes with the unit (2 minutes, 5 percent, 6 degrees, 7 a difference or correction in K), as the owner noted. But `35` is 90 → 90 for P37 and 12 → 60 for P45,
+  and `37` is 20 → 20 for P50 and 5 → -5 for P51. So a display built from this byte alone would be wrong. The high nibble is not explained: `75` and `f0` go with half steps (P35, P22), `25` with signed tenths (P39, P72).
 
 No definition follows: the settings are read from the EEPROM blocks.
 
@@ -146,7 +196,7 @@ No definition follows: the settings are read from the EEPROM blocks.
   `60` at 15:34:32, before the valves opened: bit `20` came on ahead of them, so it is not a valve.
 - `AutomatFanPWM` (h451) was read too, `00`, `2d`, `31` and `7b`; nothing stands beside it, and it stays a hypothesis.
 
-- Slot `0a` (P10) of `50 03`, and the slots of another software or series beside a panel.
+- The slots of `50 03` of another software or series beside a panel.
 
 ## Date
 
