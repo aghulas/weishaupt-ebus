@@ -96,8 +96,9 @@ site's registers (28.2 to 28.4 for a byte of 28) allowed both; the WTC 15-A's ro
   [#3](https://github.com/aghulas/ebusd-configuration/issues/3) sends `5a` by day and `3c` at
   night, switching at the edges of the room unit's time program, where its hot-water setpoint is
   45 and its night setpoint 30: twice the hot-water setpoint in force
-  ([wtc15a-sw0315-third-party-data.md](wtc15a-sw0315-third-party-data.md), section 3). Two answered telegrams have a value
-  too: `64` on a WTC-60 ([record](wtc60-sw1200-third-party-log.md)) and `40` below. Kept `IGN` until a major version: clients read
+  ([wtc15a-sw0315-third-party-data.md](wtc15a-sw0315-third-party-data.md), section 3). Three answered telegrams have a value
+  too: `64` on a WTC-60 ([record](wtc60-sw1200-third-party-log.md)), `64` from a unit 96.33 to a module 23.05 whose `05 07` has the same 50.0
+  ([record](wtc25a-sw0315-third-party-reads.md), section 13), and `40` below. Kept `IGN` until a major version: clients read
   the fields by position.
 
   **`40` on a WTC-OB 18-B H-O** (2026-12-18, third-party data, [log](third-party-logs/wtc-ob-18b-bus-log-2026-12-18.log)), unit `70`, module `51`:

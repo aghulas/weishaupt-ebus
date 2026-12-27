@@ -409,8 +409,80 @@ answered on 2026-12-25 beside the panel, with the total counters (EEPROM `0xeb` 
 values, `InstallerParameters15` and `16` included. P70 reads `off` where the panel shows `---`. P44 reads 4 K, the value decoded
 above; the panel has no P44 on this boiler, so it stays not compared. The reporter gave no other value and no log.
 
+## 13. The bus log of the first boiler, 2026-12-17 (added 2026-12-27)
+
+Third-party data: the owner of the installation of sections 1 to 9 posted the telegrams their ebusd had collected
+([`aghulas/weishaupt-ebus#8`](https://github.com/aghulas/weishaupt-ebus/issues/8#issuecomment-7811032801), 2026-12-17 15:30 UTC). The clock broadcast in it says
+17 December, 16:27. Each line is the last telegram of its kind; the times of the others are not in the post. The burner was off. Nothing was sent from here.
+
+**Telegrams of the devices**, data bytes after the length byte:
+
+| Day | Telegram | Master part | Answer | Decoded |
+|---|---|---|---|---|
+| 2026-12-17 | `f1` → `fe`, `50 0a` | `01 00 07 00 00 2c 56 68 00 0a ff 0a 08` | – | phase 0, load 0, flow 22.0, buffer sensor (byte 6) 43.0, hot water 52.0, outside 10.0, setpoint 8 |
+| 2026-12-17 | `70` → `51`, `50 14` | `03 00 28 66 12 00 64` | `00 01 1a 27 00 9c 04 96 10` | flow setpoint 40.4, room 18, byte 6 = 50.0 in half degrees; flow 39.1, no outside sensor, excess 2.0 K, maximum 75.0, minimum 8.0 |
+| 2026-12-17 | `70` → `f1`, `05 07` | `55 03 a6 02 00 80 ff 64 ff` | – | no demand, 42.4, hot-water setpoint 50.0, second byte `03` |
+
+- **Byte 6 of the `50 14` is twice the hot-water setpoint again.** `64` is 50.0, and the same unit sends `64` in its `05 07`. A unit 96.33 and a module 23.05
+  this time ([hcmode-layout.md](hcmode-layout.md)).
+- The unit at `70` handles the hot water: it alone fills the second and the eighth byte ([ww-push-room-unit.md](ww-push-room-unit.md)).
+
+**Registers of the room unit 96.33**, read by the owner's own files from `31` with `09 02` (request `lo hi 02`). The answers are third-party bytes; the names and
+values are this project's messages. ebusd decoded the same bytes as answers to our `50 22` requests, a check of the coding only: the unit was not
+asked with `50 22` here, so these rows are no fixtures.
+
+| Register | `35` | `75` | Message | Value |
+|---|---|---|---|---|
+| 5 | `c8 00` | `c8 00` | `RoomNormalTemp` | 20.0 / 20.0 |
+| 8 | `aa 00` | `aa 00` | `RoomSetbackTemp` | 17.0 / 17.0 |
+| 12 | `64 00` | `64 00` | `OutsideTemp` | 10.0 / 10.0, as in the broadcast |
+| 17 | `bc 00` | `bd 00` | `RoomTemp` | 18.8 / 18.9; the `50 14` says 18 |
+| 40 | `ee 02` | `ee 02` | `SupplyMaxTemp` | 75.0 / 75.0, as the module answers |
+| 278 | `c8 00` | `be 00` | `SummerWinterChangeOverTemp` | 20.0 / 19.0 |
+| 299 | `50 00` | `50 00` | `SupplyMinTemp` | 8.0 / 8.0, as the module answers |
+| 2586 | `69 00` | `69 00` | `OutsideMixedTemp` | 10.5 / 10.5 |
+| 265 | `00 00` | `00 00` | `RoomSensorCorrection` (circuit 1 only) | 0.0 / 0.0 |
+| 13 | `dc 00` | `dc 00` | none | 22.0 / 22.0; the broadcast has 22.0 for the flow of the boiler |
+| 15 | `aa 01` | `87 01` | none | 42.6 / 39.1; the module of the second circuit answers 39.1 for its flow |
+| 14 | `18 fc` | – | none | -100.0, the value for no sensor |
+| 43 | – | `50 00` | none | 80 raw |
+| 301 | `00 00` | `00 00` | none | 0 |
+| 308, 309 | `00 80` | – | none | no value |
+| 2579 | – | `00 80` | none | no value |
+
+- **Registers 13 and 15 have a value here**, where the units 27.26 behind a system manager answer `00 80`
+  ([raw-probe-2026-12-16.md](raw-probe-2026-12-16.md), [ebusd-test-session-2026-12-18.md](ebusd-test-session-2026-12-18.md)). 13 equals the flow in the broadcast and 15, at `75`, the
+  flow the module sends. One moment each, and the value on the display is not in the post. No message is made of them: the boiler and the module give both values already.
+  On a WTC 15-A register 13 followed the boiler's flow too, within 1 K while it fired ([wtc15a-sw0315-third-party-data.md](wtc15a-sw0315-third-party-data.md), section 1).
+
+**Weekly programmes, three slots in one answer.** The owner's files ask the first slot of a day for six bytes (`<slot and day> <programme> 06`), and the unit
+sends all three. Each pair is the end, then the start, in quarter hours; `80 80` is an empty slot:
+
+| Address | Programme | Days | Six bytes | Slots |
+|---|---|---|---|---|
+| `35` | heating 1 (`14`) | Monday, Tuesday, Thursday | `22 1a 5a 42 80 80` | 06:30–08:30, 16:30–22:30 |
+| `35` | heating 1 | Wednesday | `5a 1a 80 80 80 80` | 06:30–22:30 |
+| `35` | heating 1 | Friday | `5c 1a 80 80 80 80` | 06:30–23:00 |
+| `35` | heating 1 | Saturday | `5c 1c 80 80 80 80` | 07:00–23:00 |
+| `35` | heating 1 | Sunday | `5a 1c 80 80 80 80` | 07:00–22:30 |
+| `35` | heating 2 (`15`) | every day | `5a 1c 80 80 80 80` | 07:00–22:30 |
+| `35` | heating 3 (`16`) | Monday to Friday | `20 18 58 30 80 80` | 06:00–08:00, 12:00–22:00 |
+| `35` | heating 3 | Saturday, Sunday | `5c 1c 80 80 80 80` | 07:00–23:00 |
+| `35`, `75` | hot water (`17`) | Monday to Friday | `54 14 80 80 80 80` | 05:00–21:00 |
+| `35`, `75` | hot water | Saturday, Sunday | `58 18 80 80 80 80` | 06:00–22:00 |
+| `35` | circulation (`1a`) | Monday to Friday | `1c 18 34 2c 4c 44` | 06:00–07:00, 11:00–13:00, 17:00–19:00 |
+| `35` | circulation | Saturday, Sunday | `20 1c 34 2c 4c 44` | 07:00–08:00, 11:00–13:00, 17:00–19:00 |
+
+- Read as start, then end, every slot would end before it starts. The order is the one of our definitions
+  ([room-units-programs.md](room-units-programs.md)), now seen on 96.33.
+- The definitions ask for each slot alone, two bytes. Asking for six would save two requests out of three. This is one unit and one service; the
+  same with `50 22` is not on record.
+
+**Left out.** Reads of one address of area 3 at `08` and `f6` answer `00 00`, and `00 0c` for one address. No panel value stands beside them.
+
 ## Not verified
 
+- The registers and programmes of section 13 beside the display of the room unit: the post has the bytes only.
 - A fault number in the phase of the status broadcast (section 5): said by the owner of another 03.15, no bytes
   ([broadcast-kastatus.md](broadcast-kastatus.md), "A fault number in the phase of a WTC-A").
 - Nothing was read here. Addresses, versions and display values are as posted; the panel values

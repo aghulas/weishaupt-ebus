@@ -3033,6 +3033,43 @@ readings = [
   { message = "InstallerParameters3", master = "f7 b2 33", slave = "00 3c 1e 78 d1 08 2d f0 21 64 33 3c 1e", expect = { firstbyte = 0, supplymintemp = 8, o2correctionlow = "0.2" }, note = "P30 and P72 as on the panel" },
 ]
 
+# wtc25a-sw0315-third-party-reads, section 13: the bus log of the same installation, 2026-12-17: boiler at
+# rest, the second circuit's unit 96.33 with its module 23.05
+[[block]]
+evidence = "wtc25a-sw0315-third-party-reads"
+date = "2026-12-17"
+circuit = "ga315"
+type = "passive"
+qq = "f1"
+where = "row"
+without = ["ka"]
+readings = [
+  { message = "Status", master = "01 00 07 00 00 2c 56 68 00 0a ff 0a 08", expect = { status1 = 1, operatingphase = "BurnerOff", load = 0, supplytemp = 22.0, storagetemp = 43.0, dhwtemp = 52.0, outsidetemp = 10.0, supplysettemp = 8 } },
+]
+
+[[block]]
+evidence = "wtc25a-sw0315-third-party-reads"
+date = "2026-12-17"
+circuit = "em2"
+type = "passive"
+qq = "70"
+where = "row"
+readings = [
+  { message = "HcMode", master = "03 00 28 66 12 00 64", slave = "00 01 1a 27 00 9c 04 96 10", expect = { supplyhcsettemp = 40.4, roomtemp = 18, supplyhctemp = 39.1, outsidetemp = -100.0, boilermcboosttemp = 2.0, supplyhcmaxtemp = 75.0, supplyhcmintemp = 8.0 } },
+]
+
+[[block]]
+evidence = "wtc25a-sw0315-third-party-reads"
+date = "2026-12-17"
+circuit = "fs2"
+type = "passive"
+qq = "70"
+where = "row"
+without = ["ka"]
+readings = [
+  { message = "PowerDemand", master = "55 03 a6 02 00 80 ff 64 ff", expect = { status = 85, ukn2 = 3, heatdemandtemp = 42.38, modulation = "-", dhwsettemp = 50.0 }, case = "not-available" },
+]
+
 # wtc25a-sw0315-third-party-reads: the status broadcast of a second gas WTC 25-A (03.15), posted on
 # aghulas/weishaupt-ebus#8. Byte 6 as storagetemp in half degrees, the panel's "Calorifer 48.0"
 # (boiler-status-byte6; up to 3.0.2 this telegram decoded as KaStatus with 96 in whole degrees).

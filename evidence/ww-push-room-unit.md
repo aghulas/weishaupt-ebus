@@ -117,6 +117,7 @@ The four answers with their requests, without the length byte:
 | WCM-FB 96.34, no manager | `03` / `04` | circulation request off / on: daily programme, and 180 s after each legionella charge | [wtc15a-sw0306-third-party-reads.md](wtc15a-sw0306-third-party-reads.md), 3c |
 | WCM-FS 96.22, no manager | `03` / `04` | the same request, for P609 at the start of a push | this one |
 | unit at `70`, no manager | `03`, then `04` | seen to change once, cause not known | [wtc60-sw1200-third-party-log.md](wtc60-sw1200-third-party-log.md) |
+| unit at `70`, WCM-FS 96.33 on a WTC 25-A, no manager | `03` | one telegram, hot-water setpoint 50.0 beside it | [wtc25a-sw0315-third-party-reads.md](wtc25a-sw0315-third-party-reads.md), section 13 |
 | units at `30` and `70` on a WTC-OB 18-B, no manager | `03` | 896 telegrams in one log, never `04` | [log](third-party-logs/wtc-ob-18b-bus-log-2026-12-18.log); the installation: [report-issue-9.md](report-issue-9.md) |
 | unit at `30` on a WTC 45-A without a hot-water tank, no manager | `ff` | nothing sent, the eighth byte `ff` too, 574 telegrams | [wtc45a-third-party-data.md](wtc45a-third-party-data.md) |
 | room unit at `f0` and heating module at `17` on a WTC 60, no manager; the unit at `70` sends the hot-water setpoint | `ff` | nothing sent, the eighth byte `ff` too | [wtc60-sw1200-third-party-log.md](wtc60-sw1200-third-party-log.md) |
