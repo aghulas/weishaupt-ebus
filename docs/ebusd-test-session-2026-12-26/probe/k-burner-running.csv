@@ -1,0 +1,13 @@
+# type,circuit,name,comment,QQ,ZZ,PBSB,ID,field,part,type,divider,values,unit,comment
+r1,probe08,r016f,raw,,08,5022,d56f01,value,s,HEX:2,,,,
+r1,probe18,r016f,raw,,18,5022,d56f01,value,s,HEX:2,,,,
+r1,probe08,Operation,raw,,08,5000,d103b203d501ed,value,s,HEX:4,,,,
+r1,probe18,Operation,raw,,18,5000,d103b203d501ed,value,s,HEX:4,,,,
+r1,probe08,r0176,raw,,08,5022,617601,value,s,HEX:2,,,,
+r1,probe18,r0176,raw,,18,5022,617601,value,s,HEX:2,,,,
+r1,probe08,Outputs,raw,,08,5000,77012b,value,s,HEX:2,,,,
+r1,probe18,Outputs,raw,,18,5000,77012b,value,s,HEX:2,,,,
+u,probe08,Status,raw,03,10,500a,,value,m,HEX:13,,,,
+u,probe08,Power,raw,03,10,0504,,value,m,HEX:3,,,,
+u,probe18,Status,raw,13,10,500a,,value,m,HEX:13,,,,
+u,probe18,Power,raw,13,10,0504,,value,m,HEX:3,,,,

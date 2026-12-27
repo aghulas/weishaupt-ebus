@@ -1,0 +1,6 @@
+# type,circuit,name,comment,QQ,ZZ,PBSB,ID,field,part,type,divider,values,unit,comment
+r1,probe15,r0003,raw,,15,5022,e40300,value,s,HEX:2,,,,
+r1,probe35,r0003,raw,,35,5022,e40300,value,s,HEX:2,,,,
+r1,probe15,r0a0f,raw,,15,5022,9a0f0a,value,s,HEX:2,,,,
+r1,probe35,r0a0f,raw,,35,5022,9a0f0a,value,s,HEX:2,,,,
+u,probe15,Demand,raw,10,03,0507,,value,m,HEX:9,,,,

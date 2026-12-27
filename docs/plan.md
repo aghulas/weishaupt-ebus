@@ -595,6 +595,14 @@ on 2026-12-22. Short entries; the detail stays where the link points.
 - **GitHub support request** (A 1221): sent on 2026-12-23 (owner's word), the four repositories in
   one ticket; the former commits still resolved that day. Waiting for the answer; do not accept
   re-creating a fork, it would close the open pull requests.
+- **Two registers of the WTC-GB to read while it fires** (2026-12-26, from a study of the forks of
+  `john30/ebusd-configuration`): `0x016f` (`hex 08502203d56f01`) and `0x0176` (`hex 08502203617601`),
+  the same on `18`; read only. Forks for Wolf devices name them power in % and state of the heat
+  generator; no bytes, no value list. The survey read 0 and 14 on `08`, 0 and 0 on `18`, burner off
+  ([record](../evidence/register-survey-findings.md)). Read `0x016f` beside `Load` of the status
+  broadcast at partial load (at 100 % it proves little), `0x0176` at standstill, start, operation and
+  post-purge beside the phase. If it equals `Load`, `0x016f` is at most an alternate path (`service`);
+  `0x0176` stays undefined until its values have a meaning.
 
 Closed on review, not brought back: the `roomtemp` below -50 question (A 1172: `absent_below`
 from 3.0.2); the `KaStatus` comment under a system manager (discoveries 2026-12-01: in
