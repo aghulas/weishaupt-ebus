@@ -136,7 +136,7 @@ reads with `50 03`, the last read before each broadcast (names of the WTC 25-A; 
 
 - **Byte 6 is not the flue gas**: it rises from 37.0 to 43.0 while i31 stays at 32 to 33. This
   confirms the decision of [boiler-status-byte6.md](boiler-status-byte6.md) with a firing broadcast.
-- **Which sensor it is stays open, the separator sensor B11 is the best fit.** Here it follows the flow, at or up to 2 K above byte 5, and
+- **Which sensor it is was open here, the separator sensor B11 the best fit; settled by the third log, below.** Here it follows the flow, at or up to 2 K above byte 5, and
   is closer to the slot i30 (1 K below in every row) than byte 5 is (1 to 3 K below). A tank would not rise 6 K in
   150 s; a sensor in the flow or at a hydraulic separator would. The installation has a separator
   (owner, 2026-12-24); that its sensor is wired to the boiler is not said. The manual of this
@@ -215,6 +215,40 @@ three are 6.0 K above the flow setpoints of the table (33.0, 31.6, 33.8).
 Byte 6 of the status broadcast, burner off, falls from `60` (48.0) to `4a` (37.0) with the flow (byte 5, `5e` to
 `48`), 0 to 1 K above it. i39 is not in the log.
 
+### Third log (2026-12-27, 11:54:16 to 11:59:36): i39, a burner start and a change of setpoint
+
+Given by the owner on the same issue on 2026-12-27 (11:13 UTC), with the panel's i39 noted minute by minute while the boiler
+heated. The adapter's address is now `31`. Third-party data; nothing was sent from here. All eight status broadcasts, with the slots
+i30 and i31 last read before each:
+
+| Time | Data | Burner | Bit `40` of byte 3 | Load | Flow | **Byte 6** | i39 on the panel | Slot i30 | Slot i31 | Setpoint |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 11:55:24 | `01 00 47 0a 00 4e 50 6e 00 06 06 08 28` | off | off | 0 | 39.0 | 40.0 | | 39 | 34 | 40 |
+| 11:55:54 | `01 06 7f 4a 28 5e 54 6e 00 06 05 08 3e` | on | on | 40 | 47.0 | 42.0 | | 40 | 37 | 62 |
+| 11:56:24 | `01 06 7f 4a 1a 62 60 6e 00 06 05 08 3e` | on | on | 26 | 49.0 | **48.0** | 49 at 11:56 | 50 | 43 | 62 |
+| 11:56:54 | `01 06 7f 4a 1d 5e 62 6c 00 06 05 08 3e` | on | on | 29 | 47.0 | **49.0** | 49 at 11:56 | 48 | 44 | 62 |
+| 11:57:55 | `01 06 7f 4a 38 5c 60 6a 00 06 04 08 3e` | on | on | 56 | 46.0 | **48.0** | 48 at 11:57 | 48 | 39 | 62 |
+| 11:58:25 | `01 06 7f 4a 3d 62 64 6a 00 06 04 08 3e` | on | on | 61 | 49.0 | **50.0** | 49, 50, 51, 52 at 11:58 | 50 | 41 | 62 |
+| 11:58:55 | `01 06 7f 4a 3f 66 68 68 00 06 04 08 3e` | on | on | 63 | 51.0 | **52.0** | 49, 50, 51, 52 at 11:58 | 52 | 43 | 62 |
+| 11:59:25 | `01 06 7f 0a 3f 68 6e 68 00 06 04 08 3e` | on | **off** | 63 | 52.0 | 55.0 | | 54 | 44 | 62 |
+
+**Byte 6 is i39 here, the sensor B11 at the hydraulic separator.** In the three minutes with a panel value it is one of the values
+noted, in half degrees. The flow (byte 5) is not: 46.0 at 11:57:55 where the panel had 48. The first broadcasts after the start show
+two sensors at different places: flow +8 K, byte 6 +2 K in 30 s. The panel gives minutes only, so this is an agreement to about 1 K.
+The slot i30 stays within 2 K of byte 6 from 11:56:24 on, but not at the start, and it has a name of its own.
+
+**Bit `40` of byte 3 (`BurnerRunning`) goes off while the burner fires.**
+
+- The start: burner and bit are off at 11:55:24 and on at 11:55:54. In between, at 11:55:27, `70` changes its heat demand from
+  `54 04 eb 03 … 8c ff` to `bb 04 eb 03 … 8c ff`, heating released with 62.7 °C, and the boiler's setpoint goes from 40 to 62. So
+  the burner starts for heating, and the bit is on in the six broadcasts of that run.
+- At 11:59:25 phase 6, flame, both gas valves and the load are as before, and the bit is off. At 11:59:27 the slot i13, the setpoint, reads 90 for the
+  first time (`30 5a`), 62 in every read since the start. The hot water had fallen from 55.0 to 52.0, with 70.0 wanted (`8c` in the demand of
+  `70`). A change to a hot-water charge without a stop of the burner fits all of it; the log ends 9 s later and nobody noted it, so it is a
+  reading, not an observation.
+- It agrees with the hot-water burn of the other 12.00, bit off for 27 min
+  ([wtc15a-sw1200-third-party-reads.md](wtc15a-sw1200-third-party-reads.md)). Bit `02` is off and bit `08` on in all eight.
+
 ## Date
 
 Log and table of 2026-12-23, recorded the same day. The owner's answer about the equipment:
@@ -225,7 +259,7 @@ Log and table of 2026-12-23, recorded the same day. The owner's answer about the
 - Whether the module answers other room-unit registers at `1c` (programs, holiday), and whether `53` holds the
   same settings.
 - The raw identification of `0c` (table only); the others are in the second log.
-- That the separator sensor is wired to the boiler (B11), and that byte 6 is this sensor.
+- That the burner went over to hot water at 11:59:25 on 2026-12-27; the stop of a heating run.
 - No value was compared with a display, except the three settings of circuit 4 set in the WCM-COM.
 
 ## Proposals for the owner

@@ -168,6 +168,8 @@ without = ["ka"]
 readings = [
   { message = "Status", master = "01 06 7f 4a 1a 4a 4a 72 00 08 cf 07 2f", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerrunning = "on", load = 26, supplytemp = 37.0, storagetemp = 37.0, dhwtemp = 57.0, outsidetemp = 8.0, supplysettemp = 47 }, note = "gas WTC-60 firing for heating" },
   { message = "Status", master = "01 06 7f 4a 25 52 56 70 00 08 cf 07 2f", expect = { operatingphase = "BurnerInOperation", burnerrunning = "on", load = 37, supplytemp = 41.0, storagetemp = 43.0, dhwtemp = 56.0, supplysettemp = 47 }, note = "150 s later: byte 6 up 6 K, the flue gas (i31) unchanged" },
+  { message = "Status", master = "01 06 7f 4a 38 5c 60 6a 00 06 04 08 3e", expect = { operatingphase = "BurnerInOperation", burnerrunning = "on", load = 56, supplytemp = 46.0, storagetemp = 48.0, dhwtemp = 53.0, outsidetemp = 6.0, supplysettemp = 62 }, note = "third log, 2026-12-27 11:57:55; i39 on the panel: 48" },
+  { message = "Status", master = "01 06 7f 0a 3f 68 6e 68 00 06 04 08 3e", expect = { operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", burnerrunning = "off", load = 63, supplytemp = 52.0, storagetemp = 55.0, dhwtemp = 52.0, supplysettemp = 62 }, note = "third log, 11:59:25: the bit off with the flame on" },
 ]
 [[block]]
 evidence = "wtc60-sw1200-third-party-log"

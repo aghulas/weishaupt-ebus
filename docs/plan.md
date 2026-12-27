@@ -618,12 +618,12 @@ on 2026-12-22. Short entries; the detail stays where the link points.
 - **Boiler status byte 6, `storagetemp`** (A 965): which sensor (B10 / B11). `aghulas/weishaupt-ebus#8`, firing: 41.0, as its panel's
   "Calorifer", the second display match for the half degrees ([record](../evidence/boiler-status-byte6.md), section 5); the sensor stays open. A WTC-60 firing (2026-12-23) shows it is not the flue
   gas and follows the flow there, and its owner has a hydraulic separator: i39 (sensor B11) read
-  beside byte 6 settles it. The same read compares h051 (`AutomatSeparatorByte`, `ga12`).
+  beside byte 6 settled it on 2026-12-27: B11 there. Open on a boiler with both sensors. The same read compares h051 (`AutomatSeparatorByte`, `ga12`).
 - **WTC-60 with three circuits** (`aghulas/weishaupt-ebus#18`, guido4096, scan and log of
   2026-12-23, [record](../evidence/wtc60-sw1200-third-party-log.md)): circuit 4 has no wall unit
   (owner, 2026-12-24); the second log shows the module at `1c` (version 372) with ten values we define, and the
   WCM-COM at `ff`. `1c.w.fs4`, circuit `fs4`, read only, is in 4.5.0
-  (owner, 2026-12-24). Awaited: i39 beside byte 6. Credited in the Contributors sections, on their yes.
+  (owner, 2026-12-24). i39 beside byte 6 received 2026-12-27, with a burner start. Awaited: whether hot water began at 11:59:25. Credited in the Contributors sections, on their yes.
   4.5.0 published 2026-12-24; the contact session posts the reply on the issue.
 - **WRSol** (A 782): a WRSol 2.1 set to address 6 ... 16 with its scan answer, and the WRSol 2.40 at
   `fc`; the clients' installation reports aim WRSol reads at `15` only. (The WRSol 2.0 registers

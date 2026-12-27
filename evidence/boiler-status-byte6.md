@@ -161,6 +161,14 @@ The vendor tool names these registers, read at `15`, buffer temperature top and 
 This is one moment of one installation and no display was noted, so the two broadcasts get no definition. A hypothesis
 cannot take them either: it is a read, and these telegrams are only received ([docs/hypotheses.md](../docs/hypotheses.md)).
 
+### 8. Beside i39: the separator sensor on a WTC-60 (2026-12-27)
+
+The owner of the WTC-60 of section 4 noted i39 on the panel while a log ran: 49 at 11:56, 48 at 11:57, 49 to 52 at 11:58. Byte 6 is 48.0 and
+49.0, 48.0, then 50.0 and 52.0 in those minutes; the flow is 46.0 in the second
+([wtc60-sw1200-third-party-log.md](wtc60-sw1200-third-party-log.md), third log). So there byte 6 is B11, at the hydraulic
+separator. That does not carry over to the WTC 25-A of section 5, which has a value in both i38 and i39: which of the two a boiler
+with both sends stays open. The name `storagetemp` stays.
+
 ## Equipment
 
 - Test site: two WTC-GB 250 condensing boilers, automats `1104` / `0501`, under a WCM-KA system
