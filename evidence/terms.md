@@ -1818,3 +1818,13 @@ Record: [ww-push-room-unit.md](ww-push-room-unit.md).
 | Where | en | fr | de | nl | pl | it |
 |---|---|---|---|---|---|---|
 | `CirculationRequest` of `fs1` to `fs8` | Circulation request | Demande de bouclage | Zirkulationsanforderung | Circulatieaanvraag | Żądanie cyrkulacji | Richiesta di ricircolo |
+
+## The lock of the boilers at the input H1 of the system manager (2026-12-27, proposed)
+
+Entry 5 of `InputH1Function` of `ka`, formed like the accepted `BoilerStandby`; "Blocage" as in the accepted `HeatSourceLock` of the
+heating modules. Record: [vendor-tool-simulated-settings-2026-12-27.md](vendor-tool-simulated-settings-2026-12-27.md).
+
+| Where | en | fr | de | nl | pl | it |
+|---|---|---|---|---|---|---|
+| value `BoilerLock` | Boiler lock (WTC) | Blocage chaudière (WTC) | Kesselsperre (WTC) | Ketelblokkering (WTC) | Blokada kotła (WTC) | Blocco caldaia (WTC) |
+| description of `HeatingCircuitType`, `fs1` to `fs8`, added part | after a change, check the maximum flow temperature | après un changement, vérifier la température de départ maximale | nach einer Änderung die maximale Vorlauftemperatur prüfen | na een wijziging de maximale vertrektemperatuur controleren | po zmianie sprawdzić maksymalną temperaturę zasilania | dopo una modifica controllare la temperatura di mandata massima |

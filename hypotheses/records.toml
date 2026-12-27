@@ -6003,6 +6003,7 @@ sources = [
   { kind = "vendor-tool", ref = "evidence/remote-control-registers.md", note = "simulated bus, 2026-12-24 and 2026-12-25: the tool sent 09 02 03 15 01 02 to a remote control 26.34, asked at 35 and at 75; section Second list" },
   { kind = "bus-read", ref = "evidence/wcm-fb-sw9634-2026-12-23.md", note = "a WCM-FB of software 96.34 answered 09 02 for another register, 265; none of software 26xx has answered" },
   { kind = "report", ref = "evidence/third-party-forum-and-repositories.md", note = "the third-party files for remote controls read this register number too; they give no answer bytes" },
+  { kind = "vendor-tool", ref = "evidence/vendor-tool-simulated-settings-2026-12-27.md", note = "simulated bus: the tool shows 0 as off and 1 as on for a remote control 26.34 at 75, and writes the unit, then its module" },
 ]
 expect = { "values" = { "0" = "off", "1" = "on" } }
 compare = { what = "adaptation of the heating curve, off or on, as the remote control shows it", level = "installer", menu = "remote control WCM-FB" }
