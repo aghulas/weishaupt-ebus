@@ -16,8 +16,8 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 | `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.8.0`, 2026-12-26) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
-| `aghulas/weishaupt2mqtt` | `v0.6.8` (add-on `0.14.4`) | All-in-one MQTT bridge, definitions 4.7.1, `install` access level |
-| `aghulas/ha-weishaupt` | `v2.15.0` | Home Assistant integration, definitions 4.7.1 in 6 languages |
+| `aghulas/weishaupt2mqtt` | `v0.6.9` (add-on `0.15.0`) | All-in-one MQTT bridge, definitions 4.8.0, `install` access level |
+| `aghulas/ha-weishaupt` | `v2.16.0` | Home Assistant integration, definitions 4.8.0 in 6 languages |
 
 ### Open pull requests
 
@@ -68,7 +68,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ### Definitions 4.8.0: released 2026-12-26
 
-[Changelog](../CHANGELOG.md). Not yet in the bridge, the add-on or the integration.
+[Changelog](../CHANGELOG.md). In the bridge 0.6.9, the add-on 0.15.0 and the integration 2.16.0 (2026-12-27).
 
 - **`0x8000` is no value for a setting with a range too**: `UIN` to `SIN` on 199 lines of 12 files (32 messages of the manager, the modules, the room
   units and their hypotheses), in the type alone. A room unit WCM-FS 96.22 answered `00 80` to `SupplyMinTemp`: ebusd gave a range error, and shows `-` now
