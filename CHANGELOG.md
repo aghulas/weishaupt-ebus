@@ -5,7 +5,7 @@ Release history of the Weishaupt / Kromschröder ebusd definitions published fro
 
 ## Unreleased
 
-Nothing public is renamed, retyped or removed. 85 settings that were read only can now be written. One French label, one value list and two descriptions change.
+Nothing public is renamed, retyped or removed. 97 settings that were read only can now be written. One French label, one value list and eight descriptions change.
 
 - **37 settings can be written, first session**: 14 of the system manager (`ka`), 10 of the room unit of circuit 1 (`fs1`), 13 of the heating module of circuit 2 (`em2`). Each was changed on an installation,
   read back changed, and set back on 2026-12-27 ([record](evidence/write-tests-2026-12-27.md)). As for every such write, ebusd with the run-time checksum is needed, and the source address `ff`.
@@ -17,8 +17,6 @@ Nothing public is renamed, retyped or removed. 85 settings that were read only c
     `SupplyMaxTemp` and `SupplyMinTemp`, which bound them, have it: bridge 0.6.9 and integration 2.16.0 drop such a bound without a word when ebusd does not grant `install`.
   - **Ranges are those of the vendor service tool**, which differ from the printed manuals in places: the reduced hot-water setpoint goes to 80 °C on `ka` and 85 °C on `fs1`, never above the hot-water setpoint (printed: 50), the maximum pump speed starts at 20 % (50), the
     maximum hot-water temperature of `fs1` at 8 °C (40); that of `ka` ends at 65 °C (80). ebusd refuses a write outside the range; reads have none and show whatever the device holds.
-  - **Five of them need a newer client** (the second session adds `LegionellaStartTime` and `OperatingMode` of `fs3` and `OperatingMode` of `em3`): bridge 0.6.9 refuses to write `LegionellaStartTime` (`ka`, `fs1`), `OperatingMode` (`fs1`, `em2`) and `DHWLoadingPriority` (`ka`), and so does integration 2.16.0 connected directly to ebusd.
-    Nothing is sent. Behind the bridge, integration 2.16.0 with this metadata would show the last three as a choice, with every entry of the read list, and the bridge would refuse each write. All five are read as before. `OperatingMode` and `DHWLoadingPriority` write fewer entries than they read: the choices of the panel, and the two values tested.
   - **Not writable**: `Adaptation` of `em2` acknowledged the write and kept its value.
 - **48 more settings can be written, second session**, each tested the same way on the same day ([record](evidence/write-tests-2-2026-12-27.md)); ranges, levels and source address as above.
   - `fs1`, all at the level `install`: `DHWLoadingPriority`, `CircWithLegionella`, `DHWLegionellaDay`, `LegionellaCirculationTime`, `LegionellaSetpoint`, `SummerTimeStartDay`, `SummerTimeStartMonth`, `SummerTimeEndDay`, `SummerTimeEndMonth`.
@@ -26,6 +24,22 @@ Nothing public is renamed, retyped or removed. 85 settings that were read only c
   - `fs3`: the nine of `fs1`, and `OperatingMode`, `DHWSetbackTemp`; at the level `install` `DHWMaxTemp`, `LegionellaStartTime`, `LegionellaSolar`, `WTCDelay`, `ReducedOperation`, `BuildingConstruction`.
   - `em2` and `em3`, at the level `install`: `DHWSwitchDiff`, `MaxDHWChargingTime`, `CirculationReturnSetTemp`, `MixerParameter`.
   - `em3`: the 13 settings of `em2` in the list above, with the same levels.
+- **12 more settings can be written, third session**, all at the level `install`, each tested the same way on the same day ([record](evidence/write-tests-3-2026-12-27.md)); source address as above, lists as the vendor service tool offers them.
+  - `ka`: `OperatingMode`, `SequenceChange`, `InputH1Function`, `InputN1Signal`, `OutputMFA1Function`, `OutputMFA2Function`, `OutputVAFunction`. `OperatingMode` is written with `Standby`, `HolidaySummer` and `HeatingProgram1` (its automatic mode) only:
+    not service, nor the standby of the boiler. `OutputMFA1Function` and `OutputVAFunction` are written without the neutralisation pump, which only the tool's list for MFA 2 has. What is read does not change.
+  - `fs1`, `fs2`, `fs3`: `HeatingCircuitType`, six types, each heating circuit its own.
+  - `fs1`, `fs3`: `InputH1Function`. That of `fs2` is the one of `fs1`: it carries `shared_with`. `InputH1Function` of `em2` and `em3` stays read only.
+  - **`HeatingCircuitType` rewrites other settings of the circuit**: after a change and the way back, `GradientCurve` read a factory value on three circuits and `SupplyMaxTemp` had gone from 75.0 to 65.0 °C on one. Read both before. If the type goes back, write them again and read them back;
+    if the new type stays, set values that fit it: the manual gives a slope range for each type, and 50 °C at most for a floor type. ebusd refuses neither a radiator slope nor a higher maximum on a floor circuit. No floor type was tried on a unit.
+  - **`OperatingMode` of `ka` acts on every heating circuit**: with `HolidaySummer` the room and flow setpoints of the three circuits read 5.0 °C. `Standby` was not tried on a manager.
+  - **`InputH1Function` of a room unit acts within seconds** when the contact is closed: `StandbyFrostProtection` held the circuit at frost protection, with `SetbackLevel` its room setpoint went from 8.0 to 14.0 °C and its flow setpoint rose. On the room unit
+    for circuits 1 and 2 it is one setting for both circuits.
+  - **`InputH1Function` of `ka` has the choices of the WCM-KA 2.0 and 3.0.** On a first WCM-KA the vendor tool gives 2 as the standby of the system and 3 as the special level, and has no 4 or 5: there `BoilerStandby` would set the standby of the system, `SystemStandby` the special level. `BoilerLock` (5) is a choice
+    of the 3.0 only. ebusd does not tell the managers apart; no first WCM-KA has been read.
+  - The function of an output must match what is connected to it. An effect on a pump or a boiler was not seen in the test.
+- **Eleven of the 97 need a newer client**: `LegionellaStartTime` (`ka`, `fs1`, `fs3`), `OperatingMode` (`ka`, `fs1`, `fs3`, `em2`, `em3`), `DHWLoadingPriority`, `OutputMFA1Function` and `OutputVAFunction` (`ka`). Bridge 0.6.9 refuses to write them, and so does integration 2.16.0 connected directly to ebusd.
+  Nothing is sent. Behind the bridge, integration 2.16.0 with this metadata would show all but `LegionellaStartTime` as a choice, with every entry of the read list, and the bridge would refuse each write. All eleven are read as before. These eight choices write fewer entries than they read: `OperatingMode` of the room units and modules the choices of the panel, that of `ka` the three
+  named above, `DHWLoadingPriority` the two values tested, the two outputs the list of the vendor tool.
 - **Setting a room unit to `Standby` and back clears its holiday period**: both years read 0 afterwards, day and month stay. Read the two years before, write them again once the unit has left Standby, and read them back. To clear a period on purpose, write 0 to the two years;
   the unit acknowledges a month 0 and keeps the old one. The description of the written `OperatingMode` of `fs1` and `fs3` says so.
 - **Room unit for circuits 1 and 2: ten more settings are one value (metadata).** `LegionellaSolar`, `CircWithLegionella`, `DHWLegionellaDay`, `LegionellaCirculationTime`, `LegionellaSetpoint`, the four `SummerTime…` and `WTCDelay` of `fs2` carry `shared_with`:
@@ -39,10 +53,11 @@ Nothing public is renamed, retyped or removed. 85 settings that were read only c
 - **WRSol, one hidden hypothesis**: `wrsol/YieldTotalLow` (h660), read only at the level `NOT_YET_CONFIRMED`, in both WRSol files: the low part of the total collector yield, in kWh, from the vendor's RAM map
   (`0xf53c` on software 2422, `0xf548` on software 2522). It answered 25 on one WRSol 2.0 (reads by ThomasPietrzak); its unit and the point where it starts again are open ([record](evidence/sol-identification.md)).
 - **Correction, `ka/InputH1Function`**: the value 3 is `SystemStandby`, not `SpecialLevel`; 2 is the new `BoilerStandby` and 4 is `SpecialLevel`. The list was that of the first WCM-KA; the 2.0 and the 3.0 have one choice more
-  ([record](evidence/ebusd-test-session-2026-12-18.md)). An automation that compares this text must be changed. The setting stays read only.
+  ([record](evidence/ebusd-test-session-2026-12-18.md)). An automation that compares this text must be changed.
 - **`ka/InputH1Function` has a sixth value, 5 `BoilerLock`**: a closed contact locks the boilers. The choice is in the manual of the WCM-KA 3.0, its number is from the vendor tool on a simulated bus; no manager has answered it
   yet ([record](evidence/vendor-tool-simulated-settings-2026-12-27.md)). Until now 5 was shown as a number.
-- **Description**: `HeatingCircuitType` of `fs1` to `fs8` (read only) says to check the maximum flow temperature after a change. For underfloor heating the vendor tool lowers it to 50 °C, and does not raise it when the type goes back (same record).
+- **Descriptions**: `HeatingCircuitType` of `fs1` to `fs8` says that a change resets the slope and can change the maximum flow temperature, and to check both. For underfloor heating the vendor tool lowers it to 50 °C, and does not raise it when the type goes back (same record). `OperatingMode` of `ka` says that `HolidaySummer` stops the heating of all circuits
+  and that `Standby` was not tried on a manager, the functions of the three outputs of `ka` that they must match what is connected, `InputH1Function` of `ka` which managers its choices are for, `InputH1Function` of `fs1` to `fs3` that a change acts within seconds when the contact is closed.
 - **French label**: `CirculationRequest` of `fs1` to `fs8` is now "Demande de bouclage", the term already used for the same request at the input H1 of `em2` and `em3`; its French comment follows. Names, types and values are unchanged.
 - **Evidence**: data that owners of other installations had published is now recorded: a bus log of a WTC 25-A with a room unit WCM-FS 96.33 and a module 23.05, a WTC 15-A firing with its stored settings, the hot-water push of a
   WCM-FS 27.26 without a system manager, more memory of the WRSol 2522. Six telegrams of these installations are new fixtures. The records of three hypotheses that stay open cite the answers on record

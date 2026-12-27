@@ -194,7 +194,8 @@ restore telegram, read, risk.
   only. A change of either can stop a boiler or reconfigure a circuit while it heats, and
   neither is a setting an operator changes in service; they belong to the commissioning of the
   installation. The circuit type was tried on 2026-12-27: the change and the way back do reset the
-  curve ([record](write-tests-3-2026-12-27.md), lines 12 to 14).
+  curve ([record](write-tests-3-2026-12-27.md), lines 12 to 14). The owner then opened it for
+  writing on `fs1` to `fs3`, at the level `install`; the boiler sequences stay read only.
 - **Not in the plan**: the adaption (`15 01`) and the room factor (`0f 01`) of the three room
   units read 0x8000 (function not used); a write is not meaningful here.
 

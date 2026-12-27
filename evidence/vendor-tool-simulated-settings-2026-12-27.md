@@ -40,7 +40,7 @@ The list has exactly these six entries in the order of their numbers. The tool's
 adds the sixth. The manual of the WCM-KA 3.0 has the same six choices (83258404 p. 75): with the last one, a closed contact
 locks every boiler, frost protection stays, and the manager shows 149.
 
-**Definition**: `BoilerLock` = 5. The numbers 0 to 4 are unchanged. The input stays read only.
+**Definition**: `BoilerLock` = 5. The numbers 0 to 4 are unchanged. The input was read only then; it is written since the third session of write tests ([record](write-tests-3-2026-12-27.md)), with the six entries.
 
 ## Boiler sequences (parameters 533 and 534)
 
@@ -86,8 +86,8 @@ installation: 5 (universal) at `35` and 2 at `75`, both with a maximum of 60.0 �
 
 **Since then, the same evening** ([record](write-tests-3-2026-12-27.md), lines 12 to 14): three real circuits got the type alone, Universal and then their own again. Afterwards the slope of the
 heating curve read the factory value of the restored type on all three, and the maximum flow temperature of one had gone from 75.0 to 65.0 °C. So a unit rewrites settings by itself; which of
-the two writes did it was not read. No floor type was written: whether a unit then lowers the maximum to 50.0 °C by itself is not known. The definitions do not write the
-type; its description says to check the maximum flow temperature after a change.
+the two writes did it was not read. No floor type was written: whether a unit then lowers the maximum to 50.0 °C by itself is not known. The definitions write the
+type of `fs1`, `fs2` and `fs3` since; its description says to check the slope and the maximum flow temperature after a change.
 
 ## Adaptation, register 277, remote control with a module
 

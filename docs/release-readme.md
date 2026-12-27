@@ -242,8 +242,8 @@ itself, without sending anything: the attribute `run_time_checksum` of its write
 
 **Access levels (from 4.0.0).** The settings the room unit, the heating module and the system
 manager show only on their installer level (menu key held 3 s) have their write line at the
-ebusd access level `install`: the column *Level* of the table below, 116 write lines, among them
-`NormalSupplyTemp` and `SetbackSupplyTemp` of `em2` and `em3`, which are on the user level but bounded by two of these settings, and the summer-time dates of `fs1` and `fs3`. ebusd
+ebusd access level `install`: the column *Level* of the table below, 128 write lines, among them
+`NormalSupplyTemp` and `SetbackSupplyTemp` of `em2` and `em3`, which are on the user level but bounded by two of these settings, the summer-time dates of `fs1` and `fs3`, and the operating mode of `ka`. ebusd
 hides a line with a level from every client not granted it, so without it `ebusctl find -w`
 does not list these settings and `ebusctl write` answers `ERR: element not found` and sends
 nothing (also `write -h` with the bytes). Reading them needs no level. To write them, start
@@ -287,7 +287,12 @@ first version to take definitions 4.x; its installer switch stays the gate.
   year on two digits, 0 = no period; range 0 to 99 since 3.9.0, before which no client offered
   them); `OperatingMode` of a room unit: **after `Standby` and back both holiday years are 0**, the period
   is gone (day and month stay), so read the years before, write them again once the unit has left `Standby`, and read them back;
-  the settings of `15.w.ka`, which act on the whole cascade.
+  `HeatingCircuitType` of a room unit: a change **resets the slope and can change the maximum flow temperature** of the circuit, so read `GradientCurve` and `SupplyMaxTemp` before;
+  if the type goes back, write them again and read them back, if the new type stays, set values that fit it (each type has its own slope range, and a floor type allows 50 °C at most; ebusd does not check this);
+  `InputH1Function` of a room unit: with the contact at H1 closed a change acts within seconds (`StandbyFrostProtection` holds the circuit at frost protection), and on the unit for circuits 1 and 2 it is one setting for both;
+  the settings of `15.w.ka`, which act on the whole cascade: with its `OperatingMode` on `HolidaySummer` the room and flow setpoints of
+  all three heating circuits read 5.0 °C in the test, and `Standby` was not tried on a manager; the function of an output (`OutputMFA1Function`, `OutputMFA2Function`, `OutputVAFunction`) must match what is connected to it;
+  the choices of its `InputH1Function` are those of the WCM-KA 2.0 and 3.0 (`BoilerLock` on the 3.0 only): **on a first WCM-KA do not write it**, by the vendor tool `BoilerStandby` would set the standby of the system there and `SystemStandby` the special level.
 - **Write sparingly.** The devices keep their settings over a power cut; how many writes their
   memory bears is not known.
 - **A stock ebusd is enough for these writes.** The system manager, the room units and the heating
@@ -302,7 +307,7 @@ address, read-back, a confirmation for the settings that act on the regulation).
 
 ### What can be written
 
-The 172 settings by circuit and message name (the six holiday dates of `fs2` are those of `fs1`,
+The 184 settings by circuit and message name (the six holiday dates of `fs2` are those of `fs1`,
 one period for both, written on `fs1`; their write lines stay in the CSV). *Values*: the range ebusd refuses to leave (`ERR:
 argument value out of valid range`, nothing sent), or the value list (an entry
 that is not in it is refused too). `none` for `LegionellaStartTime`: a time of day in quarter hours, 00:00 to 23:45, which ebusd does not check. `*`: the range is in the metadata only (the CSV cannot carry it); ebusd does
@@ -333,6 +338,8 @@ the workbench.
 | ka | `DeCoupleExcessTemp` | 1 to 10 | 0.5 | K | `ff` | `install` |
 | ka | `DeCoupleMaxTemp` | 8 to 78 | 0.5 | °C | `ff` | `install` |
 | ka | `DeCoupleMinTemp` | 8 to 78 | 0.5 | °C | `ff` | `install` |
+| ka | `InputH1Function` | HeatingRelease, DHWRelease, BoilerStandby, SystemStandby, SpecialLevel, BoilerLock |  |  | `ff` | `install` |
+| ka | `InputN1Signal` | Voltage2To10, Current4To20 |  |  | `ff` | `install` |
 | ka | `LegionellaCirculationTime` | 180 to 1200 | 60 | s | `ff` | `install` |
 | ka | `LegionellaSetpoint` | 40 to 80 | 0.5 | °C | `ff` | `install` |
 | ka, fs1, fs3 | `LegionellaSolar` | off, on |  |  | `ff` | `install` |
@@ -340,8 +347,13 @@ the workbench.
 | ka | `ModulationDiffTemp` | 5 to 20 | 0.5 | K | `ff` | `install` |
 | ka | `ModulationMax` | 30 to 100 | 1 | % | `ff` | `install` |
 | ka | `ModulationMin` | 30 to 100 | 1 | % | `ff` | `install` |
+| ka | `OperatingMode` | Standby, HolidaySummer, HeatingProgram1 |  |  | `ff` | `install` |
+| ka | `OutputMFA1Function` | Fault, DHWPump, CirculationPump, FeedPump |  |  | `ff` | `install` |
+| ka | `OutputMFA2Function` | Fault, DHWPump, CirculationPump, FeedPump, NeutralisationPump |  |  | `ff` | `install` |
+| ka | `OutputVAFunction` | Fault, DHWPump, CirculationPump, FeedPump |  |  | `ff` | `install` |
 | ka | `RegulationI` | 10 to 200 | 1 |  | `ff` | `install` |
 | ka | `RegulationP` | 10 to 300 | 1 |  | `ff` | `install` |
+| ka | `SequenceChange` | Sequence1, Sequence2, ByTime, ByLoad |  |  | `ff` | `install` |
 | ka, fs1, fs3 | `SummerTimeEndDay` | 1 to 31 | 1 |  | `ff` | `install` |
 | ka, fs1, fs3 | `SummerTimeEndMonth` | January, February, March, April, May, June, July, August, September, October, November, December |  |  | `ff` | `install` |
 | ka, fs1, fs3 | `SummerTimeStartDay` | 1 to 31 | 1 |  | `ff` | `install` |
@@ -380,6 +392,7 @@ the workbench.
 | fs1, fs3 | `DHWSetbackTemp` | 8 to 85 | 0.5 | °C | `ff` |  |
 | fs1, fs2, fs3 | `DHWSetpoint` | 40 to 60 | 0.5 | °C | `ff` |  |
 | fs1, fs2, fs3 | `FrostProtectionLimitTemp` | -20 to 0 | 0.5 | °C | `ff` | `install` |
+| fs1, fs2, fs3 | `HeatingCircuitType` | FloorBaseHeating, FloorHeating, Radiator60, Radiator70, Convector, Universal |  |  | `ff` | `install` |
 | fs1, fs3 | `HolidayEndDay` | 1 to 31 | 1 |  | `ff` |  |
 | fs1, fs3 | `HolidayEndMonth` | 1 to 12 | 1 |  | `ff` |  |
 | fs1, fs3 | `HolidayEndYear` | 0 to 99 | 1 |  | `ff` |  |
@@ -387,6 +400,7 @@ the workbench.
 | fs1, fs3 | `HolidayStartMonth` | 1 to 12 | 1 |  | `ff` |  |
 | fs1, fs3 | `HolidayStartYear` | 0 to 99 | 1 |  | `ff` |  |
 | fs1, fs2, fs3 | `HolidayTempLevel` | Antifreeze, Setback |  |  | `ff` |  |
+| fs1, fs3 | `InputH1Function` | StandbyFrostProtection, SetbackLevel, NormalLevel |  |  | `ff` | `install` |
 | fs1, fs3 | `LegionellaCirculationTime` | 30 to 1200 | 15 | s | `ff` | `install` |
 | fs1, fs3 | `LegionellaSetpoint` | 8 to 80 | 0.5 | °C | `ff` | `install` |
 | fs1 | `RoomSensorCorrection` | -5 to 5 | 0.1 | K | `ff` |  |
@@ -632,10 +646,10 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   a room unit took and returned 0, but its display was not read with 0 set). The upper limit:
   4 h set in the vendor service tool read raw 16 (240 min); through ebusd, raw values above 10 (150 min)
   were not written on the test installation.
-- **`OperatingMode` (`12 01`):** written on `fs1`, `fs3`, `em2` and `em3`, with the seven choices of the panel; read only elsewhere. Standby and back clears the years of a room unit's holiday dates. The value list is the one the vendor's eBUS /
+- **`OperatingMode` (`12 01`):** written on `fs1`, `fs3`, `em2` and `em3`, with the seven choices of the panel, and on `ka` with `Standby`, `HolidaySummer` and `HeatingProgram1`; read only elsewhere. Standby and back clears the years of a room unit's holiday dates. The value list is the one the vendor's eBUS /
   Modbus gateway manual gives for the operating mode (83272304, p. 46). That it is the list of
-  this register rests on the value 11 (heating program 1), seen on the bus; 1, 4 and 12 were written and read back
-  since, the others are taken from the list. Not defined on `15.w.ka` and `50.w.em1`.
+  this register rests on the value 11 (heating program 1), seen on the bus; 1, 4, 5 (on `ka`) and 12 were written and read back
+  since, the others are taken from the list. Not defined on `50.w.em1`.
 - **`DHWLoadingPriority`:** `0` (`Priority`), `1` (`Sliding`) and `2` (`Parallel`), the list of the vendor's tool; the room units took 1 and 2.
   Written with the three entries on `fs1`, `fs2` and `fs3`, each circuit its own; on `ka` with `Priority` and `Parallel`.
 - **`DHWExcessTemp`:** parameter 576 of the system manager.
@@ -707,12 +721,13 @@ Counts, and where each comes from:
   folders, the Wolf and general files included.
 - **@META_COUNT@ messages** in the metadata file: the Weishaupt messages by name, a read and a write line of
   the same name counting once.
-- **Written: 93 settings** of `15.w.ka`, `35.w.fs1`, `75.w.fs2`, `f5.w.fs3`, `50.w.em1`,
-  `51.w.em2` and `52.w.em3` (88 numbers, 5 choices), **252 program slots** (the five programs of
+- **Written: 190 settings** of `15.w.ka`, `35.w.fs1`, `75.w.fs2`, `f5.w.fs3`, `50.w.em1`,
+  `51.w.em2` and `52.w.em3` (136 numbers, 51 choices, 3 times of day; the six holiday dates of `fs2` counted), **252 program slots** (the five programs of
   `35.w.fs1` and of `f5.w.fs3`, the hot-water and circulation programs of `50.w.em1`) and the
-  date and time broadcast. Each of the 93 settings was changed by one step on the test
-  installation, read back with the new value and restored; for the programs, one slot of each of
-  the 12 was, the others follow the same register scheme. These writes went through ebusd with
+  date and time broadcast. Each setting was changed on the test installation, read back with the
+  new value and restored: 93 up to 4.8.0, by one step, and 97 on 2026-12-27, to one other value,
+  by a program that sends only the telegrams of its table through ebusd; for the programs, one slot of each of
+  the 12 was, the others follow the same register scheme. The writes up to 4.8.0 went through ebusd with
   the files loaded, which sent each telegram only after matching it to a write line of the files.
   With the 2.x definitions the Home Assistant integration offered 83 of the 92: it left out
   `ControlVariation`, then a number, and the two holiday years of the three room units; which

@@ -1043,6 +1043,78 @@ readings = [
   { message = "H1Status", master = "32 29 0a", slave = "01 00", expect = { value = "on" } },
 ]
 
+# write-tests-3-2026-12-27: the writes, the change and the way back
+[[block]]
+evidence = "write-tests-3-2026-12-27"
+date = "2026-12-27"
+circuit = "ka"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "OutputMFA2Function", master = "18 a4 fd 00 00", slave = "", expect = { value = "Fault" } },
+  { message = "OutputMFA2Function", master = "a0 a4 fd 02 00", slave = "", expect = { value = "CirculationPump" } },
+  { message = "SequenceChange", master = "e8 ed fd 00 00", slave = "", expect = { value = "Sequence1" } },
+  { message = "SequenceChange", master = "50 ed fd 02 00", slave = "", expect = { value = "ByTime" } },
+  { message = "InputH1Function", master = "40 ef fd 02 00", slave = "", expect = { value = "BoilerStandby" } },
+  { message = "InputH1Function", master = "1c ef fd 03 00", slave = "", expect = { value = "SystemStandby" } },
+  { message = "OutputMFA1Function", master = "18 f3 fd 00 00", slave = "", expect = { value = "Fault" } },
+  { message = "OutputMFA1Function", master = "fc f3 fd 03 00", slave = "", expect = { value = "FeedPump" } },
+  { message = "OutputVAFunction", master = "08 f1 fd 00 00", slave = "", expect = { value = "Fault" } },
+  { message = "OutputVAFunction", master = "54 f1 fd 01 00", slave = "", expect = { value = "DHWPump" } },
+  { message = "InputN1Signal", master = "90 c2 fd 01 00", slave = "", expect = { value = "Current4To20" } },
+  { message = "InputN1Signal", master = "cc c2 fd 00 00", slave = "", expect = { value = "Voltage2To10" } },
+  { message = "OperatingMode", master = "5c 12 01 05 00", slave = "", expect = { value = "HolidaySummer" } },
+  { message = "OperatingMode", master = "90 12 01 0b 00", slave = "", expect = { value = "HeatingProgram1" } },
+]
+
+# write-tests-3-2026-12-27: the writes, the change and the way back, with the neighbours put back
+[[block]]
+evidence = "write-tests-3-2026-12-27"
+date = "2026-12-27"
+circuit = "fs1"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "InputH1Function", master = "88 5b 0a 01 00", slave = "", expect = { value = "SetbackLevel" } },
+  { message = "InputH1Function", master = "d4 5b 0a 00 00", slave = "", expect = { value = "StandbyFrostProtection" } },
+  { message = "HeatingCircuitType", master = "20 73 09 05 00", slave = "", expect = { value = "Universal" } },
+  { message = "HeatingCircuitType", master = "e8 73 09 02 00", slave = "", expect = { value = "Radiator60" } },
+  { message = "SupplyMaxTemp", master = "66 28 00 ee 02", slave = "", expect = { value = 75.0 } },
+  { message = "GradientCurve", master = "7c 0e 01 be 00", slave = "", expect = { value = 19.0 } },
+]
+
+# write-tests-3-2026-12-27: the writes, the change and the way back, with the neighbours put back
+[[block]]
+evidence = "write-tests-3-2026-12-27"
+date = "2026-12-27"
+circuit = "fs2"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "HeatingCircuitType", master = "20 73 09 05 00", slave = "", expect = { value = "Universal" } },
+  { message = "HeatingCircuitType", master = "b4 73 09 03 00", slave = "", expect = { value = "Radiator70" } },
+  { message = "GradientCurve", master = "1c 0e 01 c8 00", slave = "", expect = { value = 20.0 } },
+]
+
+# write-tests-3-2026-12-27: the writes, the change and the way back, with the neighbours put back
+[[block]]
+evidence = "write-tests-3-2026-12-27"
+date = "2026-12-27"
+circuit = "fs3"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "InputH1Function", master = "88 5b 0a 01 00", slave = "", expect = { value = "SetbackLevel" } },
+  { message = "InputH1Function", master = "d4 5b 0a 00 00", slave = "", expect = { value = "StandbyFrostProtection" } },
+  { message = "HeatingCircuitType", master = "20 73 09 05 00", slave = "", expect = { value = "Universal" } },
+  { message = "HeatingCircuitType", master = "b4 73 09 03 00", slave = "", expect = { value = "Radiator70" } },
+  { message = "GradientCurve", master = "4c 0e 01 d2 00", slave = "", expect = { value = 21.0 } },
+]
+
 # settings-writes: the 50 22 read of the same register by ebusd, where a single read was captured
 [[block]]
 evidence = "settings-writes"

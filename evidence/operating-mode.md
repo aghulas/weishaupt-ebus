@@ -19,8 +19,8 @@ with the seven values of the table (list `operatingModeWritten`):
 | 13 | `HeatingProgram3` | heating program 3 |
 
 The register is the one `docs/discoveries.md` (2026-11-17) and the earlier records call the
-program selector. On the system manager (`15`, `ka`) it is defined too, read only: 11 is its automatic mode
-([service-tool-pass-2026-11-29.md](service-tool-pass-2026-11-29.md)), 5 was written and read back on 2026-12-27 (below). It is not defined on the manager's direct
+program selector. On the system manager (`15`, `ka`) it is defined too: 11 is its automatic mode
+([service-tool-pass-2026-11-29.md](service-tool-pass-2026-11-29.md)), 5 was written and read back on 2026-12-27 (below); its write line takes 1, 5 and 11. It is not defined on the manager's direct
 circuit (`50`, `em1`): at `50` the answer changes from read to read
 ([modules-programs.md](modules-programs.md), "Program selector `12 01`").
 
@@ -102,7 +102,7 @@ values, their names and the message are unchanged. The message was read only the
 lines added after 4.8.0 have a list without 20, so no write can send it. Chosen over leaving the value unnamed to serve the 8002 installation now.
 
 **Value 5 on the system manager (2026-12-27).** Written to `15` (`5c 12 01 05 00`), read back (`05 00`), then 11 again ([record](write-tests-3-2026-12-27.md), line 15). While it stood, the room setpoint and the flow setpoint of the
-three heating circuits read 5.0; the modes stored in the room units and modules were the same before and after. The vendor tool calls 5 summer on the manager. The message of `ka` has no write line.
+three heating circuits read 5.0; the modes stored in the room units and modules were the same before and after. The vendor tool calls 5 summer on the manager. The message of `ka` has a write line since, at the level `install`, with 1, 5 and 11: not 0 (service) nor 20 (standby of the boiler). 1 has not been written to a manager.
 
 ## Equipment
 
@@ -125,4 +125,4 @@ Bus reads 2026-11-17 and 2026-11-19; manual pages read 2026-11-27.
 - Value 20, named `BoilerStandby` from 3.7.0 (below): never read on this bus.
 - The vendor code P111 on a screen (published from the service tool's form, 3.7.0).
 - Writing: tested by the operator on 2026-12-27 on `fs1` and `em2` ([record](write-tests-2026-12-27.md)), `fs3` and `em3` ([record](write-tests-2-2026-12-27.md)), written there since. Standby and back
-  clears the years of the holiday dates of a room unit. Not tried on `fs2`. On `ka` 5 and 11 were written ([record](write-tests-3-2026-12-27.md)), and it stays read only.
+  clears the years of the holiday dates of a room unit. Not tried on `fs2`. On `ka` 5 and 11 were written ([record](write-tests-3-2026-12-27.md)), 1 was not.

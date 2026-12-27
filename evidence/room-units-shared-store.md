@@ -185,7 +185,7 @@ Use in the definitions (after 4.8.0): the ten messages of `fs2` carry `shared_wi
 Each written at one address and read at the other while the change stood, then the other way round ([record](write-tests-3-2026-12-27.md), "One value or two", with the bytes). `InputH1Function` (`5b 0a`) is **one value**: it followed both
 ways. `HeatingCircuitType` (`73 09`) is **not** shared: the other address kept its own type both times. The round trip of the type at `75` moved the slope there and not the one of `35`; at `35` it moved the slope and the
 maximum flow temperature there and not those of `75`.
-In the definitions both messages of `fs2` are read only; `fs2/InputH1Function` does not carry `shared_with` yet.
+Use in the definitions (after 4.8.0): `fs2/InputH1Function` carries `shared_with = "fs1/InputH1Function"` and has no write line; `fs2/HeatingCircuitType` has its own.
 
 ## Established
 

@@ -3,7 +3,9 @@
 Settings that the [first](write-tests-2026-12-27.md) and [second session](write-tests-2-2026-12-27.md) had not tried: the functions of inputs and outputs, the sequence change of the cascade, the type of a heating circuit, the mode of
 the manager. 15 were changed over the bus, read back changed, and set back. Changing the type of a heating circuit and changing it back also moved the slope of its heating curve, and on one circuit the maximum flow temperature.
 
-**None of the 15 has a write line in the definitions at this time.** This record shows that the devices take the writes; which of these settings are to be written is a separate decision.
+**In the definitions (after 4.8.0)**, by the owner's decision of the same day, 12 of the 15 have a write line, all at the level `install`: the seven of `ka`, `HeatingCircuitType` of `fs1`, `fs2` and `fs3`, `InputH1Function` of `fs1` and `fs3`.
+The lists are those of the vendor tool (section "Lists"); the mode of the manager is written with 1, 5 and 11 only. `InputH1Function` of `fs2` is read there and written on `fs1` (`shared_with`).
+`InputH1Function` of `em2` and `em3` stays read only: whether it does anything on such a module is not known.
 
 ## Equipment
 
@@ -98,7 +100,7 @@ Lines 12 to 14: the type was set to Universal (`05 00`) and back. The neighbours
   the function of H1, operating mode, reduced operation, holiday level and dates; on `fs1` and `fs2` also `SwitchOnAdvance` (`72 09`), which was not compared on `fs3`. On circuits 1 and 2 the slope and the maximum flow temperature of the other address did not move either. The slope and the flow limits of the module
   (`em3` in line 12, `em2` in line 13), or of the manager's own circuit (`em1`, line 14), stayed as well, also at the last check.
 - The flow setpoint of the circuit (`2c 04 00`) read `98 00` (15.2) before, `97 00` (15.1) while Universal stood and `98 00` once the slope had been put back, on all three circuits. The step is too small to conclude from.
-- **For a client**: read `GradientCurve` and `SupplyMaxTemp` before a change of the type, and write them again afterwards.
+- **For a client**: read `GradientCurve` and `SupplyMaxTemp` before a change of the type. When the type goes back, write them again. When the new type stays, the old values may not fit it (slope range per type: 83277704 p. 33; a floor type has a maximum of 50 °C): set values for the new type.
 
 The vendor tool, on a simulated bus, sent the type and the maximum flow temperature for a floor type and no slope ([record](vendor-tool-simulated-settings-2026-12-27.md)).
 
@@ -175,7 +177,7 @@ The parameter numbers 521 to 526 are those the tool showed on this installation 
 
 ## Not verified
 
-- The entries of the lists that were not written: one other value per setting was tried. For the circuit type neither a floor type nor the convector, so not whether a unit lowers the maximum flow temperature to 50 °C by itself.
+- The entries of the lists that were not written: one other value per setting was tried. For the mode of the manager that leaves 1 (standby), which the definitions can write. For the circuit type neither a floor type nor the convector, so not whether a unit lowers the maximum flow temperature to 50 °C by itself.
 - Which of the two writes of lines 12 to 14 rewrites the slope, and the maximum flow temperature of `fs1`. A read of both while the other type stands would tell.
 - That value 1 of the room units' `InputH1Function` imposes the setback level: the selected mode gave the same setpoint (lines 9 to 11).
 - The effect of lines 1 to 8 on a pump, a boiler or the cascade.

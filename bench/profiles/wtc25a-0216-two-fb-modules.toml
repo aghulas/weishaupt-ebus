@@ -58,7 +58,7 @@ query = "find -f -l * -c fs2"
 lines = 336
 [[run.finds]]
 query = "find -f -w -l * -c fs2"
-lines = 17
+lines = 19
 
 [[run]]
 scan = "51"                                   # --scanconfig=51: the module keeps the module file
@@ -81,4 +81,4 @@ query = "find -f -l * -c fs3"
 lines = 190
 [[run.finds]]
 query = "find -f -w -l * -c fs3"
-lines = 124
+lines = 143

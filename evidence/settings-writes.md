@@ -526,7 +526,7 @@ need a decision before any test.
 | `ka` legionella day, circulation with legionella | `01 01`, `f3 13` | writes captured of the stored value (`e8 01 01 01 00`, `b4 f3 13 00 00`), also in the telegram log (2026-11-15) | a change read back, and the value list (order of the days) |
 | `ka` boiler sequence | `ca fd`, `cb fd` | writes captured of the stored value | a change read back; changing it reconfigures the cascade (boilers off): operator's decision |
 | room units: holiday level | `3d 01` × 3 | `docs/discoveries.md` 2026-11-08: written and read back, 0 = antifreeze, 1 = setback; no telegram | a captured change |
-| room units: adaption, control variation, circuit type | `15 01`, `41 01`, `73 09` × 3 | `41 01` of `fs1`: a captured write of the stored value; the others none; the circuit type reconfigures the circuit. Since 2026-12-27 the circuit type was changed, read back and restored on the three units, which reset the slope ([record](write-tests-3-2026-12-27.md), lines 12 to 14) | the owner's decision, then a captured change (circuit type: change done on 2026-12-27, the decision remains) |
+| room units: adaption, control variation, circuit type | `15 01`, `41 01`, `73 09` × 3 | `41 01` of `fs1`: a captured write of the stored value; the others none; the circuit type reconfigures the circuit. Since 2026-12-27 the circuit type was changed, read back and restored on the three units, which reset the slope ([record](write-tests-3-2026-12-27.md), lines 12 to 14) | the owner's decision, then a captured change (circuit type: both on 2026-12-27) |
 | room units: holiday dates | `1b 01`–`20 01` × 3 | operator's log 2026-10-30 and 2026-11-07: written from `ff`, read back; the third register of each date does not hold as a year; no telegram | a captured change, and the meaning of the third register |
 | weekly program slots | e.g. `10 14`, `20 14` | telegram log: `fs1` slot `20 14` changed twice from `31` and read back (2026-11-10, 2026-11-17); operator's log 2026-11-02/03: `10 14` on the three room units, transcribed | a write side in lot H; one slot of one device proven, the other slots and devices by a captured change each, or the owner's word that one slot stands for the family |
 | clock | broadcast `fe 07 00` | the standard broadcast, not a register write | outside this lot |
@@ -549,7 +549,7 @@ read is kept only as last seen, hence the snapshot after each step.
 | 4 | ~~Captured change of the seven settings of `fs1` not yet proven~~ — done 2026-11-18, batch 5 | 7 (done) |
 | 5 | ~~Captured change of `ka` flow maximum and hot-water setpoint~~ — done 2026-11-18, batch 6 | 2 (done) |
 | 6 | Captured change of the legionella day and the holiday level (`ka`, three room units) | 4 choices, with their value lists |
-| 7 | Owner's decision, then a captured change: modulation limits, room factor, boiler sequence, control variation, adaption, circuit type (changed on 2026-12-27, [record](write-tests-3-2026-12-27.md); the decision remains), holiday dates, program slots | the rest |
+| 7 | Owner's decision, then a captured change: modulation limits, room factor, boiler sequence, control variation, adaption, circuit type (changed on 2026-12-27, [record](write-tests-3-2026-12-27.md), and opened by the owner the same day), holiday dates, program slots | the rest |
 
 A "captured change" can now be had without snapshots: the client in service sends it, and an
 export of the telegram log afterwards gives change, read and restore with their dates.

@@ -87,7 +87,8 @@ The circuit-type list follows the order of the room unit's manual (83277504, pag
 base heating, underfloor heating, radiators 60, radiators 70, convectors, universal), which the
 vendor-software catalogue gives with the same indices; only 2 and 3 were read. The tool names
 type 3 "radiator 75 °C", the manual "radiators 70" with a factory flow setpoint of 75 °C; the
-value name follows the manual. The circuit type stays read only. `OutsideMixedTemp` and the B24
+value name follows the manual. The circuit type was read only then; it is written on `fs1` to `fs3`
+since the write tests of 2026-12-27 ([record](write-tests-3-2026-12-27.md)). `OutsideMixedTemp` and the B24
 sensor answer -100.0 when the sensor or value is not available (the tool shows "--").
 
 ## Second group (approved by the owner on 2026-11-19)

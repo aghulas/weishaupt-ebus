@@ -68,8 +68,9 @@ registers = [
   "1[b-f]01", "2001",            # holiday dates: start and end day, month, year
   "f113", "f313", "0101", "b109", "8705",   # legionella protection: solar, circulation, day, time, setpoint
   "d[ef]fd", "e[01]fd", "1406",  # summer time: start and end day, month; delay WTC
+  "5b0a",                        # function of the input H1
 ]
-evidence = ["room-units-shared-store", "holiday-dates", "write-tests-2-2026-12-27"]
+evidence = ["room-units-shared-store", "holiday-dates", "write-tests-2-2026-12-27", "write-tests-3-2026-12-27"]
 
 # --- periodic telegrams of the other participants ---
 
@@ -121,10 +122,10 @@ query = "find -f -l * -c fs2"
 lines = 189
 [[run.finds]]
 query = "find -f -w -l * -c fs2"
-lines = 17
+lines = 19
 [[run.finds]]
 query = "find -f -l * -c fs3"
 lines = 190
 [[run.finds]]
 query = "find -f -w -l * -c fs3"
-lines = 124
+lines = 143

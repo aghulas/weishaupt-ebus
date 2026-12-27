@@ -87,10 +87,13 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 - **Audit of the evidence on 4.8.0, by script**: every public message cites an existing record. 43 groups cite none that quotes their exact request; the 13 whose records did not name the message were read and are
   supported, and 12 of them are now named in [the record of the settings' coding](../evidence/vendor-tool-settings-coding-2026-12-23.md). The other 30 were not read again one by one.
 
-### Write lines of 85 settings: tested 2026-12-27, in the next release
+### Write lines of 97 settings: tested 2026-12-27, in the next release
 
-Two sessions. The second one ([record](../evidence/write-tests-2-2026-12-27.md)) tried 65 lines, 61 taken: 48 more settings can be written, `fs1` 9, `fs2` 1, `fs3` 17, `em2` 4, `em3` 17. Ten settings of `fs2` turned out to be
+Three sessions. The second one ([record](../evidence/write-tests-2-2026-12-27.md)) tried 65 lines, 61 taken: 48 more settings can be written, `fs1` 9, `fs2` 1, `fs3` 17, `em2` 4, `em3` 17. Ten settings of `fs2` turned out to be
 those of `fs1` (`shared_with`), `DHWLoadingPriority` not. Standby and back clears the years of the holiday dates of a room unit; a month does not take 0. 17 lines gave no new write line, each with its reason in the record.
+
+The third session ([record](../evidence/write-tests-3-2026-12-27.md)) tried 15 installer settings, all taken and restored. Opened by the owner the same day, all at the level `install`: 12, `ka` 7, `HeatingCircuitType` of `fs1`, `fs2` and
+`fs3`, `InputH1Function` of `fs1` and `fs3`. `fs2/InputH1Function` is that of `fs1` (`shared_with`). Not opened: `InputH1Function` of `em2` and `em3`, whose effect on such a module is not known.
 
 The first session:
 
@@ -106,8 +109,8 @@ Decided by the owner on 2026-12-27, not to be reopened:
 
 Open:
 
-- **Clients**: `LegionellaStartTime` (`ka`, `fs1`, `fs3`), `OperatingMode` (`fs1`, `fs3`, `em2`, `em3`) and `DHWLoadingPriority` (`ka`) are refused by the bridge 0.6.9 and by the integration 2.16.0 on a direct connection until a new version writes the type `TTQ` and reads
-  `write.values`. Behind the bridge the integration 2.16.0 builds its choices from the metadata alone: it would offer `OperatingMode` and `DHWLoadingPriority` with every entry of the read list, and the bridge would refuse
+- **Clients**: `LegionellaStartTime` (`ka`, `fs1`, `fs3`), `OperatingMode` (`fs1`, `fs3`, `em2`, `em3`), and `DHWLoadingPriority`, `OperatingMode`, `OutputMFA1Function` and `OutputVAFunction` (`ka`) are refused by the bridge 0.6.9 and by the integration 2.16.0 on a direct connection until a new version writes the type `TTQ` and reads
+  `write.values`. Behind the bridge the integration 2.16.0 builds its choices from the metadata alone: it would offer all of them but `LegionellaStartTime` with every entry of the read list, and the bridge would refuse
   the write. So the new versions come before, or with, the integration that brings this metadata. Both published versions also drop `below` / `above` when ebusd does not grant the level of
   the sibling's own write. So `NormalSupplyTemp` and `SetbackSupplyTemp` of `em2` are written at `install`, as the flow limits that bound them: without that level they are refused, with it the bounds hold.
 - **Standby and the holiday dates, clients**: before the bridge and the integration offer `OperatingMode` of a room unit, they should warn that Standby and back clears the years, or keep the years, write them again once the unit has left Standby and read them back ([contract](companion-contract.md)). On the bus: read the
@@ -116,10 +119,9 @@ Open:
   the lower end 30 s of `LegionellaCirculationTime` (`ka` starts at 180); `DHWLoadingPriority` of `fs1`, which the panel hides for a direct circuit.
 - Sharing not tried on `75`: `DHWSetbackTemp`, `DHWMaxTemp`, `LegionellaStartTime`.
 - `Adaptation`: the vendor tool writes the unit, then its module, with the telegram known ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)). Whether a module takes it after its unit is not tried.
-- **Third session, 15 settings** ([record](../evidence/write-tests-3-2026-12-27.md)): all taken and restored, none has a write line. For the owner: which of them get one.
-- `HeatingCircuitType`, before it gets a write line: the change and the way back reset `GradientCurve` to a factory value on three circuits, and lowered `SupplyMaxTemp` from 75.0 to 65.0 on one (third session). A client has to read both before and write them again. The vendor tool
+- **`HeatingCircuitType`, clients**: the change and the way back reset `GradientCurve` to a factory value on three circuits, and lowered `SupplyMaxTemp` from 75.0 to 65.0 on one. Before the bridge and the integration offer it, they should read both before, write them again and read them back when the type goes back, and ask for values that fit the new type when it stays, or warn. The vendor tool
   lowers `SupplyMaxTemp` to 50.0 for a floor type and does not raise it again ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)); what a unit does by itself then is not known.
-- `InputH1Function` of `fs1` and `fs2` is one value (third session): `shared_with` on the message of `fs2`, together with register `5b0a` in the bench profile's shared store.
+- Not tried on a device in the third session: 1 (standby) for the mode of the manager, whether it clears holiday dates as on a room unit; `BoilerLock` (5) for the input H1 of the manager; a floor type; an effect of the output functions on a pump.
 - Boiler sequences, before they get a write line: the two positions are written one after the other, so both hold the same boiler for a moment ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)).
 - The ends of the ranges were not tried on a device: one neighbouring value per setting was written.
 
