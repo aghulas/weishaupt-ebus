@@ -98,13 +98,18 @@ A write at `75` or `f5` could be held back only by a condition that every real r
 
 - *Scan answer*: may be the module's, filed under the address of a real room unit. Tried, and a real 27.26 lost 160 of 178 reads and its 17 writes.
 - *A register the device answers itself* (`VersionMajor`, or any other): ebusd takes a missing answer as "not met", and has no condition for "not a module". A unit that
-  does not answer, or not at that moment, loses its writes. No WCM-FB 26.xx has answered anything but the scan, one of software 96.34 a single register
-  ([record](wcm-fb-sw9634-2026-12-23.md)); no 27.30 has answered `99 01` (96.22 and 96.33 have, see above).
+  does not answer, or not at that moment, loses its writes. No WCM-FB 26.xx has answered anything but the scan. One of software 96.34 answers registers and weekly
+  programmes ([register 265](wcm-fb-sw9634-2026-12-23.md), and the note below); no 27.30 has answered `99 01` (96.22 and 96.33 have, see above).
 - *The type byte* of the scan answer: ebusd does not keep it.
 
 So nothing safe can be written today, and the writes at `75` and `f5` stay as they are. What is right for a module there exists already: `em2` (`51`) and
 `em3` (`52`) read and write the module's own address, as the tool does. What would settle it: `99 01` answered by a 27.30, a WCM-FB and a module 32.34, or a condition on
 the type byte in ebusd.
+
+**What the unit 96.34 answers** (corrected 2026-12-27). An earlier version said one register only. Its owner reads the heating and hot-water programmes of that unit at `35` too, and states
+in the notes of their own fork ([DanielKnoop/ebusd-configuration-weishaupt, commit 1c22889](https://github.com/DanielKnoop/ebusd-configuration-weishaupt/commit/1c228898644e5286d27f39b145d2fa30368fc86e), 2026-11-15) that a slot holds the end, then the
+start, in quarter hours, with `80 80` for an empty one, checked against the display and against a separate raw read. That is the order of our definitions. No bytes are
+published, the circulation programme is not used there and no write was tried, so nothing is confirmed by it for the writes.
 
 ## Not verified
 
