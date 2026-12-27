@@ -66,6 +66,39 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### Next definitions release: batch of 2026-12-27, local, not released
+
+[Changelog](../CHANGELOG.md), "Unreleased". To do before a release: the owner's word on the labels, the full bench (`scripts/release.sh`), push and tag (rule 8).
+
+- **Hypotheses**: 392 records, 343 open, 46 confirmed, 3 refuted. h526 (`AutomatDHWSetpoint` of the WTC-GB) confirmed from reads already on record: second path to `PowerDemand` at the level
+  `service` on `bc1` to `bc4` ([record](../evidence/heat-demand.md)). Removed from `bc5`, hidden there until now: no system manager drives that boiler and none was read. No fixture: the request of this
+  one byte has not been sent. Of the open ones, eight can be settled on an installation with a system manager
+  (h010, h012, h021, h026, h027, h028, h435, h494), two wait for a decision (h422, h429), the others need another owner or other equipment. The WCM-FB 26.xx alone holds 147. h523 needs a WTC-GB with P34 set.
+- **Next read-only session**: [prepared](ebusd-test-session-next/README.md), not dated, about 35 minutes without the bridge with the operator on site. It takes over the hot-water push of the session of 2026-12-26, whose
+  burner run can be done at the same visit.
+- **WRSol**: `YieldTotalLow` (h660) is hidden in both WRSol files; two reads a few kWh apart, beside the partial yield, settle it. `ErrorBits` (h443) needs one read beside a listed fault number: an old
+  fault 1 stays stored until reset, so no fault has to be provoked. On software 2522 the error word is not placed (`0xf436` answered `06 01`, `0xf43c` not read). File selection checked with the scan answers on
+  record: 2522 at `15` and 2422 at `fc` load their file, the 2.1 and 1.x none. WCM-SOL: still no file, no identification answer of one is on record; ask for that first ([record](../evidence/sol-identification.md)).
+- **Outside owners' data** recorded, six new fixtures, no definition changed. To ask for: register 2585 on a WCM-FS 27.26 without a manager (h553), the WRSol clock and fault page beside their bytes, I38 and I39
+  beside byte 6 of the status.
+- **French name of the circulation request**: "Demande de bouclage" everywhere, to be accepted by the owner.
+- **`Broadcast/Error`** loads and decodes; no metadata entry, because it is one message for all senders and only `E000` is on record from these devices. Open: the text during a real fault.
+- **"Compatibility"** in `docs/companion-contract.md` now matches "Versions" below.
+- **Audit of the evidence on 4.8.0, by script**: every public message cites an existing record. 43 groups cite none that quotes their exact request; the 13 whose records did not name the message were read and are
+  supported, and 12 of them are now named in [the record of the settings' coding](../evidence/vendor-tool-settings-coding-2026-12-23.md). The other 30 were not read again one by one.
+
+### Write lines of 38 settings: prepared, not merged (2026-12-27)
+
+System manager 14, room unit 1 10, heating module 2 14, on the local branch `suite/ecritures` of both repositories. They wait for the results of the write tests, which are the operator's (rule 7); nothing is proven yet. Then:
+complete the record, drop the settings that were not taken (write line, metadata, evidence key, any `above` / `below` that names them), add the write fixtures, reword the commit messages, run the checks and the bench.
+Before a merge, from an independent check:
+
+- the write lines of `DHWSetbackTemp`, `DHWMaxTemp` and `WTCDelay` of `fs1` and of the two summer-time days of `ka` have no range in the CSV, so ebusd itself does not bound them: put the ranges there, or have the owner accept it;
+- two ranges are wider than the printed manual (pump speed from 20 %, reduced hot-water setpoint up to 60 °C);
+- clients: a write list shorter than the read list (`OperatingMode`, `DHWLoadingPriority`) and a time-of-day write (`LegionellaStartTime`) are refused by the bridge today.
+
+The other room units and modules stay read only until they are tested themselves.
+
 ### Definitions 4.8.0: released 2026-12-26
 
 [Changelog](../CHANGELOG.md). In the bridge 0.6.9, the add-on 0.15.0 and the integration 2.16.0 (2026-12-27).
@@ -109,11 +142,19 @@ Open from the fourth topic:
 
 ### Candidates for 5.0.0 (names and types are frozen until then)
 
-- **`Ukn2` of `PowerDemand`, a real name: `Action`**, with the values 3 `CirculationOff`, 4 `CirculationOn`, 5 `HeatingOff`, 6 `HeatingOn`. The generic `05 07` of
-  ebusd-configuration calls the same byte `action`, with 3 and 4 as a consumer switched off and on. `CirculationRequest` would be wrong for the system manager, which sends the heating of its direct
-  circuit there too. To settle first: whether other values exist. Needs `renamed_from` in the metadata ([record](../evidence/ww-push-room-unit.md)).
-- **`Ukn2_8` of the WTC-A status (`GasAStatus`), a real name: `Error`**, as on the WTC-GB: set with 33 in the phase on a 03.15 whose outside sensor was
-  unplugged, clear without ([record](../evidence/broadcast-kastatus.md), "A fault number in the phase of a WTC-A"). Also needs `renamed_from`.
+The list, what the data prove, the effect on the clients and the order of work are in [major-5.0.0.md](major-5.0.0.md). In short:
+
+- **Ready**: `Ukn2` of `PowerDemand` → `Action` (3 `CirculationOff`, 4 `CirculationOn`, 5 `HeatingOff`, 6 `HeatingOn`; no other value in any log), and byte 6 of the answer of `HcMode` → `DHWSetTemp`.
+  Both are hidden or not decoded today. With `Action`, the choice on `ukn2` and `dhwsettemp` of the room units.
+- **Likely**: `Ukn2_8` of the WTC-A status → `Error`; one more fault wanted.
+- **Waits for raw telegrams**: `BurnerRunning` of the WTC-A status → `BurnerHeating`. It is the only visible name that is wrong.
+- **No rename**: `StorageTemp`. The phases 7 to 9 of the WTC-A wait for the panel's I10 during a shutdown.
+- **One break with all of it, not before `BurnerRunning` is settled, clients first** (proposal): the bridge 0.6.9 warns on a 5.0.0 and goes on, the integration 2.16.0 refuses it. The new field of `HcMode` moves the
+  later ones, so ebusd and the metadata must then be of the same release; the bridge has to check that first.
+- **Value lists on published numbers**, which change the decoded output: on the WTC-OB P11, P13 to P17, P19, P38, P40, P46 and P71, as the gas files have where the setting exists (options in the manual 83314005, pp. 47 to 49;
+  each stored code to be checked against the vendor tool's record first); P21 `BuildingType` in `ga12`, `ga306`, `ga315`, `ga216` and `ob`.
+
+Not breaking, but labels to accept: "(P32)" and "(P34)" on `FlowDifferential` and `ShortCycleLock` of `bc1`, which the other boilers already carry.
 
 ### WTC-A settings and the remote control WCM-FB: read in the vendor tool on the simulated bus (2026-12-24)
 
@@ -128,7 +169,7 @@ Open from the fourth topic:
   - 03.15: every request for stored settings has been seen answered, and since 2026-12-25 some of its live values (below). A third 25-A matched its panel and
     its recorded settings ([record](../evidence/wtc25a-sw0315-third-party-reads.md), section 12); P70 raw 9 is `off` (`---`), seen on its owner's installation with 4.6.0;
   - P70 of the WTC-GB and the WTC-OB: how `---` is stored there is not known, the fields stay numbers;
-  - `src/wolf/bits_inc.tsp` declares `BI3_5` until the next build of the library has it; then remove the file.
+  - `src/wolf/bits_inc.tsp` declares `BI3_5`, `BI0_2`, `BI2_6` and `BI5_3` until a build of the library has all four (neither v0.31.0-weishaupt.6 nor upstream's current types has them); then remove the file.
 - **Live values, 03.15 and 12.00** ([record](../evidence/vendor-tool-wtc-a-live-values-2026-12-24.md)): all 25 hypotheses h031 to h055 have
   their place and coding in the tool; `28` `08` is the changeover valve, `21` `08` chimney sweep. Open: a real boiler in each state. Both are named
   so, and the other values are hypotheses h445 to h457.
@@ -560,7 +601,7 @@ on 2026-12-22. Short entries; the detail stays where the link points.
 - **`em2` read-only circuit settings** (A 973, raw probe of 2026-12-16): `ReducedOperation` is
   published; `Adaptation`, `RoomInfluenceP`, pump speeds and screed drying are public since
   2026-12-23 (coding from the vendor's tool). Building construction stays open.
-- **`HcMode` byte 6** (A 817): the last byte of the room unit's part, not interpreted (`5a` = a
+- **`HcMode` byte 6** (A 817; proposal in [major-5.0.0.md](major-5.0.0.md)): the last byte of the room unit's part, not interpreted (`5a` = a
   hot-water setpoint 45 on `aghulas/ebusd-configuration#3`). A second one on 2026-12-23: `64` = 50
   beside the same byte as hot-water setpoint in the unit's heat demand, `ff` where the demand has
   `ff` ([record](../evidence/wtc60-sw1200-third-party-log.md)). A third on a WTC-OB 18-B: `40` = 32.0, the setback setpoint in force

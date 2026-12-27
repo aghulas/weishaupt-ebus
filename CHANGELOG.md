@@ -3,6 +3,22 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## Unreleased
+
+Nothing public is renamed, retyped or removed; no write is added. One French label changes.
+
+- **WTC-GB: the hot-water setpoint in force**, `AutomatDHWSetpoint` (RAM `0x6f`), is no longer a hypothesis (h526). It equalled the hot-water setpoint in the heat demand of the system manager in 102 of 102 pairs on two
+  boilers (50 °C), and again at 8 °C on another day ([record](evidence/heat-demand.md)). On `bc1` to `bc4` it is a second path to `PowerDemand`, read only, at the level `service`. The byte was read inside longer requests;
+  the request of this one byte has not been sent yet. On `bc5` the hidden message is removed: a boiler E is never under a system manager, and none has been read.
+- **WRSol, one hidden hypothesis**: `wrsol/YieldTotalLow` (h660), read only at the level `NOT_YET_CONFIRMED`, in both WRSol files: the low part of the total collector yield, in kWh, from the vendor's RAM map
+  (`0xf53c` on software 2422, `0xf548` on software 2522). It answered 25 on one WRSol 2.0 (reads by ThomasPietrzak); its unit and the point where it starts again are open ([record](evidence/sol-identification.md)).
+- **French label**: `CirculationRequest` of `fs1` to `fs8` is now "Demande de bouclage", the term already used for the same request at the input H1 of `em2` and `em3`; its French comment follows. Names, types and values are unchanged.
+- **Evidence**: data that owners of other installations had published is now recorded: a bus log of a WTC 25-A with a room unit WCM-FS 96.33 and a module 23.05, a WTC 15-A firing with its stored settings, the hot-water push of a
+  WCM-FS 27.26 without a system manager, more memory of the WRSol 2522. Six telegrams of these installations are new fixtures. The records of three hypotheses that stay open cite the answers on record
+  (h523 `AutomatCycleLock`, h451 `AutomatFanPWM`, h036 `AutomatOutputs`).
+- **Documentation for clients** ([contract](docs/companion-contract.md)): the compatibility section gives the rule in force (first number: breaking change; second: additions; third: corrections and small additions) and names the
+  messages of the broadcast files that have no metadata, `Error` among them.
+
 ## 4.8.0 (2026-12-26)
 
 4.8.0: a setting without a value reads "no value" instead of an error, fan speed and pump signal of the WTC-A 03.15 are public, and the WTC-A 02.16 has its own file.
