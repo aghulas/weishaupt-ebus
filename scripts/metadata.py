@@ -33,7 +33,10 @@ check fails (exit 1) when
     outside English);
   - the sidecar repeats a range the CSV already has;
   - a read line takes another range than its write line, except by an `off` (3.9.0: the decoded
-    value that means off, read but not written) at one end of the read range;
+    value that means off, read but not written) at one end of the read range, or by having no
+    range at all (after 4.8.0: the read shows whatever the device holds, the write is bounded);
+  - the value list of a write line is not a part of that of its read line (a shorter one is
+    published as `write.values`, after 4.8.0);
   - absent (one value, from 0.5.12) or absent_below (a threshold, from 3.0.2) is not a number,
     sits on an entry of a message of several fields, or absent_below sits on a field with a
     value list or with a lower bound of the CSV at or above it;
@@ -628,13 +631,14 @@ def resolve(side, msgs):
 def off_fits(key, m, e):
     """Problems of the read and write ranges of message m against the off of its entry e (from 3.9.0).
     A read line wider than the write line is allowed only by one value, the entry's off, at one end
-    of the read range and outside the write range; an off needs a number and a field with a range."""
+    of the read range and outside the write range; an off needs a number and a field with a range.
+    A read line without any range is allowed (after 4.8.0): it shows whatever the device holds."""
     off = e.get("off")
     if off is not None and (isinstance(off, bool) or not isinstance(off, (int, float))):
         return [f"{key}: off must be a number, the decoded value that means off"]
     real = [(i, f) for i, f in enumerate(m["fields"]) if not f["type"].startswith("IGN")]
     rr = m.get("read_ranges")
-    if rr is None:
+    if rr is None or all(x is None for i, _ in real for x in rr[i]):
         if off is not None and len(real) == 1 and "min" in real[0][1] and real[0][1]["min"] <= off <= real[0][1]["max"]:
             return [f"{key}: off {off} lies inside the range of the CSV, a client could not tell it from a setting"]
         return []
@@ -787,6 +791,8 @@ def assemble(side, msgs, resolved, langs):
                     o["write"][k] = w[k]
             if "range_source" in w:
                 o["write"]["range_source"] = w["range_source"]
+            if "write_values" in m:  # fewer entries than the read line's list
+                o["write"]["values"] = m["write_values"]
             for bk in ("below", "above"):
                 if bk in w:
                     o["write"][bk] = w[bk]

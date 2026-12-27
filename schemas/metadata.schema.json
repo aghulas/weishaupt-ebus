@@ -340,6 +340,12 @@
         "max": { "type": "number" },
         "step": { "type": "number", "exclusiveMinimum": 0 },
         "range_source": { "type": "string", "minLength": 1 },
+        "values": {
+          "description": "After 4.8.0: the entries that may be written, when the write line holds fewer than the field's values.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string" }
+        },
         "below": { "type": "string", "minLength": 1 },
         "above": { "type": "string", "minLength": 1 }
       }

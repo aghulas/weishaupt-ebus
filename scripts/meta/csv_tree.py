@@ -168,6 +168,7 @@ def read_tree(tree, *, lot, lot_broadcast, own, marker):
             msg["ids"][kind] = row[7] + row[8]
             msg.setdefault("levels", {})[kind] = row[2].strip()
             msg.setdefault("ranges", {})[kind] = [(f.get("min"), f.get("max"), f.get("step")) for f in fields]
+            msg.setdefault("lists", {})[kind] = [f.get("values") for f in fields]
             shape = [(f["name"], f["type"]) for f in fields]
             if shape != [(f["name"], f["type"]) for f in msg["fields"]]:
                 problems.append(f"{key}: read and write lines have different fields")
@@ -178,7 +179,16 @@ def read_tree(tree, *, lot, lot_broadcast, own, marker):
             else:
                 msg["read"] = True
             msg["wcrc"] = msg["wcrc"] or wcrc or (kind == "w" and has_crc)
-    for msg in out.values():
+    for key, msg in out.items():
+        lists = msg.pop("lists", {})
+        if "r" in lists and "w" in lists and lists["r"] != lists["w"]:
+            # The write line holds fewer entries than the read line: the field keeps those of the read line.
+            read, written = lists["r"], lists["w"]
+            if len(read) == len(written) == 1 and read[0] and written[0] and written[0].items() <= read[0].items():
+                msg["fields"][0]["values"] = read[0]
+                msg["write_values"] = written[0]
+            else:
+                problems.append(f"{key}: the write line's value list is not a part of the read line's")
         ranges = msg.pop("ranges", {})
         if "r" in ranges and "w" in ranges and ranges["r"] != ranges["w"]:
             msg["read_ranges"] = ranges["r"]

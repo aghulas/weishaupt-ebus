@@ -586,6 +586,8 @@ class TestSettingsTable(unittest.TestCase):
                 {"source": "ff", "min": 10.0, "max": 21.5, "step": 0.5}),
             msg("fs1", "ControlVariation", {"name": "value"}, ff),
             msg("ka", "CircWithLegionella", {"name": "value", "values": {"1": "on", "0": "off"}}, ff),
+            msg("ka", "Priority", {"name": "value", "values": {"0": "first", "1": "sliding", "2": "both"}},
+                {"source": "ff", "values": {"0": "first", "2": "both"}}),
             msg("em2", "SupplyMaxTemp", {"name": "value", "divisor": 10, "unit": "°C", "min": 8, "max": 82,
                                          "step": 0.5}, {"source": "31", "level": "install"}),
             msg("fs1", "HCProgram1Mon1", {"name": "totime"}, {"source": "31"}, kind="program_slot"),
@@ -594,11 +596,12 @@ class TestSettingsTable(unittest.TestCase):
 
     def test_rows_and_count(self):
         text, count = settings_table.table(self.meta())
-        self.assertEqual(count, 6)  # program slot and read-only message left out
+        self.assertEqual(count, 7)  # program slot and read-only message left out
         self.assertIn("| ka | `BlockingTime` | 0 to 30 | 1 | min | `ff` |  |", text)
         self.assertIn("| fs1, fs3 | `RoomSetbackTemp` | 10 to 21.5 * | 0.5 | °C | `ff` |  |", text)
         self.assertIn("| fs1 | `ControlVariation` | none |  |  | `ff` |  |", text)
         self.assertIn("| ka | `CircWithLegionella` | off, on |  |  | `ff` |  |", text)
+        self.assertIn("| ka | `Priority` | first, both |  |  | `ff` |  |", text)
         self.assertIn("| em2 | `SupplyMaxTemp` | 8 to 82 | 0.5 | °C | `31` | `install` |", text)
         self.assertNotIn("HCProgram", text)
 
@@ -766,6 +769,33 @@ class TestOff(unittest.TestCase):
 
     def test_equal_lines_need_no_off(self):
         self.assertEqual(md.off_fits("fs1/F", self.msg(read=(-20, 0, 0.5)), {}), [])
+
+    def test_read_line_without_a_range_needs_no_off(self):
+        self.assertEqual(md.off_fits("fs1/F", self.msg(read=(None, None, None)), {}), [])
+        self.assertTrue(md.off_fits("fs1/F", self.msg(read=(-30, None, None)), {}))
+
+    def read(self, r, w):
+        with tempfile.TemporaryDirectory() as tmp:
+            write_tree(tmp, "type,circuit,level,name,comment,qq,zz,pbsb,id,*name,part,type,divisor/values,range,unit,comment\n"
+                            f"r,,,F,c,,,5022,b2be02,value,,SIN,{r},,\n"
+                            f"w,,,F,c,,,5023,b2be02,value,,SIN,{w},,\n")
+            msgs, _, problems = md.read_tree(tmp)
+        (m,) = msgs.values()
+        return m, problems
+
+    def test_read_tree_publishes_a_shorter_write_list(self):
+        m, problems = self.read("0=A;1=B;2=C,", "0=A;2=C,")
+        self.assertEqual(problems, [])
+        self.assertEqual(m["fields"][0]["values"], {"0": "A", "1": "B", "2": "C"})
+        self.assertEqual(m["write_values"], {"0": "A", "2": "C"})
+        m, problems = self.read("0=A;1=B,", "0=A;1=B,")
+        self.assertEqual(problems, [])
+        self.assertNotIn("write_values", m)
+
+    def test_read_tree_refuses_a_write_list_with_another_entry(self):
+        for w in ("0=A;3=D,", "0=A;1=X,", ","):
+            _, problems = self.read("0=A;1=B,", w)
+            self.assertEqual(len(problems), 1, w)
 
     def test_read_tree_keeps_the_write_range(self):
         with tempfile.TemporaryDirectory() as tmp:

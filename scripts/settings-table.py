@@ -25,7 +25,8 @@ def row_of(m):
     f = next(f for f in m["fields"] if not f.get("skip"))
     w = m["write"]
     if f.get("values"):
-        values = ", ".join(f["values"][k] for k in sorted(f["values"], key=int))
+        entries = w.get("values", f["values"])  # the write line may hold fewer entries than the read line
+        values = ", ".join(entries[k] for k in sorted(entries, key=int))
         return values, "", "", w["source"], w.get("level", "")
     if "min" in f and "max" in f:
         rng = f"{num(f['min'])} to {num(f['max'])}"

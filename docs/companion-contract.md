@@ -307,7 +307,8 @@ messages of a module for software 23.xx and 67.xx at `1c`). A client that made a
   `max` here, keep the range of the settings (-20 to 0): `off` is not written through these
   definitions, and a client must not offer it for writing unless a later release says so. Only
   on a message of one field, set in the sidecar entry; `scripts/metadata.py` refuses a read line
-  wider than the write line except by `off`, at one end of the read range. A client that does not
+  with a wider range than the write line except by `off`, at one end of the read range (a read line without any
+  range is allowed, see "Write conditions"). A client that does not
   know the key shows 1.0 (before 3.9.0 ebusd refused that reading as out of range); it keeps the
   write range, so it does not write it either. The schema number stays 1.
   Second case, from 4.7.0: `SummerWinterChangeOverTemp` of `fs1` to `fs3` and `em1` to `em3`, -40.0 (`70 fe`): the changeover is
@@ -386,10 +387,20 @@ a message of kind `setting` or `program_slot`; the keys are the same.
 | `open` | questions that may still remove or qualify the setting; `copy-in-use` (used through 1.3.0, cleared in 1.3.1 once active-heating tests established that regulation follows the room-unit `fs` copy): a room unit and its heating module both answer this register as independent stores; `meaning` (from 0.5.11): the write is proven but what the value holds is not (the control variation of the room units, a number whose values have no established name; the third register of the holiday dates carried it until its meaning, the year, was established on 2026-11-29), so an interface should not offer it without saying so |
 | `min`, `max`, `step` | (from 0.5.5) range of the write where the field has none: the definitions cannot carry a fractional bound on an integer register (setback room setpoint 10.0 to 21.5, heating curve 2.5 to 40.0). Never present when the field has them |
 | `range_source` | with `min` / `max` / `step`: the document and page the range comes from |
-| `below`, `above` | (from 0.8.0) name of a sibling message on the same circuit whose current value dynamically bounds this setting (`below`: this setting must stay at or below the sibling's value; `above`: at or above). Pairs: `ModulationMax` / `ModulationMin` on `ka`; `RoomNormalTemp` / `RoomSetbackTemp` and `SupplyMaxTemp` / `SupplyMinTemp` on `em1`, `em2`, `em3`, `fs1`, `fs3` (and `RoomNormalTemp` `above: "RoomSetbackTemp"`, `SupplyMaxTemp` / `SupplyMinTemp` on `fs2`) |
+| `values` | (after 4.8.0) the entries that may be written, raw value to ebusd name, when they are fewer than the field's `values`: the choices of the device's panel. The field keeps every entry a read may show. Absent: every entry of the field may be written. First cases: `OperatingMode` of `fs1` and `em2` (without `BoilerStandby`), `DHWLoadingPriority` of `ka` (without `Sliding`) |
+| `below`, `above` | (from 0.8.0) name of a sibling message on the same circuit whose current value dynamically bounds this setting (`below`: this setting must stay at or below the sibling's value; `above`: at or above). Pairs: `ModulationMax` / `ModulationMin` on `ka`; `RoomNormalTemp` / `RoomSetbackTemp` and `SupplyMaxTemp` / `SupplyMinTemp` on `em1`, `em2`, `em3`, `fs1`, `fs3` (and `RoomNormalTemp` `above: "RoomSetbackTemp"`, `SupplyMaxTemp` / `SupplyMinTemp` on `fs2`). After 4.8.0: `DHWSetbackTemp` below and `DHWMaxTemp` above `DHWSetpoint` on `ka`; `DHWSetbackTemp` below `DHWSetpoint` and `DHWMaxTemp` above `DHWSetbackTemp` on `fs1`; on `em2` `PumpSpeedMax` / `PumpSpeedMin`, `NormalSupplyTemp` above `SetbackSupplyTemp` and below `SupplyMaxTemp`, `SetbackSupplyTemp` above `SupplyMinTemp` and below `NormalSupplyTemp` |
 
 Range and step are those of the field (`min`, `max`, `step`), or of the write conditions when
-the field has none. Nothing is written while the vendor service tool is connected: it uses
+the field has none. They bound a write, not a reading. For the settings that became writable after 4.8.0
+the read line has no range: ebusd refuses a write outside the range and still shows whatever
+the device holds, so a client must show a reading outside `min` / `max` as it is, neither clamped nor
+as an error. A time of day (type `TTQ`, `LegionellaStartTime` of `ka` and `fs1`) has no range either:
+quarter hours, 00:00 to 23:45; a client refuses anything else itself, because ebusd accepts 24:00 and minutes that are no quarter hour.
+
+`below` and `above` are not known to ebusd: the client reads the sibling before a write and refuses a value beyond
+it. Reading the sibling needs no level, so a client applies the bound even when it may not write the sibling. No setting is written
+at a lower level than a sibling that bounds it: `NormalSupplyTemp` and `SetbackSupplyTemp` of `em2` are on the panel's user level, but
+written at `install`, as `SupplyMaxTemp` and `SupplyMinTemp`, which bound them. Nothing is written while the vendor service tool is connected: it uses
 the same source address.
 
 Risk class `comfort`: the normal and setback room setpoints, the hot-water setpoint of the room
@@ -723,7 +734,7 @@ upstream names, no hierarchy between them:
 | Level | On | Meaning | Client list |
 |---|---|---|---|
 | none | every read, the comfort settings and the settings of the panel's user level | every client | — |
-| `install` | the write line of the settings the panel shows only on its installer level (menu key held 3 s): `write.level` | installer writes | `install` |
+| `install` | the write line of the settings the panel shows only on its installer level (menu key held 3 s), and of `NormalSupplyTemp` and `SetbackSupplyTemp` of `em2`, which such settings bound: `write.level` | installer writes | `install` |
 | `NOT_YET_CONFIRMED` | every line of a hypothesis: the message's `level` | experimental reads | `install;NOT_YET_CONFIRMED` (or `NOT_YET_CONFIRMED` alone) |
 | `service` | (from 4.1.0) every line of an alternate path: a message of `alternates`, never of `messages` | proven second paths to a public value | `install;service` |
 
