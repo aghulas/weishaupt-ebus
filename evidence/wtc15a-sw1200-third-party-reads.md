@@ -63,6 +63,21 @@ pauses while the room unit still sends its `05 07` demand; that does not rule ou
 to the automat that drops in a pause. "Burner in operation for heating" fits all of it; it is not
 established.
 
+Two later observations on software 03.15, both decoded by ebusd, no raw telegram:
+
+- **On before the flame.** WTC 25-A, the log of
+  [wtc25a-sw0315-pump-and-load.md](wtc25a-sw0315-pump-and-load.md), 2026-12-26: on at 15:34:54 in
+  phase 2 (flame and valves off, load 72), on in phase 6 (15:35:33 and 15:42:02), off in phase 8
+  (15:36:07, flame and valves off, load 82), off in the 26 reads of phase 0. Bit `80` was off
+  throughout. So the bit is not tied to phase 6: it comes on with the start of a burner run.
+- **Off with the flame on.** WTC 15-A, the status with the outside sensor unplugged
+  ([broadcast-kastatus.md](broadcast-kastatus.md), "A fault number in the phase of a WTC-A"): flame
+  and valves on, load 78, the bit off and bit `80` on, flow 71.0 against a setpoint of 51, hot water
+  43.0. That looks like a hot-water load, which the owner did not say.
+
+"Burner run for heating, from its start to its end" fits both and the points above, except the one
+telegram of phase 19, which came at a start with the bit off.
+
 ## `Status`, byte 3 bit `80` (`Ukn3_8`)
 
 On in all 65 reads with the burner on for hot water, and in 7 more reads over about 3 minutes with the

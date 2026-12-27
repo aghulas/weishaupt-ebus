@@ -123,9 +123,12 @@ Three manuals of the series give the phases of info value I10, and they differ f
 | 9 | reach post-purge speed, post-purge | – | – |
 
 - The names of `GasAStatus` (`GasValve1Check`, `GasValve2Check`, `PostPurge`) follow the first list. The other two agree with the WTC-GB.
-- **The one phase 8 on record fits the later list**: WTC 45-A, software 12.00, after the flame and both valves went off and 30 s before phase 0
-  ([wtc45a-third-party-data.md](wtc45a-third-party-data.md)). Its owner calls it a check of valve V2, as the first list does.
-- The log of a WTC 25-A 03.15 ([wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md)) has only the phases 0 and 6.
+- **The two phases 8 on record fit the later list.** WTC 45-A, software 12.00: after the flame and both valves went off and 30 s before phase 0
+  ([wtc45a-third-party-data.md](wtc45a-third-party-data.md)); its owner calls it a check of valve V2, as the first list does. WTC 25-A, software 03.15, in the
+  log of [wtc25a-sw0315-pump-and-load.md](wtc25a-sw0315-pump-and-load.md) (2026-12-26, 15:36:07, decoded): flame and both valves off, load 82, at the end of a
+  short burner run; the fan request read 0 a few seconds later while the fan still turned, and the next status, 35 s on, was phase 0. The panel's I10
+  stands beside neither.
+- The other log of that WTC 25-A ([wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md)) has only the phases 0 and 6. No phase 7 or 9 is on record.
 - A WTC-G shows the same split: 0 to 9 in the manual of 2005, 0 to 8 in that of 2016, and its owner sees 8 right after the burner and never 9
   ([wcm-com.md](wcm-com.md), "Operating phase 373 of a WTC-G"; a statement, another series).
 - Whether the automat changed or only the manual, and which list holds for 03.06, 03.15 and 12.00, is not known. **So nothing is renamed.** It would take the
