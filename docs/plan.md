@@ -68,7 +68,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ### Next definitions release: batch of 2026-12-27, local, not released
 
-[Changelog](../CHANGELOG.md), "Unreleased". To do before a release: the full bench (`scripts/release.sh`), push and tag (rule 8).
+[Changelog](../CHANGELOG.md), "4.9.0". To do before a release: the full bench (`scripts/release.sh`), push and tag (rule 8).
 
 - **Hypotheses**: 392 records, 343 open, 46 confirmed, 3 refuted. h526 (`AutomatDHWSetpoint` of the WTC-GB) confirmed from reads already on record: second path to `PowerDemand` at the level
   `service` on `bc1` to `bc4` ([record](../evidence/heat-demand.md)). Removed from `bc5`, hidden there until now: no system manager drives that boiler and none was read. No fixture: the request of this

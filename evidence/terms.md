@@ -1828,7 +1828,7 @@ heating modules. Record: [vendor-tool-simulated-settings-2026-12-27.md](vendor-t
 |---|---|---|---|---|---|---|
 | value `BoilerLock` | Boiler lock (WTC) | Blocage chaudière (WTC) | Kesselsperre (WTC) | Ketelblokkering (WTC) | Blokada kotła (WTC) | Blocco caldaia (WTC) |
 
-## Descriptions of the settings opened after 4.8.0 (proposed 2026-12-27, not accepted yet)
+## Descriptions of the settings opened after 4.8.0 (accepted 2026-12-27)
 
 The warnings that go with the write lines of the third session. The description of `HeatingCircuitType` replaces the added part accepted on 2026-12-27
 ("after a change, check the maximum flow temperature"). Record: [write-tests-3-2026-12-27.md](write-tests-3-2026-12-27.md).

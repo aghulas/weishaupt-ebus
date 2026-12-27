@@ -23,6 +23,8 @@ the status it broadcasts is decoded as `ob/Status` with the meaning of the oil a
 releases that ship 3.2.0, which move the entities; with an older client stay on 3.1.2. With plain
 ebusd, scripts that name the former keys or topics are to be changed ("Changes").
 
+**4.9.0 is the last version before 5.0.0**, which changes names and values. Update the bridge and the integration before you install 5.0.0 ("Changes").
+
 **4.7.0 withdraws reads that 4.5.0 and 4.6.0 had made public**, because no device has answered them at these
 addresses. They are hypotheses again, which ebusd hides from a client not granted the level `NOT_YET_CONFIRMED`:
 `DHWSwitchDiff` and `LegionellaStartTime` of `fs4`, `ManufacturerSettings1` and `ManufacturerSettings2` of `bc3` and
@@ -794,6 +796,21 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.9.0, compatible with 4.8.0:** nothing public is renamed, retyped or removed. **97 settings that were read only can be written**: of the system manager (`ka`), the room units (`fs1`, `fs2`, `fs3`) and the
+  heating modules (`em2`, `em3`). Each was changed on one installation, read back changed and set back on 2026-12-27; the list is under "What can be written". As before, a write needs ebusd with the run-time checksum and the
+  source address `ff`; most of the 97 also need the level `install`. ebusd refuses a value outside the range, which is that of the vendor service tool.
+  **Clients:** use Weishaupt2MQTT with bridge 0.7.0 and ha-weishaupt 2.17.0. Older ones read everything as before, but refuse to write eleven of the 97: `LegionellaStartTime` (`ka`, `fs1`, `fs3`), `OperatingMode` (`ka`, `fs1`, `fs3`,
+  `em2`, `em3`), `DHWLoadingPriority`, `OutputMFA1Function` and `OutputVAFunction` (`ka`). A client that validates against a copy of the JSON Schema needs the new one, for the key `write.values`.
+  **Four settings change more than themselves.** `HeatingCircuitType` resets the slope and can change the maximum flow temperature: read both before, check them after. `OperatingMode` of `ka` acts on all heating circuits.
+  `OperatingMode` of a room unit set to `Standby` and back clears the years of its holiday period: write them again afterwards. `InputH1Function` of a room unit acts within seconds when its contact is closed.
+  **On a first WCM-KA do not write `InputH1Function`**: its numbers mean something else there, and ebusd does not tell the managers apart.
+  **Room unit for circuits 1 and 2:** eleven settings of `fs2` are those of `fs1`; they are read on both and written on `fs1`.
+  **French label:** `CirculationRequest` is now "Demande de bouclage".
+  **5.0.0 comes next, and 4.9.0 is the last version before it.** 5.0.0 changes names and values that have been kept so far. Planned, each only if its proof is complete:
+  the settings P11, P13 to P17 and P46 of the oil boiler WTC-OB show a name instead of a number; `BurnerRunning` of the WTC-A status gets a name that fits what it shows (it is off while the burner heats hot water); in
+  hidden or unnamed fields, `Ukn2` of `PowerDemand` becomes `Action`, `Ukn2_8` of the WTC-A status `Error`, and `HcMode` gives the hot-water setpoint in force, which moves its later fields by one place; the metadata drops
+  `wtc-gb-faults` from the lists of the system manager's fault fields.
+  **Before installing 5.0.0, update the bridge and the integration**: Weishaupt2MQTT with bridge 0.7.0 and ha-weishaupt 2.17.0, or later, accept it; older ones do not. ebusd and the metadata must then be of the same release. Nothing has to be done for 4.9.0. The list: [what waits for 5.0.0](https://github.com/aghulas/weishaupt-ebus/blob/main/docs/major-5.0.0.md).
 - **New in 4.8.0, compatible with 4.7.1 except for a WTC-A 02.16:** nothing public of the Weishaupt files is renamed or removed, and no write is added. `UserSettings` (03.15, 12.00) and
   `AutomatFanSpeed` (03.15), hidden until now, become public with fewer fields: see below. The Home Assistant
   integration connected directly to ebusd must be 2.14.0 or later, as for 4.7.1. The MQTT bridge with the ebusd it brings along is not concerned; one connected to another

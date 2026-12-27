@@ -3,9 +3,16 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## Unreleased
+## 4.9.0 (2026-12-27)
 
-Nothing public is renamed, retyped or removed. 97 settings that were read only can now be written. One French label, one value list and eight descriptions change.
+4.9.0: 97 more settings of the system manager, the room units and the heating modules can be written, each tried on an installation and set back. It is the last version before 5.0.0.
+Nothing public is renamed, retyped or removed. 97 settings that were read only can now be written. One French label, one value list and some descriptions change.
+
+**5.0.0 comes next, and 4.9.0 is the last version before it.** 5.0.0 changes names and values that have been kept so far. Planned, each only if its proof is complete:
+the settings P11, P13 to P17 and P46 of the oil boiler WTC-OB show a name instead of a number; `BurnerRunning` of the WTC-A status gets a name that fits what it shows (it is off while the burner heats hot water); in
+hidden or unnamed fields, `Ukn2` of `PowerDemand` becomes `Action`, `Ukn2_8` of the WTC-A status `Error`, and `HcMode` gives the hot-water setpoint in force, which moves its later fields by one place; the metadata drops
+`wtc-gb-faults` from the lists of the system manager's fault fields.
+**Before installing 5.0.0, update the bridge and the integration**: Weishaupt2MQTT with bridge 0.7.0 and ha-weishaupt 2.17.0, or later, accept it; older ones do not. ebusd and the metadata must then be of the same release. Nothing has to be done for 4.9.0. The list with its proofs: [what waits for 5.0.0](docs/major-5.0.0.md).
 
 - **37 settings can be written, first session**: 14 of the system manager (`ka`), 10 of the room unit of circuit 1 (`fs1`), 13 of the heating module of circuit 2 (`em2`). Each was changed on an installation,
   read back changed, and set back on 2026-12-27 ([record](evidence/write-tests-2026-12-27.md)). As for every such write, ebusd with the run-time checksum is needed, and the source address `ff`.
