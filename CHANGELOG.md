@@ -5,7 +5,7 @@ Release history of the Weishaupt / Kromschröder ebusd definitions published fro
 
 ## Unreleased
 
-Nothing public is renamed, retyped or removed. 85 settings that were read only can now be written. One French label and one description change.
+Nothing public is renamed, retyped or removed. 85 settings that were read only can now be written. One French label, one value list and two descriptions change.
 
 - **37 settings can be written, first session**: 14 of the system manager (`ka`), 10 of the room unit of circuit 1 (`fs1`), 13 of the heating module of circuit 2 (`em2`). Each was changed on an installation,
   read back changed, and set back on 2026-12-27 ([record](evidence/write-tests-2026-12-27.md)). As for every such write, ebusd with the run-time checksum is needed, and the source address `ff`.
@@ -40,6 +40,9 @@ Nothing public is renamed, retyped or removed. 85 settings that were read only c
   (`0xf53c` on software 2422, `0xf548` on software 2522). It answered 25 on one WRSol 2.0 (reads by ThomasPietrzak); its unit and the point where it starts again are open ([record](evidence/sol-identification.md)).
 - **Correction, `ka/InputH1Function`**: the value 3 is `SystemStandby`, not `SpecialLevel`; 2 is the new `BoilerStandby` and 4 is `SpecialLevel`. The list was that of the first WCM-KA; the 2.0 and the 3.0 have one choice more
   ([record](evidence/ebusd-test-session-2026-12-18.md)). An automation that compares this text must be changed. The setting stays read only.
+- **`ka/InputH1Function` has a sixth value, 5 `BoilerLock`**: a closed contact locks the boilers. The choice is in the manual of the WCM-KA 3.0, its number is from the vendor tool on a simulated bus; no manager has answered it
+  yet ([record](evidence/vendor-tool-simulated-settings-2026-12-27.md)). Until now 5 was shown as a number.
+- **Description**: `HeatingCircuitType` of `fs1` to `fs8` (read only) says to check the maximum flow temperature after a change. For underfloor heating the vendor tool lowers it to 50 °C, and does not raise it when the type goes back (same record).
 - **French label**: `CirculationRequest` of `fs1` to `fs8` is now "Demande de bouclage", the term already used for the same request at the input H1 of `em2` and `em3`; its French comment follows. Names, types and values are unchanged.
 - **Evidence**: data that owners of other installations had published is now recorded: a bus log of a WTC 25-A with a room unit WCM-FS 96.33 and a module 23.05, a WTC 15-A firing with its stored settings, the hot-water push of a
   WCM-FS 27.26 without a system manager, more memory of the WRSol 2522. Six telegrams of these installations are new fixtures. The records of three hypotheses that stay open cite the answers on record
