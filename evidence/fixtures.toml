@@ -3857,6 +3857,19 @@ readings = [
   { message = "PowerDemand", master = "bb 03 1b 03 00 80 ff 64 ff", expect = { status = 187, ukn2 = 3, heatdemandtemp = 49.69, dhwsettemp = 50.0 } },
 ]
 
+# ww-push-room-unit: a push on a unit of software 27.26, WTC-OB 20-A without a system manager
+[[block]]
+evidence = "ww-push-room-unit"
+date = "2026-11-08"
+circuit = "fs1"
+type = "passive"
+qq = "30"
+where = "row"
+without = ["ka"]
+readings = [
+  { message = "PowerDemand", master = "bb 04 c0 03 00 80 ff 64 ff", expect = { status = 187, ukn2 = 4, heatdemandtemp = 60.0, dhwsettemp = 50.0 } },
+]
+
 # ww-push-room-unit: the two registers of the same unit through a scheduled reduction, a push and its end
 [[block]]
 evidence = "ww-push-room-unit"

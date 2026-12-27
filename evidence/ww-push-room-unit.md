@@ -105,8 +105,9 @@ The four answers with their requests, without the length byte:
 - **With a cold tank.** It was at 52 °C in all three captures, above the setpoint, and the burner had nothing to do. Whether the push then ends at the setpoint or after a time is not known.
 - **What 2585 means.** 2 on this unit, 0 on three units 27.26 behind a system manager, no value on a heating module 72.03. The only source of its name is a caption without
   a type or values ([wcm-com.md](wcm-com.md)). It is not a flag of the push. The new hypothesis h553 expects 0 behind a manager and another number on a unit that handles the hot
-  water; a unit 27.26 without a manager would tell the software apart from the role.
-- **Other units.** One unit, software 96.22, three pushes. That a circulation pump runs: none is fitted there.
+  water; a unit 27.26 without a manager would tell the software apart from the role: there is one on a WTC-OB 20-A (below), not asked for it yet.
+- **Other units.** One unit, software 96.22, three pushes; one telegram of a push on software 27.26 (section below). That a circulation pump runs: none is fitted on the first; the owner
+  of the second uses the push for it.
 
 ## The second byte on record elsewhere
 
@@ -116,6 +117,7 @@ The four answers with their requests, without the length byte:
 | system manager, to the boilers | `03` / `04` | circulation of the legionella protection off / on, 599 or 600 s, its own setting 583 being 600 s | the same |
 | WCM-FB 96.34, no manager | `03` / `04` | circulation request off / on: daily programme, and 180 s after each legionella charge | [wtc15a-sw0306-third-party-reads.md](wtc15a-sw0306-third-party-reads.md), 3c |
 | WCM-FS 96.22, no manager | `03` / `04` | the same request, for P609 at the start of a push | this one |
+| WCM-FS 27.26 on a WTC-OB 20-A, no manager | `04` | after the push key, repeated: the request again, on another software | below |
 | unit at `70`, no manager | `03`, then `04` | seen to change once, cause not known | [wtc60-sw1200-third-party-log.md](wtc60-sw1200-third-party-log.md) |
 | unit at `70`, WCM-FS 96.33 on a WTC 25-A, no manager | `03` | one telegram, hot-water setpoint 50.0 beside it | [wtc25a-sw0315-third-party-reads.md](wtc25a-sw0315-third-party-reads.md), section 13 |
 | units at `30` and `70` on a WTC-OB 18-B, no manager | `03` | 896 telegrams in one log, never `04` | [log](third-party-logs/wtc-ob-18b-bus-log-2026-12-18.log); the installation: [report-issue-9.md](report-issue-9.md) |
@@ -124,6 +126,17 @@ The four answers with their requests, without the length byte:
 | room units behind a system manager | `ff` | nothing sent, the eighth byte `ff` too | [heat-demand.md](heat-demand.md) |
 
 On these buses without a manager, only a unit that handles the hot water fills the two bytes.
+
+**A push on a unit 27.26** (added 2026-12-27; third-party, [`aghulas/ha-weishaupt#1`](https://github.com/aghulas/ha-weishaupt/issues/1)). A WTC-OB 20-A with one WCM-FS 27.26 at `35`, no manager, and a
+circulation pump on the boiler's output VA. After the key the unit sends this from time to time:
+
+| Posted | Telegram | Data bytes | Decoded |
+|---|---|---|---|
+| 2026-11-08 | `30` → `f1`, `05 07` | `bb 04 c0 03 00 80 ff 64 ff` | heat demand, 60.0, second byte `04`, hot-water setpoint 50.0 |
+
+- The push works there, its owner writes, and serves the circulation pump; a start command from ebusd is undone by the unit's next telegram. Both fit the second byte as the circulation request.
+- One telegram of the push only: none from before or after it is in the post, so the change from `03` is not seen on this software, nor the length of the push.
+- Register 3501 gave no value there (`00 80`) with `09 02` and `50 22`.
 
 On a system manager, a push started at its own panel shows in the same way: no telegram of its own, and the setpoint in its `05 07` goes from the reduced to the normal value
 ([on-site-displays-2026-11-29.md](on-site-displays-2026-11-29.md), section 11).
