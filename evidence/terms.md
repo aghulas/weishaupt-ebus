@@ -1808,7 +1808,7 @@ room unit is "hot-water push", "push ECS" in French as on the system manager's d
 The label of `LegionellaCirculationTime` was accepted by the owner on 2026-12-26; that of `DHWSetpointEnable`, a hidden message, is provisional. `LegionellaCirculationTime` of `ka` keeps its label: no
 test shows that it times a push too.
 
-## The circulation request of the room units, one French name (2026-12-27, proposed)
+## The circulation request of the room units, one French name (label accepted 2026-12-27)
 
 `CirculationRequest` of `fs1` to `fs8` (4.8.0) was "Demande de circulation" in French, while the entry `CirculationRequest` of
 `InputH1Function` (accepted 2026-12-24) is "Demande de bouclage". It is the same request to run the hot-water circulation pump, and the
@@ -1819,7 +1819,7 @@ Record: [ww-push-room-unit.md](ww-push-room-unit.md).
 |---|---|---|---|---|---|---|
 | `CirculationRequest` of `fs1` to `fs8` | Circulation request | Demande de bouclage | Zirkulationsanforderung | Circulatieaanvraag | Żądanie cyrkulacji | Richiesta di ricircolo |
 
-## The lock of the boilers at the input H1 of the system manager (2026-12-27, proposed)
+## The lock of the boilers at the input H1 of the system manager (labels accepted 2026-12-27)
 
 Entry 5 of `InputH1Function` of `ka`, formed like the accepted `BoilerStandby`; "Blocage" as in the accepted `HeatSourceLock` of the
 heating modules. Record: [vendor-tool-simulated-settings-2026-12-27.md](vendor-tool-simulated-settings-2026-12-27.md).
