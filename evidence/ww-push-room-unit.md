@@ -75,7 +75,8 @@ The four answers with their requests, without the length byte:
 | `CirculationRequest` | `9a 0f 0a` | `04 00` | 4, circulation requested |
 
 - **Register 3 is the hot-water setpoint in force, register 2575 the second byte of the telegram**: both had followed every change at the next read, 3 to 14 s after the telegram. The second byte is a register of its own, one that can be asked for.
-- The system manager has register 3 with the same meaning ([ka-reads.md](ka-reads.md)). It answered 3 to 2575 the one time it was asked, and was not seen to change there: no message for it.
+- The system manager has register 3 with the same meaning ([ka-reads.md](ka-reads.md)). It answered 3 to 2575 the one time it was asked: no message for it.
+  On 2026-12-27 both changed there: 2575 between 3 and 5, register 3 from 8.0 to 60.0 at the start of a legionella charge ([record](hot-water-start-2026-12-27.md)); no push was tried.
 - **Not every unit holds them.** This one, 96.22, handles the hot water itself and gave values. Our unit 27.26 at `35`, behind a system manager, answered `0x8000`, no value, to both
   ([register survey](register-survey/README.md)). The two differ in role and in software: which of them decides is not known.
 - P609 was 180 s: `04` stood for 179 s, the raised setpoint for 860 s.

@@ -1,6 +1,7 @@
 # Read-only ebusd window with a burner running: registers 016f and 0176
 
-Prepared on 2026-12-26, not run yet: to be done at the next visit of the operator to the boiler room. Both registers of the boilers (`08`, `18`) have a name in third-party Wolf
+Prepared on 2026-12-26. **The first reading was done on 2026-12-27**, during a legionella charge ([record](../../evidence/hot-water-start-2026-12-27.md)): `016f` is not the load, probably the fan speed; the high byte of `0176` goes like
+the phase. Not run: the push below. Both registers of the boilers (`08`, `18`) have a name in third-party Wolf
 definitions and one answer on record, burner off
 ([register-survey-findings.md](../../evidence/register-survey-findings.md)): `016f` (`50 22`, `d5 6f 01`) `00 00` on
 both, claimed to be the burner output in %; `0176` (`61 76 01`) `0e 00` at `08` and `00 00` at `18`, claimed to be a
@@ -52,7 +53,7 @@ About 20 minutes without the bridge. A fault on a panel: `ESC`, stop, start the 
 request) of the manager `15` and of the room unit `35`, one read every 2 s, and the heat demand the manager sends to
 boiler 1 by itself. Both registers followed the demand telegram of a room unit without a manager through a push
 ([ww-push-room-unit.md](../../evidence/ww-push-room-unit.md)). Here the manager handles the hot water: the room unit
-answered "no value" to both once, and register 2575 of the manager has never been seen to change. On the simulated bus
+answered "no value" to both once, and register 2575 of the manager had never been seen to change (on 2026-12-27 it took 3 and 5). On the simulated bus
 stock ebusd 26.1 sent these 4 requests and no other, all answered.
 
 In the same window without the bridge, with this file in place of the first one:

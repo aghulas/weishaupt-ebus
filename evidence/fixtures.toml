@@ -1115,6 +1115,46 @@ readings = [
   { message = "GradientCurve", master = "4c 0e 01 d2 00", slave = "", expect = { value = 21.0 } },
 ]
 
+# hot-water-start-2026-12-27: day and time of the legionella charge, changed and set back; source ff
+[[block]]
+evidence = "hot-water-start-2026-12-27"
+date = "2026-12-27"
+circuit = "ka"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "LegionellaStartTime", master = "28 f4 fd 45 00", slave = "", expect = { value = "17:15" } },
+  { message = "DHWLegionellaDay", master = "7c 01 01 07 00", slave = "", expect = { value = "Sunday" } },
+  { message = "DHWLegionellaDay", master = "e8 01 01 01 00", slave = "", expect = { value = "Monday" } },
+  { message = "LegionellaStartTime", master = "a4 f4 fd 22 00", slave = "", expect = { value = "08:30" } },
+]
+
+# hot-water-start-2026-12-27: the reads after the change and after the return, the stored value last
+[[block]]
+evidence = "hot-water-start-2026-12-27"
+date = "2026-12-27"
+circuit = "ka"
+where = "row"
+readings = [
+  { message = "LegionellaStartTime", master = "d5 f4 fd", slave = "45 00", expect = { value = "17:15" } },
+  { message = "LegionellaStartTime", master = "d5 f4 fd", slave = "22 00", expect = { value = "08:30" } },
+  { message = "DHWLegionellaDay", master = "5d 01 01", slave = "07 00", expect = { value = "Sunday" } },
+  { message = "DHWLegionellaDay", master = "5d 01 01", slave = "01 00", expect = { value = "Monday" } },
+  { message = "DHWSetValue", master = "e4 03 00", slave = "58 02", expect = { value = 60.0 }, note = "during the legionella charge" },
+  { message = "DHWSetValue", master = "e4 03 00", slave = "50 00", expect = { value = 8.0 }, note = "before it" },
+]
+
+# hot-water-start-2026-12-27: the weekday of the manager on a Sunday
+[[block]]
+evidence = "hot-water-start-2026-12-27"
+date = "2026-12-27"
+circuit = "em1"
+where = "row"
+readings = [
+  { message = "SystemWeekday", master = "61 21 01", slave = "07 00", expect = { value = "Sunday" } },
+]
+
 # settings-writes: the 50 22 read of the same register by ebusd, where a single read was captured
 [[block]]
 evidence = "settings-writes"

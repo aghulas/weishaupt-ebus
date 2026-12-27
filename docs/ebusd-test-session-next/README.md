@@ -2,7 +2,8 @@
 
 Prepared on 2026-12-27, not run. For an installation with a system manager WCM-KA, two boilers WTC-GB (software 1104), three room
 units WCM-FS and two mixing modules WCM-EM. It replaces the "second reading" (hot-water push) of the session of
-[2026-12-26](../ebusd-test-session-2026-12-26/README.md); its first reading, the burner run, stays as it is and can be done at the same visit.
+[2026-12-26](../ebusd-test-session-2026-12-26/README.md); its first reading, the burner run, was done on 2026-12-27
+([record](../../evidence/hot-water-start-2026-12-27.md)); left of it: `6f 01` beside `FanOperation`, and `76 01` beside `75 01` and the status, not in the files below.
 
 Of the 343 hypotheses open on 2026-12-27, eight can be settled there, three of them only if a contact, a fault or a counter happens to help (h010, h028, h494). No reading asks for a write: the operator acts on a panel, ebusd
 only reads.
@@ -69,7 +70,7 @@ The operator notes the time of every gesture. "One round" is 40 s with a file.
    beside the origin shown. If not, only the newest entry can be read: choosing another is a write, not for this session.
 7. Stock add-on stopped and uninstalled, bridge started, all ten circuits back.
 
-With the burner run of 2026-12-26 at the same visit: before step 5, its own file in place of this one; h027 then needs a second look at its bit, not in that file.
+If the burner run of 2026-12-26 is repeated at the same visit: before step 5, its own file in place of this one; h027 then needs a second look at its bit, not in that file.
 
 ## Without anyone on site
 

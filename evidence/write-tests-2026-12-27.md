@@ -154,5 +154,5 @@ A [second session](write-tests-2-2026-12-27.md) on the same day tried other sett
 - The months other than March, April, September and October; SupplyMax of `SolarYieldHC`; off and day off of `RoomThermostatFunction`,
   which took 1.5 and 1.0 (1.5 is not an entry of the form; it can be read, and the step is 1).
 - The same settings on the other room units and modules, on the direct circuit of the manager, and on other software versions.
-- The effect on the heating: only the stored value was compared. How long the devices keep a value through a power cut was not tried.
+- The effect on the heating: only the stored value was compared. For `ka` LegionellaStartTime it was seen the same afternoon: the charge starts at the time written ([record](hot-water-start-2026-12-27.md)). How long the devices keep a value through a power cut was not tried.
 - Writes from ebusd's own address `31`: all were sent from `ff`.

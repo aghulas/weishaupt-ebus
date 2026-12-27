@@ -292,7 +292,9 @@ answer follows). This is the behaviour of the device; nothing in the definitions
 10 writes acknowledged `00`, each read back with the value written, every value restored.
 Value lists: the legionella day is 1 Monday (the protection runs on Mondays, operator's log of
 2026-11-09) and 2 the next day; the rest of the list (0 off, 3 to 7) is the older community
-template's and the client's, not observed. The circulation with legionella is 0 off, 1 on
+template's and the client's, not observed. *Since 2026-12-27:* 7 is
+Sunday, written, read back and followed by a charge that Sunday ([record](hot-water-start-2026-12-27.md)).
+The circulation with legionella is 0 off, 1 on
 (both observed, meaning from the client and the template). The holiday level is 0 antifreeze,
 1 setback (`docs/discoveries.md`, 2026-11-08: the circuit went to the antifreeze setpoint with
 0); 1 observed taken, its effect not.
