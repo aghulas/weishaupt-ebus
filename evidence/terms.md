@@ -1807,3 +1807,14 @@ room unit is "hot-water push", "push ECS" in French as on the system manager's d
 
 The label of `LegionellaCirculationTime` was accepted by the owner on 2026-12-26; that of `DHWSetpointEnable`, a hidden message, is provisional. `LegionellaCirculationTime` of `ka` keeps its label: no
 test shows that it times a push too.
+
+## The circulation request of the room units, one French name (2026-12-27, proposed)
+
+`CirculationRequest` of `fs1` to `fs8` (4.8.0) was "Demande de circulation" in French, while the entry `CirculationRequest` of
+`InputH1Function` (accepted 2026-12-24) is "Demande de bouclage". It is the same request to run the hot-water circulation pump, and the
+other five languages use one term for both. The message label takes the accepted one, which also goes with "Pompe de bouclage".
+Record: [ww-push-room-unit.md](ww-push-room-unit.md).
+
+| Where | en | fr | de | nl | pl | it |
+|---|---|---|---|---|---|---|
+| `CirculationRequest` of `fs1` to `fs8` | Circulation request | Demande de bouclage | Zirkulationsanforderung | Circulatieaanvraag | Żądanie cyrkulacji | Richiesta di ricircolo |
