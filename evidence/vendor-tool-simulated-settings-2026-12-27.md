@@ -8,14 +8,15 @@ How the vendor's service tool (it shows version 381.05) shows and writes:
   `BoilerSequence1First` to `BoilerSequence2Second` (64970, 64971, 64980, 64981);
 - the heating circuit type, `HeatingCircuitType` of a room unit (2419);
 - the adaptation of the heating curve (277) on a remote control that has a module;
-- eleven stored settings of a WTC-OB.
+- twelve stored settings of a WTC-OB.
 
 ## How it was established
 
 - **Closed loop, no real device.** The tool ran on a PC without an eBUS adapter against `scripts/toolsim.py`. Every byte it
   read was set by us, and every write was acknowledged by the simulator. This shows the tool's lists and telegrams. It does
   not show that a device takes a write, nor that one ever answers these values.
-- Before parts A and B the marker value set for the outside temperature was on the screen (-35.3 and -35.4 °C).
+- The marker value set for the outside temperature, -35.3 °C, was on the screen before part A. Before part B the tool read
+  the second marker, -35.4 °C, from the simulator (log); what the screen showed was not noted.
 - **Bytes** are from the simulator's log, split by step markers; **screens** are the operator's reading. Log, commands and
   state files stay outside the repository.
 - The simulated devices: a WCM-KA (66.18), a room unit 27.26 at `f5`, a remote control WCM-FB 26.34 at `75` with a module
@@ -60,7 +61,9 @@ entries A, B and dashes.
 ## Heating circuit type, register 2419 at `f5`
 
 The list, by number: 0 and 1 underfloor heating (the same text twice), 2 radiator 60, 3 radiator 75, 4 convector,
-5 universal. The definitions call 3 `Radiator70`, as the manual does.
+5 universal. The definitions call 3 `Radiator70`, as the manual does. The value list of the tool's form, recorded earlier
+([vendor-tool-window-catalogue.toml](vendor-tool-window-catalogue.toml)), and the manual (83277504 p. 48) tell 0 and 1 apart:
+heating up a floor base, and floor heating. This screen does not. The names of the definitions follow the manual and stay.
 
 | Step | Action | Telegrams | Afterwards |
 |---|---|---|---|
@@ -77,8 +80,9 @@ The list, by number: 0 and 1 underfloor heating (the same text twice), 2 radiato
 The manual gives the reason (83277504 p. 48): the type limits the range of the maximum flow temperature, to 50 °C for the two
 floor types, 75 °C for the radiators, 80 °C for convectors, 82 °C for universal, and brings factory settings of its own.
 
-**On real units** the type was only read: 2 at `35`, 3 at `75` and `f5`, each with a maximum flow temperature of 75.0 °C
-([survey-reads.md](survey-reads.md), [room-units-reads.md](room-units-reads.md)). None was seen while its type changed.
+**On real units** the type was only read. On the test installation: 2 at `35`, 3 at `75` and `f5`, each with a maximum flow
+temperature of 75.0 °C ([survey-reads.md](survey-reads.md), [room-units-reads.md](room-units-reads.md)). On another
+installation: 5 (universal) at `35` and 2 at `75`, both with a maximum of 60.0 °C ([report-issue-9.md](report-issue-9.md)). None was seen while its type changed.
 So whether a unit that gets the type alone lowers the temperature by itself is not known. The definitions do not write the
 type; its description says to check the maximum flow temperature after a change.
 
@@ -103,7 +107,7 @@ eight sets of bytes. P11, P40, P71, P19 and P13 to P17 are the bytes `0x45` to `
 | Parameter | Stored number and what the tool shows (our words) | Manual 83314005, pp. 47 to 49 |
 |---|---|---|
 | P11 | 0 no, 1 yes (flue gas damper) | without, with |
-| P13, P14, P15 | 0 operation signal, 1 fault signal, 2 feed pump before the hydraulic separator, 3 heating pump, 4 hot-water pump, 5 circulation pump switched by the input H2, 6 circulation pump by the circulation program of the room unit, 7 heating pump controlled by room unit 1 | the same eight |
+| P13, P14, P15 | 0 operation signal, 1 fault signal, 2 feed pump before the hydraulic separator, 3 heating pump, 4 hot-water pump, 5 circulation pump switched by the input H2 (the manual: without a room unit, by the hot-water release or by the push at H2 with P17 = 4), 6 circulation pump by the circulation program of the room unit, 7 heating pump controlled by room unit 1 | the same eight; 5 has two triggers, the tool's text names only H2 |
 | P16 | 0 heating release, 1 heating reduced / normal, 2 dashes, 3 standby with frost protection; a stored 4 shows an empty field | 0, 1 and 3; no 2 |
 | P17 | 0 hot-water release, 1 hot water reduced / normal, 2 heating with the special level, 3 **emergency stop**, 4 circulation pump | the same, but 3 is a **burner lock** |
 | P46 | 0 dashes, 1, 2; a stored 3 shows an empty field | dashes: no variable-speed pump; 1 by the output of the boiler; 2 by the flow / return difference |

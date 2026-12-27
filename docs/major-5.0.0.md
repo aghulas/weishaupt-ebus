@@ -50,7 +50,7 @@ the vendor tool on a simulated bus and compared with the manual ([record](../evi
 | | 2 | `FeedPump` | WTC-GB 2; before the hydraulic separator here. Not `FeedPumpBeforeDHW` of the WTC-A, which is about the hot-water branch |
 | | 3 | `HeatingPump` | WTC-GB 3 |
 | | 4 | `DHWPump` | WTC-GB and WTC-A 4 |
-| | 5 | `CirculationPump` | WTC-A 5; not in the WTC-GB list. Switched by the input H2 with P17 = 4 |
+| | 5 | `CirculationPump` | WTC-A 5; not in the WTC-GB list. Without a room unit: by the hot-water release, or by the push at the input H2 with P17 = 4 |
 | | 6 | `CirculationPumpByRoomUnit` | WTC-GB 6; the WTC-A has the heating pump at 6 |
 | | 7 | `HeatingPumpByRoomUnit` | WTC-GB 7; the WTC-A calls its 7 `PumpByRoomUnit1` |
 | `FunctionH1` (P16) | 0, 1, 2, 3 | `HeatingRelease`, `HeatingReducedNormal`, `NotUsed`, `StandbyFrostProtection` | WTC-A P15, the same four codes; the WTC-GB stores the last one as 2. A stored 4 has no text: it stays a number |
