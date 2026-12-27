@@ -138,6 +138,29 @@ In whole degrees they would be 86 and 90. The first is 21 K above the flow of a 
 automat 03.15 these two send a value and two others `ff`
 ([second-installation-ebus2mqtt.md](second-installation-ebus2mqtt.md), [wtc15a-sw0315-third-party-data.md](wtc15a-sw0315-third-party-data.md)): what is fitted decides, not the software.
 
+### 7. The manager's status beside its own buffer broadcasts (log of 2025-01-12, added 2026-12-27)
+
+The installation of section 3 with `50` is an oil boiler `0510/5101` with a WCM device `4241/5100` at `15`
+([third-party-forum-and-repositories.md](third-party-forum-and-repositories.md), msg1330261). The same log holds, beside
+the status, two telegrams nothing decodes yet: `f1` → `fe`, `09 03`, registers 118 (`76 00`) and 120 (`78 00`).
+The vendor tool names these registers, read at `15`, buffer temperature top and bottom, in signed tenths (hypotheses h006, h007).
+
+| Telegram | Decoded |
+|---|---|
+| `f1 fe 50 0a 0d 01 00 00 10 ff 52 50 60 …` | flow 41.0, **byte 6 40.0**, hot water 48.0 |
+| `03 10 50 0a 0d 01 00 00 50 00 52 ff 60 …` | the boiler's own status: flow 41.0, **byte 6 `ff`**, hot water 48.0 |
+| `f1 fe 09 03 04 76 00 90 01` | register 118: 40.0 |
+| `f1 fe 09 03 04 78 00 91 01` | register 120: 40.1 |
+
+- Byte 6 in half degrees equals the buffer temperatures the same sender puts in signed tenths. That
+  supports the scale without a display, on a second installation.
+- The boiler sends `ff` there and `f1` a value: here the sensor is not one the boiler reports.
+- Which of the two registers the byte follows cannot be told: 40.0 and 40.1 are the same half degree.
+- On the test site all three are without a value together: byte 6 `ff`, registers 118 and 120 `18 fc` (−100.0).
+
+This is one moment of one installation and no display was noted, so the two broadcasts get no definition. A hypothesis
+cannot take them either: it is a read, and these telegrams are only received ([docs/hypotheses.md](../docs/hypotheses.md)).
+
 ## Equipment
 
 - Test site: two WTC-GB 250 condensing boilers, automats `1104` / `0501`, under a WCM-KA system
@@ -155,7 +178,10 @@ automat 03.15 these two send a value and two others `ff`
   separator, or a solar tank reported by another device: not established. Only two values were
   compared with a display, on one installation, and which device and screen show "Calorifer" there is asked on
   `aghulas/weishaupt-ebus#8`, not answered.
-- The scale rests on two display matches of one installation (sections 3 and 5) and the plausibility arguments above.
+- The scale rests on two display matches of one installation (sections 3 and 5), on the buffer
+  temperatures broadcast by the manager of another (section 7) and on the plausibility arguments above.
+- Under a system manager with buffer sensors, whether the byte is the top or the bottom one: a capture of
+  the three telegrams of section 7 at a moment when the two differ by more than half a degree settles it.
 - Whether the four installations of section 3 have a B10 / B11 sensor: two have a solar tank by
   their owner's word, the others are not known.
 - **A value above the flow temperature (FHEM topic 61017, post #191, 2025-02-16).** One
