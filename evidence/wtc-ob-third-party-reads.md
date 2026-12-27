@@ -20,6 +20,10 @@ Only the three answers in code marks were quoted as bytes; for `28 0d 00` and `2
 reporter gave the decoded values only at first, and the raw answers later (section "Raw
 answers").
 
+**Display slots do not work on this automat** (added 2026-12-27, the owner's statement of 2026-12-01 in J0EK3R/ebusd-configuration-weishaupt#11): `08` and `f6` acknowledge a `50 03` request
+and answer with no data byte. No request or answer is quoted. The WTC-A 03.15 answers these requests
+([wtc25a-sw0315-third-party-reads.md](wtc25a-sw0315-third-party-reads.md), section 8). So `08.w.ob.HW5103` has no message with `50 03`, rightly for this automat.
+
 ### Status broadcast `50 0a`
 
 The boiler broadcasts `f1 fe 50 0a`, 13 data bytes, about every 30 s, with nothing else on the
