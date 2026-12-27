@@ -87,21 +87,34 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 - **Audit of the evidence on 4.8.0, by script**: every public message cites an existing record. 43 groups cite none that quotes their exact request; the 13 whose records did not name the message were read and are
   supported, and 12 of them are now named in [the record of the settings' coding](../evidence/vendor-tool-settings-coding-2026-12-23.md). The other 30 were not read again one by one.
 
-### Write lines of 37 settings: tested 2026-12-27, in the next release
+### Write lines of 85 settings: tested 2026-12-27, in the next release
+
+Two sessions. The second one ([record](../evidence/write-tests-2-2026-12-27.md)) tried 65 lines, 61 taken: 48 more settings can be written, `fs1` 9, `fs2` 1, `fs3` 17, `em2` 4, `em3` 17. Ten settings of `fs2` turned out to be
+those of `fs1` (`shared_with`), `DHWLoadingPriority` not. Standby and back clears the years of the holiday dates of a room unit; a month does not take 0. 17 lines gave no new write line, each with its reason in the record.
+
+The first session:
 
 System manager 14, room unit 1 10, heating module 2 13 ([record](../evidence/write-tests-2026-12-27.md)). All 38 settings of the test were back at their first value at the end. `Adaptation` of `em2` acknowledged
 the write and did not take it: read only. The owner's decisions of the same day: the ranges of the vendor service tool's form, not the narrower printed ones; write lists with the choices of the panel only; the other
-room units and modules stay read only until they are tested themselves.
+room units and modules stay read only until they are tested themselves (the second session did it for `fs3` and `em3`).
+
+Decided by the owner on 2026-12-27, not to be reopened:
+
+- `DHWLoadingPriority` of `ka` keeps its write line, at the level `install`. The manual hides the parameter for the direct circuit, which always has "priority"; the register took Parallel, an effect was not observed.
+- `DHWSetpoint` of `ka` stays at 40 to 60 °C, without the bounds of the vendor form (`DHWSetbackTemp`, `DHWMaxTemp`). `SupplyMinTemp` is unchanged too.
+- `DHWMaxTemp` of `fs1` follows the vendor form, whose lower end is the reduced hot-water setpoint: it can be set below the hot-water setpoint.
 
 Open:
 
-- **Clients**: `LegionellaStartTime` (`ka`, `fs1`), `OperatingMode` (`fs1`, `em2`) and `DHWLoadingPriority` (`ka`) are refused by the bridge 0.6.9 and by the integration 2.16.0 on a direct connection until a new version writes the type `TTQ` and reads
+- **Clients**: `LegionellaStartTime` (`ka`, `fs1`, `fs3`), `OperatingMode` (`fs1`, `fs3`, `em2`, `em3`) and `DHWLoadingPriority` (`ka`) are refused by the bridge 0.6.9 and by the integration 2.16.0 on a direct connection until a new version writes the type `TTQ` and reads
   `write.values`. Behind the bridge the integration 2.16.0 builds its choices from the metadata alone: it would offer `OperatingMode` and `DHWLoadingPriority` with every entry of the read list, and the bridge would refuse
   the write. So the new versions come before, or with, the integration that brings this metadata. Both published versions also drop `below` / `above` when ebusd does not grant the level of
   the sibling's own write. So `NormalSupplyTemp` and `SetbackSupplyTemp` of `em2` are written at `install`, as the flow limits that bound them: without that level they are refused, with it the bounds hold.
-- `DHWSetpoint` of `ka`: the vendor form bounds it by `DHWSetbackTemp` and `DHWMaxTemp`; our setting, written since the first releases, is not bounded by them.
-- `DHWLoadingPriority` of `ka`: the manual says the direct circuit always has "priority" and hides the parameter, so the panel offers no choice there; the register took Parallel, an effect was not observed. The owner confirms the write line or drops it.
-- `DHWMaxTemp` of `fs1` has the form's lower end, the reduced hot-water setpoint: it can be set below the hot-water setpoint.
+- **Standby and the holiday dates, clients**: before the bridge and the integration offer `OperatingMode` of a room unit, they should warn that Standby and back clears the years, or keep the years, write them again once the unit has left Standby and read them back ([contract](companion-contract.md)). On the bus: read the
+  years while a unit stands in Standby, to tell whether entering or leaving it clears them.
+- For the owner: "daily" for `DHWLegionellaDay` (on the panel, its number not seen on a device); day 0 of the holiday dates (taken, not written); the level of the summer-time dates of the room units (user level on the panel, `install` here);
+  the lower end 30 s of `LegionellaCirculationTime` (`ka` starts at 180); `DHWLoadingPriority` of `fs1`, which the panel hides for a direct circuit.
+- Sharing not tried on `75`: `DHWSetbackTemp`, `DHWMaxTemp`, `LegionellaStartTime`.
 - `Adaptation`: the vendor tool's own write of it on the simulator would show whether the telegram differs.
 - The ends of the ranges were not tried on a device: one neighbouring value per setting was written.
 
@@ -124,7 +137,7 @@ Open:
 - **`UserSettings` of the WTC-A 03.15 and 12.00 public at `08`** (h479, h468), without the fields the vendor tool did not send: the flow setpoints of the 03.15, the hot-water setpoint
   of the 12.00, the summer/winter flag of both ([record](../evidence/wtc-a-user-settings-simulated-2026-12-26.md)). Boilers B to E: hidden, h620 and h621.
 - **`AutomatFaultCode` of `bc1` to `bc5`** (h028, hidden) has the code list `wtc-gb-faults`.
-- **Holiday dates: 0 is no date** on the read lines of day and month ([record](../evidence/holiday-dates-zero.md)). Open: a unit's own answer 0, and clearing the dates by a write.
+- **Holiday dates: 0 is no date** on the read lines of day and month ([record](../evidence/holiday-dates-zero.md)). Settled on 2026-12-27: a unit takes 0 for the day and the year, not the month ([record](../evidence/write-tests-2-2026-12-27.md)).
 - **Batch 18**: `BoilerSequence1Fifth`, `BoilerSequence2Fifth` (`ka`) and the screed drying programme (`fs1` to `fs8`), h625 to h635. Left out: 65006 of the manager (refuted there), 2417 of
   the room units (no value, no caption on an FS 2.0), and the WCM-SOL: no identification answer of one is on record, so no file can be tied to it.
 
@@ -577,7 +590,7 @@ order, and a type, configuration and hardware byte that ebusd drops (every Weish
 
 ### WCM-COM gateway (2026-12-17, study, no definition)
 
-The vendor's network gateway, studied for replacing it and for running beside it ([record](../evidence/wcm-com.md), [design](design-wcm-com.md)). Replacement gaps: the operating-mode write (`12 01` read only; the WCM-COM's path is observed on a third-party WTC-60, ours needs the operator's write test of the 4-byte form), room units #4–#8, WCM-SOL. Coexistence: a WCM-COM at master `ff` collides with our `ff` writes; its writes are invisible to ebusd and HA stays stale up to the hourly settings poll. Next, for the client sessions on the owner's word: bridge detection of foreign masters and refresh after a foreign write, an integration repair; captures from an owner with a WCM-COM for a bench profile.
+The vendor's network gateway, studied for replacing it and for running beside it ([record](../evidence/wcm-com.md), [design](design-wcm-com.md)). Replacement gaps: the operating-mode write in the clients (the definitions write `12 01` on `fs1`, `fs3`, `em2` and `em3` since the write tests of 2026-12-27, in the 4-byte form from `ff`; a select entity is missing), room units #4–#8, WCM-SOL. Coexistence: a WCM-COM at master `ff` collides with our `ff` writes; its writes are invisible to ebusd and HA stays stale up to the hourly settings poll. Next, for the client sessions on the owner's word: bridge detection of foreign masters and refresh after a foreign write, an integration repair; captures from an owner with a WCM-COM for a bench profile.
 
 
 ### Needs the owner (brought back from the archive, 2026-12-22)
