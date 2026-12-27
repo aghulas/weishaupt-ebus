@@ -122,7 +122,7 @@ where the flame is on in both reads of `Operation` and the two sent loads lie at
 | `18` | 17:21:30.9 | `28 00` 40 | 41 / 44 | 43 / 43 | 16.7 / 18.0 | 6 / 6 | 0.93 |
 
 **What does not fit: the load in %.** Forks of the definitions for Wolf devices call this register the power in %. In the sixteen reads with a ratio it is below the sent load every time, by 1 to 8.
-It is not 0 while the boiler sends load 0: 22 at `18` 17:15:06, 25 and 26 after the stop, 25 at `18` 17:20:10; the load of `Operation` is not 0 around those reads either. But it was `00 00` at `18` 17:19:54.9,
+It is not 0 while the boiler sends load 0: 22 at `18` 17:15:06, 25, 26 and 13 after the stop, 25 at `18` 17:20:10. The load of `Operation` is not 0 around those reads either, except before the first (0, then 26). But it was `00 00` at `18` 17:19:54.9,
 where `Operation` gave load 23 at 17:19:43.0 and again at 17:19:59.0, and 10 or 11 beside loads of 23 to 41 at a start. So it is no second path to `Load`, neither the one sent nor the one in the memory.
 
 **What fits: the actual speed of the fan in 1/s**, the field `FanSpeedActual` of `FanOperation` (RAM `77`).
@@ -184,8 +184,9 @@ this session. **Next**: `75 01`, `76 01` and the status through several starts; 
 ## Registers 3 and 2575 of the manager
 
 - Register 3 follows the hot-water setpoint of the demand from 8.0 to 60.0 (above). At the room unit `35`, behind the manager, it answered `00 80`, no value, during the charge as before.
-- Register 2575 (`9a 0f 0a`) of the manager, seen until now with 3 only, answered `03 00` nine times and `05 00` nine times. The second byte of its heat demand takes the same two values, in turn every 10 s, at rest and during the charge alike. The two were not read
-  at the same moment, so that they are one value is likely, not shown. `35` answered `00 80`.
+- Register 2575 (`9a 0f 0a`) of the manager, seen until now with 3 only, answered `03 00` nine times and `05 00` nine times. The second byte of its heat demand takes the same two values, in turn every 10 s, at rest and during the charge alike. In 12 of the 18 reads
+  the register equals that byte of the last demand to boiler 1, sent 3.1 to 7.7 s before; in the other six, 8.9 to 11.5 s after the last demand, it already equals the next one, sent 0.2 to 1.4 s later. So the register and the byte are very
+  likely one value, which changes shortly before it is sent. `35` answered `00 80`.
 
 ## Not verified
 
