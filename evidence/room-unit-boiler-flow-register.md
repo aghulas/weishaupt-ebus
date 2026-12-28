@@ -30,7 +30,8 @@ while the status gave 52 and 58, and in the seventh it gave 51 while `AutomatSup
 **Other units without a system manager**, both on a WTC-A 03.15:
 
 - A WCM-FS 96.33 answered `dc 00`, 22.0, at `35` and at `75`; the broadcast had 22.0. One moment, read with `09 02` ([record](wtc25a-sw0315-third-party-reads.md), "Registers of the room unit 96.33").
-- On a WTC 15-A the register was within 1 K of the broadcast in the five rows with the burner on, and far from it in one with the burner off (55 against 28), unexplained ([record](wtc15a-sw0315-third-party-data.md)).
+- On a WTC 15-A the register was within 1 K of the broadcast in the five rows with the burner on. With the burner off it differed in all three rows that have both: 43 against 49, 43 against 46, 55 against 28.
+  The register was polled about every 45 s and the value is the last one read before the broadcast; that does not explain the last row ([record](wtc15a-sw0315-third-party-data.md)).
 
 **Units behind a system manager answer no value.** WCM-FS 27.26, the test installation: `00 80` at `35`, with `50 22` in a request for four registers (2026-11-19, [survey](register-survey/README.md)) and again on 2026-12-16
 ([record](raw-probe-2026-12-16.md)); `00 80` twice at `f5`, with `09 02` ([record](ebusd-test-session-2026-12-18.md)).
@@ -48,7 +49,7 @@ while the status gave 52 and 58, and in the seventh it gave 51 while `AutomatSup
 - A value at `f5`, and at `75` with the request of the message.
 - Another boiler than a WTC-A 03.15; a unit 27.26 or 27.30 without a manager. Whether the manager or the software makes a unit answer no value.
 - A temperature below zero, and `18 fc`, -100.0, which the vendor's tool treats as a special value.
-- How long the register lags.
+- How long the register lags, and whether a lag explains the three rows of the WTC 15-A with the burner off.
 
 ## Date
 
