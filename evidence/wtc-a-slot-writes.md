@@ -7,7 +7,7 @@ automat renews the check byte of its stored settings was not seen on a real boil
 | Message | Parameter | Slot | EEPROM | Request |
 |---|---|---|---|---|
 | `ga315/PumpSpeedMin` | P42 | `2a` | `0x20` | read `08 50 03 01 2a`, write `03 50 04 02 2a <value>` |
-| `ga315/PumpSpeedMax` | P43 | `2b` | `0x21` | read `08 50 03 01 2b`; the write (`03 50 04 02 2b <value>`) is not offered: the check byte was not read after one |
+| `ga315/PumpSpeedMax` | P43 | `2b` | `0x21` | read `08 50 03 01 2b`; the write (`03 50 04 02 2b <value>`) is not offered: read only until a trial of its own; it bounds P42 |
 
 ## Established
 

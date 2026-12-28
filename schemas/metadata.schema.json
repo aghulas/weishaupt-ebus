@@ -372,7 +372,13 @@
       "then": {
         "required": ["level", "stored"],
         "properties": { "risk": { "const": "boiler" }, "level": { "const": "boiler" }, "source": { "const": "31" } }
-      }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "proof": { "const": "reported" } } },
+          "then": { "required": ["open"], "properties": { "risk": { "const": "boiler" }, "open": { "minItems": 1 } } }
+        }
+      ]
     },
     "field": {
       "type": "object",
