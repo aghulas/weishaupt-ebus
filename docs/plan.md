@@ -66,6 +66,17 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### Definitions 4.9.2: prepared, not released
+
+[Changelog](../CHANGELOG.md), "4.9.2 (not released)". Compatible with 4.9.1. The content is not frozen: the write test of P42 by the owner of the WTC 25-A may still add to it.
+
+- **Room units** `fs1` to `fs3`: `BoilerSupplyTemp`, register 13, at the level `service` ([record](../evidence/room-unit-boiler-flow-register.md)); the first alternate path whose twin depends on the boiler (`ga315/Status`). Open: a value at `f5`, another boiler,
+  a unit 27.xx without a manager.
+- **`fs2/LegionellaStartTime`** is that of `fs1` (`shared_with`, [record](../evidence/client-writes-2026-12-28.md)).
+- **Evidence only**, same record: the way from Home Assistant to the bus for a setting without a level and one at `install`; the weekly legionella charge of the manager runs while the room units are on holiday.
+- **Before the release**: the new label and description accepted by the owner ([terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.2"); the full bench, once the content is frozen.
+- **Terms that differ between labels**, none changed, for the owner: the list is in the same section.
+
 ### Definitions 4.9.1: released 2026-12-28
 
 [Changelog](../CHANGELOG.md), "4.9.1". Compatible with 4.9.0, read only. From the readings of one owner of a WTC 25-A (03.15) with a WCM-FS 96.22:
@@ -73,7 +84,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 - **WTC-A 03.15** ([record](../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)): `AutomatCycleLock` (h525), `AutomatChangeoverValve` (h035) and the hot-water bit of `AutomatDemandBits` (h032) public. The same names on
   12.00, 02.16 and the WTC-GB stay hypotheses. Open: h036 (valve 1 against valve 2, VA), h033 (the release goes off with input H1 in two reads, P15 being 0), winter and chimney sweep in `21`.
 - **Room units** `fs1` to `fs3`: `SystemTime`, register 9, at the level `service` ([record](../evidence/room-unit-time-register.md)); the first alternate path with two twins (`also`).
-- **Register 13 of a WCM-FS without a manager** is the boiler's flow as broadcast, says the same owner; no definition before raw bytes are posted ([discoveries](discoveries.md)).
+- **Register 13 of a WCM-FS without a manager** is the boiler's flow as broadcast, says the same owner; not in 4.9.1. The raw bytes came the same day: 4.9.2, above.
 - **The log answers the 28 other hidden reads of 03.15** that had no answer on record: bytes in the record and in `hypotheses/records.toml`, all still hypotheses. Every request of `ga315` has now been answered by a
   boiler. Closest to a confirmation: `AutomatSetpoints` (h449), `AutomatInputs` (h034), the fault history (h499, h506 to h511), each needs a value beside the bytes.
 - **Labels and descriptions**: all listed in [terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.1". Not yet in the bridge, the add-on or the integration: they carry 4.9.0.
@@ -129,7 +140,7 @@ Open:
   years while a unit stands in Standby, to tell whether entering or leaving it clears them.
 - For the owner: "daily" for `DHWLegionellaDay` (on the panel, its number not seen on a device); day 0 of the holiday dates (taken, not written); the level of the summer-time dates of the room units (user level on the panel, `install` here);
   the lower end 30 s of `LegionellaCirculationTime` (`ka` starts at 180); `DHWLoadingPriority` of `fs1`, which the panel hides for a direct circuit.
-- Sharing not tried on `75`: `DHWSetbackTemp`, `DHWMaxTemp`, `LegionellaStartTime`.
+- Sharing not tried on `75`: `DHWSetbackTemp`, `DHWMaxTemp`.
 - `Adaptation`: the vendor tool writes the unit, then its module, with the telegram known ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)). Whether a module takes it after its unit is not tried.
 - **`HeatingCircuitType`, clients**: the change and the way back reset `GradientCurve` to a factory value on three circuits, and lowered `SupplyMaxTemp` from 75.0 to 65.0 on one. Before the bridge and the integration offer it, they should read both before, write them again and read them back when the type goes back, and ask for values that fit the new type when it stays, or warn. The vendor tool
   lowers `SupplyMaxTemp` to 50.0 for a floor type and does not raise it again ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)); what a unit does by itself then is not known.

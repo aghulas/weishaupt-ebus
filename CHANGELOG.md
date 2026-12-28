@@ -3,6 +3,18 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## 4.9.2 (not released)
+
+4.9.2: the room units get a second path to the flow temperature of the boiler, and the start time of the legionella protection of room unit 2 is marked as that of room unit 1. Compatible with 4.9.1: nothing public is renamed, retyped or removed, and no write is added or taken away.
+
+- **Room units `fs1`, `fs2`, `fs3`**, level `service`, read only: `BoilerSupplyTemp`, the flow temperature of the boiler as the room unit holds it (register 13), from raw readings by [@BoomWizardry](https://github.com/BoomWizardry) on a WCM-FS 96.22 ([record](evidence/room-unit-boiler-flow-register.md)).
+  - It repeats the value the boiler broadcasts, sometimes with a delay; it is not the reading of the boiler's own sensor.
+  - Read with a value on `fs1` and `fs2`, on installations without a system manager. Behind a system manager the units answer no value, shown as `-`. On `fs3` no value has been seen yet.
+  - Second path to `supplytemp` of `ga315/Status`, the boiler it was compared with (WTC-A, software 03.15). Other boilers were not compared.
+- **Room unit for circuits 1 and 2: one more setting is one value (metadata).** `LegionellaStartTime` of `fs2` carries `shared_with`: it is read there and written on `fs1` ([record](evidence/client-writes-2026-12-28.md)). `fs2` could not write it before either.
+  A client may drop the `fs2` entity, as for the settings marked in 4.9.0. Seen on one installation, where one unit serves both circuits.
+- **Metadata**: the twin of an alternate path may belong to a boiler the installation does not have ([contract](docs/companion-contract.md)). The JSON Schema does not change.
+
 ## 4.9.1 (2026-12-28)
 
 4.9.1: three readings of the gas boilers WTC-A with software 03.15 become public, and the room units get a second path to their clock. Compatible with 4.9.0: nothing public is renamed, retyped or removed, and no write is added.

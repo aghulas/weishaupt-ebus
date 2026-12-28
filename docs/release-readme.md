@@ -796,6 +796,12 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.9.2, compatible with 4.9.1:** nothing public is renamed, retyped or removed, and no write is added or taken away.
+  **Room units `fs1`, `fs2`, `fs3`:** `BoilerSupplyTemp`, read only, at the level `service`: the flow temperature of the boiler as the room unit holds it, from raw readings by
+  [BoomWizardry](https://github.com/BoomWizardry). It repeats the value the boiler broadcasts, sometimes with a delay, not its own sensor. It has a value on installations without a system manager; behind one it reads `-`.
+  It was compared with the status of a WTC-A 03.15 only, and no value has been seen on `fs3` yet. The status of the boiler stays the public way to this temperature.
+  **`LegionellaStartTime` of `fs2` is that of `fs1`** where one room unit serves circuits 1 and 2, as on the test installation. It is still read on `fs2` and written on `fs1`, as before; the metadata now says so, and a client may drop the `fs2` entity.
+  **Clients:** no update is needed.
 - **New in 4.9.1, compatible with 4.9.0:** nothing public is renamed, retyped or removed, and no write is added.
   **Three readings of the gas boilers WTC-A with software 03.15 become public** (`ga315` to `ga315_5`), read only. They were hidden hypotheses until now; four hours of raw telegrams of a WTC 25-A,
   recorded by [BoomWizardry](https://github.com/BoomWizardry), prove them. `AutomatCycleLock`: the burner cycle lock in minutes, P34 while the burner heats, then the time left until it may start again for heating; 0 for hot water.
