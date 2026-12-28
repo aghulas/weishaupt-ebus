@@ -4695,3 +4695,48 @@ readings = [
   { message = "CirculationRequest", master = "9a 0f 0a", slave = "03 00", expect = { value = 3 }, note = "no request" },
   { message = "CirculationRequest", master = "9a 0f 0a", slave = "04 00", expect = { value = 4 }, note = "circulation run of the push" },
 ]
+
+# wtc25a-sw0315-hot-water-cycle-2026-12-27: the same WTC 25-A (03.15), one hot-water charge and 22 heating runs. Third-party data.
+[[block]]
+evidence = "wtc25a-sw0315-hot-water-cycle-2026-12-27"
+date = "2026-12-27"
+circuit = "ga315"
+where = "row"
+readings = [
+  { message = "AutomatCycleLock", master = "5c 13 08", slave = "00 01 2c", expect = { firstbyte = 0, value = 5.0 }, note = "heating run, P34 5 min" },
+  { message = "AutomatCycleLock", master = "5c 13 08", slave = "00 01 0f", expect = { firstbyte = 0, value = 4.52 }, note = "271 s left, 29 s after the burner stopped" },
+  { message = "AutomatCycleLock", master = "5c 13 08", slave = "00 00 10", expect = { firstbyte = 0, value = 0.27 }, note = "16 s left" },
+  { message = "AutomatCycleLock", master = "5c 13 08", slave = "00 00 00", expect = { firstbyte = 0, value = 0.0 }, note = "no lock" },
+  { message = "AutomatChangeoverValve", master = "74 01 28", slave = "00 14", expect = { firstbyte = 0, changeovervalvedhw = "off" }, note = "heating run" },
+  { message = "AutomatChangeoverValve", master = "74 01 28", slave = "00 5c", expect = { firstbyte = 0, changeovervalvedhw = "on" }, note = "hot water, burner on" },
+  { message = "AutomatChangeoverValve", master = "74 01 28", slave = "00 58", expect = { firstbyte = 0, changeovervalvedhw = "on" }, note = "hot water, pump run-on" },
+  { message = "AutomatDemandBits", master = "7d 01 21", slave = "00 f6", expect = { firstbyte = 0, dhwdemand = "on" }, note = "hot water, burner on" },
+  { message = "AutomatDemandBits", master = "7d 01 21", slave = "00 f4", expect = { firstbyte = 0, dhwdemand = "off" }, note = "tank at its setpoint, pump run-on" },
+]
+
+[[block]]
+evidence = "wtc25a-sw0315-hot-water-cycle-2026-12-27"
+date = "2026-12-27"
+circuit = "ga315"
+type = "passive"
+qq = "f1"
+where = "row"
+without = ["ka"]
+readings = [
+  { message = "Status", master = "01 07 77 42 4f 52 ff 64 00 08 05 08 32", expect = { flame = "off", burnerrunning = "on", load = 79, supplytemp = 41.0, dhwtemp = 50.0, supplysettemp = 50 }, note = "start of a heating run, no flame yet" },
+  { message = "Status", master = "01 06 7f 42 22 5c ff 64 00 08 05 08 32", expect = { operatingphase = "BurnerInOperation", flame = "on", burnerrunning = "on", load = 34, supplytemp = 46.0 }, note = "heating run" },
+  { message = "Status", master = "01 06 7f 82 3b 8e ff 50 00 08 05 08 32", expect = { operatingphase = "BurnerInOperation", flame = "on", burnerrunning = "off", load = 59, supplytemp = 71.0, dhwtemp = 40.0 }, note = "hot water: the bit is off with the flame on" },
+]
+
+# ww-push-room-unit: the second circulation run, at the end of a push that heated the tank
+[[block]]
+evidence = "ww-push-room-unit"
+date = "2026-12-27"
+circuit = "fs1"
+type = "passive"
+qq = "30"
+where = "row"
+without = ["ka"]
+readings = [
+  { message = "PowerDemand", master = "bb 04 20 03 00 80 ff 50 ff", expect = { status = 187, ukn2 = 4, heatdemandtemp = 50.0, dhwsettemp = 40.0 } },
+]

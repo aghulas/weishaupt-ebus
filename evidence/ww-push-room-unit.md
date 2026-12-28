@@ -83,6 +83,21 @@ The four answers with their requests, without the length byte:
 - The four others: 2574 (`c6 0e 0a`) answered `bb 00` throughout, the first byte of the telegram, which never changed either; 2577 (`e6 11 0a`), 100 (`68 64 00`) and 83 (`2c 53 00`) had no value.
   None is defined.
 
+## A push with a cold tank, 2026-12-27
+
+A fourth push of the same owner, in the raw log of [wtc25a-sw0315-hot-water-cycle-2026-12-27.md](wtc25a-sw0315-hot-water-cycle-2026-12-27.md). The unit was in its reduced period; the tank stood at 48 °C and was
+then drawn down, so that the boiler had to heat. Each telegram `30` → `f1`, `05 07`, that differs from the one before:
+
+| CET | Data bytes | Second byte | Hot-water setpoint |
+|---|---|---|---|
+| 15:27:04 | `bb 04 20 03 00 80 ff 64 ff` | `04` | 50.0 |
+| 15:30:03 | `bb 03 20 03 00 80 ff 64 ff` | `03` | 50.0 |
+| 16:00:04 | `bb 04 20 03 00 80 ff 50 ff` | `04` | 40.0 |
+| 16:03:03 | `bb 03 20 03 00 80 ff 50 ff` | `03` | 40.0 |
+
+- **The push outlasts its 15 minutes when the boiler has to heat**: the setpoint stayed at 50 for 33 min, until about half a minute after the boiler's status left hot water. The burner had heated the tank from 36 to 50 °C.
+- `04` came a second time at the end, for 3 min, with the setpoint already reduced: the same circulation run as after a legionella charge of the WCM-FB 96.34 (table below). It was not seen after the three pushes without heating.
+
 ## Established
 
 - **The second byte is `04` for the time of P609** at the start of a push: two values of P609, two durations. With one telegram every 20 s, 299 s and 300 s are the same.
@@ -94,7 +109,7 @@ The four answers with their requests, without the length byte:
 
 - **`04` is a request for circulation, not a sign of the push.** It is the same code as during the circulation programme and after a legionella charge (table below), so a client cannot tell a push
   by this byte alone. The setpoint above the reduced value does not tell it alone either: the normal period of the programme gives the same.
-- **The push lasts 15 minutes.** From the key to the setpoint's return: about 903 s and 895 s. The key times are approximate and the telegram adds up to 20 s.
+- **The push lasts 15 minutes when nothing has to be heated.** From the key to the setpoint's return: about 903 s and 895 s. The key times are approximate and the telegram adds up to 20 s.
 - **P609 also times the circulation started by the input H1 of the heating module.** This rests on the reporter's citation of the unit's installation manual (6.5.42) alone: we have
   not checked this case on the page, and it is not on the bus here.
 
@@ -103,7 +118,7 @@ The four answers with their requests, without the length byte:
 - **What starts the push from the bus.** No register or telegram is known for it, and nothing here was written. The remaining time is not known either.
 - **Registers 3 and 2575 at another unit** that handles the hot water, and at `75` or `f5`: one unit at `35` was read.
 - **Register 2574**: the first byte of the telegram would be the guess; it has to be seen to change.
-- **With a cold tank.** It was at 52 °C in all three captures, above the setpoint, and the burner had nothing to do. Whether the push then ends at the setpoint or after a time is not known.
+- **With a cold tank**: one push (above) ended with the hot-water state of the boiler, after 33 min. Whether the unit follows the boiler or the tank is not known.
 - **What 2585 means.** 2 on this unit, 0 on three units 27.26 behind a system manager, no value on a heating module 72.03. The only source of its name is a caption without
   a type or values ([wcm-com.md](wcm-com.md)). It is not a flag of the push. The new hypothesis h553 expects 0 behind a manager and another number on a unit that handles the hot
   water; a unit 27.26 without a manager would tell the software apart from the role: there is one on a WTC-OB 20-A (below), not asked for it yet.
@@ -157,4 +172,4 @@ Other reads of the same installation: [wtc25a-sw0315-live-values.md](wtc25a-sw03
 
 ## Date
 
-2026-12-26.
+2026-12-26; the push with a cold tank 2026-12-27.

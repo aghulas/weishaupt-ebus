@@ -343,7 +343,7 @@ lowest and highest pump signal ([record](../evidence/wtc-a-1200-windows-simulate
 35 records. 33 (h498 to h530) come from a static reading of the boiler windows
 ([record](../evidence/boiler-code-reading-2026-12-25.md)): the fault history and the manufacturer settings of the WTC-A, the user
 settings, system parameters and status bits of the WTC-OB, the burner cycle lock, and a few live values. None of these
-places has an answer on record. The fault history is the easiest to settle: the panel shows the same values.
+places had an answer on record then; a WTC 25-A has since answered those of 03.15 ([record](../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)). The fault history is the easiest to settle: the panel shows the same values.
 Two (h531, h532) are the use of a solar yield for the hot water, shown by the tool on the simulator
 ([record](../evidence/legionella-solar-circulation-2026-12-25.md)); the real units on record, without a solar system, answer no value.
 

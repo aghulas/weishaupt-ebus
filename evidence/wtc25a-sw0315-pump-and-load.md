@@ -192,7 +192,8 @@ No definition follows: the settings are read from the EEPROM blocks.
 - P43 changed at the panel; a boiler whose pump has no speed control.
 - `AutomatOutputs` (h036), column `2b`: `c4` once, at 15:29:45: output MFA (`04`) and the pump on, valves off, and bit `80`, which the vendor tool does not name. The pump signal
   had been 60, the hot-water rating, 10 s before. The function of output MFA (P13) is 4, hot-water charging pump, on the two boilers of this software whose settings are on record
-  ([wtc25a-sw0315-third-party-reads.md](wtc25a-sw0315-third-party-reads.md)), so the end of a hot-water charge would explain all of it. Nobody watched the output: it stays a hypothesis.
+  ([wtc25a-sw0315-third-party-reads.md](wtc25a-sw0315-third-party-reads.md)), so the end of a hot-water charge would explain all of it; a charge recorded the day after shows the same bytes
+  ([record](wtc25a-sw0315-hot-water-cycle-2026-12-27.md)). Nobody watched the output: it stays a hypothesis.
   `60` at 15:34:32, before the valves opened: bit `20` came on ahead of them, so it is not a valve.
 - `AutomatFanPWM` (h451) was read too, `00`, `2d`, `31` and `7b`; nothing stands beside it, and it stays a hypothesis.
 
