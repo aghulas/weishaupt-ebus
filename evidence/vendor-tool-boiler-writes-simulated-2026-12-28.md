@@ -208,8 +208,8 @@ back by hand.
 | 12.00 | EEPROM address + `0x92` | `0x19` at `0xab`, `0x3c` at `0xce` |
 
 Values, order and check bytes are those computed beforehand. The Read showed 7, then 5, on the 02.16. On the 12.00 the Read after 192
-showed 7; of the 43 fields only P34 had changed, with no warning and no check error. After 193 the Read was answered with the starting bytes; the
-screen of that step is not noted. With each Read of this tab the tool also asks for XRAM `0xf10d`, which the simulator did not know and gave as `00`.
+showed 7; of the 43 fields only P34 had changed, with no warning and no check error. After 193 it showed 5 again: none of
+the 43 fields differed from step 191, with no warning and no check error. With each Read of this tab the tool also asks for XRAM `0xf10d`, which the simulator did not know and gave as `00`.
 The 12.00 also gets the read of RAM `0x41` before a Write; the 02.16 does not.
 
 ### The range check covers the whole tab
