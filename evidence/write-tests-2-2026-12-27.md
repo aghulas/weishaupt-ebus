@@ -135,7 +135,7 @@ The same register read at the other address before the test write and while the 
   and `WTCDelay` (written at `75`). `CircWithLegionella` was tried both ways. Added to [the record of the shared store](room-units-shared-store.md), section 8.
 - **`DHWLoadingPriority` is separate** on `35` and `75`, tried both ways: each heating circuit has its own.
 - The program slots of `15` and `50` are one store, as known: the messages of `ka` are the second path to those of `em1`, which have the write lines.
-- Not tried on `75`: `DHWSetbackTemp`, `DHWMaxTemp`, `LegionellaStartTime`.
+- Not tried on `75`: `DHWSetbackTemp`, `DHWMaxTemp`. `LegionellaStartTime` is one value too, seen the day after ([record](client-writes-2026-12-28.md)).
 
 ## Standby clears the years of the holiday period
 

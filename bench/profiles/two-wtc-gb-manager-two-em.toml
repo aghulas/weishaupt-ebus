@@ -66,11 +66,11 @@ registers = [
   "..1[4-7]", "..1a",            # weekly programs: heating 1 to 3, hot water, circulation
   "0800", "140a",                # setback and frost-protection room setpoints
   "1[b-f]01", "2001",            # holiday dates: start and end day, month, year
-  "f113", "f313", "0101", "b109", "8705",   # legionella protection: solar, circulation, day, time, setpoint
+  "f113", "f313", "0101", "b109", "8705", "f4fd",   # legionella protection: solar, circulation, day, time, setpoint, start time
   "d[ef]fd", "e[01]fd", "1406",  # summer time: start and end day, month; delay WTC
   "5b0a",                        # function of the input H1
 ]
-evidence = ["room-units-shared-store", "holiday-dates", "write-tests-2-2026-12-27", "write-tests-3-2026-12-27"]
+evidence = ["room-units-shared-store", "holiday-dates", "write-tests-2-2026-12-27", "write-tests-3-2026-12-27", "client-writes-2026-12-28"]
 
 # --- periodic telegrams of the other participants ---
 

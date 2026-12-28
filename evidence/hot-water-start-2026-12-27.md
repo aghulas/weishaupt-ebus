@@ -190,8 +190,8 @@ this session. **Next**: `75 01`, `76 01` and the status through several starts; 
 
 ## Not verified
 
-- That the charge ran to its end after the settings were set back, and that the next one comes on Monday at 08:30.
-- That the water got warm: the hot-water sensor of the manager (`cc 0e 00`) stayed at 17.6 to 17.7 °C to the last read, at 17:21:27.
+- That the charge ran to its end after the settings were set back. The next one ran on Monday 2026-12-28: 60.0 °C in force at 08:39 ([record](client-writes-2026-12-28.md)).
+- That the water got warm: the hot-water sensor of the manager (`cc 0e 00`) stayed at 17.6 to 17.7 °C to the last read, at 17:21:27. During the charge of the next day it rose (same record).
 - "Daily", and the days Wednesday to Saturday, on the manager. Other times: only 17:15 here, and 08:30 as set before ([2026-12-21](../docs/ebusd-test-session-2026-12-26/README.md)), were seen to start a charge. What the manager does if the time written has already passed that day.
 - The same two settings of the room units: written and read back only.
 - Other automats and other software versions for the two registers.

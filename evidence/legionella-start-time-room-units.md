@@ -41,4 +41,4 @@ Each Write sent one telegram, with the bytes predicted before the session. Regis
   ([wcm-fb-sw9634-2026-12-23.md](wcm-fb-sw9634-2026-12-23.md)): this register was not read on one.
 - `fs1` answered the register inside a grouped request, not the message's own.
 - The tool shows the setting where the unit has a hot-water module; a unit without one still answers its stored value.
-- Written on `fs1` and `fs3` since the tests of 2026-12-27 ([first](write-tests-2026-12-27.md), [second session](write-tests-2-2026-12-27.md)).
+- Written on `fs1` and `fs3` since the tests of 2026-12-27 ([first](write-tests-2026-12-27.md), [second session](write-tests-2-2026-12-27.md)). `fs2` has the value of `fs1` ([record](client-writes-2026-12-28.md)).
