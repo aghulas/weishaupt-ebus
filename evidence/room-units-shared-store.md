@@ -193,6 +193,12 @@ Use in the definitions (after 4.8.0): `fs2/InputH1Function` carries `shared_with
 Written at `35` only.
 Use in the definitions (after 4.9.1): `fs2/LegionellaStartTime` carries `shared_with = "fs1/LegionellaStartTime"`; it had no write line.
 
+### 11. Five more settings, written at `75` (2026-12-28)
+
+`SwitchOnAdvance` (`72 09`), `DHWSetbackTemp` (`8a 02`), `DHWMaxTemp` (`81 01`), `ReducedOperation` (`32 01`) and `DHWSwitchDiff` (`40 01`) were changed at `75` and set back; `35` followed each time, with no write to `35`.
+`DHWSwitchDiff` was also changed at `35`, and `75` followed. Bytes in the [record](write-tests-4-2026-12-28.md). `f5` was not compared. A write to `75` of these settings is kept: it lands in the one store.
+Use in the definitions (after 4.9.2): the five messages of `fs2` carry `shared_with = "fs1/<same name>"`; none had a write line.
+
 ## Established
 
 - The weekly programs of `75` are those of `35`: a write on `35` is answered at `75` within
@@ -205,7 +211,7 @@ Use in the definitions (after 4.9.1): `fs2/LegionellaStartTime` carries `shared_
 - The setback and frost-protection room setpoints are shared the same way: written to `35`,
   read at `75` 0.5 to 2.5 s later with no telegram to `75` in between (three writes, the full
   log of 6).
-- The settings of the legionella protection named in sections 8 and 10, the dates of summer time and the delay WTC are one value too; the hot-water priority is not.
+- The settings of the legionella protection named in sections 8 and 10, the settings of section 11, the dates of summer time and the delay WTC are one value too; the hot-water priority is not.
 - The function of the input H1 is one value, written from either address; the circuit type is not (section 9).
 - `75` is not a mirror of `35`: the heating curve, the flow maximum and the circuit type
   differ or stay apart, and `75` runs heating circuit 2 itself (it writes its settings into
@@ -263,8 +269,7 @@ addresses is not in the report.
   identities, one per circuit; this is why the programs and the setpoints it keeps once are
   answered at both, while what is per circuit (curve, flow maximum, circuit type) is not.
 - **Which other settings share the store**: the seven numeric settings, the holiday level
-  and the control variation listed in 5 (the holiday dates: settled, section 7), and `DHWSetbackTemp` and `DHWMaxTemp`,
-  written at `35` only (`LegionellaStartTime`: settled, section 10). A write on one address and a
+  and the control variation listed in 5 (the holiday dates: settled, section 7; `LegionellaStartTime`: section 10; `DHWSetbackTemp` and `DHWMaxTemp`: section 11). A write on one address and a
   read of the other within the same minute would tell, per setting.
 - **Whether this holds elsewhere.** On an installation where `75` is a room unit of its own
   for circuit 2, its programs are presumably its own. The record is of one installation.
@@ -278,4 +283,4 @@ all with software 2726. `75` drives heating circuit 2 (module `51`), `f5` circui
 
 ## Date
 
-2026-11-19; full log of the setpoint writes and use in the definitions 2026-11-20; holiday dates 2026-12-19; ten more settings, the input H1 and the circuit type 2026-12-27; the start time of the legionella protection 2026-12-28.
+2026-11-19; full log of the setpoint writes and use in the definitions 2026-11-20; holiday dates 2026-12-19; ten more settings, the input H1 and the circuit type 2026-12-27; the start time of the legionella protection and five more settings 2026-12-28.

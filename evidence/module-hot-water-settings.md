@@ -48,5 +48,5 @@ bytes back and the screen showed the chosen values. 60 min as `3c 00` settles th
 - `fs4` to `fs8`: no reading on record; a hypothesis there since 2026-12-25 ([record](confirmed-hypotheses-bus-answers-2026-12-25.md)).
 - The real answers came from grouped requests, not from the messages' own.
 - The range of the tool's lists (-10.0 to -1.0 K; off, 10 to 180 min) is not enforced on reading. Since 2026-12-27 `em2` and `em3` write 320 and 384 with these
-  ranges ([record](write-tests-2-2026-12-27.md)); 2661 and the 320 of the room units are not written by the definitions.
+  ranges ([record](write-tests-2-2026-12-27.md)); since 2026-12-28 `fs1` and `fs3` write 320 with the same range ([record](write-tests-4-2026-12-28.md)). 2661 is not written by the definitions.
 - 2661 took 1 (heat source lock) and 0 again on both modules on 2026-12-27 ([record](write-tests-3-2026-12-27.md), lines 1 and 2). Both run a heating circuit; an effect was not seen.

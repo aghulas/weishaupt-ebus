@@ -309,7 +309,7 @@ address, read-back, a confirmation for the settings that act on the regulation).
 
 ### What can be written
 
-The 184 settings by circuit and message name (the six holiday dates of `fs2` are those of `fs1`,
+The 186 settings by circuit and message name (the six holiday dates of `fs2` are those of `fs1`,
 one period for both, written on `fs1`; their write lines stay in the CSV). *Values*: the range ebusd refuses to leave (`ERR:
 argument value out of valid range`, nothing sent), or the value list (an entry
 that is not in it is refused too). `none` for `LegionellaStartTime`: a time of day in quarter hours, 00:00 to 23:45, which ebusd does not check. `*`: the range is in the metadata only (the CSV cannot carry it); ebusd does
@@ -336,7 +336,7 @@ the workbench.
 | ka | `DHWMaxTemp` | 8 to 65 | 0.5 | °C | `ff` | `install` |
 | ka | `DHWSetbackTemp` | 8 to 80 | 0.5 | °C | `ff` | `install` |
 | ka | `DHWSetpoint` | 40 to 60 | 0.5 | °C | `ff` | `install` |
-| ka, em2, em3 | `DHWSwitchDiff` | -10 to -1 | 0.5 | K | `ff` | `install` |
+| ka, em2, em3, fs1, fs3 | `DHWSwitchDiff` | -10 to -1 | 0.5 | K | `ff` | `install` |
 | ka | `DeCoupleExcessTemp` | 1 to 10 | 0.5 | K | `ff` | `install` |
 | ka | `DeCoupleMaxTemp` | 8 to 78 | 0.5 | °C | `ff` | `install` |
 | ka | `DeCoupleMinTemp` | 8 to 78 | 0.5 | °C | `ff` | `install` |
@@ -723,8 +723,8 @@ Counts, and where each comes from:
   folders, the Wolf and general files included.
 - **@META_COUNT@ messages** in the metadata file: the Weishaupt messages by name, a read and a write line of
   the same name counting once.
-- **Written: 190 settings** of `15.w.ka`, `35.w.fs1`, `75.w.fs2`, `f5.w.fs3`, `50.w.em1`,
-  `51.w.em2` and `52.w.em3` (136 numbers, 51 choices, 3 times of day; the six holiday dates of `fs2` counted), **252 program slots** (the five programs of
+- **Written: 192 settings** of `15.w.ka`, `35.w.fs1`, `75.w.fs2`, `f5.w.fs3`, `50.w.em1`,
+  `51.w.em2` and `52.w.em3` (138 numbers, 51 choices, 3 times of day; the six holiday dates of `fs2` counted), **252 program slots** (the five programs of
   `35.w.fs1` and of `f5.w.fs3`, the hot-water and circulation programs of `50.w.em1`) and the
   date and time broadcast. Each setting was changed on the test installation, read back with the
   new value and restored: 93 up to 4.8.0, by one step, and 97 on 2026-12-27, to one other value,
@@ -796,6 +796,10 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.9.3, compatible with 4.9.2:** nothing public is renamed, retyped or removed.
+  **Room units `fs1` and `fs3`:** `DHWSwitchDiff`, the hot-water switching differential (P602), can be written, -10 to -1 K, at the level `install`. Where a system manager prepares the hot water, its own `DHWSwitchDiff` is the one in use.
+  **Five settings of `fs2` are those of `fs1`** where one room unit serves circuits 1 and 2, as on the test installation: `SwitchOnAdvance`, `DHWSetbackTemp`, `DHWMaxTemp`, `ReducedOperation` and `DHWSwitchDiff`. They are still read on `fs2` and written on `fs1`; a client may drop the `fs2` entities.
+  **Clients:** the bridge and the integration offer the new write once they carry the metadata of 4.9.3.
 - **New in 4.9.2, compatible with 4.9.1:** nothing public is renamed, retyped or removed, and no write is added or taken away.
   **Room units `fs1`, `fs2`, `fs3`:** `BoilerSupplyTemp`, read only, at the level `service`: the flow temperature of the boiler as the room unit holds it, from raw readings by
   [BoomWizardry](https://github.com/BoomWizardry). It repeats the value the boiler broadcasts, sometimes with a delay, not its own sensor. It has a value on installations without a system manager; behind one it reads `-`.

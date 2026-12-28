@@ -3,6 +3,15 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## 4.9.3 (not released)
+
+4.9.3: the hot-water switching differential of the room units can be written, and five settings of room unit 2 are marked as those of room unit 1. Compatible with 4.9.2: nothing public is renamed, retyped or removed.
+
+- **Room units `fs1` and `fs3`: `DHWSwitchDiff` can be written** (P602), -10 to -1 K in steps of 0.5 K, at the level `install`. Changed over the bus on an installation, read back and set back ([record](evidence/write-tests-4-2026-12-28.md)).
+  Where a system manager prepares the hot water, its own `DHWSwitchDiff` is the one in use: that the value of a room unit changes a hot-water charge was not seen there.
+- **Room unit for circuits 1 and 2: five more settings are one value (metadata).** `SwitchOnAdvance`, `DHWSetbackTemp`, `DHWMaxTemp`, `ReducedOperation` and `DHWSwitchDiff` of `fs2` carry `shared_with`: they are read there and written on `fs1` (same record).
+  `fs2` could not write them before either. A client may drop the `fs2` entities, as for the settings marked in 4.9.0 and 4.9.2. Seen on one installation, where one unit serves both circuits.
+
 ## 4.9.2 (2026-12-28)
 
 4.9.2: the room units get a second path to the flow temperature of the boiler, and the start time of the legionella protection of room unit 2 is marked as that of room unit 1. Compatible with 4.9.1: nothing public is renamed, retyped or removed, and no write is added or taken away.

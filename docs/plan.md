@@ -66,6 +66,13 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### Definitions 4.9.3: prepared, not released
+
+[Changelog](../CHANGELOG.md), "4.9.3". Compatible with 4.9.2. One topic: the fourth write session on the room units ([record](../evidence/write-tests-4-2026-12-28.md)).
+
+- `DHWSwitchDiff` written on `fs1` and `fs3`; five settings of `fs2` are those of `fs1` (`shared_with`).
+- No new label or description. Prepared for that session and not tried: the order of the boilers of the manager (533, 534) and the operating mode of `fs2`.
+
 ### Definitions 4.9.2: released 2026-12-28
 
 [Changelog](../CHANGELOG.md), "4.9.2". Compatible with 4.9.1. It did not wait for the write test of P42 on a WTC 25-A, whose result goes into a later version.
