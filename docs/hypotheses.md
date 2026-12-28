@@ -292,6 +292,9 @@ fixture yet: the byte was read inside longer requests, and the request of this o
 `SystemTime` of `fs1` to `fs3` (4.9.1, register 9, hour and minute, twins `SystemHour` and `SystemMinute` through `also`), evidence
 `room-unit-time-register`.
 
+`BoilerSupplyTemp` of `fs1` to `fs3` (after 4.9.1, register 13, twin `ga315/Status` field `supplytemp`), evidence `room-unit-boiler-flow-register`.
+The first twin that depends on the boiler: the entry names the message the register was compared with, and nothing is said of other boilers.
+
 ## Batch 19 (2026-12-27)
 
 One record (h660), read only: `wrsol/YieldTotalLow`, the low word of the WRSol's total yield, in both WRSol files ([record](../evidence/sol-identification.md)).

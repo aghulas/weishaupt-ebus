@@ -762,6 +762,8 @@ several public messages at once, each whole. `message` and `field` are the twin 
 the entries of `also` those of the next ones, in order (`fs1/SystemTime`: `hour` is `fs1/SystemHour`,
 `minute` is `fs1/SystemMinute`). A consumer that does not know `also` sees the first twin only;
 one that validates with a copy of the schema of 4.9.0 or older rejects the whole file of 4.9.1 for this key, and needs the new copy first.
+The twin may be a message of another device that the installation does not have: `fs1/BoilerSupplyTemp` (after 4.9.1; `fs2`, `fs3` too) names `ga315/Status`, the boiler it was compared with. Where that circuit is
+not loaded there is no twin to show it beside; a consumer must not take the status of another boiler for it.
 Such a message is never in `messages`, `groups` or `open`. Additive: a consumer that does not
 know the key compares and polls `messages` as before and sees nothing of these messages, which
 its ebusd, not granted `service`, does not list either; one that validates with a copy of the

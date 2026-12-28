@@ -456,7 +456,7 @@ asked with `50 22` here, so these rows are no fixtures.
 
 - **Registers 13 and 15 have a value here**, where the units 27.26 behind a system manager answer `00 80`
   ([raw-probe-2026-12-16.md](raw-probe-2026-12-16.md), [ebusd-test-session-2026-12-18.md](ebusd-test-session-2026-12-18.md)). 13 equals the flow in the broadcast and 15, at `75`, the
-  flow the module sends. One moment each, and the value on the display is not in the post. No message is made of them: the boiler and the module give both values already.
+  flow the module sends. One moment each, and the value on the display is not in the post. No message was made of them then: the boiler and the module give both values already. 13 is a second path since ([record](room-unit-boiler-flow-register.md)).
   On a WTC 15-A register 13 followed the boiler's flow too, within 1 K while it fired ([wtc15a-sw0315-third-party-data.md](wtc15a-sw0315-third-party-data.md), section 1).
 
 **Weekly programmes, three slots in one answer.** The owner's files ask the first slot of a day for six bytes (`<slot and day> <programme> 06`), and the unit

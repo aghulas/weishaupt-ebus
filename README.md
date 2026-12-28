@@ -134,7 +134,8 @@ reviews from their own installations; what they provided is marked as third-part
   ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)); and three captures of a hot-water
   push on that unit, which showed what the heat demand says meanwhile, what P609 times, and two registers
   that hold the setpoint and the circulation request
-  ([issue 1 of the integration](https://github.com/aghulas/ha-weishaupt/issues/1)).
+  ([issue 1 of the integration](https://github.com/aghulas/ha-weishaupt/issues/1)); and two more registers of the
+  unit, its clock and the flow temperature of the boiler ([issue 21](https://github.com/aghulas/weishaupt-ebus/issues/21)).
 - [@DanielKnoop](https://github.com/DanielKnoop): the scan result of a WRSol 2.40 solar
   controller (software 2422) at `fc` and a file of its values
   ([ebusd-configuration-weishaupt](https://github.com/DanielKnoop/ebusd-configuration-weishaupt)),

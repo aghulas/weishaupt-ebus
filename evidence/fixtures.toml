@@ -4739,6 +4739,19 @@ readings = [
   { message = "SystemTime", master = "04 09 00", slave = "16 2a", expect = { hour = 22, minute = 42 } },
 ]
 
+# room-unit-boiler-flow-register: register 13 of the same room unit, the flow temperature of the boiler's broadcast. Third-party data.
+[[block]]
+evidence = "room-unit-boiler-flow-register"
+date = "2026-12-27"
+circuit = "fs1"
+where = "row"
+readings = [
+  { message = "BoilerSupplyTemp", master = "28 0d 00", slave = "4a 01", expect = { value = 33.0 } },
+  { message = "BoilerSupplyTemp", master = "28 0d 00", slave = "40 01", expect = { value = 32.0 } },
+  { message = "BoilerSupplyTemp", master = "28 0d 00", slave = "44 02", expect = { value = 58.0 } },
+  { message = "BoilerSupplyTemp", master = "28 0d 00", slave = "ae 01", expect = { value = 43.0 }, note = "the boiler's own sensor gave 37" },
+]
+
 # ww-push-room-unit: the second circulation run, at the end of a push that heated the tank
 [[block]]
 evidence = "ww-push-room-unit"
