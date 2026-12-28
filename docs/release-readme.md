@@ -323,7 +323,8 @@ boiler. A byte that does not fit may lock the boiler with fault 51 (settings not
 no hot water until its settings are entered again.
 
 **Do not write it with ebusd alone.** The bridge Weishaupt2MQTT 0.8.0 (add-on 0.17.0) reads the block and its check byte before and
-after, follows the status of the boiler, and blocks further writes when something does not fit. It was tried on a simulated boiler
+after, follows the status of the boiler, and blocks further writes when something does not fit. A fault that shows up only after this
+check, at the next start of the boiler for example, is not seen. The bridge was tried on a simulated boiler
 only. Its option is off by default. ebusd shows and accepts the write line only with `--accesslevel=install;boiler`.
 
 ### What can be written
