@@ -329,6 +329,15 @@ evidence = ["ebusd-test-session-2026-12-18"]
     def test_boiler_level_and_class_together(self):
         self.assertEqual(self.problems_tree(self.boiler(), side_patch=self.risk_boiler()), [])
 
+    def test_a_reported_write_is_of_a_boiler_and_says_what_is_open(self):
+        def reported(opened):
+            patch = self.risk_boiler()
+            return lambda t: patch(t).replace('proof = "change-observed"', f'proof = "reported"\n{opened}', 1)
+        self.assertEqual(self.problems_tree(self.boiler(), side_patch=reported('open = ["check-byte"]')), [])
+        self.assertProblem(self.problems_tree(self.boiler(), side_patch=reported("")), "proof reported is for the risk class boiler")
+        self.assertProblem(self.problems_tree(self.install("w"), side_patch=lambda t: t.replace(
+            'proof = "change-observed"', 'proof = "reported"\nopen = ["check-byte"]', 1)), "proof reported is for the risk class boiler")
+
     def test_boiler_level_without_the_class(self):
         self.assertProblem(self.problems_tree(self.boiler()), "the level boiler of the write line and the risk class boiler")
 

@@ -141,7 +141,8 @@ KINDS = ("live", "state", "counter", "diagnostic", "setting", "program_slot")
 POLLS = ("cyclic", "on_demand")  # "passive" is derived from the message type
 # "structural" settings are never writable; "boiler": a setting of a boiler automat (ebusd level boiler)
 RISKS = ("comfort", "regulation", "boiler")
-PROOFS = ("captured", "change-observed", "family")
+# "reported": the account of an owner, without the raw answers; settings of a boiler automat only, with what is open
+PROOFS = ("captured", "change-observed", "family", "reported")
 # Kinds a write may sit on: settings, and the slots of weekly programs (from 0.5.6).
 WRITABLE_KINDS = ("setting", "program_slot")
 # Range of a write the definitions cannot carry (a fractional bound on an integer register).
@@ -425,6 +426,8 @@ def _check_entry_head(e, where, target_langs, fieldsets):
             bad.append(f"{where}: write.risk must be one of {', '.join(RISKS)}")
         if w.get("proof") not in PROOFS:
             bad.append(f"{where}: write.proof must be one of {', '.join(PROOFS)}")
+        if w.get("proof") == "reported" and (w.get("risk") != "boiler" or not w.get("open")):
+            bad.append(f"{where}: proof reported is for the risk class boiler only, with write.open saying what was not seen")
         for k in WRITE_RANGE:
             if k in w and (isinstance(w[k], bool) or not isinstance(w[k], (int, float))):
                 bad.append(f"{where}: write.{k} must be a number")

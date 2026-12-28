@@ -330,7 +330,7 @@
           "description": "ebusd user level of the write line: ebusd writes it only for a client granted that level (--accesslevel).",
           "enum": ["install", "boiler"]
         },
-        "proof": { "enum": ["captured", "change-observed", "family"] },
+        "proof": { "enum": ["captured", "change-observed", "family", "reported"] },
         "proof_slot": { "type": "string", "minLength": 1 },
         "open": {
           "type": "array",
