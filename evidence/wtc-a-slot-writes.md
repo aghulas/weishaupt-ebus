@@ -6,7 +6,7 @@ was not read. The two messages below stay on a trial branch until it is.
 | Message | Parameter | Slot | EEPROM | Request |
 |---|---|---|---|---|
 | `ga315/PumpSpeedMin` | P42 | `2a` | `0x20` | read `08 50 03 01 2a`, write `03 50 04 02 2a <value>` |
-| `ga315/PumpSpeedMax` | P43 | `2b` | `0x21` | read `08 50 03 01 2b`, write `03 50 04 02 2b <value>` |
+| `ga315/PumpSpeedMax` | P43 | `2b` | `0x21` | read `08 50 03 01 2b`; the write (`03 50 04 02 2b <value>`) is not offered: the check byte was not read after one |
 
 ## Established
 
