@@ -46,7 +46,8 @@ Readings of 2026-11-19 and 2026-11-29; record written on 2026-12-23.
 - **34 at another value.** 4 is the factory value of P32 and also what P49 and other parameters show,
   so the match on its own does not single out P32: the name rests on the WCM-COM list. The bus read
   and the display are ten days apart. P32 was set to 5 for a moment on 2026-11-29, but register 34 was
-  not read then. A boiler set to another P32 would settle it.
+  not read then. A boiler set to another P32 would settle it. A register write of 5.0 K on 2026-12-28 was
+  acknowledged and not taken ([record](bc-p32-register-write-2026-12-28.md)), so it does not settle it.
 - **315 against the display at a second value**: one value, on one evening, on two units.
 - 315 at `75` answered only `ff ff` (none); it is the same unit as `35`.
 - No single `50 22` read of 315 is on record (the tool's reads and `09 02`; the survey read it in a

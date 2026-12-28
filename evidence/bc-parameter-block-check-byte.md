@@ -112,7 +112,9 @@ Computed 2026-12-01 from reads of 2026-11-22 and 2026-11-29.
   block whose byte is wrong (the old catalogue names fault F51; not seen here). No block with a
   wrong byte was ever read. What the vendor tool does with one, on a simulated WTC-A:
   [record of 2026-12-28](vendor-tool-boiler-writes-simulated-2026-12-28.md).
-- **Any write.** The byte was only seen to follow changes made on the boiler display. Nothing
+- **Any write.** A register write of P32 was acknowledged and changed neither the setting nor this byte
+  ([record of 2026-12-28](bc-p32-register-write-2026-12-28.md), which also shows a copy of the block in RAM).
+  The byte was only seen to follow changes made on the boiler display. Nothing
   here says that writing a parameter and this byte over the bus would be taken, and the project
   does not write to the boilers (rule 7).
 - **The other protected blocks** the old catalogue names (`0x02`–`0x17` with `0x18`, the copies
