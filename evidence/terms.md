@@ -1869,9 +1869,9 @@ Descriptions (`src/<lang>.yaml`):
 | its field `hour` | hour of the clock | heure de l'horloge | Stunde der Uhr | uur van de klok | godzina zegara | ora dell'orologio |
 | its field `minute` | minute of the clock | minute de l'horloge | Minute der Uhr | minuut van de klok | minuta zegara | minuto dell'orologio |
 
-## Labels and descriptions of 4.9.2 (proposed 2026-12-28)
+## Labels and descriptions of 4.9.2 (2026-12-28)
 
-Record: [room-unit-boiler-flow-register.md](room-unit-boiler-flow-register.md). Label accepted by the owner on 2026-12-28; the description not yet.
+Record: [room-unit-boiler-flow-register.md](room-unit-boiler-flow-register.md). Label and description accepted by the owner on 2026-12-28.
 
 | Where | en | fr | de | nl | pl | it |
 |---|---|---|---|---|---|---|
