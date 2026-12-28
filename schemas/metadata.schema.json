@@ -371,7 +371,7 @@
       },
       "then": {
         "required": ["level", "stored"],
-        "properties": { "risk": { "const": "boiler" }, "level": { "const": "boiler" } }
+        "properties": { "risk": { "const": "boiler" }, "level": { "const": "boiler" }, "source": { "const": "31" } }
       }
     },
     "field": {
