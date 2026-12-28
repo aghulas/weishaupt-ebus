@@ -185,6 +185,6 @@ before and after. Heating modules `51`, `52`: 0x0001 0x0002 0x0009 0x000c 0x000e
 | `75` room unit | `00` (empty) | `00` (empty) | no answer (timeout) |
 | `f5` room unit | `00` (empty) | `00` (empty) | no answer (timeout) |
 
-Single reads before and after gave the same values (0x0009 counts up by one between them). So every WCM device
+Single reads before and after gave the same values (0x0009 counts up by one between them: it is the clock, [room-unit-time-register.md](room-unit-time-register.md)). So every WCM device
 (`15`, `35`, `51`, `52`, `75`, `f5`) answers at most **4 registers** per `50 22`: 5 and 6 give an empty
 acknowledged answer, 8 no answer. Only the boiler automats go further (`08`: 8 registers answered).

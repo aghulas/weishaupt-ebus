@@ -4728,6 +4728,17 @@ readings = [
   { message = "Status", master = "01 06 7f 82 3b 8e ff 50 00 08 05 08 32", expect = { operatingphase = "BurnerInOperation", flame = "on", burnerrunning = "off", load = 59, supplytemp = 71.0, dhwtemp = 40.0 }, note = "hot water: the bit is off with the flame on" },
 ]
 
+# room-unit-time-register: register 9 of a room unit WCM-FS 96.22, the time in one register. Third-party data.
+[[block]]
+evidence = "room-unit-time-register"
+date = "2026-12-27"
+circuit = "fs1"
+where = "row"
+readings = [
+  { message = "SystemTime", master = "04 09 00", slave = "16 18", expect = { hour = 22, minute = 24 }, note = "SystemHour and SystemMinute gave the same" },
+  { message = "SystemTime", master = "04 09 00", slave = "16 2a", expect = { hour = 22, minute = 42 } },
+]
+
 # ww-push-room-unit: the second circulation run, at the end of a push that heated the tank
 [[block]]
 evidence = "ww-push-room-unit"
