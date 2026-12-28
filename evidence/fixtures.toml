@@ -3847,6 +3847,7 @@ where = "row"
 readings = [
   { message = "SupplyMinTemp", master = "1e", slave = "36 29 17 1f 08 08", expect = { value = 41 }, note = "P30 41 °C, as on the display" },
   { message = "OutsideTempCorrection", master = "14", slave = "37 ff 11 15 fc fc", expect = { value = -1 }, note = "P20 -1 K, as on the display" },
+  { message = "PumpSpeedMin", master = "2a", slave = "35 3c 29 2b 14 14", expect = { value = 60 }, note = "P42 60 %, as on the display" },
 ]
 
 # wtc25a-sw0315-third-party-reads, section 11, and boiler-status-byte6, section 5: the same boiler firing, and
@@ -4789,4 +4790,13 @@ where = "row"
 without = ["ka"]
 readings = [
   { message = "PowerDemand", master = "bb 04 20 03 00 80 ff 50 ff", expect = { status = 187, ukn2 = 4, heatdemandtemp = 50.0, dhwsettemp = 40.0 } },
+]
+
+[[block]]
+evidence = "wtc25a-sw0315-pump-and-load"
+date = "2026-12-26"
+circuit = "ga315"
+where = "row"
+readings = [
+  { message = "PumpSpeedMax", master = "2b", slave = "35 46 2a 2d 28 28", expect = { value = 70 }, note = "P43 70 %, P42 40 %" },
 ]
