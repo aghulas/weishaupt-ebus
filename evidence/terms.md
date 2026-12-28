@@ -1841,9 +1841,9 @@ The warnings that go with the write lines of the third session. The description 
 | `InputH1Function` of `fs1` to `fs3` | function of input H1 of the room unit; with the contact closed a change acts within seconds, and 0 holds the circuit at frost protection | fonction de l'entrée H1 de la commande à distance ; contact fermé, un changement agit en quelques secondes et 0 maintient le circuit en hors-gel | Funktion des Eingangs H1 der Fernbedienstation; bei geschlossenem Kontakt wirkt eine Änderung binnen Sekunden, und 0 hält den Heizkreis im Frostschutz | functie van ingang H1 van de afstandsbedieningseenheid; bij gesloten contact werkt een wijziging binnen enkele seconden, en 0 houdt de stookkring op vorstbeveiliging | funkcja wejścia H1 modułu pokojowego; przy zamkniętym styku zmiana działa w ciągu kilku sekund, a 0 utrzymuje obieg w ochronie przed zamarzaniem | funzione dell'ingresso H1 dell'unità ambiente; a contatto chiuso una modifica agisce in pochi secondi e 0 mantiene il circuito in protezione antigelo |
 | `OutputMFA1Function`, `OutputMFA2Function`, `OutputVAFunction` of `ka`, added part | must match what is connected to the output | doit correspondre à ce qui est raccordé à la sortie | muss zum Anschluss am Ausgang passen | moet overeenkomen met wat op de uitgang is aangesloten | musi odpowiadać temu, co podłączono do wyjścia | deve corrispondere a ciò che è collegato all'uscita |
 
-## Labels and descriptions of 4.9.1 (proposed 2026-12-28)
+## Labels and descriptions of 4.9.1 (accepted 2026-12-28)
 
-Records: [wtc25a-sw0315-hot-water-cycle-2026-12-27.md](wtc25a-sw0315-hot-water-cycle-2026-12-27.md), [room-unit-time-register.md](room-unit-time-register.md). Not accepted by the owner yet.
+Records: [wtc25a-sw0315-hot-water-cycle-2026-12-27.md](wtc25a-sw0315-hot-water-cycle-2026-12-27.md), [room-unit-time-register.md](room-unit-time-register.md). The German, Dutch, Polish and Italian texts are proposed translations.
 A message with one value is shown under the label of its entry, not of its field: so the entry of `AutomatDemandBits` names the hot-water demand, in the words accepted for
 `AutomatDHWDemand` of the WTC-GB, and the entry of `AutomatChangeoverValve` says that it is the command. The names of the messages do not change.
 

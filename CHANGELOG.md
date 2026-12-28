@@ -3,7 +3,7 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## 4.9.1 (not released)
+## 4.9.1 (2026-12-28)
 
 4.9.1: three readings of the gas boilers WTC-A with software 03.15 become public, and the room units get a second path to their clock. Compatible with 4.9.0: nothing public is renamed, retyped or removed, and no write is added.
 

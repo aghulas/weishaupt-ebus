@@ -23,7 +23,7 @@ the status it broadcasts is decoded as `ob/Status` with the meaning of the oil a
 releases that ship 3.2.0, which move the entities; with an older client stay on 3.1.2. With plain
 ebusd, scripts that name the former keys or topics are to be changed ("Changes").
 
-**4.9.0 is the last version before 5.0.0**, which changes names and values. Update the bridge and the integration before you install 5.0.0 ("Changes").
+**4.9.0 is not the last version before 5.0.0**, as its notice said: short versions 4.9.x, compatible with 4.9.0, come first. 5.0.0 changes names and values and has no date. Update the bridge and the integration before you install it ("Changes").
 
 **4.7.0 withdraws reads that 4.5.0 and 4.6.0 had made public**, because no device has answered them at these
 addresses. They are hypotheses again, which ebusd hides from a client not granted the level `NOT_YET_CONFIRMED`:
@@ -796,6 +796,16 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.9.1, compatible with 4.9.0:** nothing public is renamed, retyped or removed, and no write is added.
+  **Three readings of the gas boilers WTC-A with software 03.15 become public** (`ga315` to `ga315_5`), read only. They were hidden hypotheses until now; four hours of raw telegrams of a WTC 25-A,
+  recorded by [BoomWizardry](https://github.com/BoomWizardry), prove them. `AutomatCycleLock`: the burner cycle lock in minutes, P34 while the burner heats, then the time left until it may start again for heating; 0 for hot water.
+  `AutomatChangeoverValve`: the changeover valve on hot water, as the boiler commands it, not the position of the valve. `AutomatDemandBits`: the hot-water demand; its two other fields, never proven, are gone.
+  The same names on 12.00, 02.16 and the WTC-GB stay hidden. Home Assistant discovery may offer the three as new entities.
+  **Room units `fs1`, `fs2`, `fs3`:** `SystemTime` gives hour and minute in one read, at the level `service`; `SystemHour` and `SystemMinute` stay the public way to the time. Found by the same owner.
+  **Clients:** no update is needed to go on as before; the bridge and the integration name the new readings once they carry the metadata of 4.9.1. A client that validates against a copy of the JSON Schema needs the new one,
+  for the key `also` of `alternate`.
+  **4.9.0 is not the last version before 5.0.0.** Its notice said so, and its entry below still does. Short versions 4.9.x come first, each with what owners of installations have just proved. 5.0.0 has no date;
+  what it will change is still the list given for 4.9.0, and [what waits for 5.0.0](https://github.com/aghulas/weishaupt-ebus/blob/main/docs/major-5.0.0.md) keeps it up to date.
 - **New in 4.9.0, compatible with 4.8.0:** nothing public is renamed, retyped or removed. **97 settings that were read only can be written**: of the system manager (`ka`), the room units (`fs1`, `fs2`, `fs3`) and the
   heating modules (`em2`, `em3`). Each was changed on one installation, read back changed and set back on 2026-12-27; the list is under "What can be written". As before, a write needs ebusd with the run-time checksum and the
   source address `ff`; most of the 97 also need the level `install`. ebusd refuses a value outside the range, which is that of the vendor service tool.

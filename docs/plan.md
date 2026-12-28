@@ -66,9 +66,9 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
-### Definitions 4.9.1: prepared, not released
+### Definitions 4.9.1: in release
 
-[Changelog](../CHANGELOG.md), "4.9.1 (not released)". Compatible with 4.9.0, read only. From the readings of one owner of a WTC 25-A (03.15) with a WCM-FS 96.22:
+[Changelog](../CHANGELOG.md), "4.9.1". Compatible with 4.9.0, read only. From the readings of one owner of a WTC 25-A (03.15) with a WCM-FS 96.22:
 
 - **WTC-A 03.15** ([record](../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)): `AutomatCycleLock` (h525), `AutomatChangeoverValve` (h035) and the hot-water bit of `AutomatDemandBits` (h032) public. The same names on
   12.00, 02.16 and the WTC-GB stay hypotheses. Open: h036 (valve 1 against valve 2, VA), h033 (the release goes off with input H1 in two reads, P15 being 0), winter and chimney sweep in `21`.
@@ -76,7 +76,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 - **Register 13 of a WCM-FS without a manager** is the boiler's flow as broadcast, says the same owner; no definition before raw bytes are posted ([discoveries](discoveries.md)).
 - **The log answers the 28 other hidden reads of 03.15** that had no answer on record: bytes in the record and in `hypotheses/records.toml`, all still hypotheses. Every request of `ga315` has now been answered by a
   boiler. Closest to a confirmation: `AutomatSetpoints` (h449), `AutomatInputs` (h034), the fault history (h499, h506 to h511), each needs a value beside the bytes.
-- **Before the release**: the new and changed labels and descriptions accepted by the owner, all listed in [terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.1"; the notice of 4.9.1 has to say that 4.9.0 is not the last version before 5.0.0.
+- **Labels and descriptions**: all listed in [terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.1". The full bench (`scripts/release.sh`) runs before the publication.
 
 ### Definitions 4.9.0: released 2026-12-27
 
