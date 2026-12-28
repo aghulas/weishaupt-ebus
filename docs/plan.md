@@ -66,12 +66,24 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### Definitions 4.9.1: prepared, not released
+
+[Changelog](../CHANGELOG.md), "4.9.1 (not released)". Compatible with 4.9.0, read only. From the readings of one owner of a WTC 25-A (03.15) with a WCM-FS 96.22:
+
+- **WTC-A 03.15** ([record](../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)): `AutomatCycleLock` (h525), `AutomatChangeoverValve` (h035) and the hot-water bit of `AutomatDemandBits` (h032) public. The same names on
+  12.00, 02.16 and the WTC-GB stay hypotheses. Open: h036 (valve 1 against valve 2, VA), h033 (the release goes off with input H1 in two reads, P15 being 0), winter and chimney sweep in `21`.
+- **Room units** `fs1` to `fs3`: `SystemTime`, register 9, at the level `service` ([record](../evidence/room-unit-time-register.md)); the first alternate path with two twins (`also`).
+- **Register 13 of a WCM-FS without a manager** is the boiler's flow as broadcast, says the same owner; no definition before raw bytes are posted ([discoveries](discoveries.md)).
+- **The log answers the 28 other hidden reads of 03.15** that had no answer on record: bytes in the record and in `hypotheses/records.toml`, all still hypotheses. Every request of `ga315` has now been answered by a
+  boiler. Closest to a confirmation: `AutomatSetpoints` (h449), `AutomatInputs` (h034), the fault history (h499, h506 to h511), each needs a value beside the bytes.
+- **Before the release**: the new and changed labels and descriptions accepted by the owner, all listed in [terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.1"; the notice of 4.9.1 has to say that 4.9.0 is not the last version before 5.0.0.
+
 ### Definitions 4.9.0: released 2026-12-27
 
 [Changelog](../CHANGELOG.md), "4.9.0". In the bridge 0.7.0, the add-on 0.16.0 and the integration 2.17.0 (2026-12-27). Next: short versions 4.9.x, one per
 batch of what contributors prove, compatible with 4.9.0; what renames or retypes waits for 5.0.0, which has no date ([major-5.0.0.md](major-5.0.0.md)).
 
-- **Hypotheses**: 392 records, 343 open, 46 confirmed, 3 refuted. h526 (`AutomatDHWSetpoint` of the WTC-GB) confirmed from reads already on record: second path to `PowerDemand` at the level
+- **Hypotheses**: 392 records, 340 open, 49 confirmed, 3 refuted (with 4.9.1; 343 open and 46 confirmed in 4.9.0). h526 (`AutomatDHWSetpoint` of the WTC-GB) confirmed from reads already on record: second path to `PowerDemand` at the level
   `service` on `bc1` to `bc4` ([record](../evidence/heat-demand.md)). Removed from `bc5`, hidden there until now: no system manager drives that boiler and none was read. No fixture: the request of this
   one byte has not been sent. Of the open ones, eight can be settled on an installation with a system manager
   (h010, h012, h021, h026, h027, h028, h435, h494), two wait for a decision (h422, h429), the others need another owner or other equipment. The WCM-FB 26.xx alone holds 147. h523 needs a WTC-GB with P34 set.
@@ -164,7 +176,8 @@ Open from the fourth topic:
 
 - `ukn2` and `dhwsettemp` are skipped in the metadata of the room units. Without a system manager they are the two fields that show a push. Publishing them gives an entity
   that stays empty behind a manager: the owner's choice;
-- registers 3 and 2575 at such a unit, before, during and after a push: read on 2026-12-26, in 4.8.0. A push with a cold tank is still wanted.
+- registers 3 and 2575 at such a unit, before, during and after a push: read on 2026-12-26, in 4.8.0. A push with a cold tank followed on 2026-12-27
+  ([record](../evidence/ww-push-room-unit.md)); registers 3 and 2575 were not read through it.
 
 ### Candidates for 5.0.0 (names and types are frozen until then)
 
@@ -173,7 +186,7 @@ The list, what the data prove, the effect on the clients and the order of work a
 - **Ready**: `Ukn2` of `PowerDemand` → `Action` (3 `CirculationOff`, 4 `CirculationOn`, 5 `HeatingOff`, 6 `HeatingOn`; no other value in any log), and byte 6 of the answer of `HcMode` → `DHWSetTemp`.
   Both are hidden or not decoded today. With `Action`, the choice on `ukn2` and `dhwsettemp` of the room units.
 - **Likely**: `Ukn2_8` of the WTC-A status → `Error`; one more fault wanted.
-- **Waits for raw telegrams**: `BurnerRunning` of the WTC-A status → `BurnerHeating`. It is the only visible name that is wrong.
+- **Proven on 03.15, open on 12.00**: `BurnerRunning` of the WTC-A status → `BurnerHeating`, off with the flame on through a whole hot-water charge ([record](../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)). It is the only visible name that is wrong.
 - **No rename**: `StorageTemp`. The phases 7 to 9 of the WTC-A wait for the panel's I10 during a shutdown.
 - **One break with all of it, not before `BurnerRunning` is settled, clients first** (proposal): the bridge 0.6.9 warns on a 5.0.0 and goes on, the integration 2.16.0 refuses it. The new field of `HcMode` moves the
   later ones, so ebusd and the metadata must then be of the same release; the bridge has to check that first.
@@ -199,7 +212,7 @@ Not breaking, but labels to accept: "(P32)" and "(P34)" on `FlowDifferential` an
   their place and coding in the tool; `28` `08` is the changeover valve, `21` `08` chimney sweep. Open: a real boiler in each state. Both are named
   so, and the other values are hypotheses h445 to h457.
   **03.15, in 4.7.1**: flow, flue gas, outside and hot-water temperature, ionisation and the total counters confirmed beside the panel of a WTC 25-A
-  ([record](../evidence/wtc25a-sw0315-live-values.md)): h039, h040, h043, h445, h448, h478. h450, the actual fan speed, and h530, h537, h538 in 4.8.0. Open: h036 (valve 1 against valve 2, MFA, VA);
+  ([record](../evidence/wtc25a-sw0315-live-values.md)): h039, h040, h043, h445, h448, h478. h450, the actual fan speed, and h530, h537, h538 in 4.8.0. h032, h035 and h525 in 4.9.1. Open: h036 (valve 1 against valve 2, VA);
   the phases 7 to 9 ([record](../evidence/broadcast-kastatus.md), "Two lists for the WTC-A"); nothing of 12.00 has bytes on record.
 - **WCM-FB** ([record](../evidence/vendor-tool-wcm-fb-simulated-2026-12-24.md)): read with `09 02` only; nine single registers confirmed
   in the tool, programme slots at the predicted places, start and end swapped; the program does so on purpose

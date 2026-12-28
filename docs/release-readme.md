@@ -416,14 +416,14 @@ the workbench.
 Some read-only messages are in the archive at the ebusd access level `NOT_YET_CONFIRMED`: their
 meaning comes from the vendor's service tool alone (its forms and symbol files), and no display
 comparison has established it. Most answered on the test installation. The RAM bytes of the older
-gas automats have **no recorded bytes behind them** on `ga12` (software 12.00), and on `ga315` (03.15) but for the eleven below: no test
+gas automats have **no recorded bytes behind them** on `ga12` (software 12.00): no test
 installation has these automats, and the ground is that they answer the established `50 00`
 reads of their EEPROM. One owner of a WTC 15-A reports that those of `ga12` answer, most of them in step
 with the status broadcast. On `ga315` the owner of a WTC 25-A read ten of them and the total counters (EEPROM) beside the panel: five and the
-counters are confirmed from 4.7.1, the actual fan speed, the pump signal, its range and the burner load from 4.8.0, the outputs in part. An eleventh, the fan PWM signal, has bytes but no value to
-compare; the others were never read. If you own one, your raw bytes beside the
+counters are confirmed from 4.7.1, the actual fan speed, the pump signal, its range and the burner load from 4.8.0, the outputs in part. From 4.9.1 the burner cycle lock, the changeover valve command and the hot-water demand are confirmed too.
+The same boiler has answered every other request of `ga315`, without a panel value beside the bytes. If you own one, your raw bytes beside the
 panel are wanted, above all while it shows a fault: one fault number of a WTC-A is on record, 33 (outside sensor), in the phase of the status
-broadcast of a 03.15 while `Ukn2_8` is set; none has been read in `AutomatFaultCode`. The same holds for the `Fb` reads of
+broadcast of a 03.15 while `Ukn2_8` is set; `AutomatFaultCode` has only been read without a fault, as 0. The same holds for the `Fb` reads of
 the remote controls WCM-FB (in `35.w.fs1` and `75.w.fs2`, for hardware `0000` only): no remote control has
 answered them; the FS 2.0 room units answer the same `09 02` requests. ebusd hides them from every client
 not granted that level (`find`, `read`, MQTT, Home Assistant discovery), so an installation sees

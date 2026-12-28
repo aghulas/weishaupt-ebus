@@ -3,6 +3,24 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## 4.9.1 (not released)
+
+4.9.1: three readings of the gas boilers WTC-A with software 03.15 become public, and the room units get a second path to their clock. Compatible with 4.9.0: nothing public is renamed, retyped or removed, and no write is added.
+
+**4.9.0 is not the last version before 5.0.0.** Its notice said so. Short versions 4.9.x come first, each with what owners of installations have just proved and compatible with 4.9.0. 5.0.0 has no date; what it
+will change is still the list in the notice of 4.9.0 ([what waits for 5.0.0](docs/major-5.0.0.md)).
+
+- **WTC-A 03.15** (`ga315` to `ga315_5`), read only, hidden until now, from four hours of raw telegrams by [@BoomWizardry](https://github.com/BoomWizardry) ([record](evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)). Home Assistant discovery may offer them as new entities.
+  - `AutomatCycleLock`: the burner cycle lock in minutes. It shows P34 while the burner heats, then the time left until the burner may start again for heating; 0 for hot water.
+  - `AutomatChangeoverValve`: the changeover valve on hot water, as the automat commands it, run-on of the pump included. It is not the position of the valve, and a boiler with a charging pump instead of a valve shows it too.
+  - `AutomatDemandBits`: the hot-water demand. It goes off when the tank is warm, before the run-on of the pump ends. The hidden message also had `wintersummer` and `chimneysweep`: neither is established, and both are gone; only an ebusd granted `NOT_YET_CONFIRMED` showed them.
+  - The same names on 12.00, 02.16 and the WTC-GB stay hidden hypotheses. `AutomatOutputs` and `AutomatReleaseBits` of 03.15 stay hidden too.
+  - 28 other hidden reads of 03.15 now have an answer of a boiler on record. Their meaning is still a hypothesis, and they stay hidden.
+- **Room units `fs1`, `fs2`, `fs3`**, level `service`, read only: `SystemTime`, hour and minute in one register, second path to `SystemHour` and `SystemMinute`, found by the same owner ([record](evidence/room-unit-time-register.md)).
+- **Metadata, JSON Schema**: `alternate` may have the key `also`, for a message whose fields each read another public message ([contract](docs/companion-contract.md)). Only `fs1/SystemTime`, `fs2/SystemTime` and `fs3/SystemTime` have it. A client that
+  validates against a copy of the schema needs the new one.
+- **`BurnerRunning` of the WTC-A status keeps its name.** The same recording proves on 03.15 that it is off while the burner heats hot water, as its description says; the new name waits for 5.0.0.
+
 ## 4.9.0 (2026-12-27)
 
 4.9.0: 97 more settings of the system manager, the room units and the heating modules can be written, each tried on an installation and set back. It is the last version before 5.0.0.
