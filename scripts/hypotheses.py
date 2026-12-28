@@ -457,6 +457,8 @@ def level_problems(side, msgs, resolved):
                 bad.append(f"{key}: level {INSTALL} on the write line of a setting of risk class {w.get('risk')}: "
                            "an installer setting is regulation")
         w = resolved.get(key, {}).get("e", {}).get("write")
+        if w is None and lv.get("w") == BOILER:
+            bad.append(f"{key}: level {BOILER} on a write line without write conditions")
         if w is not None and (lv.get("w") == BOILER) != (w.get("risk") == BOILER):
             bad.append(f"{key}: the level {BOILER} of the write line and the risk class {BOILER} go together")
     bad += alternate_problems(msgs, resolved)

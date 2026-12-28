@@ -361,6 +361,17 @@
             "copy_field": { "type": "string", "minLength": 1 }
           }
         }
+      },
+      "if": {
+        "anyOf": [
+          { "properties": { "risk": { "const": "boiler" } } },
+          { "required": ["level"], "properties": { "level": { "const": "boiler" } } },
+          { "required": ["stored"] }
+        ]
+      },
+      "then": {
+        "required": ["level", "stored"],
+        "properties": { "risk": { "const": "boiler" }, "level": { "const": "boiler" } }
       }
     },
     "field": {

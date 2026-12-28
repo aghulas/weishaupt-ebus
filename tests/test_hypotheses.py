@@ -317,6 +317,44 @@ evidence = ["ebusd-test-session-2026-12-18"]
                                side_patch=lambda t: t.replace('risk = "regulation"', 'risk = "comfort"', 1))
         self.assertProblem(p, "level install on the write line of a setting of risk class comfort")
 
+    # --- the level and the risk class boiler ----------------------------------------------------
+
+    def boiler(self, kind="w"):
+        return lambda base: base.replace(f"{kind},ka,,BlockingTime,", f"{kind},ka,boiler,BlockingTime,")
+
+    @staticmethod
+    def risk_boiler(stored="stored = { address = 32 }"):
+        return lambda t: t.replace('risk = "regulation"', f'risk = "boiler"\n{stored}', 1)
+
+    def test_boiler_level_and_class_together(self):
+        self.assertEqual(self.problems_tree(self.boiler(), side_patch=self.risk_boiler()), [])
+
+    def test_boiler_level_without_the_class(self):
+        self.assertProblem(self.problems_tree(self.boiler()), "the level boiler of the write line and the risk class boiler")
+
+    def test_boiler_class_without_the_level(self):
+        for transform in (lambda t: t, self.install("w")):
+            self.assertProblem(self.problems_tree(transform, side_patch=self.risk_boiler()),
+                               "the level boiler of the write line and the risk class boiler")
+
+    def test_boiler_level_on_a_read_line(self):
+        self.assertProblem(self.problems_tree(self.boiler("r")), "ka/BlockingTime: level boiler on the r line")
+
+    def test_boiler_level_without_write_conditions(self):
+        sys.path.insert(0, SCRIPTS)
+        import hypotheses
+        msgs = {"ka/BlockingTime": {"levels": {"r": "", "w": "boiler"}, "fields": []}}
+        self.assertProblem(hypotheses.level_problems({}, msgs, {}), "level boiler on a write line without write conditions")
+
+    def test_the_place_of_a_boiler_setting(self):
+        for stored, problem in (("", "write.stored and the risk class boiler go together"),
+                                ("stored = { address = 256 }", "write.stored must be one byte"),
+                                ("stored = { address = 32, shift = 4, bits = 5 }", "write.stored must be one byte"),
+                                ("stored = { address = 32, copy = \"X\" }", "copy and copy_field go together"),
+                                ("stored = { address = 32, copy = \"X\", copy_field = \"y\" }", "names no field of circuit ka")):
+            with self.subTest(stored):
+                self.assertProblem(self.problems_tree(self.boiler(), side_patch=self.risk_boiler(stored)), problem)
+
     def test_open_records_on_a_branch_with_hypotheses(self):
         recs = record() + record().replace('"h001"', '"h002"', 1)
         self.assertProblem(self.problems(csv_extra=self.leveled(), records=recs),

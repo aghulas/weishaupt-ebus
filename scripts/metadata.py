@@ -80,9 +80,10 @@ check fails (exit 1) when
     hypotheses/records.toml, or the message is written, passive, or a register the vendor
     tool reads only after a write, or a line of
     its message lacks the ebusd level NOT_YET_CONFIRMED; a line carries NOT_YET_CONFIRMED and
-    its message is no hypothesis, or a level other than install, NOT_YET_CONFIRMED and service,
-    or install on a read or passive line, or on the write line of a setting whose risk class is
-    not regulation (scripts/hypotheses.py, docs/hypotheses.md). Only a hypothesis entry may have
+    its message is no hypothesis, or a level other than install, boiler, NOT_YET_CONFIRMED and
+    service, or install or boiler on a read or passive line, or install on the write line of a
+    setting whose risk class is not regulation, or the level boiler without the risk class boiler
+    and the reverse (scripts/hypotheses.py, docs/hypotheses.md). Only a hypothesis entry may have
     no evidence;
   - the level service sits on a message whose entry has no `alternate`, or an entry with
     `alternate` is not read only, is a hypothesis, lacks the level on a line, or names a twin that
