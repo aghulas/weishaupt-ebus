@@ -74,7 +74,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
   a unit 27.xx without a manager.
 - **`fs2/LegionellaStartTime`** is that of `fs1` (`shared_with`, [record](../evidence/client-writes-2026-12-28.md)).
 - **Evidence only**, same record: the way from Home Assistant to the bus for a setting without a level and one at `install`; the weekly legionella charge of the manager runs while the room units are on holiday.
-- **Before the release**: the new label and description accepted by the owner ([terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.2"); the full bench, once the content is frozen.
+- **Before the release**: the new description accepted by the owner, the label is ([terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.2"); the full bench, once the content is frozen.
 - **Terms that differ between labels**, none changed, for the owner: the list is in the same section.
 
 ### Definitions 4.9.1: released 2026-12-28

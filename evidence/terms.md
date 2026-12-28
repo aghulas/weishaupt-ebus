@@ -1871,7 +1871,7 @@ Descriptions (`src/<lang>.yaml`):
 
 ## Labels and descriptions of 4.9.2 (proposed 2026-12-28)
 
-Record: [room-unit-boiler-flow-register.md](room-unit-boiler-flow-register.md). Not accepted by the owner yet.
+Record: [room-unit-boiler-flow-register.md](room-unit-boiler-flow-register.md). Label accepted by the owner on 2026-12-28; the description not yet.
 
 | Where | en | fr | de | nl | pl | it |
 |---|---|---|---|---|---|---|
