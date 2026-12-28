@@ -68,13 +68,13 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ### Definitions 4.9.2: prepared, not released
 
-[Changelog](../CHANGELOG.md), "4.9.2 (not released)". Compatible with 4.9.1. The content is not frozen: the write test of P42 by the owner of the WTC 25-A may still add to it.
+[Changelog](../CHANGELOG.md), "4.9.2". Compatible with 4.9.1. The content is frozen: it does not wait for the write test of P42 on a WTC 25-A, whose result goes into a later version.
 
 - **Room units** `fs1` to `fs3`: `BoilerSupplyTemp`, register 13, at the level `service` ([record](../evidence/room-unit-boiler-flow-register.md)); the first alternate path whose twin depends on the boiler (`ga315/Status`). Open: a value at `f5`, another boiler,
   a unit 27.xx without a manager.
 - **`fs2/LegionellaStartTime`** is that of `fs1` (`shared_with`, [record](../evidence/client-writes-2026-12-28.md)).
 - **Evidence only**, same record: the way from Home Assistant to the bus for a setting without a level and one at `install`; the weekly legionella charge of the manager runs while the room units are on holiday.
-- **Before the release**: the new description accepted by the owner, the label is ([terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.2"); the full bench, once the content is frozen.
+- **Before the release**: the new description accepted by the owner, the label is ([terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.2"); the full bench.
 - **Terms that differ between labels**, none changed, for the owner: the list is in the same section.
 
 ### Definitions 4.9.1: released 2026-12-28

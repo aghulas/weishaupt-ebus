@@ -3,7 +3,7 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## 4.9.2 (not released)
+## 4.9.2 (2026-12-28)
 
 4.9.2: the room units get a second path to the flow temperature of the boiler, and the start time of the legionella protection of room unit 2 is marked as that of room unit 1. Compatible with 4.9.1: nothing public is renamed, retyped or removed, and no write is added or taken away.
 
