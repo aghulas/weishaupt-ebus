@@ -325,10 +325,10 @@
       "properties": {
         "source": { "type": "string", "pattern": "^[0-9a-f]{2}$" },
         "runtime_checksum": { "type": "boolean" },
-        "risk": { "enum": ["comfort", "regulation"] },
+        "risk": { "enum": ["comfort", "regulation", "boiler"] },
         "level": {
           "description": "ebusd user level of the write line: ebusd writes it only for a client granted that level (--accesslevel).",
-          "const": "install"
+          "enum": ["install", "boiler"]
         },
         "proof": { "enum": ["captured", "change-observed", "family"] },
         "proof_slot": { "type": "string", "minLength": 1 },
@@ -347,7 +347,20 @@
           "additionalProperties": { "type": "string" }
         },
         "below": { "type": "string", "minLength": 1 },
-        "above": { "type": "string", "minLength": 1 }
+        "above": { "type": "string", "minLength": 1 },
+        "stored": {
+          "description": "Risk class boiler only: where the automat keeps the setting in its parameter block (EEPROM), and the message and field that read its working copy.",
+          "type": "object",
+          "required": ["address"],
+          "additionalProperties": false,
+          "properties": {
+            "address": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "shift": { "type": "integer", "minimum": 0, "maximum": 7 },
+            "bits": { "type": "integer", "minimum": 1, "maximum": 8 },
+            "copy": { "type": "string", "minLength": 1 },
+            "copy_field": { "type": "string", "minLength": 1 }
+          }
+        }
       }
     },
     "field": {

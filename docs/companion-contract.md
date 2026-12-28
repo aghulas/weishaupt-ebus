@@ -383,7 +383,8 @@ a message of kind `setting` or `program_slot`; the keys are the same.
 |---|---|
 | `source` | source address of the captured write. `ff`: the setting is taken over only from the address of the vendor service tool, send with `write -s ff`. `31`: captured from ebusd's own address; not proven from another one |
 | `runtime_checksum` | `true`: the telegram needs the register checksum computed at run time, that is an ebusd build with john30/ebusd#1825. A stock ebusd loads the message and sends a wrong checksum |
-| `risk` | `comfort`: may be written directly once writes are enabled. `regulation`: only after a confirmation that shows current value, new value and range. From 4.9.0 also structural settings of the system manager and the room units (circuit type, functions of inputs and outputs, boiler sequence), always with `level` `install` |
+| `risk` | `comfort`: may be written directly once writes are enabled. `regulation`: only after a confirmation that shows current value, new value and range. From 4.9.0 also structural settings of the system manager and the room units (circuit type, functions of inputs and outputs, boiler sequence), always with `level` `install`. `boiler`: a setting of a boiler automat, always with `level` `boiler` and `stored`; see "Settings of a boiler" |
+| `stored` | (risk class `boiler` only) where the boiler automat keeps the setting in its parameter block, the EEPROM bytes covered by one check byte: `address`, and `shift` and `bits` when it is a part of a byte; `copy` and `copy_field` name the message and field that read the value the automat works with |
 | `level` | (from the access levels, see "Access levels") `install`: the write line carries the ebusd user level `install`; ebusd writes it only for a client granted that level (`--accesslevel=install`, or an ACL user with it), and refuses it to any other as if the write did not exist. Only with `risk` `regulation`. Absent: every client may write it |
 | `proof` | `captured`: write telegram captured, acknowledged, and the register read back with the same value. `change-observed`: in addition a change of value was seen on the bus and read back. `family` (program slots only, from 0.5.6): a change was observed on another slot of the same program and device, named by `proof_slot`; same codec and register scheme. The captured slot itself shows `change-observed` |
 | `proof_slot` | with `family`: the name of the captured slot |
@@ -731,8 +732,8 @@ Where no record establishes a value, the metadata has none; `open` lists the key
 ## Access levels
 
 ebusd hides a CSV line that carries a user level from every client not granted that level
-(`--accesslevel=<list>`, `;`-separated, whole names; or an ACL user). The definitions use three
-upstream names, no hierarchy between them:
+(`--accesslevel=<list>`, `;`-separated, whole names; or an ACL user). The definitions use the
+names below, no hierarchy between them:
 
 | Level | On | Meaning | Client list |
 |---|---|---|---|
@@ -740,14 +741,24 @@ upstream names, no hierarchy between them:
 | `install` | the write line of the settings the panel shows only on its installer level (menu key held 3 s), and of `NormalSupplyTemp` and `SetbackSupplyTemp` of `em2`, which such settings bound: `write.level` | installer writes | `install` |
 | `NOT_YET_CONFIRMED` | every line of a hypothesis: the message's `level` | experimental reads | `install;NOT_YET_CONFIRMED` (or `NOT_YET_CONFIRMED` alone) |
 | `service` | (from 4.1.0) every line of an alternate path: a message of `alternates`, never of `messages` | proven second paths to a public value | `install;service` |
+| `boiler` | the write line of a setting of a boiler automat: `write.level` | the guarded sequence below, never a single `write` | `install;boiler` |
 
-The read of an `install` setting stays public. A client without `install` does not see the
+The read of an `install` or `boiler` setting stays public. A client without `install` does not see the
 write line (`write` by name fails as if it were read only); one without `NOT_YET_CONFIRMED` does
 not see the message at all (`find`, `read`, MQTT, Home Assistant discovery). A consumer that
 starts ebusd itself passes the list matching its switches; `*` would also grant levels added
 later, and is not for an installation. A consumer that does not know the keys `write.level` and
 `level` ignores them: it then offers an `install` setting that its ebusd refuses unless granted
 the level.
+
+**Settings of a boiler** (risk class `boiler`). The write goes to the master address of the automat (`50 04`, slot and
+value), which only acknowledges it. The automat keeps its settings in one block with a check byte; a block whose check byte does
+not fit is a risk of fault F51 (record `vendor-tool-boiler-writes-simulated-2026-12-28`). A client therefore writes one only
+when it can, in this order: see the burner off and no fault in a status received after the command; read the slot, the block
+and its check byte, and find them in agreement; compare the value with the one the user confirmed; send once; read all of it
+again at once and after two minutes. It is written only when the value and the check byte are right and no other byte
+changed. Anything else stops the boiler writes and is told to the user with the value to set at the panel. A client that
+does not do all of this treats the setting as read only, as every client does that does not know the class.
 
 **Alternate paths** (from 4.1.0, [hypotheses.md](hypotheses.md), "Alternate paths"). A
 proven, read-only message that reads by another request a value a public message already reads or receives

@@ -63,6 +63,16 @@ def subset_files(msgs):
             for file, f in sorted(files.items()) if not of[f["circuit"]] <= f["holds"]}
 
 
+def with_ignored(written, read):
+    """The fields of a write line sent to another address than the read (the master address of a boiler automat, which
+    answers no data), with the ignored bytes of the read's answer put back in, so that both lines have the same fields.
+    Unchanged when they differ by anything else."""
+    if [f["name"] for f in written] != [f["name"] for f in read if not f["type"].startswith("IGN")]:
+        return written
+    rest = iter(written)
+    return [f if f["type"].startswith("IGN") else next(rest) for f in read]
+
+
 def read_tree(tree, *, lot, lot_broadcast, own, marker):
     """Messages of the lot files: {key: message}, key = <circuit>/<name>, in file order.
     The read and the write line of a setting are one message."""
@@ -165,6 +175,8 @@ def read_tree(tree, *, lot, lot_broadcast, own, marker):
                 "passive": False, "wcrc": False, "ids": {},
                 "qq": row[5].lower(), "zz": (row[6] or address).lower(),
             })
+            if kind == "w" and (row[6] or address).lower() != msg["zz"]:
+                fields = with_ignored(fields, msg["fields"])
             msg["ids"][kind] = row[7] + row[8]
             msg.setdefault("levels", {})[kind] = row[2].strip()
             msg.setdefault("ranges", {})[kind] = [(f.get("min"), f.get("max"), f.get("step")) for f in fields]

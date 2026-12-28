@@ -138,13 +138,34 @@ DEFAULT_LANGS = ("en", "fr")
 LANGS = DEFAULT_LANGS
 KINDS = ("live", "state", "counter", "diagnostic", "setting", "program_slot")
 POLLS = ("cyclic", "on_demand")  # "passive" is derived from the message type
-RISKS = ("comfort", "regulation")  # "structural" settings are never writable
+# "structural" settings are never writable; "boiler": a setting of a boiler automat (ebusd level boiler)
+RISKS = ("comfort", "regulation", "boiler")
 PROOFS = ("captured", "change-observed", "family")
 # Kinds a write may sit on: settings, and the slots of weekly programs (from 0.5.6).
 WRITABLE_KINDS = ("setting", "program_slot")
 # Range of a write the definitions cannot carry (a fractional bound on an integer register).
 WRITE_RANGE = ("min", "max", "step")
 STATUS = ("proposed", "accepted")
+
+
+def stored_problems(w):
+    """What is wrong with `stored` of a write: the place of a setting of risk class boiler in the parameter block of
+    its automat, {address, shift, bits} (shift 0 and bits 8 when absent), and the message and field that read the
+    working copy, when one is known."""
+    st = w.get("stored")
+    if (w.get("risk") == "boiler") != (st is not None):
+        return ["write.stored and the risk class boiler go together"]
+    if st is None:
+        return []
+    if not isinstance(st, dict) or set(st) - {"address", "shift", "bits", "copy", "copy_field"}:
+        return ["write.stored is {address, shift, bits, copy, copy_field}"]
+    place = [st.get("address"), st.get("shift", 0), st.get("bits", 8)]
+    if any(isinstance(x, bool) or not isinstance(x, int) for x in place) or not (
+            0 <= place[0] <= 0xff and 0 <= place[1] and 1 <= place[2] and place[1] + place[2] <= 8):
+        return ["write.stored must be one byte or a part of one"]
+    if ("copy" in st) != ("copy_field" in st):
+        return ["write.stored: copy and copy_field go together"]
+    return []
 
 
 def own_files(tree):
@@ -415,6 +436,7 @@ def _check_entry_head(e, where, target_langs, fieldsets):
         for bk in ("below", "above"):
             if bk in w and (not isinstance(w[bk], str) or not w[bk].strip()):
                 bad.append(f"{where}: write.{bk} must be a message name on the same circuit")
+        bad += [f"{where}: {p}" for p in stored_problems(w)]
     if "stored_only" in e:
         if not isinstance(e["stored_only"], bool) or e.get("family") != "program":
             bad.append(f"{where}: stored_only is a boolean for program families only")
@@ -465,6 +487,10 @@ def _check_entry_message(key, m, n, e, where, c, dev, groups, days, fs, fieldset
         for bk in ("below", "above"):
             if bk in w and (f"{c}/{w[bk]}" not in msgs or w[bk] == m["name"]):
                 bad.append(f"{key}: write.{bk} '{w[bk]}' must name another message in circuit {c}")
+        st = w.get("stored")
+        if isinstance(st, dict) and "copy" in st and st.get("copy_field") not in [
+                f["name"] for f in msgs.get(f"{c}/{st['copy']}", {}).get("fields", [])]:
+            bad.append(f"{key}: write.stored names no field of circuit {c}: {st['copy']}, {st.get('copy_field')}")
     if "pointer" in e and isinstance(e["pointer"], dict):
         pm = f"{c}/{e['pointer'].get('message')}"
         pf = e["pointer"].get("field")
@@ -796,6 +822,8 @@ def assemble(side, msgs, resolved, langs):
             for bk in ("below", "above"):
                 if bk in w:
                     o["write"][bk] = w[bk]
+            if "stored" in w:
+                o["write"]["stored"] = dict(w["stored"])
             if w["proof"] == "family" and key.split("/")[1] == w.get("proof_slot"):
                 o["write"]["proof"] = "change-observed"  # the captured slot itself
             elif w["proof"] == "family":

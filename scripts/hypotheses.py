@@ -68,7 +68,9 @@ ID_RE = re.compile(r"h[0-9]{3}")
 INSTALL = "install"
 UNCONFIRMED = "NOT_YET_CONFIRMED"
 SERVICE = "service"
-LEVELS = ("", INSTALL, UNCONFIRMED, SERVICE)
+# boiler: the write line of a setting of a boiler automat, written by the guarded sequence of the bridge only.
+BOILER = "boiler"
+LEVELS = ("", INSTALL, UNCONFIRMED, SERVICE, BOILER)
 # What an alternate path reads of its public twin's field: all of it, or one part of a counter
 # the device keeps in two registers (the remainder below 1000, the thousands), or the value in
 # coarser steps (tens).
@@ -438,7 +440,8 @@ def level_problems(side, msgs, resolved):
         lv = m.get("levels", {})
         for kind, level in sorted(lv.items()):
             if level not in LEVELS:
-                bad.append(f"{key}: level {level!r} on the {kind} line: none, {INSTALL}, {UNCONFIRMED} or {SERVICE}")
+                bad.append(f"{key}: level {level!r} on the {kind} line: none, {INSTALL}, {UNCONFIRMED}, "
+                           f"{SERVICE} or {BOILER}")
         if UNCONFIRMED in lv.values():
             if key not in hyp:
                 bad.append(f"{key}: level {UNCONFIRMED} on a message that is no hypothesis: an established message "
@@ -446,13 +449,16 @@ def level_problems(side, msgs, resolved):
             elif any(level != UNCONFIRMED for level in lv.values()):
                 bad.append(f"{key}: level {UNCONFIRMED} on some lines only: on every line of a hypothesis")
         for kind in ("r", "u"):
-            if lv.get(kind) == INSTALL:
-                bad.append(f"{key}: level {INSTALL} on the {kind} line: only a write line carries it, reads stay public")
+            if lv.get(kind) in (INSTALL, BOILER):
+                bad.append(f"{key}: level {lv[kind]} on the {kind} line: only a write line carries it, reads stay public")
         if lv.get("w") == INSTALL:
             w = resolved.get(key, {}).get("e", {}).get("write")
             if w is not None and w.get("risk") != "regulation":
                 bad.append(f"{key}: level {INSTALL} on the write line of a setting of risk class {w.get('risk')}: "
                            "an installer setting is regulation")
+        w = resolved.get(key, {}).get("e", {}).get("write")
+        if w is not None and (lv.get("w") == BOILER) != (w.get("risk") == BOILER):
+            bad.append(f"{key}: the level {BOILER} of the write line and the risk class {BOILER} go together")
     bad += alternate_problems(msgs, resolved)
     return bad
 
