@@ -13,7 +13,7 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.9.0`, 2026-12-27) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
+| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.9.1`, 2026-12-28) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
 | `aghulas/weishaupt2mqtt` | `v0.7.0` (add-on `0.16.0`) | All-in-one MQTT bridge, definitions 4.9.0, `install` access level |
@@ -66,7 +66,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
-### Definitions 4.9.1: in release
+### Definitions 4.9.1: released 2026-12-28
 
 [Changelog](../CHANGELOG.md), "4.9.1". Compatible with 4.9.0, read only. From the readings of one owner of a WTC 25-A (03.15) with a WCM-FS 96.22:
 
@@ -76,7 +76,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 - **Register 13 of a WCM-FS without a manager** is the boiler's flow as broadcast, says the same owner; no definition before raw bytes are posted ([discoveries](discoveries.md)).
 - **The log answers the 28 other hidden reads of 03.15** that had no answer on record: bytes in the record and in `hypotheses/records.toml`, all still hypotheses. Every request of `ga315` has now been answered by a
   boiler. Closest to a confirmation: `AutomatSetpoints` (h449), `AutomatInputs` (h034), the fault history (h499, h506 to h511), each needs a value beside the bytes.
-- **Labels and descriptions**: all listed in [terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.1". The full bench (`scripts/release.sh`) runs before the publication.
+- **Labels and descriptions**: all listed in [terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.1". Not yet in the bridge, the add-on or the integration: they carry 4.9.0.
 
 ### Definitions 4.9.0: released 2026-12-27
 
