@@ -243,7 +243,9 @@ An alternate path
   system manager's programs at `15`, twins in `em1` at `50`). `message` may be a template on
   the groups of the entry's pattern (`DHWProgram{day}{slot}`), as `part_of` is. `field` may be
   left out for `part = "whole"`: the alternate then reads the whole twin, field by field, and its
-  fields (names and types) are the twin's.
+  fields (names and types) are the twin's. One register that holds the values of several public
+  messages names the others in `also`, a list of `{ circuit, message, field }` (from 4.9.1): one
+  twin for each field of the alternate, in order, each read whole.
 
 ebusd decodes each register as a message of its own and cannot add two of them: a counter in
 two registers is two messages, the thousands scaled by 1000 so that the counter is their sum.
@@ -252,7 +254,7 @@ The checks (`scripts/hypotheses.py`, `alternate_problems`) refuse the level `ser
 message without `alternate`, an `alternate` without the level on every line, a write line, a
 passive message, a hypothesis, and a twin that is missing, leveled, neither read nor passive (a
 written line only), a hypothesis, another alternate, without evidence, or without the field
-(without `field`: other fields than the alternate's). The metadata file publishes these messages
+(without `field`: other fields than the alternate's; with `also`: another number of twins than fields). The metadata file publishes these messages
 under the top-level key `alternates`, never under `messages`
 ([companion-contract.md](companion-contract.md), "Access levels").
 
@@ -286,6 +288,9 @@ Further uses: the three temperatures of `ga315` at `08` (4.7.1, twin `Status`) a
 (4.8.0, registers 3 and 2575, twins `PowerDemand` fields `dhwsettemp` and `ukn2`), evidence `ww-push-room-unit`;
 `AutomatDHWSetpoint` of `bc1` to `bc4` (h526, RAM `0x6f`, twin `PowerDemand` field `dhwsettemp`), evidence `heat-demand`. It has no
 fixture yet: the byte was read inside longer requests, and the request of this one byte has not been sent.
+
+`SystemTime` of `fs1` to `fs3` (4.9.1, register 9, hour and minute, twins `SystemHour` and `SystemMinute` through `also`), evidence
+`room-unit-time-register`.
 
 ## Batch 19 (2026-12-27)
 

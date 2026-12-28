@@ -815,6 +815,8 @@ def assemble(side, msgs, resolved, langs):
             o["alternate"] = {"message": hy.twin_of(m, r), "part": a["part"]}
             if "field" in a:
                 o["alternate"]["field"] = a["field"]
+            if "also" in a:
+                o["alternate"]["also"] = [{"message": hy.twin_of(m, r, b), "field": b["field"]} for b in a["also"]]
             alternates[key] = o
             continue
         out_msgs[key] = o

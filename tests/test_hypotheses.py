@@ -477,8 +477,45 @@ source = "manual p. 1"
         self.assertEqual(self.cross(whole), [])
         self.assertProblem(self.cross(whole.replace('"whole"', '"tens"')), "field optional for part whole only")
 
-    def test_build_keeps_alternates_out_of_messages(self):
-        self.alt()
+    # one read with two fields, each the value of a public message of its own
+    CSV_TWO = CSV_ALT.rstrip("\n") + ",second,,UCH,0=off;1=on,,,pump\n"
+    ALT_TWO = ALT.replace(" }", ', also = [{ message = "PumpState", field = "value" }] }')
+    TABLE_TWO = """
+[fields.pumpalt]
+value = { label = { en = "Pump", fr = "Pompe" } }
+second = { label = { en = "Pump again", fr = "Pompe, encore" } }
+"""
+
+    def two(self, alternate=ALT_TWO):
+        """The arguments of alt() for the read with two fields."""
+        entry = ENTRY_ALT.format(alternate=alternate).replace('evidence =', 'fields = "pumpalt"\nevidence =')
+        return {"csv": self.CSV_TWO, "entry": entry + self.TABLE_TWO}
+
+    def test_two_twins_one_for_each_field(self):
+        self.assertEqual(self.alt(**self.two()), [])
+        self.assertProblem(self.alt(alternate=self.ALT_TWO), "alternate names 2 twins for 1 fields")
+
+    def test_the_second_twin_is_checked_like_the_first(self):
+        def second(old, new):
+            head, tail = self.ALT_TWO.split("also")
+            return self.alt(**self.two(head + "also" + tail.replace(old, new)))
+        self.assertProblem(second("PumpState", "Pump"), "alternate names ka/Pump, which is no other message")
+        self.assertProblem(second("PumpState", "Mode"), "alternate names ka/Mode, which is no established public read")
+        self.assertProblem(second('"value"', '"state"'), "alternate names the field state that ka/PumpState does not have")
+
+    def test_also_needs_a_field_and_part_whole(self):
+        for old, new in (('"whole"', '"tens"'), (', field = "value", part', ", part"), ('also = [{', 'also = [{ part = "whole",')):
+            self.assertProblem(self.alt(**self.two(self.ALT_TWO.replace(old, new))), "alternate `also` is a list")
+
+    def test_build_publishes_the_second_twin(self):
+        doc = self.build(**self.two())
+        self.assertEqual(doc["alternates"]["ka/PumpAlt"]["alternate"],
+                         {"message": "ka/PumpState", "field": "value", "part": "whole",
+                          "also": [{"message": "ka/PumpState", "field": "value"}]})
+
+    def build(self, **kw):
+        """The metadata file of the sample with its alternate, valid against the schema."""
+        self.alt(**kw)
         out = os.path.join(self.root, "meta.json")
         env = dict(os.environ, EVIDENCE_DIR=self.ev_dir, HYPOTHESES_FILE=self.records)
         env.pop("DEFS_CHANNEL", None)
@@ -486,8 +523,14 @@ source = "manual p. 1"
                             self.en_tree, out, "--version", "4.1.0", "--commit", "abcdef1",
                             "--lang", f"fr={self.fr_tree}"], capture_output=True, text=True, env=env)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        v = subprocess.run([sys.executable, os.path.join(SCRIPTS, "validate-schema.py"),
+                            os.path.join(SCHEMAS, "metadata.schema.json"), out], capture_output=True, text=True)
+        self.assertEqual(v.returncode, 0, v.stdout + v.stderr)
         with open(out, encoding="utf-8") as f:
-            doc = json.load(f)
+            return json.load(f)
+
+    def test_build_keeps_alternates_out_of_messages(self):
+        doc = self.build()
         self.assertNotIn("ka/PumpAlt", doc["messages"])
         self.assertFalse(any(m.get("level") == "service" for m in doc["messages"].values()))
         a = doc["alternates"]["ka/PumpAlt"]
@@ -495,9 +538,6 @@ source = "manual p. 1"
         self.assertEqual(a["alternate"], {"message": "ka/PumpState", "field": "value", "part": "whole"})
         self.assertEqual(a["evidence"], ["sample"])
         self.assertNotIn("ka/PumpAlt", doc["open"]["poll"])
-        v = subprocess.run([sys.executable, os.path.join(SCRIPTS, "validate-schema.py"),
-                            os.path.join(SCHEMAS, "metadata.schema.json"), out], capture_output=True, text=True)
-        self.assertEqual(v.returncode, 0, v.stdout + v.stderr)
 
 
 # A grouped 50 22 read of two registers (check byte 0c over 7c 0c 7d 0c), and the proven single

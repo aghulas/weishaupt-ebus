@@ -461,28 +461,42 @@ def alternate_shape(a):
     """None when `alternate` is well formed, else what is wrong: {circuit, message, field, part},
     circuit optional (default: the circuit of the alternate path), message a name or a template on
     the groups of the entry's pattern, field optional for part whole (then the whole message,
-    field by field)."""
-    if not isinstance(a, dict) or set(a) - {"circuit", "message", "field", "part"} or \
+    field by field). A path that reads several public messages in one register names the others in
+    `also`, a list of {circuit, message, field}, one for each further field of the path, in order."""
+    twin = {"circuit", "message", "field"}
+    if not isinstance(a, dict) or set(a) - twin - {"part", "also"} or \
             not isinstance(a.get("message"), str) or a.get("part") not in ALTERNATE_PARTS or \
             ("circuit" in a and not isinstance(a["circuit"], str)) or \
             ("field" in a and not isinstance(a["field"], str)) or ("field" not in a and a["part"] != "whole"):
         return (f"alternate is {{circuit, message, field, part}}: circuit optional, field optional for part "
                 f"whole only, part one of {', '.join(ALTERNATE_PARTS)}")
+    if "also" in a:
+        also = a["also"]
+        if a["part"] != "whole" or "field" not in a or not isinstance(also, list) or not also or \
+                any(not isinstance(b, dict) or set(b) - twin or not {"message", "field"} <= set(b) or
+                    not all(isinstance(v, str) for v in b.values()) for b in also):
+            return ("alternate `also` is a list of {circuit, message, field}, circuit optional, beside a "
+                    "`field` and part whole")
     return None
 
 
-def twin_of(m, r):
+def twins_of(a):
+    """The twins an `alternate` names: its own, then those of `also`."""
+    return [a] + a.get("also", [])
+
+
+def twin_of(m, r, a=None):
     """The key of an alternate path's twin: the named circuit (default the path's own), the message
-    with the groups of the entry's pattern put in."""
-    a = r["e"]["alternate"]
+    with the groups of the entry's pattern put in. `a` is one of twins_of, by default the first."""
+    a = a or r["e"]["alternate"]
     return f"{a.get('circuit', m['circuit'])}/{a['message'].format(**r.get('groups', {}))}"
 
 
 def alternate_problems(msgs, resolved):
     """Problems of the alternate paths: the level service on every line of a proven, read-only
-    message whose entry names (`alternate`) the public message and field it duplicates, and on no
-    other message. The public message is read or passive (received, a broadcast), in the same
-    circuit or in the one `alternate` names."""
+    message whose entry names (`alternate`) the public message and field it duplicates (several, one
+    for each of its fields, with `also`), and on no other message. The public message is read or
+    passive (received, a broadcast), in the same circuit or in the one `alternate` names."""
     bad = []
     for key, m in msgs.items():
         lv = m.get("levels", {})
@@ -507,34 +521,38 @@ def alternate_problems(msgs, resolved):
         if shape:
             bad.append(f"{key}: {shape}")
             continue
-        try:
-            twin = twin_of(m, r)
-        except (KeyError, IndexError, ValueError) as err:
-            bad.append(f"{key}: alternate message {a['message']!r} uses {err}, which the pattern does not give")
-            continue
-        t = msgs.get(twin)
-        te = resolved.get(twin, {}).get("e", {})
-        if t is None or twin == key:
-            bad.append(f"{key}: alternate names {twin}, which is no other message"
-                       + ("" if "circuit" in a else " of the circuit"))
-            continue
-        # the twin is read, or received (a broadcast ebusd cannot poll: then the alternate is the
-        # one path a client can ask for)
-        if any(t.get("levels", {}).values()) or not (t["read"] or t["passive"]) or \
-                te.get("status") == "hypothesis" or "alternate" in te:
-            bad.append(f"{key}: alternate names {twin}, which is no established public read or passive message")
-        if not te.get("evidence"):
-            bad.append(f"{key}: alternate names {twin}, which has no evidence record")
-        names = [f["name"] for f in t["fields"]]
-        if "field" in a:
-            if a["field"] not in names:
-                bad.append(f"{key}: alternate names the field {a['field']} that {twin} does not have")
-        else:  # the whole message: every field of the path is a field of the twin, with its type
-            mine = [(f["name"], f["type"]) for f in m["fields"]]
-            theirs = [(f["name"], f["type"]) for f in t["fields"]]
-            if mine != theirs:
-                bad.append(f"{key}: alternate without field reads the whole of {twin}, whose fields differ "
-                           f"({[n for n, _ in mine]} against {names})")
+        own = [f["name"] for f in m["fields"] if not f["type"].startswith("IGN")]
+        if "also" in a and len(own) != len(twins_of(a)):
+            bad.append(f"{key}: alternate names {len(twins_of(a))} twins for {len(own)} fields: one for each, in order")
+        for a in twins_of(a):
+            try:
+                twin = twin_of(m, r, a)
+            except (KeyError, IndexError, ValueError) as err:
+                bad.append(f"{key}: alternate message {a['message']!r} uses {err}, which the pattern does not give")
+                continue
+            t = msgs.get(twin)
+            te = resolved.get(twin, {}).get("e", {})
+            if t is None or twin == key:
+                bad.append(f"{key}: alternate names {twin}, which is no other message"
+                           + ("" if "circuit" in a else " of the circuit"))
+                continue
+            # the twin is read, or received (a broadcast ebusd cannot poll: then the alternate is the
+            # one path a client can ask for)
+            if any(t.get("levels", {}).values()) or not (t["read"] or t["passive"]) or \
+                    te.get("status") == "hypothesis" or "alternate" in te:
+                bad.append(f"{key}: alternate names {twin}, which is no established public read or passive message")
+            if not te.get("evidence"):
+                bad.append(f"{key}: alternate names {twin}, which has no evidence record")
+            names = [f["name"] for f in t["fields"]]
+            if "field" in a:
+                if a["field"] not in names:
+                    bad.append(f"{key}: alternate names the field {a['field']} that {twin} does not have")
+            else:  # the whole message: every field of the path is a field of the twin, with its type
+                mine = [(f["name"], f["type"]) for f in m["fields"]]
+                theirs = [(f["name"], f["type"]) for f in t["fields"]]
+                if mine != theirs:
+                    bad.append(f"{key}: alternate without field reads the whole of {twin}, whose fields differ "
+                               f"({[n for n, _ in mine]} against {names})")
     return bad
 
 

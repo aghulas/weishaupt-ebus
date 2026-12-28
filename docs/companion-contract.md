@@ -757,6 +757,11 @@ top-level key `alternates`, keyed like `messages`, with the keys of a message pl
 another circuit), `field` (its field; absent when the alternate reads the whole twin, field by
 field, with the same field names) and `part` (`whole`; `remainder`, below 1000, and `thousands`, scaled by 1000, for a
 counter kept in two registers, the value being their sum; `tens`, the value in steps of 10).
+From 4.9.1 `alternate` may have the key `also`, a list of `{message, field}`: the message then reads
+several public messages at once, each whole. `message` and `field` are the twin of its first field,
+the entries of `also` those of the next ones, in order (`fs1/SystemTime`: `hour` is `fs1/SystemHour`,
+`minute` is `fs1/SystemMinute`). A consumer that does not know `also` sees the first twin only;
+one that validates with a copy of the schema of 4.9.0 or older rejects the whole file of 4.9.1 for this key, and needs the new copy first.
 Such a message is never in `messages`, `groups` or `open`. Additive: a consumer that does not
 know the key compares and polls `messages` as before and sees nothing of these messages, which
 its ebusd, not granted `service`, does not list either; one that validates with a copy of the
