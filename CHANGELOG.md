@@ -3,7 +3,7 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## 4.9.3 (not released)
+## 4.9.3 (2026-12-28)
 
 4.9.3: the hot-water switching differential of the room units can be written, and five settings of room unit 2 are marked as those of room unit 1. Compatible with 4.9.2: nothing public is renamed, retyped or removed.
 

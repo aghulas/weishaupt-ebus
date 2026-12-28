@@ -134,7 +134,7 @@ query = "find -f -l * -c fs3"
 lines = 192
 [[run.finds]]
 query = "find -f -w -l * -c fs3"
-lines = 143
+lines = 144
 
 [[run]]
 scan = "53"                                   # --scanconfig=53: the module of circuit 4

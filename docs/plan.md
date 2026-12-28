@@ -147,7 +147,6 @@ Open:
   years while a unit stands in Standby, to tell whether entering or leaving it clears them.
 - For the owner: "daily" for `DHWLegionellaDay` (on the panel, its number not seen on a device); day 0 of the holiday dates (taken, not written); the level of the summer-time dates of the room units (user level on the panel, `install` here);
   the lower end 30 s of `LegionellaCirculationTime` (`ka` starts at 180); `DHWLoadingPriority` of `fs1`, which the panel hides for a direct circuit.
-- Sharing not tried on `75`: `DHWSetbackTemp`, `DHWMaxTemp`.
 - `Adaptation`: the vendor tool writes the unit, then its module, with the telegram known ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)). Whether a module takes it after its unit is not tried.
 - **`HeatingCircuitType`, clients**: the change and the way back reset `GradientCurve` to a factory value on three circuits, and lowered `SupplyMaxTemp` from 75.0 to 65.0 on one. Before the bridge and the integration offer it, they should read both before, write them again and read them back when the type goes back, and ask for values that fit the new type when it stays, or warn. The vendor tool
   lowers `SupplyMaxTemp` to 50.0 for a floor type and does not raise it again ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)); what a unit does by itself then is not known.

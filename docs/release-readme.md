@@ -727,7 +727,7 @@ Counts, and where each comes from:
   `51.w.em2` and `52.w.em3` (138 numbers, 51 choices, 3 times of day; the six holiday dates of `fs2` counted), **252 program slots** (the five programs of
   `35.w.fs1` and of `f5.w.fs3`, the hot-water and circulation programs of `50.w.em1`) and the
   date and time broadcast. Each setting was changed on the test installation, read back with the
-  new value and restored: 93 up to 4.8.0, by one step, and 97 on 2026-12-27, to one other value,
+  new value and restored: 93 up to 4.8.0, by one step, and 97 on 2026-12-27 and 2 on 2026-12-28, to one other value,
   by a program that sends only the telegrams of its table through ebusd; for the programs, one slot of each of
   the 12 was, the others follow the same register scheme. The writes up to 4.8.0 went through ebusd with
   the files loaded, which sent each telegram only after matching it to a write line of the files.

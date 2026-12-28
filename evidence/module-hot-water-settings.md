@@ -8,7 +8,7 @@
 | `MaxDHWChargingTime` (P604) | 384 (`80 01`) | whole minutes, 0 = off | `em2`, `em3` | h427 |
 | `InputH1Function` (P402) | 2661 (`65 0a`) | 0 standby with frost protection, 1 heat source lock, 2 circulation request | `em2`, `em3` | h430 |
 
-Read only. Confirmed on the owner's word on 2026-12-24 by the rule "coding from the vendor's tool"
+Read only that day. Confirmed on the owner's word on 2026-12-24 by the rule "coding from the vendor's tool"
 ([hypotheses.md](../docs/hypotheses.md)): the coding from the tool on the simulator, the registers from real devices.
 
 ## Real devices answer the registers
@@ -46,7 +46,7 @@ bytes back and the screen showed the chosen values. 60 min as `3c 00` settles th
 - The tool showed 320 at the module only. For the room units the coding rests on the same register, the same real bytes (-3.0 K) and
   the system manager's register 320, which has this coding.
 - `fs4` to `fs8`: no reading on record; a hypothesis there since 2026-12-25 ([record](confirmed-hypotheses-bus-answers-2026-12-25.md)).
-- The real answers came from grouped requests, not from the messages' own.
+- The real answers of 2026-12-24 came from grouped requests, not from the messages' own. Since then 320 has been read on its own at `35`, `75` and `f5` ([record](write-tests-4-2026-12-28.md)).
 - The range of the tool's lists (-10.0 to -1.0 K; off, 10 to 180 min) is not enforced on reading. Since 2026-12-27 `em2` and `em3` write 320 and 384 with these
   ranges ([record](write-tests-2-2026-12-27.md)); since 2026-12-28 `fs1` and `fs3` write 320 with the same range ([record](write-tests-4-2026-12-28.md)). 2661 is not written by the definitions.
 - 2661 took 1 (heat source lock) and 0 again on both modules on 2026-12-27 ([record](write-tests-3-2026-12-27.md), lines 1 and 2). Both run a heating circuit; an effect was not seen.
