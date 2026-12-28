@@ -23,6 +23,11 @@ the status it broadcasts is decoded as `ob/Status` with the meaning of the oil a
 releases that ship 3.2.0, which move the entities; with an older client stay on 3.1.2. With plain
 ebusd, scripts that name the former keys or topics are to be changed ("Changes").
 
+**4.10.0 lets a client write one setting of a boiler**, the minimum pump speed (P42) of a gas boiler WTC-A with software 03.15. No client
+sees the write unless ebusd grants it the level `boiler`. **It rests on the report of one owner, and one thing was not seen on a real
+boiler: whether the boiler renews the check byte of its stored settings. If not, it may lock with fault 51.** Do not write it with ebusd
+alone ("A setting of a boiler", under "Write").
+
 **4.9.0 is not the last version before 5.0.0**, as its notice said: short versions 4.9.x, compatible with 4.9.0, come first. 5.0.0 changes names and values and has no date. Update the bridge and the integration before you install it ("Changes").
 
 **4.7.0 withdraws reads that 4.5.0 and 4.6.0 had made public**, because no device has answered them at these
@@ -306,6 +311,20 @@ first version to take definitions 4.x; its installer switch stays the gate.
 The MQTT bridge (see "Home Assistant: the MQTT bridge" above) and the Home Assistant integration
 [ha-weishaupt](https://github.com/aghulas/ha-weishaupt) do all this for you (build check, source
 address, read-back, a confirmation for the settings that act on the regulation).
+
+### A setting of a boiler (level `boiler`)
+
+`PumpSpeedMin` of `ga315` (P42, 20 to 99 %, not above P43) is the only setting of a boiler with a write line. It is not in the table
+below: it was not changed on a boiler by this project. One owner of a WTC 25-A with software 03.15 reports writing it this way and
+reading it back on the display slot and in the permanent memory; the raw answers were not given.
+
+The boiler keeps its settings in one block with a check byte. Whether it renews that byte after this write was not seen on a real
+boiler. A byte that does not fit may lock the boiler with fault 51 (settings not valid), at once or at its next start: no heating and
+no hot water until its settings are entered again.
+
+**Do not write it with ebusd alone.** The bridge Weishaupt2MQTT 0.8.0 (add-on 0.17.0) reads the block and its check byte before and
+after, follows the status of the boiler, and blocks further writes when something does not fit. It was tried on a simulated boiler
+only. Its option is off by default. ebusd shows and accepts the write line only with `--accesslevel=install;boiler`.
 
 ### What can be written
 
@@ -731,6 +750,7 @@ Counts, and where each comes from:
   by a program that sends only the telegrams of its table through ebusd; for the programs, one slot of each of
   the 12 was, the others follow the same register scheme. The writes up to 4.8.0 went through ebusd with
   the files loaded, which sent each telegram only after matching it to a write line of the files.
+  Not counted: `PumpSpeedMin` of `ga315`, whose write this project did not try ("A setting of a boiler").
   With the 2.x definitions the Home Assistant integration offered 83 of the 92: it left out
   `ControlVariation`, then a number, and the two holiday years of the three room units; which
   of them its 3.x versions offer, their release says. `ControlVariation` is a value list of four
@@ -796,6 +816,9 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.10.0, compatible with 4.9.3:** nothing public is renamed, retyped or removed.
+  **WTC-A 03.15 (`ga315`):** `PumpSpeedMin` (P42) and `PumpSpeedMax` (P43) can be read, and P42 can be written at the new level `boiler`, by a client that checks the boiler before and after. Read "A setting of a boiler" first: the write rests on one owner's report.
+  **Metadata:** risk class and level `boiler`, the proof `reported`, and `stored`, the place of a setting in the memory of the boiler. A client that does not know the class treats the setting as read only, as the bridge 0.7.0 and the integration 2.17.0 do.
 - **New in 4.9.3, compatible with 4.9.2:** nothing public is renamed, retyped or removed.
   **Room units `fs1` and `fs3`:** `DHWSwitchDiff`, the hot-water switching differential (P602), can be written, -10 to -1 K, at the level `install`. Where a system manager prepares the hot water, its own `DHWSwitchDiff` is the one in use.
   **Five settings of `fs2` are those of `fs1`** where one room unit serves circuits 1 and 2, as on the test installation: `SwitchOnAdvance`, `DHWSetbackTemp`, `DHWMaxTemp`, `ReducedOperation` and `DHWSwitchDiff`. They are still read on `fs2` and written on `fs1`; a client may drop the `fs2` entities.

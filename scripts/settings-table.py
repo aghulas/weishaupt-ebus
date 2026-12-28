@@ -9,8 +9,8 @@ value list), the step, the unit, the source address the devices take it from, an
 access level its write line carries (`install`: written only by a client granted it). A range that
 only the metadata holds (the CSV cannot carry a fractional bound on an integer register) is
 marked with an asterisk: ebusd does not enforce it. A setting without a range is marked "none":
-its values have no established meaning. Program slots and the date and time broadcast are left
-out. The output goes into docs/release-readme.md between the lines SETTINGS-TABLE-BEGIN and
+its values have no established meaning. Program slots, the date and time broadcast and the
+settings of a boiler (a section of their own) are left out. The output goes into docs/release-readme.md between the lines SETTINGS-TABLE-BEGIN and
 SETTINGS-TABLE-END.
 """
 import json
@@ -45,6 +45,8 @@ def table(data):
     rows = {}
     for m in msgs:
         if "write" not in m or m.get("kind") != "setting" or m["circuit"] == "broadcast":
+            continue
+        if m["write"].get("risk") == "boiler":  # has a section of its own in the notice, with what is not proven
             continue
         key = (m["name"],) + row_of(m)
         rows.setdefault(key, []).append(m["circuit"])

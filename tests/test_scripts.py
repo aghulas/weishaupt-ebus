@@ -594,6 +594,13 @@ class TestSettingsTable(unittest.TestCase):
             {"circuit": "fs2", "name": "RoomNormalTemp", "kind": "setting", "fields": [{"name": "value"}]},
         ]}
 
+    def test_a_setting_of_a_boiler_is_left_out(self):
+        meta = self.meta()
+        before = settings_table.table(meta)
+        meta["messages"].append({"circuit": "ga315", "name": "PumpSpeedMin", "kind": "setting", "fields": [{"name": "value"}],
+                                 "write": {"source": "31", "level": "boiler", "risk": "boiler", "min": 20, "max": 99}})
+        self.assertEqual(settings_table.table(meta), before)
+
     def test_rows_and_count(self):
         text, count = settings_table.table(self.meta())
         self.assertEqual(count, 7)  # program slot and read-only message left out

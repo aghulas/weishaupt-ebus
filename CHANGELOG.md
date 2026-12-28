@@ -3,6 +3,17 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## 4.10.0 (not released)
+
+4.10.0: the minimum pump speed (P42) of a gas boiler WTC-A with software 03.15 can be written, by a client that checks the boiler before and after. Compatible with 4.9.3: nothing public is renamed, retyped or removed.
+
+- **WTC-A 03.15 at address 08** (`ga315`): `PumpSpeedMin` (P42, 20 to 99 %, not above P43), read by everyone and written through the display slots of the automat (`50 04`), and `PumpSpeedMax` (P43), read only ([record](evidence/wtc-a-slot-writes.md)).
+  - **What this rests on.** One owner of a WTC 25-A with software 03.15 reports writing P42 this way and reading it back on the display slot and in the permanent memory; the raw answers were not given. **Not seen on a real boiler:** whether the boiler renews the check byte of its stored settings. The metadata says so: `proof` is `reported`, a new value, with `open` = `check-byte`.
+  - The write line carries the new ebusd level `boiler`. ebusd shows and accepts it only when started with `--accesslevel=install;boiler`.
+  - **Do not write it with ebusd alone.** The boiler keeps its settings with a check byte, and one that does not fit may lock it with fault 51 (settings not valid), at once or at its next start. The bridge weishaupt2mqtt 0.8.0, tried on a simulated boiler only, checks it before and after each write, and refuses while the burner is on, during a hot-water charge and beside a system manager.
+- **Metadata**: risk class and level `boiler`, the proof `reported`, and `stored`, the place of the setting in the memory of the boiler ([contract](docs/companion-contract.md), "Settings of a boiler"). P42 and P43 are labelled "Setting: …", apart from the two values of `InstallerParameters`, which reads them in the EEPROM. A client that does not know the class must treat the setting as read only.
+- No other boiler setting can be written: WTC-GB, WTC-OB and the other WTC-A softwares stay read only.
+
 ## 4.9.3 (2026-12-28)
 
 4.9.3: the hot-water switching differential of the room units can be written, and five settings of room unit 2 are marked as those of room unit 1. Compatible with 4.9.2: nothing public is renamed, retyped or removed.

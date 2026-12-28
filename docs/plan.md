@@ -66,6 +66,14 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### Definitions 4.10.0: prepared, not released
+
+[Changelog](../CHANGELOG.md), "4.10.0". Compatible with 4.9.3. One topic: the write of P42 on a WTC-A 03.15 ([record](../evidence/wtc-a-slot-writes.md)).
+
+- **It rests on an owner's report, not on a write observed by this project** (`proof` = `reported`, `open` = `check-byte`). The owner of this repository decided on 2026-12-28 to go on without waiting for the trial on a real boiler. The write has a level of its own, `boiler`, that nothing grants by default.
+- Open: raw answers of a write of P42 on a WTC 25-A, the block `0x17` to `0x3c` before, right after and two minutes after, and the status meanwhile. They settle whether the automat renews the check byte. If it does not, the write has to be decided again.
+- With it: the bridge 0.8.0, the add-on 0.17.0 and the integration 2.19.0. Older versions load the metadata and do not offer the write.
+
 ### Definitions 4.9.3: released 2026-12-28
 
 [Changelog](../CHANGELOG.md), "4.9.3". Compatible with 4.9.2. One topic: the fourth write session on the room units ([record](../evidence/write-tests-4-2026-12-28.md)).
