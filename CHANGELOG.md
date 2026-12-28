@@ -3,7 +3,7 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## 4.10.0 (not released)
+## 4.10.0 (2026-12-28)
 
 4.10.0: the minimum pump speed (P42) of a gas boiler WTC-A with software 03.15 can be written, by a client that checks the boiler before and after. Compatible with 4.9.3: nothing public is renamed, retyped or removed.
 
