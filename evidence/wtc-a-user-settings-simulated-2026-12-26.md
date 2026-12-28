@@ -103,7 +103,8 @@ These are h622 to h624, hidden.
 
 ## Not verified
 
-- That a real automat takes any of these writes. The definitions have none.
+- That a real automat takes any of these writes. The definitions have none. The heating-specialist tab was written on the simulator on
+  2026-12-28 ([record](vendor-tool-boiler-writes-simulated-2026-12-28.md)).
 - The meaning of the state byte on a boiler with room units.
 - The flow setpoints of the 03.15, the hot-water setpoint of the 12.00, winter operation on both: shown, never sent.
 - The three requests of h622 to h624: the tool asks for the same bytes in the two longer requests above.

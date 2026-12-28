@@ -78,6 +78,8 @@ transfer error, no check error; each telegram sent once; every value shown as se
 
 What a real automat puts in `50 02`, and whether it takes these writes, stays unknown.
 
+The same on a 03.15, a 02.16 and a 12.00, with refusals, missing answers and what they leave in memory: [record of 2026-12-28](vendor-tool-boiler-writes-simulated-2026-12-28.md).
+
 ## Date
 
 2026-12-24.

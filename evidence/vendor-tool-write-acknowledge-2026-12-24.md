@@ -50,7 +50,8 @@ After each `50 01` of the tool, within 2 s:
 | 4 | `00`, `aa` | ACK for the tool, SYN |
 
 For an automat at master `13` the CRC is `76`. To try a refusal, send `03 ff 50 02 01 01 52`: the tool should repeat at once,
-four telegrams in all.
+four telegrams in all. **Tried on 2026-12-28**: four in all, but only the second
+and the fourth follow at once; the third comes a second later, even when the second was accepted ([record](vendor-tool-boiler-writes-simulated-2026-12-28.md)).
 
 ## Result 1b: what one Write sends (window of the WTC-A 03.xx, Heating engineer)
 
@@ -64,7 +65,8 @@ four telegrams in all.
    (`0x5f14f5`–`0x5f1555`). Several may share a telegram.
 5. Each telegram goes out only after the one before was accepted. **No read-back** after the last (`0x5ee370`–`0x5ee3b7`).
 
-If no byte changed, the tool asks, then writes the whole block in both areas (`0x5f1557`–`0x5f1621`).
+If no byte changed, the tool asks, then writes the whole block in both areas (`0x5f1557`–`0x5f1621`). A check byte that is wrong in memory counts as a change: on
+2026-12-28 the tool then sent the right one and its RAM copy, without a question ([record](vendor-tool-boiler-writes-simulated-2026-12-28.md)).
 
 **[computed]** For the change tried on the simulator (`0x19` from `e5` to `e7`; the check byte of the block goes from `c8`, as
 the simulator held it, to `6b`):
@@ -112,8 +114,10 @@ that contradicts the code read here. The row of the system manager is right for 
 ## Not verified
 
 - No `50 02` telegram of a real automat is on record. On the simulated bus the `b` build takes the answer above and sends what result 1b
-  says ([third run](vendor-tool-simulated-writes-2026-12-24.md)). A refusal (first data byte not `00`) was not tried.
-- Result 1b was read for the 03.xx window only; other WTC-A software has other windows.
+  says ([third run](vendor-tool-simulated-writes-2026-12-24.md)). A refusal (first data byte `01`) was
+  tried on 2026-12-28 ([record](vendor-tool-boiler-writes-simulated-2026-12-28.md)).
+- Result 1b was read for the 03.xx window only; other WTC-A software has other windows. On the simulator the 02.16 and the 12.00 write in the same
+  order; the 02.16 added two bytes of unknown meaning once ([record](vendor-tool-boiler-writes-simulated-2026-12-28.md)).
 - Whether a manager with other software than 266.xx really stores the start in the low byte.
 
 ## Date

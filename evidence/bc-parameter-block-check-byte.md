@@ -110,7 +110,8 @@ Computed 2026-12-01 from reads of 2026-11-22 and 2026-11-29.
   ([automat-firmware-tables.md](automat-firmware-tables.md)).
 - **What the automat does with it.** Whether it checks the byte, when, and what it does with a
   block whose byte is wrong (the old catalogue names fault F51; not seen here). No block with a
-  wrong byte was ever read.
+  wrong byte was ever read. What the vendor tool does with one, on a simulated WTC-A:
+  [record of 2026-12-28](vendor-tool-boiler-writes-simulated-2026-12-28.md).
 - **Any write.** The byte was only seen to follow changes made on the boiler display. Nothing
   here says that writing a parameter and this byte over the bus would be taken, and the project
   does not write to the boilers (rule 7).

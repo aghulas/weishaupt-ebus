@@ -100,7 +100,8 @@ in the trace (vendor-analysis, outside the repository).
 - **The WTC-OB window** writes registers with `50 23` (`<check> <reg lo> <reg hi> <value lo>
   <value hi>`), as ebusd does; the oil boiler window (`TFrmWTO`) uses the same `50 01` layer as
   the gas boilers. The tool has no device file for the WTC-OB 05.20 of the bench, so neither can
-  run there.
+  run there. *Since 2026-12-28, on a simulated 04.10*: the window uses both services, `50 23` for register settings and `50 01` for memory settings
+  ([record](vendor-tool-boiler-writes-simulated-2026-12-28.md)).
 - **The generation-5 automat (WTC-GB, symbol files `WH*928`).** Its symbol file has no
   first-generation menu-block names; its end-user fields are EEPROM `0x300`–`0x303`
   (flow setpoint, setback, DHW setpoint, summer/winter), check byte `EEA_MAINPARACRC` at `0x304`,

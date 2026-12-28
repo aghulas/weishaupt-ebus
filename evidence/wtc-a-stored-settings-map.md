@@ -17,6 +17,9 @@ The tool names each setting by its place in the automat's RAM. The stored copy l
 | 03.xx (03.06, 03.15) | RAM - `0x69` | 15 of 15: P20, P30, P31, P32, P34, P36, P37, P38, P41, P42, P43, P50, P51, P52, P53 |
 | 12.00 | RAM - `0x92` | 6 of 6 whose byte moved with the panel: P31, P32, P34, P37, P41, P42 (P11, P36, P38 and P43 are defined from the same table, so they do not count) |
 
+The tool writes the copies at these distances: `0x19` and `0x3c` on 03.15 and 12.00, and on 02.16 at + `0x69`, on the simulator
+([record](vendor-tool-boiler-writes-simulated-2026-12-28.md)).
+
 Both land on the same EEPROM layout, `0x17` to `0x3b`, for the parameters the two tables share.
 
 **Independent agreement on 12.00**, on the WTC 45-A of

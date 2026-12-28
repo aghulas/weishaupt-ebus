@@ -44,6 +44,7 @@ Read only, no write. The window that opened by itself after the scan could not r
 ## Not seen
 
 - **Heating-specialist and system tabs**: the tool said the firmware differs, asked for nothing in their EEPROM blocks and left most fields empty. Just before it had asked for two bytes at
-  `0xf1` of memory area 5, which the simulator answers `00 00`; that is probably what it compares. The parameters A1 to A40 in EEPROM `0x97` to `0xac` are therefore not checked.
+  `0xf1` of memory area 5, which the simulator answers `00 00`; that is probably what it compares (with `30 34`, "04", the
+  heating-specialist tab filled its fields and wrote, [2026-12-28](vendor-tool-boiler-writes-simulated-2026-12-28.md)). The parameters A1 to A40 in EEPROM `0x97` to `0xac` are therefore not checked.
 - **Parameters A17 to A43**: asked by register, as in the definitions, but the simulated automat held no value for them.
 - **Fault history**: made of partial readings, so its coding is not checked here.

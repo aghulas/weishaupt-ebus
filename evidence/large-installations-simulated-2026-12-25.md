@@ -113,7 +113,7 @@ boiler changed.
 The address is the one read in the code beforehand: the user block of the EEPROM starts at `0xc3`, its copy in XRAM at `0xe2ec`, and the setting is the fifth byte of both (`0xc7`, `0xe2f0`).
 
 The Read that follows takes the EEPROM block at `0xc3` again. The simulator does not copy one to the other, so it still answered `19`. Whether, and when, a real oil boiler copies the value to its EEPROM and
-renews the check byte `0xce` is not shown here. No other boiler changed.
+renews the check byte `0xce` is not shown here. The heating-specialist tab does the same with its memory settings ([record](vendor-tool-boiler-writes-simulated-2026-12-28.md)). No other boiler changed.
 
 On the screen the field went back to 25 °C after the Read, with no message: on the simulator the tool gives no sign that the value it reads back is not the one it sent. "Unterschiedliche Firmware" did not
 appear on this tab.

@@ -66,7 +66,7 @@ installations.
 |---|---|---|
 | WTC first generation and boards 362 / 363 / 364 / WCM45 (`TFrmWCM`, `TFrmWCM362FW1`, `TFrmWCM363`, `TFrmWCM364`, `TFrmWCM45`) | End user: menu block `EEAEPM…` with RAM copy (W6b of the batches); Heating engineer: installer block with RAM copy (WCM45 and the first generation also XRAM), guards on NG_BR_MIN, P36 against S4, P36 ≤ P37 / P38 / A11, P43 ≥ P42; Manufacturer: constant block plus options byte plus the key's address bytes, behind the key; Statistic Clear: the fault counters (the 363 also the maintenance bytes and an XRAM command); Error history Clear: the history block; Io setpoint: three EEPROM bytes, one RAM, one XRAM; Io parameters: three blocks with their check bytes | comparison record: zero fill without confirmation |
 | Oil boiler (`TFrmWTO`) | End user and Heating engineer as above (guards P36 ≥ S11, P36 ≤ P37 / P38, P37 / P38 ≤ S10, P43 ≥ P42, P60 between S11 and S10); Manufacturer: six EEPROM items, **no key check found**; Statistic Clear: the fault counters, the ignition and stroke counters, the maximum flow temperature; Error history Clear; system parameters (A21, A23, A27 against S11 / S10) | |
-| WTC-OB (`TFrmWTO_OB`) | End user and Heating engineer (P36 ≤ P37, P43 ≥ P42, P78 against P77), system parameters (A7 against P42–P45), identification parameters, each block with a check byte; Statistic Clear; Error history Clear (history block and its XRAM index); history release (after a confirmation) | the block writes use the `50 01` items (EEPROM, XRAM and the area-6 code); the comparison record reads the window's writes as `50 23`, which may hold for its 24 register fields. Which service each button sends is **open** |
+| WTC-OB (`TFrmWTO_OB`) | End user and Heating engineer (P36 ≤ P37, P43 ≥ P42, P78 against P77), system parameters (A7 against P42–P45), identification parameters, each block with a check byte; Statistic Clear; Error history Clear (history block and its XRAM index); history release (after a confirmation) | the block writes use the `50 01` items (EEPROM, XRAM and the area-6 code); the comparison record reads the window's writes as `50 23`, which may hold for its 24 register fields. **Since 2026-12-28**: the Heating engineer Write uses both, `50 01` (code 6, no EEPROM, no check byte) for P40 and P41, `50 23` for P36 and P39 ([record](vendor-tool-boiler-writes-simulated-2026-12-28.md)); the End user Write `50 01` (code 6); the other buttons not seen |
 
 ## Register windows (service `09 03`, master `ff`)
 
@@ -100,6 +100,9 @@ Release 4.0.0 writes registers only (`50 23` with its check byte: 124 lines on e
 17 on `15`, 17 on `75`, 7 on each heating module); **no `50 01` and no write to `08`, `18`,
 `38`, `78`**. None of the boiler write paths above has a fork counterpart; the register windows
 write the same registers with `09 03` where the fork uses `50 23` (comparison record).
+
+*Sent to the simulator since: the Heating engineer Write of the WTC-A 02.16, 03.06, 03.15 and 12.00 and of the WTC-OB, with refusals and
+missing answers ([record](vendor-tool-boiler-writes-simulated-2026-12-28.md)). The Write of the generation 5 stays refused by the tool.*
 
 ## Behaviours never to copy (added to the lists of the two earlier records)
 
