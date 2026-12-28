@@ -1868,3 +1868,26 @@ Descriptions (`src/<lang>.yaml`):
 | `SystemTime` | clock of the room unit, hour and minute in one register; SystemHour and SystemMinute | horloge de la commande à distance, heure et minute dans un seul registre ; SystemHour et SystemMinute | Uhr der Fernbedienstation, Stunde und Minute in einem Register; SystemHour und SystemMinute | klok van de afstandsbedieningseenheid, uur en minuut in één register; SystemHour en SystemMinute | zegar modułu pokojowego, godzina i minuta w jednym rejestrze; SystemHour i SystemMinute | orologio dell'unità ambiente, ora e minuto in un solo registro; SystemHour e SystemMinute |
 | its field `hour` | hour of the clock | heure de l'horloge | Stunde der Uhr | uur van de klok | godzina zegara | ora dell'orologio |
 | its field `minute` | minute of the clock | minute de l'horloge | Minute der Uhr | minuut van de klok | minuta zegara | minuto dell'orologio |
+
+## Labels and descriptions of 4.9.2 (proposed 2026-12-28)
+
+Record: [room-unit-boiler-flow-register.md](room-unit-boiler-flow-register.md). Not accepted by the owner yet.
+
+| Where | en | fr | de | nl | pl | it |
+|---|---|---|---|---|---|---|
+| entry `BoilerSupplyTemp` of `fs1` to `fs3` (new, level `service`; the label of the hidden `FbBoilerSupplyTemp`, the same register of a WCM-FB) | Boiler flow temperature | Température de départ de la chaudière | Kessel-Vorlauftemperatur | Vertrektemperatuur ketel | Temperatura zasilania kotła | Temperatura di mandata caldaia |
+| its description (`src/<lang>.yaml`) | flow temperature of the boiler as the room unit holds it, on a unit without a system manager; Status SupplyTemp of the boiler | température de départ de la chaudière telle que la commande à distance la garde, sur une commande sans manager de cascade ; Status SupplyTemp de la chaudière | Vorlauftemperatur des Kessels, wie die Fernbedienstation sie führt, an einer Station ohne Kaskadenmanager; Status SupplyTemp des Kessels | vertrektemperatuur van de ketel zoals de afstandsbedieningseenheid die bewaart, op een eenheid zonder cascademanager; Status SupplyTemp van de ketel | temperatura zasilania kotła przechowywana w module pokojowym, na module bez menedżera kaskady; Status SupplyTemp kotła | temperatura di mandata della caldaia come la conserva l'unità ambiente, su un'unità senza gestore di cascata; Status SupplyTemp della caldaia |
+
+**Kept: "Stookcurves-steilheid (P22)".** The five messages with P22 (`ob`, `ga12`, `ga216`, `ga306`, `ga315`) have the same Dutch label, and the table of the WTC-OB parameters above lists it among the names taken as printed in OB-nl
+(p. 46–49). The setting without a P number, `GradientCurve`, reads "Steilheid van de stookcurve". The manual was not opened again on 2026-12-28.
+
+**Terms that differ between labels, none changed.** Entries of `metadata/weishaupt.toml` whose label has the term:
+
+| Thing | Terms and counts |
+|---|---|
+| system manager | en: system manager 10, cascade manager 5. pl: menedżer systemu 10, menedżer kaskady 5. it: gestore di sistema 10, gestore di cascata 5. fr, de, nl: one term, 15 |
+| room unit | de: Fernbedienstation 27, Fernbedienung 2. nl: afstandsbedieningseenheid 27, afstandsbediening 2. fr: commande à distance 29, "via WCM-FS" 2 |
+| heating module | en: heating module 9. fr, de, nl: one full term ("module d'extension" 10, "Erweiterungsmodul" 11, "uitbreidingsmodule" 11), and the short "(module)", "(Modul)" of three labels |
+| changeover valve | en: changeover valve 5, diverter valve 5. fr: vanne d'inversion 8, vanne 3 voies 2. de: Umschaltventil 7, Dreiwegeventil 3. nl: omschakelklep 7, drie-weg-ventiel 3 |
+| gas and solenoid valve | nl: gasventiel 15, gasklep 6 ("rookgasklep", the flue flap, not counted); magneetventiel 3, magneetklep 2 |
+| heating curve | en: gradient 9, steepness 5. de: Heizkennlinie 10, Heizkurve 10. nl: "Steilheid van de stookcurve" 9, "Stookcurves-steilheid" 5 |
