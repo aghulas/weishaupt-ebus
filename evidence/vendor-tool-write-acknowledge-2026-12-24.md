@@ -65,8 +65,9 @@ and the fourth follow at once; the third comes a second later, even when the sec
    (`0x5f14f5`–`0x5f1555`). Several may share a telegram.
 5. Each telegram goes out only after the one before was accepted. **No read-back** after the last (`0x5ee370`–`0x5ee3b7`).
 
-If no byte changed, the tool asks, then writes the whole block in both areas (`0x5f1557`–`0x5f1621`). A check byte that is wrong in memory counts as a change: on
-2026-12-28 the tool then sent the right one and its RAM copy, without a question ([record](vendor-tool-boiler-writes-simulated-2026-12-28.md)).
+If no byte changed, the tool asks, then writes the whole block in both areas (`0x5f1557`–`0x5f1621`). On the simulator on 2026-12-28, with a
+wrong check byte in memory and no change, the tool sent the right one and its RAM copy, without a question ([record](vendor-tool-boiler-writes-simulated-2026-12-28.md));
+so a wrong check byte seems to count as a change (inferred).
 
 **[computed]** For the change tried on the simulator (`0x19` from `e5` to `e7`; the check byte of the block goes from `c8`, as
 the simulator held it, to `6b`):

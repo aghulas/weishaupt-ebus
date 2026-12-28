@@ -222,7 +222,8 @@ Not breaking, but labels to accept: "(P32)" and "(P34)" on `FlowDifferential` an
 - **Writes of the WTC-A** ([record](../evidence/vendor-tool-simulated-writes-2026-12-24.md)): with `50 02` from the simulated automat the tool
   writes, in the order read in its code. Open: a `50 02` of a real automat; no definition writes these settings.
 - **Boiler settings written, refused and left half done, on the simulator** ([record](../evidence/vendor-tool-boiler-writes-simulated-2026-12-28.md), 2026-12-28): WTC-A 02.16, 03.15 and
-  12.00, WTC-OB 04.10. A Write cut short leaves a block that does not check; repeating it without a change repairs the EEPROM, not the copy in RAM. The record
+  12.00, WTC-OB 04.10. A Write cut short at the check byte leaves an EEPROM block that does not check; a Write without a change then repairs
+  the EEPROM, not the copy in RAM. Cut short at the RAM copies, the EEPROM is new and the RAM old, and the next Read shows no message. The record
   ends with a proposal for a write path of our own: the owner's decision, nothing is started. Open, for a real boiler (writes by its operator only):
   - WTC-A: what follows a `50 01` on the bus (a recording of one Write of the vendor tool would show it), and whether the RAM copy is needed;
   - WTC-A: whether the automat renews the check byte by itself, and what it does with a block that does not check;

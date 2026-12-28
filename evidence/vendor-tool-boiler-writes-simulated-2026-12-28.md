@@ -162,7 +162,7 @@ after the Write, rebuilt from the log.
 |---|---|---|
 | 151 | 150 | P34 5, no message |
 | 153, 156 | 152, 155 | "CRC-Error!", P34 7; once the box is closed every field is filled and Read and Write can be used (checked in 156) |
-| 159 | 158 | P34 7, **no message**: the Read asks the EEPROM only, so the old value in RAM does not show |
+| 159 | 158 | P34 7, **no message**: the Read asks for the EEPROM block and one XRAM byte (`0x27`), not for the copy in RAM, so the old value there does not show |
 
 While a message box is open the whole window looks greyed. A first note that the fields were greyed after the faults came from that.
 
@@ -207,8 +207,10 @@ back by hand.
 | 03.15 | EEPROM address + `0x69` | `0x19`, `0x1f`, `0x22`, `0x3c` |
 | 12.00 | EEPROM address + `0x92` | `0x19` at `0xab`, `0x3c` at `0xce` |
 
-Values, order and check bytes are those computed beforehand. The Read showed 7, then 5, on the 02.16. On the 12.00 the Read was answered with the
-written bytes; what the screen showed is not noted. The 12.00 also gets the read of RAM `0x41` before a Write; the 02.16 does not.
+Values, order and check bytes are those computed beforehand. The Read showed 7, then 5, on the 02.16. On the 12.00 the Read after 192
+showed 7; of the 43 fields only P34 had changed, with no warning and no check error. After 193 the Read was answered with the starting bytes; the
+screen of that step is not noted. With each Read of this tab the tool also asks for XRAM `0xf10d`, which the simulator did not know and gave as `00`.
+The 12.00 also gets the read of RAM `0x41` before a Write; the 02.16 does not.
 
 ### The range check covers the whole tab
 

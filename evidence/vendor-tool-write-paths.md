@@ -101,8 +101,9 @@ Release 4.0.0 writes registers only (`50 23` with its check byte: 124 lines on e
 `38`, `78`**. None of the boiler write paths above has a fork counterpart; the register windows
 write the same registers with `09 03` where the fork uses `50 23` (comparison record).
 
-*Sent to the simulator since: the Heating engineer Write of the WTC-A 02.16, 03.06, 03.15 and 12.00 and of the WTC-OB, with refusals and
-missing answers ([record](vendor-tool-boiler-writes-simulated-2026-12-28.md)). The Write of the generation 5 stays refused by the tool.*
+*Sent to the simulator since: the Heating engineer Write of the WTC-A 03.06 ([record of 2026-12-24](vendor-tool-simulated-writes-2026-12-24.md)),
+and of the WTC-A 02.16, 03.15 and 12.00 and the WTC-OB ([record of 2026-12-28](vendor-tool-boiler-writes-simulated-2026-12-28.md)). In the second record
+refusals and a missing answer were tried on the 03.15 only. The Write of the generation 5 stays refused by the tool.*
 
 ## Behaviours never to copy (added to the lists of the two earlier records)
 
