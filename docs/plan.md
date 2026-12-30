@@ -16,8 +16,8 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 | `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.10.1`, 2026-12-30) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
-| `aghulas/weishaupt2mqtt` | `v0.8.1` (add-on `0.17.1`, with the bridge 0.8.0) | All-in-one MQTT bridge, definitions 4.10.0, `install` access level |
-| `aghulas/ha-weishaupt` | `v2.22.1` | Home Assistant integration, definitions 4.10.0 in 6 languages |
+| `aghulas/weishaupt2mqtt` | `v0.8.2` (add-on `0.17.2`) | All-in-one MQTT bridge, definitions 4.10.1, `install` access level |
+| `aghulas/ha-weishaupt` | `v2.22.2` | Home Assistant integration, definitions 4.10.1 in 6 languages |
 
 ### Open pull requests
 
@@ -71,7 +71,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 [Changelog](../CHANGELOG.md), "4.10.1". Compatible with 4.10.0, metadata only. One topic: what a missing sensor reads ([record](../evidence/wtc-ob-20a-25a-owner-report.md)).
 
 - Open: the raw bytes and the scan of the WTC-OB 25-A H-O, `VersionMajor` of a WCM-FS 96.34, P12 (asked on `aghulas/weishaupt-ebus#23`, 2026-12-30). With the bytes, a profile of the bench.
-- To do in the bridge and the integration: carry the metadata of 4.10.1 with their next version.
+- Carried by the bridge 0.8.2 (add-on 0.17.2) and the integration 2.22.2, both released 2026-12-30.
 
 ### Definitions 4.10.0: released 2026-12-28
 
