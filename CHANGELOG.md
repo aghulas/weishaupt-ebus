@@ -3,6 +3,16 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## 4.10.1 (not released)
+
+4.10.1: a client can tell a missing sensor from a temperature in four more readings. Compatible with 4.10.0: nothing public is renamed, retyped or removed, and no write is added. **Only the metadata changes**: the CSV files are those of 4.10.0.
+
+- **Missing sensors (metadata)**, from two oil boilers read by their owner ([#23](https://github.com/aghulas/weishaupt-ebus/issues/23), [record](evidence/wtc-ob-20a-25a-owner-report.md)) and from the vendor's software:
+  - **Room units `fs1` to `fs8`**: `RoomTemp` and `OutsideTemp` read -100.0 when the unit has no value (`absent`). For `OutsideTemp` this was seen on the test installation, on a unit that had lost it for a moment.
+  - **Oil boiler WTC-OB** (`ob` to `ob_5`): `DHWTemp` reads -40.0 (`absent`), and `dhwtemp` in the entries of the fault history -60, -50 or -40 (`absent_below` -39).
+  - ebusd itself goes on printing the number. A client shows no value once it carries this metadata; no released bridge or integration does yet.
+- **Evidence only**: a room unit WCM-FS 27.30 gives 327 as `VersionMajor`, like a 27.26 ([record](evidence/room-unit-or-module.md)); the weekly legionella charge of 2026-12-28 reached 59.7 °C while the room units were on holiday ([record](evidence/client-writes-2026-12-28.md)).
+
 ## 4.10.0 (2026-12-28)
 
 4.10.0: the minimum pump speed (P42) of a gas boiler WTC-A with software 03.15 can be written, by a client that checks the boiler before and after. Compatible with 4.9.3: nothing public is renamed, retyped or removed.

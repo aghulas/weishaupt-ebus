@@ -66,6 +66,13 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### Definitions 4.10.1: prepared 2026-12-30, not released
+
+[Changelog](../CHANGELOG.md), "4.10.1". Compatible with 4.10.0, metadata only. One topic: what a missing sensor reads ([record](../evidence/wtc-ob-20a-25a-owner-report.md)).
+
+- Open: the raw bytes and the scan of the WTC-OB 25-A H-O, `VersionMajor` of a WCM-FS 96.34, P12 (asked on `aghulas/weishaupt-ebus#23`, 2026-12-30). With the bytes, a profile of the bench.
+- To do in the bridge and the integration: carry the metadata of 4.10.1 with their next version.
+
 ### Definitions 4.10.0: released 2026-12-28
 
 [Changelog](../CHANGELOG.md), "4.10.0". Compatible with 4.9.3. One topic: the write of P42 on a WTC-A 03.15 ([record](../evidence/wtc-a-slot-writes.md)).

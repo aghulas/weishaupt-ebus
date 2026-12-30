@@ -817,6 +817,9 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.10.1, compatible with 4.10.0:** nothing public is renamed, retyped or removed, and no write is added. Only the metadata changes; the CSV files are those of 4.10.0.
+  **Missing sensors:** the metadata now says which number means "no value" for `RoomTemp` and `OutsideTemp` of the room units (-100.0), for `DHWTemp` of the oil boiler WTC-OB (-40.0) and for the hot-water temperature in its fault history (-60, -50 or -40).
+  **Clients:** ebusd prints these numbers as before. The bridge and the integration show no value instead once they carry the metadata of 4.10.1.
 - **New in 4.10.0, compatible with 4.9.3:** nothing public is renamed, retyped or removed.
   **WTC-A 03.15 (`ga315`):** `PumpSpeedMin` (P42) and `PumpSpeedMax` (P43) can be read, and P42 can be written at the new level `boiler`, by a client that checks the boiler before and after. Read "A setting of a boiler" first: the write rests on one owner's report.
   **Metadata:** risk class and level `boiler`, the proof `reported`, and `stored`, the place of a setting in the memory of the boiler. A client that does not know the class treats the setting as read only, as the bridge 0.7.0 and the integration 2.17.0 do.
