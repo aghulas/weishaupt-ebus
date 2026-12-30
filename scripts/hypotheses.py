@@ -532,17 +532,17 @@ def alternate_problems(msgs, resolved):
         own = [f["name"] for f in m["fields"] if not f["type"].startswith("IGN")]
         if "also" in a and len(own) != len(twins_of(a)):
             bad.append(f"{key}: alternate names {len(twins_of(a))} twins for {len(own)} fields: one for each, in order")
-        for a in twins_of(a):
+        for alt in twins_of(a):
             try:
-                twin = twin_of(m, r, a)
+                twin = twin_of(m, r, alt)
             except (KeyError, IndexError, ValueError) as err:
-                bad.append(f"{key}: alternate message {a['message']!r} uses {err}, which the pattern does not give")
+                bad.append(f"{key}: alternate message {alt['message']!r} uses {err}, which the pattern does not give")
                 continue
             t = msgs.get(twin)
             te = resolved.get(twin, {}).get("e", {})
             if t is None or twin == key:
                 bad.append(f"{key}: alternate names {twin}, which is no other message"
-                           + ("" if "circuit" in a else " of the circuit"))
+                           + ("" if "circuit" in alt else " of the circuit"))
                 continue
             # the twin is read, or received (a broadcast ebusd cannot poll: then the alternate is the
             # one path a client can ask for)
@@ -552,9 +552,9 @@ def alternate_problems(msgs, resolved):
             if not te.get("evidence"):
                 bad.append(f"{key}: alternate names {twin}, which has no evidence record")
             names = [f["name"] for f in t["fields"]]
-            if "field" in a:
-                if a["field"] not in names:
-                    bad.append(f"{key}: alternate names the field {a['field']} that {twin} does not have")
+            if "field" in alt:
+                if alt["field"] not in names:
+                    bad.append(f"{key}: alternate names the field {alt['field']} that {twin} does not have")
             else:  # the whole message: every field of the path is a field of the twin, with its type
                 mine = [(f["name"], f["type"]) for f in m["fields"]]
                 theirs = [(f["name"], f["type"]) for f in t["fields"]]
