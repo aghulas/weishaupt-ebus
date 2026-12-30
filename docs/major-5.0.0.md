@@ -6,7 +6,7 @@ integration 2.19.0.
 
 **Decided on 2026-12-27: 5.0.0 has no date; short versions 4.9.x may come first**, each with what contributors have just proved and
 compatible with 4.9.0. The notice of 4.9.0, written before that, calls it the last version before 5.0.0; the notes of 4.9.1 correct it.
-There is no 4.10. 4.9.0 says in its notice what will change,
+Versions 4.10.x follow the same rule. 4.9.0 says in its notice what will change,
 and the bridge and the integration released with it already accept 5.0.0 (steps 2 and 3 of "Order of work"). Which rows of the table
 enter 5.0.0 is not decided yet; a row without its proof waits for the next first number.
 

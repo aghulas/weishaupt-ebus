@@ -3,7 +3,7 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## 4.10.1 (not released)
+## 4.10.1 (2026-12-30)
 
 4.10.1: a client can tell a missing sensor from a temperature in four more readings. Compatible with 4.10.0: nothing public is renamed, retyped or removed, and no write is added. **Only the metadata changes**: the CSV files are those of 4.10.0.
 
