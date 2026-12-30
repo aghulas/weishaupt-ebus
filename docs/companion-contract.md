@@ -278,7 +278,8 @@ messages of a module for software 23.xx and 67.xx at `1c`). A client that made a
   The Home Assistant integration up to 2.13.1 does not, when connected directly to ebusd: after three tries it shows the
   counters as unknown until its next reading, up to an hour later. ebusd's own MQTT publishes nothing for a refused answer.
 - `absent` (from 0.5.12): the decoded value this field reads when its sensor is not fitted,
-  -40.0 on the boilers, -100.0 on the system manager and the heating modules. The device sends
+  -40.0 on the boilers, -100.0 on the system manager and the heating modules, and from 4.10.1 on the room
+  units (`RoomTemp`, `OutsideTemp`). The device sends
   it as an ordinary number, not the eBUS replacement value (which ebusd prints as `-` and the
   fixtures as `null`), so ebusd cannot mark it: an interface shows "no sensor" for a reading
   equal to `absent`, and not a temperature. Present only where an evidence record shows or
@@ -291,7 +292,8 @@ messages of a module for software 23.xx and 67.xx at `1c`). A client that made a
   a reading. Present only on a field whose CSV has no lower bound at or above it, and only
   where an evidence record shows such values. First case: `roomtemp` of `HcMode` (`em1` to
   `em3`), -50.0: a room unit that sends no room temperature puts about -100 there (-99.2 to
-  -99.9 seen, record `em-hcmode`), and no room is colder than -50 °C. The key is optional: a
+  -99.9 seen, record `em-hcmode`), and no room is colder than -50 °C. Second case, from 4.10.1: `dhwtemp`
+  of the fault history of the oil boiler, -39: -60, -50 and -40 are three codes for no value. The key is optional: a
   client that reads metadata before 3.0.2 keeps its own rule (the integration 2.0.0 treats a
   `roomtemp` of `HcMode` below -50 as "none sent" by its own code), and a client that does not
   know the key shows the number. The bridge `weishaupt2mqtt` 0.2.0 maps `absent` to `null` on

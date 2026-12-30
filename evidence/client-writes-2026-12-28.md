@@ -43,14 +43,16 @@ clears the years" and lines 54 to 65), found unchanged that morning.
 | 08:39 | `ka` DHWSetValue, setpoint in force | 60.0 °C |
 | 08:39 | hot-water temperature of the manager | 43.3 °C |
 | 08:42 | the same | 44.1 °C |
+| 11:48 | the same | 59.7 °C |
+| 12:50 | the same | 58.8 °C |
 
-At rest the day before the setpoint in force was 8.0, and 60.0 during the charge. So **the manager made its weekly charge although the room units were on holiday**, and the water got warmer.
+At rest the day before the setpoint in force was 8.0, and 60.0 during the charge. So **the manager made its weekly charge although the room units were on holiday**, and the water got to 59.7 °C.
 The charge of 2026-12-27 fell in the same period.
 
 ## Not verified
 
 - The telegrams of the four writes and of the reads at `fs2`; a write to `fs2`, which the definitions do not offer; `fs3` while the value stood changed.
-- The minute at which the charge of 2026-12-28 started, and its end. A holiday period of the manager itself, if it has one.
+- The minute at which the charge of 2026-12-28 started, its end and its highest temperature (59.7 °C is the highest of four reads). A holiday period of the manager itself, if it has one.
 - That a room unit acts on its own `LegionellaStartTime`.
 
 ## Date
