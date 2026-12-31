@@ -540,8 +540,8 @@ ebusd, 05:35 to 05:36, burners off, no fault. Two full rounds, identical, no err
 - **P37 and P38.** 319 and 345 were not read again: the names come from third-party software for the gateway, the values
   from the survey, and both displays show 100 % for the two.
 
-No definition follows: `Counters` and the `InstallerParameters` messages already read P18, P30, P37, P38, the starts and
+For the other six no definition follows: `Counters` and the `InstallerParameters` messages already read P18, P30, P37, P38, the starts and
 the hours, and the boiler's status message reads the flame and the valves.
-For 3794 the evidence is enough for a read-only yes/no field on the WTC-GB, bit `0x20` alone, "outside sensor configured", with the
-other bits left unnamed. It is not enough for P10 as a whole, nor for the WTC-A and the WTC-OB: that needs 3794 read beside the
+3794 is defined for the two boilers as `OutsideSensorConfigured` (`bc1`, `bc2`), read only, off or on: bit `0x20` alone, with the
+other bits left unnamed. The evidence is not enough for P10 as a whole, nor for the WTC-A and the WTC-OB: that needs 3794 read beside the
 display there, and a boiler that shows W for the low bits.

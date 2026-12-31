@@ -4543,6 +4543,26 @@ readings = [
   { message = "FlowDifferential", master = "84 22 00", slave = "28 00", expect = { value = 4.0 } },
 ]
 
+# register-survey-findings: register 3794 (P10), boiler 1, whose display shows HA
+[[block]]
+evidence = "register-survey-findings"
+date = "2026-12-31"
+circuit = "bc1"
+where = "row"
+readings = [
+  { message = "OutsideSensorConfigured", master = "8e d2 0e", slave = "33 00", expect = { value = "on" } },
+]
+
+# register-survey-findings: register 3794 (P10), boiler 2, whose display shows H
+[[block]]
+evidence = "register-survey-findings"
+date = "2026-12-31"
+circuit = "bc2"
+where = "row"
+readings = [
+  { message = "OutsideSensorConfigured", master = "8e d2 0e", slave = "13 00", expect = { value = "off" } },
+]
+
 # room-units-reads: the fault register of the room unit, no fault pending
 [[block]]
 evidence = "room-units-reads"
