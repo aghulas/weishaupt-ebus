@@ -506,7 +506,7 @@ ebusd, 05:35 to 05:36, burners off, no fault. Two full rounds, identical, no err
 | 3102 (`1e 0c`) | `70 1e 0c` | `3c 00` | `3c 00` | 60 °C, whole degrees: P18 | yes: 60 °C on both displays |
 | 3158 (`56 0c`) | `50 56 0c` | `b8 00` | `88 00` | 184 and 136: burner starts / 1024, rounded down | yes, see below |
 | 3159 (`57 0c`) | `0c 57 0c` | `cc 00` | `ca 00` | 204 and 202: burner hours / 100, rounded down | yes, see below |
-| 3794 (`d2 0e`) | `8e d2 0e` | `33 00` | `13 00` | P10, by its name | no, see below |
+| 3794 (`d2 0e`) | `8e d2 0e` | `33 00` | `13 00` | P10, configuration: bit `0x20` is the outside sensor | that bit only, see below |
 
 - **Starts and hours.** `Counters` gave 188 790 and 140 149 starts, 20 407 and 20 280 hours, the same before and after the
   reads. 188 790 / 1024 = 184.4 and 140 149 / 1024 = 136.9; by 1000 the registers would read 188 and 140. The third-party
@@ -524,11 +524,24 @@ ebusd, 05:35 to 05:36, burners off, no fault. Two full rounds, identical, no err
 
   In the ignition round the flame was read first, two and four seconds before the valves; valves open before the flame
   is detected fit an ignition, but this was seen once. Which register is valve 1 and which is valve 2 rests on the names only.
-- **3794.** Both displays show version H for P10, yet the two answers differ by one bit (`0x20`). The displays differ in
-  two things only, the address and the external sensor, present on `08` and not on `18`
-  ([bc-installer-parameters.md](bc-installer-parameters.md)). The bit may be that sensor: a guess from one pair of boilers.
+- **3794.** P10 as the owner read it on the boilers' own displays on 2026-12-31: "HA" on the first (`08`), "H" on the second (`18`).
+  The boiler type, which the manual puts in front of these characters, was not reported, nor what stands in the place of the A
+  on the second. The manual (83251704, section 7.2) gives H as heating only and A as an outside sensor present.
+  - **Bit `0x20` is the outside sensor**, 1 present, 0 absent: `33` with the A, `13` without, and no other bit differs. The vendor
+    tool had shown an external sensor on `08` and none on `18` ([bc-installer-parameters.md](bc-installer-parameters.md)).
+    The address also differs between the two boilers, but it is P12, with a register of its own (376).
+  - Two boilers of other owners agree on the bit, with P10 read from the settings and not from 3794: `31` where the
+    panel shows "1AP" ([wtc25a-sw0315-pump-and-load.md](wtc25a-sw0315-pump-and-load.md)), `b1` where it shows "wap"
+    ([wtc-ob-third-party-reads.md](wtc-ob-third-party-reads.md)). Both show an A and both have `0x20` set.
+  - **Not established:** the other bits. Both boilers here show H, so nothing ties the low four bits, 3, to H, and `0x10` is
+    set on both. That 3794 is P10 on another boiler type was not read.
+  - By the manual the configuration is stored, and a sensor added or removed later needs a new configuration: the bit tells what
+    was configured, not that the sensor works now.
 - **P37 and P38.** 319 and 345 were not read again: the names come from third-party software for the gateway, the values
   from the survey, and both displays show 100 % for the two.
 
 No definition follows: `Counters` and the `InstallerParameters` messages already read P18, P30, P37, P38, the starts and
 the hours, and the boiler's status message reads the flame and the valves.
+For 3794 the evidence is enough for a read-only yes/no field on the WTC-GB, bit `0x20` alone, "outside sensor configured", with the
+other bits left unnamed. It is not enough for P10 as a whole, nor for the WTC-A and the WTC-OB: that needs 3794 read beside the
+display there, and a boiler that shows W for the low bits.
