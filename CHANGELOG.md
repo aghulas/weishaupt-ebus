@@ -6,7 +6,7 @@ A new first number means that names or types change. Every 4.x can replace the o
 
 ## 4.x
 
-- **Next** (not released): questions an owner can answer by looking at a display, for the page Checks of the integration. Metadata only. **Check** if you validate the file against your own copy of the schema: take the new one.
+- **4.12.0** (2026-12-31): questions an owner can answer by looking at a display, for the page Checks of the integration. Metadata only. **Check** if you validate the file against your own copy of the schema: take the new one.
 - **4.11.0** (2026-12-31): a solar controller WCM-SOL 42.41 no longer gets the settings of a system manager. New readings on the WTC-GB (outside sensor configured), the WTC-A 03.15 (I40, I41) and the WTC-A 02.16. **Check** if you wrote a setting on a WCM-SOL.
 - **4.10.1** (2026-12-30): a missing sensor can be told from a temperature in four more readings. Metadata only.
 - **4.10.0** (2026-12-28): the minimum pump speed (P42) of a WTC-A 03.15 can be written, at a level of its own. The write rests on one owner's report.

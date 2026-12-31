@@ -819,6 +819,9 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.12.0, compatible with 4.11.0:** nothing public is added, renamed, retyped or removed, and no write is added. Only the metadata changes; the CSV files are those of 4.11.0.
+  **Questions for owners:** the metadata carries fifteen short questions, in six languages, on values of the WTC-A (03.15, 12.00, 02.16), the WTC-GB and the WTC-OB that nobody has yet compared with a display. The page Checks of the integration asks them once it carries this metadata. The owner starts each read; nothing is written and nothing is sent by itself.
+  **Clients:** one that does not know the new key `questions` ignores it. If you check the metadata against your own copy of the schema, take the new one: the former refuses the file.
 - **New in 4.11.0, compatible with 4.10.1:** no write is added, and nothing public is renamed, retyped or removed, except on a solar controller WCM-SOL, where the entries of the system manager go.
   **Solar controller WCM-SOL, software 42.41:** a file of its own, `15.w.wcmsol.SW4241`. Until now ebusd took this device for a system manager WCM-KA and offered that one's settings, with their writes. **If you wrote one of them there, compare your settings with the display.** Other software versions of the WCM-SOL still get the system manager's file: do not write to them.
   **WTC-GB (`bc1`, `bc2`):** `OutsideSensorConfigured`, whether the stored configuration of the boiler (P10) has an outside sensor; not that the sensor works.

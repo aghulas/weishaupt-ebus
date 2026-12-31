@@ -74,6 +74,13 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### Definitions 4.12.0: prepared 2026-12-31
+
+[Changelog](../CHANGELOG.md), "4.12.0". Metadata only: the questions of the field checks ([design](design-field-checks.md), tool 2). An owner sees them with an integration that carries this metadata.
+
+- The owner decided on 2026-12-31 not to wait for the trial of tool 1 before a display; the page was tried on the test installation with known values.
+- Not in it: the description of 532 and 534 without a value while 531 is on a fixed order (it changes the CSV comments).
+
 ### Definitions 4.11.0: released 2026-12-31
 
 [Changelog](changelog-2026.md), "4.11.0". Compatible with 4.10.1, except that a WCM-SOL 42.41 loses the entries of the system manager.
@@ -251,7 +258,7 @@ The list, what the data prove, the effect on the clients and the order of work a
 - **No rename**: `StorageTemp`. The phases 7 to 9 of the WTC-A wait for the panel's I10 during a shutdown.
 - **One break with all of it, not before `BurnerRunning` is settled, clients first** (proposal): the bridge 0.6.9 warns on a 5.0.0 and goes on, the integration 2.16.0 refuses it. The new field of `HcMode` moves the
   later ones, so ebusd and the metadata must then be of the same release; the bridge has to check that first.
-- **Field checks** ([design](design-field-checks.md), 2026-12-31; tool 1 released in 2027.1.0, to be tried on the test installation first; tool 2 written on local branches of the definitions and the integration, not published): compare with the display, questions shipped with the definitions, before and after a change at the panel, write trial with the way back. Order decided: tool 1 alone on the test installation, then with two owners.
+- **Field checks** ([design](design-field-checks.md), 2026-12-31; tool 1 released in 2027.1.0 and tried on the test installation with known values; tool 2 prepared with 4.12.0 and the next integration): compare with the display, questions shipped with the definitions, before and after a change at the panel, write trial with the way back. Order decided: tool 1 alone on the test installation, then with two owners.
 - **WTC-OB `ParameterA17` to `A43`**: described from the manuals, values still raw ([record](../evidence/wtc-ob45-sw0200-third-party-reads.md)); numbers and steps confirmed in the vendor's tool on the simulator, 2026-12-31. With the break: the scale of eleven of them (a tenth; 650 becomes 65), and names that say what they are.
 - **Value lists on published numbers**, which change the decoded output: on the WTC-OB P11, P13 to P17 and P46: codes checked and names proposed ([major-5.0.0.md](major-5.0.0.md)), P17 = 3 to decide; P19, P21, P38, P40 and P71 stay numbers there. P21 `BuildingType` in `ga12`, `ga306`, `ga315` and `ga216`.
 

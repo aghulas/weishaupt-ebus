@@ -90,7 +90,7 @@ check fails (exit 1) when
     is no established public read of the same circuit with evidence, or a field the twin does not
     have (docs/hypotheses.md, "Alternate paths"). The build publishes such messages under the
     top-level key `alternates`, never under `messages`;
-  - a question of the field checks ([[question]], after 4.11.0, docs/design-field-checks.md) lacks a text in
+  - a question of the field checks ([[question]], from 4.12.0, docs/design-field-checks.md) lacks a text in
     every language of the labels, asks at another level than display, user or installer or at a lower one than its
     hypothesis is compared at, is of a kind no tool reads yet (only compare), names a message that does not exist,
     is not read on request or is an alternate path, a field it does not have, no field of a message of several, or

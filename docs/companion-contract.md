@@ -80,7 +80,7 @@ subset_files   (from the first release with such a file) <file>: {circuit, addre
 alternates     (from 4.1.0) <circuit>/<name>: a message as below plus `level` ("service")
                and `alternate`, a proven second path to a value of `messages`, see "Access
                levels"; never in `messages`
-questions      (optional, after 4.11.0) [{id, kind, level, priority, messages, ask, …}]: what to ask an
+questions      (optional, from 4.12.0) [{id, kind, level, priority, messages, ask, …}]: what to ask an
                owner whose devices can settle it, see "Questions"
 messages       <circuit>/<name>: see below
 groups         [{family, circuit, device, id, label, members}]
@@ -815,7 +815,7 @@ rejects a file that has them.
 
 ## Questions
 
-`questions` (optional, in no release up to 4.11.0) is a short list of what an owner can settle by comparing a value with a
+`questions` (optional, from 4.12.0) is a short list of what an owner can settle by comparing a value with a
 display ([design](design-field-checks.md), tool 2). It is sorted by `priority` (1 first), then `id`, and absent when there is none.
 
 | Key | |
