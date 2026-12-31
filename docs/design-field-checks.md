@@ -47,9 +47,12 @@ Order, per question:
 
 1. The owner types what the display shows. **The bus value is not on the screen yet**, so that it cannot suggest the answer.
 2. *Read and compare* asks the device at once (`read -f`), twice, 5 s apart.
-3. The page shows both and says *same*, *different* or *moved during the read*. The owner may correct a typing error; both entries are then kept.
+3. The page shows both and says *same*, *different*, *moved during the read* or *to be compared by hand*. The owner may correct a typing error; both entries are then kept.
 
 Verdict: same means less than one unit of the last digit typed away (typed `41` against 41.3: same; a display rounds or cuts). When the two reads differ, the typed value has to lie between them, with that margin. The tool never says "confirmed": that is decided here.
+
+*Different* is said only between two things of a kind: two choices of a list, two numbers, two times of day. A display may use a word of its own (P10 of a WTC-GB shows `HA` where the definitions read *on*): the
+result is then *to be compared by hand*, `not comparable` in the text, with what was typed and what was read. It is no proof, and it does not close a question.
 
 **A match can prove little.** The page marks as weak, and the report says why: a value of 0, "no value", and a value list seen in one state only
 (a second state is needed, [hypotheses.md](hypotheses.md)). It then offers to come back once the value has changed.
@@ -95,7 +98,7 @@ until = "2027-03-31"                # optional: not asked any more after this da
 - **A new question needs the integration too, or a file.** The panel uses the metadata bundled with the integration, or a newer metadata file the owner puts in the configuration folder, not what the bridge publishes. A definitions release alone brings no
   question to an owner. Reading `questions` from the bridge would change that; not done, as the panel would then show questions on messages its own metadata may not have.
 - **The answer is kept with its text**, not only its id, on the installation, until the owner takes it back: asked once, an answer lost with the reload of the page would never come again. Kept answers can be sent later or asked again.
-- **What is remembered**: *same*, *different* and *cannot find it*. A value that moved or a read that failed asks again at once. A weak answer (a zero, one state of a list) comes back on the next visit, after the others. *Later* is not remembered.
+- **What is remembered**: *same*, *different* and *cannot find it*. A value that moved or a read that failed asks again at once. A weak answer (a zero, one state of a list) or one to be compared by hand comes back on the next visit, after the others. *Later* is not remembered.
 - **Several values in one read**: a question on two or three values shows one field for each; one left empty counts as not found.
 - **The hypotheses without a question** are not queued after the questions: they are in the free choice of a value, which stays, folded under the question.
 - **The bridge does not change.** It passes `questions` on; with 15 questions its message grows by 18 kB, to 498 kB for a large installation, for a limit of 1.9 MB.
