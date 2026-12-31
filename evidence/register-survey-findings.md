@@ -501,8 +501,8 @@ ebusd, 05:35 to 05:36, burners off, no fault. Two full rounds, identical, no err
 | Register | Request data | `08` | `18` | Reading | Sure? |
 |---|---|---|---|---|---|
 | 31 (`1f 00`) | `20 1f 00` | `50 00` | `50 00` | 8.0, as in the survey | P30: 8 °C on both displays, and the name from the gateway's pages |
-| 1497 (`d9 05`) | `39 d9 05` | `00 00` | `00 00` | gas valve 1, by its name | not shown: burner off |
-| 1498 (`da 05`) | `dd da 05` | `00 00` | `00 00` | gas valve 2, by its name | not shown: burner off |
+| 1497 (`d9 05`) | `39 d9 05` | `00 00` | `00 00` | gas valve 1, by its name: 0 closed, 1 open | yes for a gas valve, see below |
+| 1498 (`da 05`) | `dd da 05` | `00 00` | `00 00` | gas valve 2, by its name: 0 closed, 1 open | yes for a gas valve, see below |
 | 3102 (`1e 0c`) | `70 1e 0c` | `3c 00` | `3c 00` | 60 °C, whole degrees: P18 | yes: 60 °C on both displays |
 | 3158 (`56 0c`) | `50 56 0c` | `b8 00` | `88 00` | 184 and 136: burner starts / 1024, rounded down | yes, see below |
 | 3159 (`57 0c`) | `0c 57 0c` | `cc 00` | `ca 00` | 204 and 202: burner hours / 100, rounded down | yes, see below |
@@ -512,6 +512,18 @@ ebusd, 05:35 to 05:36, burners off, no fault. Two full rounds, identical, no err
   reads. 188 790 / 1024 = 184.4 and 140 149 / 1024 = 136.9; by 1000 the registers would read 188 and 140. The third-party
   sources multiply 3158 by 1000, about 2 % too low. The vendor tool divides its panel value i42 by 1024 as well
   ([automat-statistics-inventory.md](automat-statistics-inventory.md)). Shown on the WTC-GB only.
+- **Valves.** Read again the same day with register 81 (flame, `94 51 00`), 09:00:53 to 09:02:35, during a hot-water
+  charge. No error. The two valve registers gave the same answer in every round:
+
+  | Boiler | Time | 81 | 1497, 1498 |
+  |---|---|---|---|
+  | `08`, burner on | 09:00:53 to 09:02:33, nine rounds | `01 00` | `01 00` |
+  | `18`, before ignition | 09:00:59 to 09:01:27, three rounds | `00 00` | `00 00` |
+  | `18`, ignition | 09:01:35 to 09:01:39, one round | `00 00` | `01 00` |
+  | `18`, burner on | 09:01:47 to 09:02:27, four rounds | `01 00` | `01 00` |
+
+  In the ignition round the flame was read first, two and four seconds before the valves; valves open before the flame
+  is detected fit an ignition, but this was seen once. Which register is valve 1 and which is valve 2 rests on the names only.
 - **3794.** Both displays show version H for P10, yet the two answers differ by one bit (`0x20`). The displays differ in
   two things only, the address and the external sensor, present on `08` and not on `18`
   ([bc-installer-parameters.md](bc-installer-parameters.md)). The bit may be that sensor: a guess from one pair of boilers.
@@ -519,4 +531,4 @@ ebusd, 05:35 to 05:36, burners off, no fault. Two full rounds, identical, no err
   from the survey, and both displays show 100 % for the two.
 
 No definition follows: `Counters` and the `InstallerParameters` messages already read P18, P30, P37, P38, the starts and
-the hours, and the boiler's status message reads the valves.
+the hours, and the boiler's status message reads the flame and the valves.
