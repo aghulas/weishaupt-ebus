@@ -24,12 +24,12 @@ may differ.
 | Register | Answer | Read as | Likely | Confidence | What confirms it |
 |---|---|---|---|---|---|
 | `27 00` (0x0027) | `20 03` | 80.0 (SIN/10) | **P31 maximum flow temperature, 80 °C** | medium-high: equals the tool's screen, and 80 is not the factory 79 | pass 2 on `18`; P31 on the display of each boiler |
-| `02 00`, `03 00`, `1f 00` | `50 00` each | 8.0 (SIN/10) | one of them **P30 minimum flow temperature, 8 °C**; the others possibly current setpoints at their minimum (burner off) | medium for "one is P30", low for which | re-read while the burner fires: a setpoint moves, P30 does not |
+| `02 00`, `03 00`, `1f 00` | `50 00` each | 8.0 (SIN/10) | one of them **P30 minimum flow temperature, 8 °C**; the others possibly current setpoints at their minimum (burner off) | medium for "one is P30", low for which. **`1f 00` is P30** by the gateway's numbers ([below](#gateway-numbers-read-on-the-boilers-2026-12-31)) | for `02 00` and `03 00`: re-read while the burner fires: a setpoint moves, P30 does not |
 | `22 00` | `28 00` | 4.0 | P32 flow temperature differential, 4 K (factory) | low: 4 is also P49 and other factory values | the display of both boilers if one differs; pass 2. Published as `FlowDifferential`, see [start-optimisation-and-p32.md](start-optimisation-and-p32.md) |
 | `2d 00` | `64 00` | 10.0 | P50 hot-water boost 10 K, or P41 pump overrun 10 min (both factory 10) | low | display |
 | `5a 01` (0x015a) | `e6 00` | 230 → 23.0 % in tenths | P36 minimum load, 23 % (factory of the WTC 250) | medium: an unusual value matching the model | pass 2 (expected 230 on `18`, the same model); display |
 | `56 01`, `57 01` | `64 00` each | 100 | P37 maximum heating load and P38 maximum hot-water load, 100 % (factory) | low-medium: a pair, as P37 / P38; also P45 / P46 are 100 | display; a pair that differs on `18` |
-| `3f 01`, `59 01` | `e8 03` each | 1000 → 100.0 in tenths | a percentage at 100 % in tenths (P37, P38, P45 or P46 family) | low | as above |
+| `3f 01`, `59 01` | `e8 03` each | 1000 → 100.0 in tenths | a percentage at 100 % in tenths: **`3f 01` = P37, `59 01` = P38** by the gateway's numbers ([below](#gateway-numbers-read-on-the-boilers-2026-12-31)) | medium: named by third parties, value equal to the display; both read 100, so the reads do not tell one from the other | one of the two changed on a display |
 | `55 01` | `32 00` | 50 → 5.0 | P23 frost protection 5 °C (SIN/10) or P34 short-cycle lock 5 min (×10) | low | display |
 | `5b 01`, `00 00` | `55 00` | 85, or 8.5 | 85 °C is the upper bound of P31 in the manual (85 °C − P32); not a parameter | low | — |
 | `5d 01` | `04 00` | 4 | P32 4 K, P49 4 s, or P43 | low | display |
@@ -491,3 +491,32 @@ Live `ebusd` reads (`read -f`, read-only) of `H1Status` (`29 0a`, CRC `32`) on b
 
 - `em2` (`51`): `31 51 50 22 03 32 29 0a / 02 00 00` → `off`.
 - `em3` (`52`): `31 52 50 22 03 32 29 0a / 02 00 00` → `off`.
+
+## Gateway numbers read on the boilers, 2026-12-31
+
+The info numbers of the vendor's web gateway are register numbers ([wcm-com.md](wcm-com.md)). Six that its boiler pages
+use, outside the range of the survey, were read on both WTC-GB 250 (`08`, `18`): single `50 22` reads from `31`, stock
+ebusd, 05:35 to 05:36, burners off, no fault. Two full rounds, identical, no error. Register 31 was read as a control.
+
+| Register | Request data | `08` | `18` | Reading | Sure? |
+|---|---|---|---|---|---|
+| 31 (`1f 00`) | `20 1f 00` | `50 00` | `50 00` | 8.0, as in the survey | P30: 8 °C on both displays, and the name from the gateway's pages |
+| 1497 (`d9 05`) | `39 d9 05` | `00 00` | `00 00` | gas valve 1, by its name | not shown: burner off |
+| 1498 (`da 05`) | `dd da 05` | `00 00` | `00 00` | gas valve 2, by its name | not shown: burner off |
+| 3102 (`1e 0c`) | `70 1e 0c` | `3c 00` | `3c 00` | 60 °C, whole degrees: P18 | yes: 60 °C on both displays |
+| 3158 (`56 0c`) | `50 56 0c` | `b8 00` | `88 00` | 184 and 136: burner starts / 1024, rounded down | yes, see below |
+| 3159 (`57 0c`) | `0c 57 0c` | `cc 00` | `ca 00` | 204 and 202: burner hours / 100, rounded down | yes, see below |
+| 3794 (`d2 0e`) | `8e d2 0e` | `33 00` | `13 00` | P10, by its name | no, see below |
+
+- **Starts and hours.** `Counters` gave 188 790 and 140 149 starts, 20 407 and 20 280 hours, the same before and after the
+  reads. 188 790 / 1024 = 184.4 and 140 149 / 1024 = 136.9; by 1000 the registers would read 188 and 140. The third-party
+  sources multiply 3158 by 1000, about 2 % too low. The vendor tool divides its panel value i42 by 1024 as well
+  ([automat-statistics-inventory.md](automat-statistics-inventory.md)). Shown on the WTC-GB only.
+- **3794.** Both displays show version H for P10, yet the two answers differ by one bit (`0x20`). The displays differ in
+  two things only, the address and the external sensor, present on `08` and not on `18`
+  ([bc-installer-parameters.md](bc-installer-parameters.md)). The bit may be that sensor: a guess from one pair of boilers.
+- **P37 and P38.** 319 and 345 were not read again: the names come from third-party software for the gateway, the values
+  from the survey, and both displays show 100 % for the two.
+
+No definition follows: `Counters` and the `InstallerParameters` messages already read P18, P30, P37, P38, the starts and
+the hours, and the boiler's status message reads the valves.

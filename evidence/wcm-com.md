@@ -183,7 +183,7 @@ HTTP side. The boiler model and the WCM-COM version are not given.
   override above. The same commenter reports that the operating mode stayed 11 (program 1)
   while it was set.
 - **Scaling in the post's decoder:** temperatures in tenths, as on the bus; the burner-cycle
-  counter (3158) multiplied by 1000.
+  counter (3158) multiplied by 1000 (1024 on two WTC-GB, see the scalings below).
 
 This is a second, independent installation where `0x0112` and `0x006d` are the registers the
 vendor's own tools write for the mode and the presence. It is still not a write from ebusd. It
@@ -229,7 +229,8 @@ byte by byte. None has eBUS data:
   - 2560 = P23, 3102 = P18 (whole °C).
   `2560` and `3102` are in no file of 3.4.0.
 - **Scalings:**
-  - 3158 burner starts ×1000;
+  - 3158 burner starts ×1000 in these sources; ×1024 on two WTC-GB, read on 2026-12-31 beside the full counter
+    ([register-survey-findings.md](register-survey-findings.md#gateway-numbers-read-on-the-boilers-2026-12-31));
   - 3159 hours ×100, 700 hours ×10;
   - oil meter in litres = 3793 + 3792 × 1000.
 - **Mode 255 "Wie Leitstelle"** is in a second source: 4gismo's mode select, citing the device
