@@ -119,7 +119,7 @@ The panel of that same WTC 25-A showed I41 161 on 2026-12-25 at about 22:50 ([re
 counts hours since a reset and starts again after 255 ([record](wtc15a-sw0306-third-party-reads.md)). The author here labels the two bytes I41 and I40 as well.
 
 So `0xe0` is probably I41, and `0xe1`, in steps of 4, I40. The tool shows them so, see below. For a real boiler this is a lead, not a proof: **one look at I40 and I41 beside a read of `AutomatEventCounters` (`d4 32 e0`) on a 03.15 settles it.** Until then the
-message stays hidden, and its names stand.
+message stays hidden. Since 2026-12-31 it is called `Counters`, with the fields `BurnerHours` and `BurnerStarts`.
 
 ## In the tool's window
 

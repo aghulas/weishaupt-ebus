@@ -4389,16 +4389,18 @@ id = "h466"
 status = "open"
 batch = 11
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
-message = "AutomatEventCounters"
+message = "Counters"
 memory = { area = "eeprom", address = 0xe0, length = 4 }
 unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer to this very request is on record; the automat answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the dumps of a WTC 45-A" }
-claim = "EEPROM 0xe0 to 0xe3 of the gas automat 12.xx holds burner hours of the day, ignitions of the day in steps of 4, and mains switch-ons (two bytes, low byte first)."
+claim = "EEPROM 0xe0 to 0xe3 of the gas automat 12.xx holds I41 (burner hours since a reset, one byte), I40 (burner starts since a reset, one byte in steps of 4), and mains switch-ons (two bytes, low byte first)."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0012366: these fields at these addresses" },
+  { kind = "vendor-tool", ref = "evidence/wtc32-sw31-third-party-reads.md", note = "on a simulated 03.xx the tool shows the bytes of the same two symbols as I41 and I40, 2026-12-31; not tried with this software" },
 ]
 expect = { range = [0, 65534], unit = "" }
-compare = { what = "the counters in the vendor tool, before and after a mains switch-on", level = "display" }
+compare = { what = "I41 and I40 of the boiler panel, noted within a minute of the read: I40 is up to 3 above the value read, which moves in steps of 4", level = "display" }
 targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "one read of this message beside the panel, from the owner of such an automat, settles it" }
+note = "Named AutomatEventCounters, with hours and ignitions of the day, until 2026-12-31: the vendor's symbols say so, the bytes do not. Bytes on record without this request: three dumps of a WTC 45-A hold c9 3a 5c 00, 201 h, 232 starts, 92 switch-ons (evidence/wtc45a-third-party-data.md); no panel value."
 
 [[hypothesis]]
 id = "h467"
@@ -4576,17 +4578,18 @@ id = "h477"
 status = "open"
 batch = 11
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
-message = "AutomatEventCounters"
+message = "Counters"
 memory = { area = "eeprom", address = 0xe0, length = 4 }
-claim = "EEPROM 0xe0 to 0xe3 of the gas automat 03.xx holds I41 (burner hours, one byte), I40 (burner starts, one byte in steps of 4), and mains switch-ons (two bytes, low byte first). The field names of the definition still say 'of the day'."
+claim = "EEPROM 0xe0 to 0xe3 of the gas automat 03.xx holds I41 (burner hours since a reset, one byte), I40 (burner starts since a reset, one byte in steps of 4), and mains switch-ons (two bytes, low byte first)."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
   { kind = "report", ref = "evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md", answer = "00 a6 54 2a 01", note = "WTC 25-A 03.15, its owner, 2026-12-27, 12 reads: first byte 166, from 16:06:54 167: more hours than a day has; second byte 54 to 59 over 22 burner starts, which fits steps of 4; last two bytes 298. No panel value beside it" },
   { kind = "vendor-tool", ref = "evidence/wtc32-sw31-third-party-reads.md", note = "the bytes 63 3b 2c 00 of a WTC 32 in the tool's window on the simulator, 2026-12-31: I41 99, I40 236, mains switch-ons 44" },
 ]
 expect = { range = [0, 65534], unit = "" }
-compare = { what = "the counters in the vendor tool, before and after a mains switch-on", level = "display" }
+compare = { what = "I41 and I40 of the boiler panel, noted within a minute of the read: I40 is up to 3 above the value read, which moves in steps of 4", level = "display" }
 targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "answered by one WTC 25-A on 2026-12-27; the value to compare with, at the same moment, is missing" }
+note = "Named AutomatEventCounters, with hours and ignitions of the day, until 2026-12-31: the vendor's symbols say so, the bytes do not."
 
 [[hypothesis]]
 id = "h478"
@@ -6777,16 +6780,18 @@ id = "h608"
 status = "open"
 batch = 17
 circuits = ["ga216"]
-message = "AutomatEventCounters"
+message = "Counters"
 memory = { area = "eeprom", address = 0xe3, length = 4 }
 unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
-claim = "EEPROM 0xe3 to 0xe6 of the gas automat 02.16 holds burner hours of the day, ignitions of the day in steps of 4, mains switch-ons (two bytes, low byte first)."
+claim = "EEPROM 0xe3 to 0xe6 of the gas automat 02.16 holds I41 (burner hours since a reset, one byte), I40 (burner starts since a reset, one byte in steps of 4), and mains switch-ons (two bytes, low byte first)."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "vendor-tool", ref = "evidence/wtc32-sw31-third-party-reads.md", note = "on a simulated 03.xx the tool shows the bytes of the same two symbols as I41 and I40, 2026-12-31; not tried with this software" },
 ]
 expect = { range = [0, 65535], unit = "" }
-compare = { what = "the counters of the day and the mains switch-ons on the statistics tab of the vendor tool", level = "display" }
+compare = { what = "I41 and I40 of the boiler panel, noted within a minute of the read: I40 is up to 3 above the value read, which moves in steps of 4", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+note = "Named AutomatEventCounters, with hours and ignitions of the day, until 2026-12-31: the vendor's symbols say so, the bytes do not. Bytes on record in a longer read, 1b b2 df: 2c 61 bb 00 on a WTC 15, 44 h, 388 starts, 187 switch-ons; 7d 74 9c 00 on a second boiler, 125 h, 464 starts, 156 switch-ons (evidence/wtc15a-sw0216-tool-screen.md); no panel value."
 
 [[hypothesis]]
 id = "h609"

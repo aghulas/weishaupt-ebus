@@ -219,6 +219,9 @@ the three dumps except `0xeb` and `0xf0`.
 | `0xe8` | `00 00 00 9a a7 00 c9 29` | `00 00 00 9b a7 00 c9 29` | `00 00 00 9b a7 00 c9 29` |
 | `0xf0` | `67 a5 00 ff ff ff ff ff` | `67 a5 00 ff ff ff ff ff` | `68 a5 00 ff ff ff ff ff` |
 
+**Row `0xe0`** is `c9 3a 5c 00 00 00 11 01` in all three dumps (added 2026-12-31). The vendor's symbols call its first two bytes hours and ignitions of the day (h466): 201 h is no day. On the 03.xx the vendor's tool shows the
+same two symbols as I41 and I40, the starts in steps of 4 ([record](wtc32-sw31-third-party-reads.md)): here 201 h and 232 starts since a reset, then 92 mains switch-ons. No panel value stands beside them, so h466 stays hidden.
+
 **Which byte follows which change** (each parameter one step, as the source reports from the
 panel):
 

@@ -171,8 +171,20 @@ No screen stands beside these. The owner of boiler 1 names the hours, the starts
 | Memory | Boiler 1 | Boiler 2 | Hypothesis | Reads as |
 |---|---|---|---|---|
 | EEPROM `a3`, `a4` | `bf 06` | `e9 04` | h607 | 1727 h and 1257 h since the last service |
+| EEPROM `e3` | `2c` | `7d` | h608 | 44 h and 125 h since a reset (I41) |
+| EEPROM `e4` | `61` | `74` | h608 | 388 and 464 starts since a reset, in steps of 4 (I40) |
 | EEPROM `e5`, `e6` | `bb 00` | `9c 00` | h608 | 187 and 156 mains switch-ons |
 | EEPROM `ee` to `f5` | `15 f7 00 2c 57 eb 07 01` | `53 fb 00 05 18 dc 8c 01` | h609 | 63253 h, burner 22316 h, 67563 starts; 64339 h, 6149 h, 101596 starts |
+
+The four bytes of h608 are the fifth to eighth of a longer read, request `1b b2 df`, twelve bytes from `0xdf`; its check bytes on the bus are right:
+
+| Boiler | Answer |
+|---|---|
+| 1 | `00 00 00 00 00 2c 61 bb 00 07 00 ce 02` |
+| 2 | `00 07 00 02 00 7d 74 9c 00 04 00 c5 02` |
+
+The vendor's symbols call `e3` and `e4` the hours and the ignitions of the day. Neither 44 nor 125 hours fit in a day, so the message no longer says so. That they are I41 and I40 follows from the 03.xx, where the tool shows
+the same two symbols under these numbers ([record](wtc32-sw31-third-party-reads.md)). It was not tried with this software, and no panel value stands beside the bytes: h608 stays hidden.
 
 Boiler 2 also gave the blocks of settings (`0x17` to `0x3c`), fault counters and fault history (`0x63` to `0x9f`), not analysed here.
 

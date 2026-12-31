@@ -10,7 +10,7 @@ less what the definitions read already. Nothing was sent to a bus. All are read 
 | Device | Messages | Place | Records |
 |---|---|---|---|
 | WTC-A 12.00 (`ga12`), 03.15 (`ga315`) | `FaultCounters1` to `7` | EEPROM `0xa2` to `0xdf`, 31 counters by descending number | h458 to h464, h469 to h475 |
-| the same | `AutomatServiceHours`, `AutomatEventCounters`, `TotalCounters` | `0x9c`; `0xe0` to `0xe3`; `0xeb` to `0xf2` | h465 to h467, h476 to h478 |
+| the same | `AutomatServiceHours`, `Counters` (`AutomatEventCounters` until 2026-12-31), `TotalCounters` | `0x9c`; `0xe0` to `0xe3`; `0xeb` to `0xf2` | h465 to h467, h476 to h478 |
 | the same | `UserSettings` | `0x3d` to `0x42`, check byte at `0x43` | h468, h479 |
 | WTC-OB (`ob`) | `FaultCounterGroup1` to `12` | `0x352`, `0x358` to `0x3b7`, `0x3c6` to `0x3c9` | h480 to h491 |
 | the same | `StartStatistics` | `0x336` to `0x33d` | h492 |

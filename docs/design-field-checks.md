@@ -68,7 +68,7 @@ seen in part). A list of its own in the sidecar, `metadata/weishaupt.toml`, publ
 id = "q001"                         # never reused
 kind = "compare"                    # compare, change (tool 3) or write (tool 4)
 circuits = ["ga315"]
-message = "AutomatEventCounters"
+message = "Counters"
 fields = ["…"]                      # one or several, asked together
 software = ["0315"]                 # empty: any
 level = "display"                   # display, user or installer
