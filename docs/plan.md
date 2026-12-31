@@ -13,7 +13,7 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.10.1`, 2026-12-30) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
+| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.11.0`, 2026-12-31) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
 | `aghulas/weishaupt2mqtt` | `v0.8.2` (add-on `0.17.2`) | All-in-one MQTT bridge, definitions 4.10.1, `install` access level |
@@ -74,7 +74,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
-### Definitions 4.11.0: prepared 2026-12-31
+### Definitions 4.11.0: released 2026-12-31
 
 [Changelog](../CHANGELOG.md), "4.11.0". Compatible with 4.10.1, except that a WCM-SOL 42.41 loses the entries of the system manager.
 
