@@ -6310,14 +6310,14 @@ batch = 17
 circuits = ["ga216"]
 message = "AutomatDemandBits"
 memory = { area = "ram", address = 0x21, length = 1, mask = 0x0e }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x21 of the gas automat 02.16 holds hot-water demand (mask 0x02), winter operation (mask 0x04), chimney sweep (mask 0x08)."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 e5", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request; the window of the vendor tool agreed. A second 02.16, burner off: 00 e4" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
-targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "open: hot-water demand on, summer operation, chimney sweep" }
 note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): e5, winter operation on, the two others off."
 
 [[hypothesis]]
@@ -6327,14 +6327,14 @@ batch = 17
 circuits = ["ga216"]
 message = "AutomatReleaseBits"
 memory = { area = "ram", address = 0x22, length = 1, mask = 0xf4 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x22 of the gas automat 02.16 holds heating release (mask 0x04) and the flags ThFrS_HZ (0x10), DL_Comfort (0x20), ThFrS_WW (0x40) and DL_Zapfen (0x80)."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 04", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request; the window of the vendor tool agreed. A second 02.16, burner off: 00 0c" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
-targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "open: heating release off, and the four flags" }
 note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): 0e, heating release on, the four flags off. The 03.15 has the release at mask 0x08."
 
 [[hypothesis]]
@@ -6344,14 +6344,14 @@ batch = 17
 circuits = ["ga216"]
 message = "AutomatInputs"
 memory = { area = "ram", address = 0x27, length = 1, mask = 0x0b }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x27 of the gas automat 02.16 holds input H1 (mask 0x01), input H2 (0x02), flame (0x08)."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 ff", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request; the window of the vendor tool agreed. A second 02.16, burner off: 00 f7" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
-targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "open: H1 and H2 off. The flame was seen on and off, as in the status" }
 note = "The longer read of a 02.16 (evidence/wtc15a-sw0216-forum-reads.md) covers this byte, but its reader shows no value there: ff or no value."
 
 [[hypothesis]]
@@ -6361,14 +6361,14 @@ batch = 17
 circuits = ["ga216"]
 message = "AutomatChangeoverValve"
 memory = { area = "ram", address = 0x28, length = 1, mask = 0x08 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x28 of the gas automat 02.16 holds changeover valve on hot water (vendor symbol PUWWANF), mask 0x08."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 54", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request; the window of the vendor tool agreed. A second 02.16, burner off: 00 50" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
-targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "open: the valve on hot water" }
 note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): d4, valve not on hot water."
 
 [[hypothesis]]
@@ -6378,14 +6378,14 @@ batch = 17
 circuits = ["ga216"]
 message = "AutomatOutputs"
 memory = { area = "ram", address = 0x2b, length = 1, mask = 0x4f }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x2b of the gas automat 02.16 holds gas valve 1 (mask 0x01), gas valve 2 (0x02), output MFA (0x04), output VA (0x08), pump (0x40)."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 67", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request; the window of the vendor tool agreed. A second 02.16, burner off: 00 44" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
-targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "open: MFA and pump off, VA on. The gas valves were seen on and off, as in the status" }
 note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): 6f, both gas valves, both outputs and the pump on."
 
 [[hypothesis]]
@@ -6395,80 +6395,83 @@ batch = 17
 circuits = ["ga216"]
 message = "AutomatIgnition"
 memory = { area = "ram", address = 0x2c, length = 1, mask = 0x20 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x2c of the gas automat 02.16 holds ignition, mask 0x20."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 40", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request; the window of the vendor tool agreed. A second 02.16, burner off: 00 01" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
-targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "open: ignition on" }
 note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): 40, ignition off."
 
 [[hypothesis]]
 id = "h586"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatOutsideTemp"
 memory = { area = "ram", address = 0x5f, length = 1 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x5f of the gas automat 02.16 holds outside temperature, signed, in °C."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 05", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [-39, 120], unit = "°C" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: I33 5; 5 and 1 in the status of the two boilers; below 0 not seen; second path to broadcast/KaStatus" }
 
 [[hypothesis]]
 id = "h587"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatFlueGasTemp"
 memory = { area = "ram", address = 0x60, length = 1 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x60 of the gas automat 02.16 holds flue gas temperature, signed, in °C."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 22", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [-39, 120], unit = "°C" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: I31 34" }
 
 [[hypothesis]]
 id = "h588"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatIonisation"
 memory = { area = "ram", address = 0x61, length = 1 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x61 of the gas automat 02.16 holds ionisation signal, raw."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 4a", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [0, 255], unit = "" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
-note = "Its byte is on record from a longer read of a 02.16 with the burner on (evidence/wtc15a-sw0216-forum-reads.md): 46, 70 with the burner on."
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: actual ionisation 74 with the burner on; 3 on a second 02.16 with the burner off" }
 
 [[hypothesis]]
 id = "h589"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatGasSignal"
 memory = { area = "ram", address = 0x62, length = 2 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x62 to 0x63 of the gas automat 02.16 holds gas signal, high byte first, in fifths."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 00 43", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [0, 13107], unit = "" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: gas signal 13.4 %, 67 fifths; 0 on a second 02.16 with the burner off" }
 
 [[hypothesis]]
 id = "h590"
@@ -6477,174 +6480,184 @@ batch = 17
 circuits = ["ga216"]
 message = "AutomatFaultCode"
 memory = { area = "ram", address = 0x65, length = 1 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x65 of the gas automat 02.16 holds number of the current fault, 0 without one."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 00", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request; the window of the vendor tool agreed. A second 02.16, burner off: 00 00" },
 ]
 expect = { range = [0, 255], unit = "" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
-targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "open: a fault number; only 0, no fault, was seen" }
 
 [[hypothesis]]
 id = "h591"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatSupplyTemp"
 memory = { area = "ram", address = 0x68, length = 1 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x68 of the gas automat 02.16 holds flow temperature, signed, in °C."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 28", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [-39, 120], unit = "°C" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: I30 40, and 40.0 in the status; second path to broadcast/KaStatus" }
 
 [[hypothesis]]
 id = "h592"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatDHWTemp"
 memory = { area = "ram", address = 0x6a, length = 1 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x6a of the gas automat 02.16 holds hot-water temperature, signed, in °C."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 2f", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [-39, 120], unit = "°C" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: I34 47; 47.0 and 49.0 in the status of the two boilers; second path to broadcast/KaStatus" }
 
 [[hypothesis]]
 id = "h593"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatSetpoints"
 memory = { area = "ram", address = 0x6e, length = 2 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x6e to 0x6f of the gas automat 02.16 holds flow setpoint and hot-water setpoint, in °C."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 28 32", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [-39, 120], unit = "°C" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: flow 40 and hot water 50; the flow setpoint equals the last byte of the status on both boilers (40, 37)" }
 
 [[hypothesis]]
 id = "h594"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatFanSpeed"
 memory = { area = "ram", address = 0x70, length = 2 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x70 to 0x71 of the gas automat 02.16 holds set and actual fan speed, each byte times 60 in 1/min (times 30 on the 03.15 and the 12.00)."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 1d 1d", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [0, 15300], unit = "1/min" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: set and actual speed 1740, 29 times 60; the two equal, so their order rests on the vendor table" }
 
 [[hypothesis]]
 id = "h595"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatFanPWM"
 memory = { area = "ram", address = 0x7c, length = 1 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x7c of the gas automat 02.16 holds fan PWM signal, 0.4 % a step."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 2e", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [0, 255], unit = "" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: raw 46, shown as 18 %; 0 on a second 02.16 with the burner off" }
 
 [[hypothesis]]
 id = "h596"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatPumpSignalRange"
 memory = { area = "ram", address = 0x89, length = 2 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0x89 to 0x8a of the gas automat 02.16 holds lowest and highest pump signal, in %."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 3c 64", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [0, 100], unit = "%" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: 60 and 100" }
 
 [[hypothesis]]
 id = "h597"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatPumpSignal"
 memory = { area = "ram", address = 0xb3, length = 1 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0xb3 of the gas automat 02.16 holds signal of the heating pump, in %."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 40", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [0, 100], unit = "%" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: set signal 64" }
 
 [[hypothesis]]
 id = "h598"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatIonisationSetpoint"
 memory = { area = "ram", address = 0xc4, length = 1 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "RAM 0xc4 of the gas automat 02.16 holds ionisation setpoint in force, raw."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 4a", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [0, 255], unit = "" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: set ionisation 74; the actual value was 74 too, a second 02.16 read 65 beside 3, so the two bytes are not one" }
 
 [[hypothesis]]
 id = "h599"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatLoad"
 memory = { area = "xram", address = 0x09, length = 1 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "XRAM 0x09 (asked by the low byte, without the page) of the gas automat 02.16 holds burner load, in %."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 27", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [0, 100], unit = "%" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: I11 39, and 39 in the status; 0 on a second 02.16 with load 0 in its status; second path to broadcast/KaStatus" }
 
 [[hypothesis]]
 id = "h600"
-status = "open"
+status = "confirmed"
 batch = 17
 circuits = ["ga216"]
 message = "AutomatCycleLock"
 memory = { area = "xram", address = 0x0a, length = 2 }
-unread = { established = "UserSettings", evidence = "wtc15a-sw0216-forum-reads", note = "no answer to this very request is on record; the automat answers the service in the established read, 50 00 with the request c1 62 3d" }
 claim = "XRAM 0x0a to 0x0b (asked by the low byte, without the page) of the gas automat 02.16 holds burner cycle lock in seconds, high byte first, shown in minutes."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0002360: these fields at these addresses" },
+  { kind = "report", ref = "evidence/wtc15a-sw0216-tool-screen.md", answer = "00 01 2c", note = "a WTC 15-A 02.16, 2013-01-09, public thread: the byte in a grouped answer, composed here as the answer to this request, beside the window of the vendor tool" },
 ]
 expect = { range = [0, 1092], unit = "min" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC 15-A, 25-A or 32-A with the gas automat 02.16"], software = ["0216"], note = "one read of this message beside the panel settles it" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw0216-tool-screen", by = "public thread", summary = "beside the window of the vendor tool: 300 s shown as 5 min; on a second 02.16 with the burner off 127 to 120 in eight seconds" }
 
 [[hypothesis]]
 id = "h601"

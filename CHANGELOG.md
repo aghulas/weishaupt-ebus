@@ -3,6 +3,13 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
+## Next (not released)
+
+- **Gas boiler automat WTC-A 02.16** (`ga216`): 14 measured values leave the hypotheses, after a boiler that showed them in the vendor's service tool ([record](evidence/wtc15a-sw0216-tool-screen.md)). Nothing public is renamed, retyped or removed.
+  - Public: `AutomatFlueGasTemp`, `AutomatIonisation`, `AutomatGasSignal`, `AutomatSetpoints`, `AutomatFanSpeed`, `AutomatFanPWM`, `AutomatPumpSignalRange`, `AutomatPumpSignal`, `AutomatIonisationSetpoint`, `AutomatCycleLock`.
+  - At the level `service`, a second path to values of `KaStatus`: `AutomatOutsideTemp`, `AutomatSupplyTemp`, `AutomatDHWTemp`, `AutomatLoad`.
+  - The flags (demand, release, inputs, outputs, changeover valve, ignition) and the fault code stay hidden.
+
 ## 4.10.1 (2026-12-30)
 
 4.10.1: a client can tell a missing sensor from a temperature in four more readings. Compatible with 4.10.0: nothing public is renamed, retyped or removed, and no write is added. **Only the metadata changes**: the CSV files are those of 4.10.0.

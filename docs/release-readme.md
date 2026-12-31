@@ -578,9 +578,10 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   ebusd may not scan `08` at all and so not load the file: start it with `--scanconfig=08` there
   (the same holds for the other WTC-A files).
 - **Gas boiler automat software 02.16 (`08.w.ga216.SW0216`, from 4.8.0), read only, third-party data.** Loaded at `08` for software
-  `0216` (seen on a WTC 15-A and a WTC 25-A), in place of upstream's `08..hc`. One read is public, `UserSettings`: flow, hot-water and room setpoints and the
-  summer/winter changeover, a request one such boiler answered, coded as the vendor tool shows it. The other 44 reads are hidden hypotheses from the vendor tool's
-  table for this software; none has been compared with a panel. Three of them (`CircuitDemands`, `CircuitStates`, `SystemSetpoint`) go to `f6`: for a single boiler only, since with
+  `0216` (seen on a WTC 15-A and a WTC 25-A), in place of upstream's `08..hc`. Public: `UserSettings` (flow, hot-water and room setpoints and the
+  summer/winter changeover) and ten measured values (flue gas temperature, setpoints, ionisation and its setpoint, gas signal, fan speed and signal, pump signal and its range, cycle lock), which
+  one boiler showed in the vendor tool. Four more (outside, flow and hot-water temperature, load), a second path to values of `KaStatus`, are at the level `service`. The other 30 reads are hidden hypotheses from the vendor tool's
+  table for this software; the flags and the fault code among them agree with the tool so far, but were not seen in every state. Three of them (`CircuitDemands`, `CircuitStates`, `SystemSetpoint`) go to `f6`: for a single boiler only, since with
   a system manager or a WCM-SOL on the bus `f6` is that device. The status broadcast is still decoded as `KaStatus`. The reads and
   writes of `08..hc` are gone for this boiler: they are Wolf registers with a check byte this automat does not expect, and no answer to one
   is on record. If one of them gave you a value, please report it. Software 02.15 and 01.40 still get `08..hc`.

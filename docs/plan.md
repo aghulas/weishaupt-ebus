@@ -183,8 +183,10 @@ Open:
 - **WTC-A 03.15: pump signal, its range, burner load** (h530, h538, h537): P42 changed at the panel. Public; the load at `08` as a second path to `Status` ([record](../evidence/wtc25a-sw0315-pump-and-load.md)).
 - **Room units, registers 3 and 2575**: `DHWSetValue`, `CirculationRequest`, level `service`, twins in `PowerDemand` ([record](../evidence/ww-push-room-unit.md)). Open: 2574, constant so far; another unit.
 - **Remote control WCM-FB**: 25 more hidden, read-only hypotheses per unit, h554 to h578 ([record](../evidence/remote-control-registers.md), "Second list").
+- **WTC-A 02.16: 14 measured values out of hiding** (h586 to h589, h591 to h600): ten public, four at the level `service`, twins in `KaStatus` ([record](../evidence/wtc15a-sw0216-tool-screen.md)): a boiler of 2013 beside the vendor tool.
+  To decide: flame and gas valves, proven in both states, in messages with flags that are not. Open: flags, fault code, counters, fault history, settings, heating circuits.
 - **WTC-A 02.16: new file `08.w.ga216.SW0216`**, in place of upstream's `08..hc`: `UserSettings` public, 44 hidden hypotheses h579 to h619 and h622 to h624
-  ([record](../evidence/wtc15a-sw0216-forum-reads.md)). Device type of its own, `gas_boiler_a_early`: no fault label. Open: a boiler's own answers, the raw status broadcast, a list of its fault codes. Before one of its hidden messages becomes public, the owner has to accept the new labels:
+  ([record](../evidence/wtc15a-sw0216-forum-reads.md)). Device type of its own, `gas_boiler_a_early`: no fault label. Open: a list of its fault codes. Before one of its hidden messages becomes public, the owner has to accept the new labels:
   `InstallerParameters17` and `18`, the heating circuits, P16, P60, P61, P62 and the two flags of combi boilers.
 - **`UserSettings` of the WTC-A 03.15 and 12.00 public at `08`** (h479, h468), without the fields the vendor tool did not send: the flow setpoints of the 03.15, the hot-water setpoint
   of the 12.00, the summer/winter flag of both ([record](../evidence/wtc-a-user-settings-simulated-2026-12-26.md)). Boilers B to E: hidden, h620 and h621.

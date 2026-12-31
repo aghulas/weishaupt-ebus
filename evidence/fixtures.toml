@@ -4800,3 +4800,77 @@ where = "row"
 readings = [
   { message = "PumpSpeedMax", master = "2b", slave = "35 46 2a 2d 28 28", expect = { value = 70 }, note = "P43 70 %, P42 40 %" },
 ]
+
+# wtc15a-sw0216-tool-screen: two gas automats 02.16, third-party data of 2013. The boiler answered the
+# vendor tool's grouped requests; the one-item answers are composed in the record from them (first
+# byte 00, then the bytes of the item), labelled there as composed. UserSettings and the status
+# broadcasts are telegrams as captured.
+[[block]]
+evidence = "wtc15a-sw0216-tool-screen"
+date = "2013-01-09"
+circuit = "ga216"
+where = "row"
+readings = [
+  { message = "UserSettings", master = "c1 62 3d", slave = "00 1e 1e 12 32 16 12 fb", expect = { supplysetpointnormal = 30, supplysetpointsetback = 30, summerwintertemp = 18, summerwinterflag = 0, dhwsetpoint = 50, roomsetpointnormal = 22, roomsetpointsetback = 18 } },
+  { message = "AutomatOutsideTemp", master = "03 01 5f", slave = "00 05", expect = { outsidetemp = 5 }, note = "composed from a grouped answer" },
+  { message = "AutomatFlueGasTemp", master = "3c 01 60", slave = "00 22", expect = { fluegastemp = 34 }, note = "composed from a grouped answer" },
+  { message = "AutomatIonisation", master = "3d 01 61", slave = "00 4a", expect = { ionisation = 74 }, note = "composed from a grouped answer" },
+  { message = "AutomatGasSignal", master = "8e 11 62", slave = "00 00 43", expect = { gassignal = 13.4 }, note = "composed from a grouped answer" },
+  { message = "AutomatSupplyTemp", master = "34 01 68", slave = "00 28", expect = { supplytemp = 40 }, note = "composed from a grouped answer" },
+  { message = "AutomatDHWTemp", master = "36 01 6a", slave = "00 2f", expect = { dhwtemp = 47 }, note = "composed from a grouped answer" },
+  { message = "AutomatSetpoints", master = "82 11 6e", slave = "00 28 32", expect = { supplysetpoint = 40, dhwsetpoint = 50 }, note = "composed from a grouped answer" },
+  { message = "AutomatFanSpeed", master = "9c 11 70", slave = "00 1d 1d", expect = { fanspeedset = 1740, fanspeedactual = 1740 }, note = "composed from a grouped answer" },
+  { message = "AutomatFanPWM", master = "20 01 7c", slave = "00 2e", expect = { fanpwm = 46 }, note = "composed from a grouped answer" },
+  { message = "AutomatPumpSignalRange", master = "65 11 89", slave = "00 3c 64", expect = { lowest = 60, highest = 100 }, note = "composed from a grouped answer" },
+  { message = "AutomatPumpSignal", master = "ef 01 b3", slave = "00 40", expect = { value = 64 }, note = "composed from a grouped answer" },
+  { message = "AutomatIonisationSetpoint", master = "98 01 c4", slave = "00 4a", expect = { value = 74 }, note = "composed from a grouped answer" },
+  { message = "AutomatLoad", master = "ed 03 09", slave = "00 27", expect = { load = 39 }, note = "composed from a grouped answer" },
+  { message = "AutomatCycleLock", master = "5e 13 0a", slave = "00 01 2c", expect = { value = 5 }, note = "composed from a grouped answer" },
+]
+
+[[block]]
+evidence = "wtc15a-sw0216-tool-screen"
+date = "2013-02-19"
+circuit = "ga216"
+where = "row"
+readings = [
+  { message = "UserSettings", master = "c1 62 3d", slave = "00 37 1e 14 32 16 0f 53", expect = { supplysetpointnormal = 55, supplysetpointsetback = 30, summerwintertemp = 20, summerwinterflag = 0, dhwsetpoint = 50, roomsetpointnormal = 22, roomsetpointsetback = 15 } },
+  { message = "AutomatOutsideTemp", master = "03 01 5f", slave = "00 01", expect = { outsidetemp = 1 }, note = "composed from a grouped answer" },
+  { message = "AutomatFlueGasTemp", master = "3c 01 60", slave = "00 1e", expect = { fluegastemp = 30 }, note = "composed from a grouped answer" },
+  { message = "AutomatIonisation", master = "3d 01 61", slave = "00 03", expect = { ionisation = 3 }, note = "composed from a grouped answer" },
+  { message = "AutomatGasSignal", master = "8e 11 62", slave = "00 00 00", expect = { gassignal = 0 }, note = "composed from a grouped answer" },
+  { message = "AutomatSupplyTemp", master = "34 01 68", slave = "00 20", expect = { supplytemp = 32 }, note = "composed from a grouped answer" },
+  { message = "AutomatDHWTemp", master = "36 01 6a", slave = "00 31", expect = { dhwtemp = 49 }, note = "composed from a grouped answer" },
+  { message = "AutomatSetpoints", master = "82 11 6e", slave = "00 25 1f", expect = { supplysetpoint = 37, dhwsetpoint = 31 }, note = "composed from a grouped answer" },
+  { message = "AutomatFanSpeed", master = "9c 11 70", slave = "00 00 00", expect = { fanspeedset = 0, fanspeedactual = 0 }, note = "composed from a grouped answer" },
+  { message = "AutomatFanPWM", master = "20 01 7c", slave = "00 00", expect = { fanpwm = 0 }, note = "composed from a grouped answer" },
+  { message = "AutomatPumpSignalRange", master = "65 11 89", slave = "00 14 64", expect = { lowest = 20, highest = 100 }, note = "composed from a grouped answer" },
+  { message = "AutomatPumpSignal", master = "ef 01 b3", slave = "00 14", expect = { value = 20 }, note = "composed from a grouped answer" },
+  { message = "AutomatIonisationSetpoint", master = "98 01 c4", slave = "00 41", expect = { value = 65 }, note = "composed from a grouped answer" },
+  { message = "AutomatLoad", master = "ed 03 09", slave = "00 00", expect = { load = 0 }, note = "composed from a grouped answer" },
+  { message = "AutomatCycleLock", master = "5e 13 0a", slave = "00 00 7f", expect = { value = 2.12 }, note = "composed from a grouped answer" },
+]
+
+[[block]]
+evidence = "wtc15a-sw0216-tool-screen"
+date = "2013-01-09"
+circuit = "broadcast"
+type = "passive"
+qq = "f1"
+where = "row"
+without = ["ka"]
+readings = [
+  { message = "KaStatus", master = "01 06 7f 42 27 50 ff 5e 00 05 ff 05 28", expect = { operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", load = 39, supplytemp = 40.0, storagetemp = "-", dhwtemp = 47.0, outsidetemp = 5.0, supplysettemp = 40 }, case = "not-available", note = "gas automat 02.16" },
+]
+
+[[block]]
+evidence = "wtc15a-sw0216-tool-screen"
+date = "2013-02-19"
+circuit = "broadcast"
+type = "passive"
+qq = "f1"
+where = "row"
+without = ["ka"]
+readings = [
+  { message = "KaStatus", master = "01 00 47 12 00 3e ff 62 00 01 a4 01 25", expect = { operatingphase = "BurnerOff", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "on", load = 0, supplytemp = 31.0, storagetemp = "-", dhwtemp = 49.0, outsidetemp = 1.0, supplysettemp = 37 }, case = "not-available", note = "gas automat 02.16" },
+]

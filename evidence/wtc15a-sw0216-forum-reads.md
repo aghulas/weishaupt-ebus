@@ -8,6 +8,9 @@ The file `08.w.ga216.SW0216` for a gas boiler automat that answers the scan with
 - 44 hypotheses (h579 to h619, h622 to h624) at the level `NOT_YET_CONFIRMED`: live values, counters, fault history, heating-specialist settings, and the
   demand and state of the heating circuits.
 
+From 2013 there are complete telegrams of two more boilers, one of them beside the vendor tool: h586 to h589 and h591 to h600, the measured values, are confirmed by them ([record](wtc15a-sw0216-tool-screen.md)). The rest of this
+record is as written on 2026-12-26.
+
 Nothing here was read by this project. The answers are those of a public thread; place and coding are those of the vendor tool.
 
 ## Sources
@@ -78,8 +81,8 @@ No answer of a 02.16 to any of them is on record. Nor is a refusal.
 
 ## Left out
 
-- **Status broadcast** (`50 0a`). Three decoded broadcasts of this software are in the thread (msg566995, msg568578, msg569243), and the layout looks like that of the other WTC-A. No raw telegram is on
-  record. `KaStatus` of the broadcast file keeps decoding it, as before.
+- **Status broadcast** (`50 0a`). Three decoded broadcasts of this software are in the thread (msg566995, msg568578, msg569243), and the layout looks like that of the other WTC-A. No raw telegram was on
+  record on 2026-12-26; three are now ([record](wtc15a-sw0216-tool-screen.md)). `KaStatus` of the broadcast file keeps decoding it, as before.
 - The sensor at RAM `0x66` and the byte `0x5b`, whose meaning on this generation is uncertain; A1 to A6, A9 and A14; the manufacturer settings (S codes).
 - Software 02.15 and 01.40: not claimed.
 - The list of fault codes of the WTC-A: it holds from version 3.0 on, and 31, 33, 34 and 35 mean other sensors before ([record](wtc-a-fault-codes.md)). The boiler therefore has a device
@@ -89,5 +92,4 @@ No answer of a 02.16 to any of them is on record. Nor is a refusal.
 
 ## Not verified
 
-- Any of the 44 hypotheses beside a panel or on a boiler with its own request.
-- Reads of 10 and 12 bytes: no answer of that length from this software is on record.
+- Any message but `UserSettings` on a boiler with its own request; h579 to h585, h590, h601 to h619 and h622 to h624: open.

@@ -311,6 +311,7 @@ h627 to h635: the screed drying programme of the room units, registers 443, 444 
 Live values, fault counters, total counters, fault history and heating-specialist settings, placed by the vendor tool's table 0002360. They lean on the
 public read `UserSettings` of the same file, which a boiler answered. A few bytes are on record from longer reads; none stands beside a panel value.
 The vendor tool asked a simulated 02.16 for all of them and showed the values foreseen; that run also gave h622 to h624, the demand and the state of the heating circuits, read at `f6` ([record](../evidence/wtc-a-user-settings-simulated-2026-12-26.md)).
+h586 to h589 and h591 to h600, the measured live values, are confirmed by a boiler beside the vendor tool ([record](../evidence/wtc15a-sw0216-tool-screen.md)); the flags, the fault code, the counters, the fault history and the settings stay open.
 h468 and h479, the user settings of the 12.00 and the 03.15 at `08`, are confirmed by it, but for the fields the tool did not send. h620 and h621 are the same block on boilers B to E, where no such automat was read.
 
 ## Batch 16 (2026-12-26)
