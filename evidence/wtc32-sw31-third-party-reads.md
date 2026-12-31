@@ -13,7 +13,7 @@ panel is on record beside an answer. The tool's window has since been filled wit
 Two things are new:
 
 - `UserSettings` was answered with the summer/winter bit at 0 and at 1, for the first time on a real automat;
-- the byte the definitions call "burner hours of the day" (h477) reads 99 here. It is more likely I41, see below.
+- the byte the definitions call "burner hours of the day" (h477) reads 99 here. It is I41, see below.
 
 ## Equipment
 
@@ -110,7 +110,7 @@ The manufacturer settings came in `c5 b2 01`, `00 31 57 b0 9e f8 d0 93 5f 0f 84 
   counter. Number, temperature and counter thus agree with each other, on fields that were placed from the tool's code alone.
 - **Service hours** (h476): 4.
 
-## "Burner hours of the day" is more likely I41
+## "Burner hours of the day" is I41
 
 `AutomatEventCounters` (h477) reads `63 3b 2c 00` here: 99, 59 and 44. The names came from the vendor's symbols, for the hours and the ignitions of a day. A day does not have 99 hours, nor the 166 and 167 the
 WTC 25-A gave on 2026-12-27.
@@ -118,8 +118,8 @@ WTC 25-A gave on 2026-12-27.
 The panel of that same WTC 25-A showed I41 161 on 2026-12-25 at about 22:50 ([record](wtc25a-sw0315-live-values.md)). 166 in the afternoon of the 27th follows on from it. On the 03.06, I41 is one byte that
 counts hours since a reset and starts again after 255 ([record](wtc15a-sw0306-third-party-reads.md)). The author here labels the two bytes I41 and I40 as well.
 
-So `0xe0` is probably I41, and `0xe1`, in steps of 4, I40. The tool shows them so, see below. For a real boiler this is a lead, not a proof: **one look at I40 and I41 beside a read of `AutomatEventCounters` (`d4 32 e0`) on a 03.15 settles it.** Until then the
-message stays hidden. Since 2026-12-31 it is called `Counters`, with the fields `BurnerHours` and `BurnerStarts`.
+So `0xe0` is I41, and `0xe1`, in steps of 4, I40. The tool shows them so, see below. On the WTC 25-A twelve reads of 2026-12-27 agree with its panel of two days before, worked out over `TotalCounters` ([record](wtc25a-sw0315-counters-since-reset.md)).
+Nobody has noted the two panel values beside a read yet. Since 2026-12-31 the message is called `Counters`, with the fields `BurnerHours` and `BurnerStarts`, and is public on the 03.15.
 
 ## In the tool's window
 

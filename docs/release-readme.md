@@ -440,7 +440,7 @@ gas automats have **no recorded bytes behind them** on `ga12` (software 12.00): 
 installation has these automats, and the ground is that they answer the established `50 00`
 reads of their EEPROM. One owner of a WTC 15-A reports that those of `ga12` answer, most of them in step
 with the status broadcast. On `ga315` the owner of a WTC 25-A read ten of them and the total counters (EEPROM) beside the panel: five and the
-counters are confirmed from 4.7.1, the actual fan speed, the pump signal, its range and the burner load from 4.8.0, the outputs in part. From 4.9.1 the burner cycle lock, the changeover valve command and the hot-water demand are confirmed too.
+counters are confirmed from 4.7.1, the actual fan speed, the pump signal, its range and the burner load from 4.8.0, the outputs in part. From 4.9.1 the burner cycle lock, the changeover valve command and the hot-water demand are confirmed too. After 4.10.1, `Counters` gives I41 and I40, the burner hours and starts since the last reset, the starts in steps of 4.
 The same boiler has answered every other request of `ga315`, without a panel value beside the bytes. If you own one, your raw bytes beside the
 panel are wanted, above all while it shows a fault: one fault number of a WTC-A is on record, 33 (outside sensor), in the phase of the status
 broadcast of a 03.15 while `Ukn2_8` is set; `AutomatFaultCode` has only been read without a fault, as 0. The same holds for the `Fb` reads of

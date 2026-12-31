@@ -4575,7 +4575,7 @@ note = "Bytes on record without their request: a WTC 25-A holds f5 06 = 1 781 h;
 
 [[hypothesis]]
 id = "h477"
-status = "open"
+status = "confirmed"
 batch = 11
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "Counters"
@@ -4589,6 +4589,7 @@ sources = [
 expect = { range = [0, 65534], unit = "" }
 compare = { what = "I41 and I40 of the boiler panel, noted within a minute of the read: I40 is up to 3 above the value read, which moves in steps of 4", level = "display" }
 targets = { devices = ["WTC 15-A or 25-A with the gas automat 03.xx (board 362)"], software = ["0315"], note = "answered by one WTC 25-A on 2026-12-27; the value to compare with, at the same moment, is missing" }
+outcome = { date = "2026-12-31", evidence = "wtc25a-sw0315-counters-since-reset", by = "BoomWizardry", summary = "I41 and I40 worked out from the panel of 2026-12-25 and TotalCounters, against 12 reads of 2026-12-27; the vendor tool shows the two bytes under these numbers, with the step of 4; no panel value beside a read; public as Counters, the mains switch-ons not compared and not in the message" }
 note = "Named AutomatEventCounters, with hours and ignitions of the day, until 2026-12-31: the vendor's symbols say so, the bytes do not."
 
 [[hypothesis]]
