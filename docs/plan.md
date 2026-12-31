@@ -131,7 +131,7 @@ batch of what contributors prove, compatible with 4.9.0; what renames or retypes
 - **Next read-only session**: [prepared](ebusd-test-session-next/README.md), not dated, about 35 minutes without the bridge with the operator on site. It takes over the hot-water push of the session of 2026-12-26.
 - **WRSol**: `YieldTotalLow` (h660) is hidden in both WRSol files; two reads a few kWh apart, beside the partial yield, settle it. `ErrorBits` (h443) needs one read beside a listed fault number: an old
   fault 1 stays stored until reset, so no fault has to be provoked. On software 2522 the error word is not placed (`0xf436` answered `06 01`, `0xf43c` not read). File selection checked with the scan answers on
-  record: 2522 at `15` and 2422 at `fc` load their file, the 2.1 and 1.x none. WCM-SOL: a file for software 4241, one received message and no read, takes the place of `15.w.ka` there, prepared 2026-12-31; missing: the raw `07 04` answer and any read ([record](../evidence/wcm-sol-identification.md)).
+  record: 2522 at `15` and 2422 at `fc` load their file, the 2.1 and 1.x none. WCM-SOL: a file for software 4241, one received message and no read, takes the place of `15.w.ka` there, prepared 2026-12-31; missing: the raw `07 04` answer and any read ([record](../evidence/wcm-sol-identification.md)). The solar window of the vendor's tool is read and decoded on the simulator: values, states, settings, daily and monthly yield ([record](../evidence/wcm-sol-window-simulated-2026-12-31.md)).
 - **Outside owners' data** recorded, six new fixtures, no definition changed. To ask for: register 2585 on a WCM-FS 27.26 without a manager (h553), the WRSol clock and fault page beside their bytes, I38 and I39
   beside byte 6 of the status.
 - **French name of the circulation request**: "Demande de bouclage" everywhere, accepted by the owner on 2026-12-27.
@@ -197,8 +197,8 @@ Open:
   `InstallerParameters17` and `18`, the heating circuits, P16, P60, P61, P62 and the two flags of combi boilers.
 - **`UserSettings` of the WTC-A 03.15 and 12.00 public at `08`** (h479, h468), without the fields the vendor tool did not send: the flow setpoints of the 03.15, the hot-water setpoint
   of the 12.00, the summer/winter flag of both ([record](../evidence/wtc-a-user-settings-simulated-2026-12-26.md)). Boilers B to E: hidden, h620 and h621.
-- **WTC-A 03.15, layout seen on a WTC 32 with software 3.1** ([record](../evidence/wtc32-sw31-third-party-reads.md)): third-party data, nothing changed. Lead: `AutomatEventCounters` (h477) holds I41 and I40, not
-  counters of the day; one look at the panel beside a read settles it. To decide: the summer/winter flag of `UserSettings`, now read in both states.
+- **WTC-A 03.15, layout seen on a WTC 32 with software 3.1** ([record](../evidence/wtc32-sw31-third-party-reads.md)): third-party data, nothing changed. `AutomatEventCounters` (h477) holds I41 and I40, not
+  counters of the day: the vendor's tool shows the bytes so (2026-12-31); asked of the owner of a WTC 25-A: the two panel values beside a read. Then rename the fields. To decide: the summer/winter flag of `UserSettings`, now read in both states.
 - **`AutomatFaultCode` of `bc1` to `bc5`** (h028, hidden) has the code list `wtc-gb-faults`.
 - **Holiday dates: 0 is no date** on the read lines of day and month ([record](../evidence/holiday-dates-zero.md)). Settled on 2026-12-27: a unit takes 0 for the day and the year, not the month ([record](../evidence/write-tests-2-2026-12-27.md)).
 - **Batch 18**: `BoilerSequence1Fifth`, `BoilerSequence2Fifth` (`ka`) and the screed drying programme (`fs1` to `fs8`), h625 to h635. Left out: 65006 of the manager (refuted there), 2417 of

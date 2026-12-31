@@ -8,7 +8,7 @@ only bytes, and our own reading of them. The same workbook holds an oil boiler: 
 
 `08.w.ga315.SW0315` so far rested on WTC 15-A and 25-A. This automat gives sensible data at the places the file expects, for settings, live values, totals, fault counters and fault history. Three of its
 answers are to the very requests of the file: `UserSettings`, twice, `InstallerParameters15` and `InstallerParameters16`. **No definition changes and no hypothesis is confirmed**: no value of the
-panel or of the tool's window is on record beside an answer.
+panel is on record beside an answer. The tool's window has since been filled with these bytes: see "In the tool's window".
 
 Two things are new:
 
@@ -44,7 +44,7 @@ So the settings below are as the automat stored them, without a copying error.
 | `UserSettings` | `c1 62 3d` | `00 2a 21 14 32 16 0f 03` | changeover 20 °C, hot water 50 °C, room 22 and 15 °C |
 | `UserSettings` | `c1 62 3d` | `00 2a 21 94 32 16 0f 87` | the same, summer bit on |
 | `InstallerParameters15` | `e4 b2 20` | `00 1e 50 60 14 ff 00 00 1e 37 04 44 0f` | P52 30 min, P44 4 K, P53 -15 K |
-| `InstallerParameters16` | `e8 b2 2c` | `00 1c 19 00 c6 1a 28 60 28 09 78 9e 08` | P22 12.5, P18 40 °C, P70 off, A8 120 °C, P33 as raw `9e` |
+| `InstallerParameters16` | `e8 b2 2c` | `00 1c 19 00 c6 1a 28 60 28 09 78 9e 08` | P22 12.5, P18 40 °C, P70 off, P33 120 °C, A8 as raw `9e`, 62 % |
 
 **The summer/winter bit.** Between the two answers only byte `0x3f` changed, `14` to `94`, and the check byte with it, `03` to `87`. The author did not know the rule of that byte (they noted it as a check byte of
 unknown kind), so the second answer is the automat's own and not one made up for the tool. They name the bit 0 winter, 1 summer, as the tool did on the simulator
@@ -118,8 +118,19 @@ WTC 25-A gave on 2026-12-27.
 The panel of that same WTC 25-A showed I41 161 on 2026-12-25 at about 22:50 ([record](wtc25a-sw0315-live-values.md)). 166 in the afternoon of the 27th follows on from it. On the 03.06, I41 is one byte that
 counts hours since a reset and starts again after 255 ([record](wtc15a-sw0306-third-party-reads.md)). The author here labels the two bytes I41 and I40 as well.
 
-So `0xe0` is probably I41, and `0xe1`, in steps of 4, I40. This is a lead, not a proof: **one look at I40 and I41 beside a read of `AutomatEventCounters` (`d4 32 e0`) on a 03.15 settles it.** Until then the
+So `0xe0` is probably I41, and `0xe1`, in steps of 4, I40. The tool shows them so, see below. For a real boiler this is a lead, not a proof: **one look at I40 and I41 beside a read of `AutomatEventCounters` (`d4 32 e0`) on a 03.15 settles it.** Until then the
 message stays hidden, and its names stand.
+
+## In the tool's window
+
+The bytes above were given to a simulated automat (`scripts/toolsim.py`, 2026-12-31, WCM-Diagnose, build `b`). Only the identification, `03 10` / `03 01`, is made up. The tool named it "WTC 32", software "3.1a".
+
+- **Settings**: P11, P18, P22, P30 to P34, P41 to P44, P52, P53, P70, P71, A7 and A8 as read above, with no message about a check byte in the heating-specialist and user tabs.
+- **User tab**: 42 and 33 °C flow, 22 and 15 °C room, 20 °C changeover, 50 °C hot water, winter. With the second answer only the operating mode changed, to summer.
+- **Totals and history**: 45796 h, 12643 h, 128281 starts; the six entries of code 12 with their temperatures.
+- **`0xe0` is shown as I41, 99, and `0xe1` as I40, 236**, which is 59 × 4. `0xe2` is the count of mains switch-ons, 44; `0x9c` is I45, 4.
+
+So the tool itself names the two bytes I41 and I40, and the step of 4 is its own. The value of a panel beside a read is still missing.
 
 ## To decide
 

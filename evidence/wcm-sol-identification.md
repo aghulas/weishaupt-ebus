@@ -25,6 +25,8 @@ WCM-SOL in the vendor's tool, `01` for a WCM-KA) is not on record.
 | The poster states solar thermal and a WCM-COM | the thread |
 | A WCM-KA and a WCM-SOL are never installed together; both use `10` / `15` and `f1` / `f6` | manual 83277604 p. 9; gateway manual 83272304 p. 7 |
 
+On the simulator the tool calls this very identification a WCM-SOL with the type byte `04` and a "KA 4241" with `01`: the byte alone decides ([record](wcm-sol-window-simulated-2026-12-31.md)).
+
 The file does not depend on the name: software 4241 is that of no WCM-KA on record (66.18).
 
 **`Boiler1Status`.** `03` → `10` `50 0a`, twice in the log: `0d 01 00 00 50 00 52 ff 60 00 fc 80 fd 08`. Read as the status of a boiler:

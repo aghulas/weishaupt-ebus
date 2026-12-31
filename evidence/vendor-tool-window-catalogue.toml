@@ -390,7 +390,7 @@ id = "solar-module"
 title = "solar controller module (WCM-SOL)"
 family = "register"
 found = "15, manufacturer 50, type 04"
-reads = "09 02 at 15 or f6 (inferred from the scan code, not observed)"
+reads = "09 02 at f6 (seen 2026-12-31 on a simulated module: wcm-sol-window-simulated-2026-12-31.md)"
 on_installation = false
 bench_profiles = []
 
@@ -398,8 +398,8 @@ bench_profiles = []
   name = "process values"
   level = "display"
   expected = [
-    { at = "f1 (code literal, not observed)", service = "09 02", service_status = "inferred: same item class as the system manager, not observed", registers = [2] },
-    { at = "unit", service = "09 02", service_status = "inferred: same item class as the system manager, not observed", registers = [118, 120, 130, 475, 725, 756, 1706, 2601, 2602, 2603, 2604, 5006, 65008] },
+    { at = "f6 (f1 in the code; asked at f6 on the simulator, 2026-12-31)", service = "09 02", service_status = "observed on the simulator 2026-12-31", registers = [2] },
+    { at = "unit", service = "09 02", service_status = "observed on the simulator 2026-12-31", registers = [118, 120, 130, 475, 725, 756, 1706, 2601, 2602, 2603, 2604, 5006, 65008] },
   ]
   fields = [
     { register = 2601, at = "unit", meaning = "collector temperature (T1)", type = "SIN", factor = 0.1, unit = "°C", special = [-100.0], marks = [{ settle = ["contributor-read"] }] },
@@ -412,7 +412,7 @@ bench_profiles = []
     { register = 475, at = "unit", meaning = "yield", type = "UIN", factor = 0.001, unit = "kW", marks = [{ settle = ["contributor-read"] }] },
     { register = 1706, at = "unit", meaning = "damped yield", type = "UIN", factor = 0.001, unit = "kW", marks = [{ settle = ["contributor-read"] }] },
     { register = 725, at = "unit", meaning = "pump output", type = "UIN", unit = "%", marks = [{ settle = ["contributor-read"] }] },
-    { register = 2, at = "f1 (code literal, not observed)", meaning = "system setpoint", type = "UIN", factor = 0.1, unit = "°C", marks = [{ fork_same_number_other_type = ["HeatDemandTemp (15.w.ka)"], settle = ["contributor-read"] }] },
+    { register = 2, at = "f6 (f1 in the code; asked at f6 on the simulator, 2026-12-31)", meaning = "system setpoint", type = "UIN", factor = 0.1, unit = "°C", marks = [{ fork_same_number_other_type = ["HeatDemandTemp (15.w.ka)"], settle = ["contributor-read"] }] },
     { register = 5006, at = "unit", meaning = "surplus heating", type = "UIN masked", mask = "2", marks = [{ settle = ["contributor-read", "panel"] }] },
     { register = 5006, at = "unit", meaning = "surplus DHW", type = "UIN masked", mask = "512", marks = [{ settle = ["contributor-read", "panel"] }] },
     { register = 5006, at = "unit", meaning = "overtemperature heating", type = "UIN masked", mask = "4", marks = [{ settle = ["contributor-read", "panel"] }] },
@@ -426,18 +426,18 @@ bench_profiles = []
   name = "process values / status"
   level = "display"
   expected = [
-    { at = "f1 (code literal, not observed)", service = "09 02", service_status = "inferred: same item class as the system manager, not observed", registers = [1] },
-    { at = "unit", service = "09 02", service_status = "inferred: same item class as the system manager, not observed", registers = [753] },
+    { at = "f6 (f1 in the code; asked at f6 on the simulator, 2026-12-31)", service = "09 02", service_status = "observed on the simulator 2026-12-31", registers = [1] },
+    { at = "unit", service = "09 02", service_status = "observed on the simulator 2026-12-31", registers = [753] },
   ]
   fields = [
-    { register = 753, at = "unit", meaning = "operating state", type = "UIN", values = ["0 Stagnation", "1 collector frost protection", "(not glossed)", "(not glossed)", "(not glossed)", "(not glossed)", "(not glossed)", "(not glossed)", "(not glossed)", "(not glossed)", "(not glossed)", "(not glossed)", "(not glossed)", "(not glossed)", "14 yield", "(not glossed)"], marks = [{ settle = ["contributor-read", "panel"] }] },
-    { register = 1, at = "f1 (code literal, not observed)", meaning = "fault message", type = "UIN", marks = [{ fork_same_number_other_type = ["ErrorStatus (15.w.ka)"], settle = ["contributor-read"] }] },
+    { register = 753, at = "unit", meaning = "operating state", type = "UIN", values = ["0 stagnation", "1 collector frost protection", "2 manual mode", "3 emergency mode", "4 protection against pump standstill", "5 referencing of the lower working point", "6 referencing of the curve", "7 no solar gain", "8 no yield", "9 solar gain", "10 solar re-cooling", "11 collector protection", "12 special phase of the DTR", "13 stabilisation", "14 yield", "15 control"], marks = [{ settle = ["contributor-read", "panel"] }] },
+    { register = 1, at = "f6 (f1 in the code; asked at f6 on the simulator, 2026-12-31)", meaning = "fault message", type = "UIN", marks = [{ fork_same_number_other_type = ["ErrorStatus (15.w.ka)"], settle = ["contributor-read"] }] },
   ]
 
   [[window.tab]]
   name = "tab not resolved"
   expected = [
-    { at = "unit", service = "09 02", service_status = "inferred: same item class as the system manager, not observed", registers = [16, 729] },
+    { at = "unit", service = "09 02", service_status = "observed on the simulator 2026-12-31", registers = [16, 729] },
   ]
   fields = [
     { register = 16, at = "unit", type = "UIN", marks = [{ fork_same_number_other_type = ["ConfigStatus (15.w.ka)"], settle = ["contributor-read"] }] },
@@ -448,7 +448,7 @@ bench_profiles = []
   name = "engineer"
   level = "installer"
   expected = [
-    { at = "unit", service = "09 02", service_status = "inferred: same item class as the system manager, not observed", registers = [404, 405, 440, 729, 946, 947, 948, 949, 951, 955, 956, 961, 1615, 1616, 1729, 1730, 1731, 2477, 64994, 64995, 65009] },
+    { at = "unit", service = "09 02", service_status = "observed on the simulator 2026-12-31", registers = [404, 405, 440, 729, 946, 947, 948, 949, 951, 955, 956, 961, 1615, 1616, 1729, 1730, 1731, 2477, 64994, 64995, 65009] },
   ]
   fields = [
     { register = 65009, at = "unit", param = "801", meaning = "output VA", type = "UIN", values = ["fault", "release WEZ", "(not glossed)", "(not glossed)", "Bei surplus", "(not glossed)"], marks = [{ settle = ["contributor-read", "panel"] }] },
@@ -466,8 +466,8 @@ bench_profiles = []
     { register = 405, at = "unit", param = "864", meaning = "switching differential DTR off", type = "UIN", factor = 0.1, unit = "K", min = 1.0, max = 20.0, range = "text template (not copied)", marks = [{ settle = ["contributor-read"] }] },
     { register = 948, at = "unit", param = "881", meaning = "solar surplus", type = "SIN", factor = 0.1, unit = "°C", min = 30.0, max = 85.0, range = "30 - 85", marks = [{ settle = ["contributor-read"] }] },
     { register = 956, at = "unit", param = "882", meaning = "re-cooling function", type = "UIN", min = 0.0, max = 1.0, range = "text template (not copied)", marks = [{ settle = ["contributor-read"] }] },
-    { register = 946, at = "unit", param = "883", type = "UIN", factor = 0.001, unit = "KW (not settled: kW or calendar week)", min = 0.0, max = 20.0, range = "text template (not copied)", special = [0.0], marks = [{ settle = ["contributor-read"] }] },
-    { register = 947, at = "unit", param = "884", type = "UIN", factor = 0.001, unit = "KW (not settled: kW or calendar week)", min = 0.0, max = 20.0, range = "text template (not copied)", special = [0.0], marks = [{ settle = ["contributor-read"] }] },
+    { register = 946, at = "unit", param = "883", type = "UIN", factor = 0.001, unit = "kW", min = 0.0, max = 20.0, range = "text template (not copied)", special = [0.0], marks = [{ settle = ["contributor-read"] }] },
+    { register = 947, at = "unit", param = "884", type = "UIN", factor = 0.001, unit = "kW", min = 0.0, max = 20.0, range = "text template (not copied)", special = [0.0], marks = [{ settle = ["contributor-read"] }] },
     { register = 961, at = "unit", type = "UIN", offset = -1.0, values = ["WA-Sol", "WES-C"], marks = [{ settle = ["contributor-read", "panel"] }] },
     { register = 1615, at = "unit", type = "UIN", values = ["CPU/KA", "EDHW8"], marks = [{ settle = ["contributor-read", "panel"] }] },
     { register = 729, at = "unit", param = "319", meaning = "number of collectors", type = "UIN", min = 1.0, max = 24.0, range = "1-24", marks = [{ settle = ["contributor-read"] }] },
@@ -478,7 +478,7 @@ bench_profiles = []
   name = "engineer, hot water"
   level = "installer"
   expected = [
-    { at = "unit", service = "09 02", service_status = "inferred: same item class as the system manager, not observed", registers = [19, 45, 257, 309, 320, 384, 385, 650, 2481, 5105, 5106, 5107, 65012] },
+    { at = "unit", service = "09 02", service_status = "inferred: same item class as the system manager, not observed (tab not shown on 2026-12-31)", registers = [19, 45, 257, 309, 320, 384, 385, 650, 2481, 5105, 5106, 5107, 65012] },
   ]
   fields = [
     { register = 309, at = "unit", param = "571", meaning = "DHW variant", type = "UIN", values = ["hydraulic separator", "buffer"], marks = [{ settle = ["contributor-read", "panel"] }] },
@@ -500,7 +500,7 @@ bench_profiles = []
   name = "configuration / solar configuration (P333)"
   level = "display"
   expected = [
-    { at = "unit", service = "09 02", service_status = "inferred: same item class as the system manager, not observed", registers = [16] },
+    { at = "unit", service = "09 02", service_status = "inferred: same item class as the system manager, not observed (tab not shown on 2026-12-31)", registers = [16] },
   ]
   fields = [
     { register = 16, at = "unit", meaning = "T1", type = "UIN masked", mask = "1", marks = [{ fork_same_number_other_type = ["ConfigStatus (15.w.ka)"], settle = ["contributor-read", "panel"] }] },
@@ -515,7 +515,7 @@ bench_profiles = []
   name = "A parameters"
   level = "installer"
   expected = [
-    { at = "unit", service = "09 02", service_status = "inferred: same item class as the system manager, not observed", registers = [671, 758, 1607, 1608, 1609, 1707, 1708, 1709, 1710, 1722, 1723, 1727, 1728, 1730, 1734, 2554, 2555, 4901, 4902, 65000, 65001] },
+    { at = "unit", service = "09 02", service_status = "observed on the simulator 2026-12-31", registers = [671, 758, 1607, 1608, 1609, 1707, 1708, 1709, 1710, 1722, 1723, 1727, 1728, 1730, 1734, 2554, 2555, 4901, 4902, 65000, 65001] },
   ]
   fields = [
     { register = 2555, at = "unit", param = "A21", meaning = "minimum hydraulic separator temperature", type = "SIN", factor = 0.1, unit = "°C", min = 8.0, max = 78.0, range = "8 - A22", marks = [{ settle = ["contributor-read"] }] },

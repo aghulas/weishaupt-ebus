@@ -224,4 +224,4 @@ never to copy).
   service of the FS 1.x, remote control and solar module windows is inferred.
 - The EEPROM address of the R5 Manufacturer parameters, and the RAM-to-EEPROM mirror of every
   symbol file other than `WH11928`.
-- That the solar module window reads at `15` or at `f6`.
+- That the solar module window reads at `15` or at `f6`: settled on 2026-12-31, `f6` ([record](wcm-sol-window-simulated-2026-12-31.md)).

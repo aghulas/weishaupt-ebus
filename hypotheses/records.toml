@@ -4578,10 +4578,11 @@ batch = 11
 circuits = ["ga315", "ga315_2", "ga315_3", "ga315_4", "ga315_5"]
 message = "AutomatEventCounters"
 memory = { area = "eeprom", address = 0xe0, length = 4 }
-claim = "EEPROM 0xe0 to 0xe3 of the gas automat 03.xx holds burner hours of the day, ignitions of the day in steps of 4, and mains switch-ons (two bytes, low byte first)."
+claim = "EEPROM 0xe0 to 0xe3 of the gas automat 03.xx holds I41 (burner hours, one byte), I40 (burner starts, one byte in steps of 4), and mains switch-ons (two bytes, low byte first). The field names of the definition still say 'of the day'."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-window-catalogue.toml", note = "boiler window of the tool, table 0003362: these fields at these addresses" },
   { kind = "report", ref = "evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md", answer = "00 a6 54 2a 01", note = "WTC 25-A 03.15, its owner, 2026-12-27, 12 reads: first byte 166, from 16:06:54 167: more hours than a day has; second byte 54 to 59 over 22 burner starts, which fits steps of 4; last two bytes 298. No panel value beside it" },
+  { kind = "vendor-tool", ref = "evidence/wtc32-sw31-third-party-reads.md", note = "the bytes 63 3b 2c 00 of a WTC 32 in the tool's window on the simulator, 2026-12-31: I41 99, I40 236, mains switch-ons 44" },
 ]
 expect = { range = [0, 65534], unit = "" }
 compare = { what = "the counters in the vendor tool, before and after a mains switch-on", level = "display" }
