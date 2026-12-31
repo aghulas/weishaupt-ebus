@@ -86,7 +86,7 @@ The manuals list them for the vendor's tool, not for the boiler's display. Compa
 - **The 05.20**: all 11 with a factory setting equal it, and so does A28, raw 100 for 10 s, which this boiler's workbook does not have.
 - **The two series differ in A23, A27, A38 and A39**, and each boiler has the values of its own series, A39 of this boiler excepted. This ties the numbers to their registers better than equal values would.
 - **Scale**: a tenth for A17, A26, A28, A32, A35, A36, A38, A39, A41; one for A23, A27, A37, A43. These are also the factors of the vendor tool's form
-  ([catalogue](vendor-tool-window-catalogue.toml)). A24 and A25 read 0 on both boilers: their scale, a tenth by the form, was not seen at work.
+  ([catalogue](vendor-tool-window-catalogue.toml)). A24 and A25 read 0 on both boilers: their scale, a tenth by the form, was not seen at work, and 0 lies below the range of the manual (0.1 to 6.0 %/s).
 
 **To decide**: the definitions call these messages "raw value, meaning not established". The comparison supports a description, a unit and a scale for 13 of the 15 and a description for A24 and A25. For A37 the manual
 gives µA, which is large for an ionisation current: the unit is to be checked. A scale changes the published value (650 becomes 65), so it is not a mere comment. Most are safety parameters: they stay read only.
