@@ -11,6 +11,7 @@ ident = "0a 50 57 2d 00 2d b5 12 00 04 01"   # wtc45a-third-party-data
 [[device]]
 slave = "18"
 circuits = ["ob_2=ob"]
+evidence_only = ["wtc-ob-third-party-reads", "report-issue-9", "wtc-ob-18b-owner-reads"]   # software 05.xx; not the 2.0 of wtc-ob45-sw0200-third-party-reads
 ident = "0a 50 57 23 20 20 20 05 20 51 03"   # wtc-ob-third-party-reads
 [[device]]
 slave = "38"

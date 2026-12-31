@@ -15,6 +15,7 @@ equipment = "WTC-OB 35-B (automat 05.20, HW 51.03), no system manager"
 [[device]]
 slave = "08"
 circuits = ["ob"]
+evidence_only = ["wtc-ob-third-party-reads", "report-issue-9", "wtc-ob-18b-owner-reads"]   # software 05.xx; not the 2.0 of wtc-ob45-sw0200-third-party-reads
 ident = "0a 50 57 23 20 20 20 05 20 51 03"   # wtc-ob-third-party-reads
 
 [[traffic]]                                   # the automat's status broadcast from f1

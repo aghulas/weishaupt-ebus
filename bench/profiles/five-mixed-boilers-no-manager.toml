@@ -9,6 +9,7 @@ equipment = "WTC-OB (05.20) at A and C, WTC-A (03.15) at B and E, WTC-A (12.00) 
 [[device]]
 slave = "08"
 circuits = ["ob"]
+evidence_only = ["wtc-ob-third-party-reads", "report-issue-9", "wtc-ob-18b-owner-reads"]   # software 05.xx; not the 2.0 of wtc-ob45-sw0200-third-party-reads
 ident = "0a 50 57 23 20 20 20 05 20 51 03"   # wtc-ob-third-party-reads
 [[device]]
 slave = "18"
@@ -17,6 +18,7 @@ ident = "0a 50 57 0f 00 0f b1 03 15 03 01"   # wtc25a-sw0315-third-party-reads
 [[device]]
 slave = "38"
 circuits = ["ob_3=ob"]
+evidence_only = ["wtc-ob-third-party-reads", "report-issue-9", "wtc-ob-18b-owner-reads"]   # software 05.xx; not the 2.0 of wtc-ob45-sw0200-third-party-reads
 ident = "0a 50 57 23 20 20 20 05 20 51 03"   # wtc-ob-third-party-reads
 [[device]]
 slave = "78"

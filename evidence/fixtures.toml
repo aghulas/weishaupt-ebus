@@ -4886,3 +4886,35 @@ without = ["ka"]
 readings = [
   { message = "KaStatus", master = "01 00 47 12 00 3e ff 62 00 01 a4 01 25", expect = { operatingphase = "BurnerOff", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "on", load = 0, supplytemp = 31.0, storagetemp = "-", dhwtemp = 49.0, outsidetemp = 1.0, supplysettemp = 37 }, case = "not-available", note = "gas automat 02.16" },
 ]
+
+# wtc-ob45-sw0200-third-party-reads: 22 registers of a WTC-OB 45 with software 2.0, third-party
+# data; the day is that of the first post of the workbook. The A parameters are raw.
+[[block]]
+evidence = "wtc-ob45-sw0200-third-party-reads"
+date = "2016-12-25"
+circuit = "ob"
+where = "row"
+readings = [
+  { message = "FlueGasSafetyTemp", master = "f4 03 10", slave = "4c 04", expect = { value = 110.0 } },
+  { message = "BurnerLoadStage1", master = "78 33 10", slave = "2c 01", expect = { value = 30.0 } },
+  { message = "BurnerLoadStage2", master = "b0 34 10", slave = "b3 01", expect = { value = 43.5 } },
+  { message = "WaterPressureMin", master = "68 33 00", slave = "08 00", expect = { value = 0.8 } },
+  { message = "PostPurgeTime", master = "2c 48 0c", slave = "0a 00", expect = { value = 10 } },
+  { message = "IgnitionThreshold", master = "04 2d 10", slave = "46 00", expect = { value = 70 } },
+  { message = "FanSpeedStage2", master = "08 36 10", slave = "8c 00", expect = { value = 140 } },
+  { message = "FanSpeedStage1", master = "54 37 10", slave = "67 00", expect = { value = 103 } },
+  { message = "ParameterA17", master = "8c 43 10", slave = "e8 03", expect = { value = 1000 } },
+  { message = "ParameterA23", master = "44 44 10", slave = "01 00", expect = { value = 1 } },
+  { message = "ParameterA24", master = "18 45 10", slave = "00 00", expect = { value = 0 } },
+  { message = "ParameterA25", master = "fc 46 10", slave = "00 00", expect = { value = 0 } },
+  { message = "ParameterA26", master = "32 6c 02", slave = "e8 03", expect = { value = 1000 } },
+  { message = "ParameterA27", master = "a0 47 10", slave = "01 00", expect = { value = 1 } },
+  { message = "ParameterA32", master = "30 48 10", slave = "e8 03", expect = { value = 1000 } },
+  { message = "ParameterA35", master = "6c 49 10", slave = "8a 02", expect = { value = 650 } },
+  { message = "ParameterA36", master = "88 4a 10", slave = "58 02", expect = { value = 600 } },
+  { message = "ParameterA37", master = "d4 4b 10", slave = "28 00", expect = { value = 40 } },
+  { message = "ParameterA38", master = "1c 4c 10", slave = "05 00", expect = { value = 5 } },
+  { message = "ParameterA39", master = "40 4d 10", slave = "0f 00", expect = { value = 15 } },
+  { message = "ParameterA41", master = "a4 4e 10", slave = "bc 02", expect = { value = 700 } },
+  { message = "ParameterA43", master = "f8 4f 10", slave = "19 00", expect = { value = 25 } },
+]

@@ -169,6 +169,9 @@ section 5; the request ID is the definition's (check byte computed as above).
 Their meaning and scaling are not in the vendor tool's code: `08.w.ob.HW5103` defines them as
 raw 16-bit values (`ParameterA17` …), read only.
 
+Later: the manuals name them, and these values are the factory settings of the B series
+([wtc-ob45-sw0200-third-party-reads.md](wtc-ob45-sw0200-third-party-reads.md)).
+
 ### What `08.w.ob.HW5103` defines from this section, and what not
 
 Read only, no write message (nothing was written to an oil boiler). Defined: the eight
