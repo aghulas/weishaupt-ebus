@@ -196,6 +196,11 @@ or two values for a value list or a scale where one is ambiguous):
    removed instead, and the established message gets the field;
 3. the record gets `status = "confirmed"` and its `outcome`.
 
+**The vendor's tool as the panel** (owner, 2026-12-31). The window of the vendor's service tool, connected to a real
+boiler, counts as the panel for a measured value when request, answer and shown value are of the same moment. A flag
+also needs to be seen in both states. The record says that the display is the tool's. First use: h586 to h589 and
+h591 to h600 ([record](../evidence/wtc15a-sw0216-tool-screen.md)).
+
 **Coding from the vendor's tool** (owner, 2026-12-23). For a **setting**, a panel reading is not
 needed to confirm the coding (scale, sign, unit, value list) when the vendor's tool, run on the
 simulator, showed the predicted value for known bytes and sent the predicted bytes for a chosen value.
