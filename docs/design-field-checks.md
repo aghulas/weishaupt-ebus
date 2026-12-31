@@ -112,8 +112,8 @@ For a setting or a state whose place is not known. **Nothing is written by the t
 
 1. The owner picks a device and types what they will change ("setback room temperature, from 16 to 17 °C"). The tool reads the messages of that device, hypotheses included, **twice**. What differs between the two reads moves by itself (temperatures, counters) and is set apart.
 2. *Now change it at the panel.* The tool waits; the bus stays free.
-3. It reads the device once more and shows what moved, set-apart values below.
-4. *Now put it back.* A last read. **A field that moved and came back is a candidate**; one that only moved is shown as such.
+3. It reads the device again, twice, and shows what moved, set-apart values below.
+4. *Now put it back.* A last read, of what moved and of the settings a unit changes by itself. **A field that moved and came back is a candidate**; one that only moved is shown as such.
 
 The report has all four reads of the fields that moved, with their bytes, and what the owner typed. It names candidates, never a meaning.
 
@@ -121,6 +121,14 @@ Limits, told on the page: a device takes one to several minutes per read; a plac
 curve). For these the page refuses the start or names the effect before it: the list is the one of `put_back.py`. It reminds the owner of the first value until the last read shows it again.
 
 No setting of a boiler to begin with: a wrong value there may stop the heating, and an owner should not be led to try one.
+
+As built (integration, `before_after.py`):
+
+- **No new key of the bridge.** `check` is asked again and again, ten messages at a time with five seconds in between, so that the usual reading goes on. Each message is thus read twice in every pass. A key for a single read would halve the second pass; not needed to begin with.
+- The weekly programs and the clock are left out: their places are known, and the programs alone are up to 210 messages of a room unit.
+- The first value is found again when a *setting* moved and came back and no setting stayed changed. A temperature that happens to come back does not count. When the setting is at a place that is not read, nothing can show it: the owner confirms that the display shows the first value, and the report says so.
+- The trial is on disk from its start. The reminder is on the page and in a repair of Home Assistant. A pass stopped by a restart is asked for again; definitions updated in the middle end the comparison, not the reminder.
+- The type of a circuit is refused; for the operating mode of a room unit the effect is told before the start. The owner says which it is: the page cannot tell from a free text.
 
 ## 4. Write trial
 
