@@ -7,7 +7,7 @@ bytes, and our own reading of them.
 ## What
 
 The `50 22` registers of `08.w.ob.HW5103` so far rested on boilers with software 05.xx. A WTC-OB 45 with software 2.0 answers 22 of them at the same numbers: the eight heating-specialist
-parameters P33, P36, P37, P39, P62, P63, P77, P78, and 14 of the 15 raw parameters `ParameterA17` to `ParameterA43` (all but A28). No definition is changed by this record.
+parameters P33, P36, P37, P39, P62, P63, P77, P78, and 14 of the 15 raw parameters `ParameterA17` to `ParameterA43` (all but A28). The numbers and values of the definitions stay as they were.
 
 The manuals of the WTC-OB name these A parameters, with range, unit and factory setting. Two boilers of different series read as their own manual says: see "Meaning of the A parameters".
 
@@ -88,8 +88,11 @@ The manuals list them for the vendor's tool, not for the boiler's display. Compa
 - **Scale**: a tenth for A17, A26, A28, A32, A35, A36, A38, A39, A41; one for A23, A27, A37, A43. These are also the factors of the vendor tool's form
   ([catalogue](vendor-tool-window-catalogue.toml)). A24 and A25 read 0 on both boilers: their scale, a tenth by the form, was not seen at work, and 0 lies below the range of the manual (0.1 to 6.0 %/s).
 
-**To decide**: the definitions call these messages "raw value, meaning not established". The comparison supports a description, a unit and a scale for 13 of the 15 and a description for A24 and A25. For A37 the manual
-gives µA, which is large for an ionisation current: the unit is to be checked. A scale changes the published value (650 becomes 65), so it is not a mere comment. Most are safety parameters: they stay read only.
+**In the definitions since**: a description for all 15, from the manuals. The values stay as the automat sends them. A unit stands on the two fields whose value is in it: `ParameterA37` (µA) and
+`ParameterA43` (s). For the values in tenths the description and the label give the step ("in 0.1 %"), because "%" on a raw 650 would mislead. A24 and A25 stay "raw value".
+
+**To decide**: the scale itself. It changes the published value (650 becomes 65), so it waits for the next incompatible release. For A37 the manual gives µA, which is large for an ionisation current; the unit is the
+manual's. Most are safety parameters: they stay read only.
 
 ## Memory reads of the same boiler
 

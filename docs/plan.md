@@ -225,7 +225,7 @@ The list, what the data prove, the effect on the clients and the order of work a
 - **No rename**: `StorageTemp`. The phases 7 to 9 of the WTC-A wait for the panel's I10 during a shutdown.
 - **One break with all of it, not before `BurnerRunning` is settled, clients first** (proposal): the bridge 0.6.9 warns on a 5.0.0 and goes on, the integration 2.16.0 refuses it. The new field of `HcMode` moves the
   later ones, so ebusd and the metadata must then be of the same release; the bridge has to check that first.
-- **WTC-OB `ParameterA17` to `A43`**: the manuals name them and two boilers read as their manual says ([record](../evidence/wtc-ob45-sw0200-third-party-reads.md)). To decide: descriptions and units now, the scale (650 becomes 65) with the break.
+- **WTC-OB `ParameterA17` to `A43`**: described from the manuals, values still raw ([record](../evidence/wtc-ob45-sw0200-third-party-reads.md)). With the break: the scale of nine of them (a tenth; 650 becomes 65), and names that say what they are.
 - **Value lists on published numbers**, which change the decoded output: on the WTC-OB P11, P13 to P17 and P46: codes checked and names proposed ([major-5.0.0.md](major-5.0.0.md)), P17 = 3 to decide; P19, P21, P38, P40 and P71 stay numbers there. P21 `BuildingType` in `ga12`, `ga306`, `ga315` and `ga216`.
 
 Not breaking, but labels to accept: "(P32)" and "(P34)" on `FlowDifferential` and `ShortCycleLock` of `bc1`, which the other boilers already carry.

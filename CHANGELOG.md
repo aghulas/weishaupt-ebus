@@ -9,6 +9,7 @@ Release history of the Weishaupt / Kromschröder ebusd definitions published fro
   - Public: `AutomatFlueGasTemp`, `AutomatIonisation`, `AutomatGasSignal`, `AutomatSetpoints`, `AutomatFanSpeed`, `AutomatFanPWM`, `AutomatPumpSignalRange`, `AutomatPumpSignal`, `AutomatIonisationSetpoint`, `AutomatCycleLock`.
   - At the level `service`, a second path to values of `KaStatus`: `AutomatOutsideTemp`, `AutomatSupplyTemp`, `AutomatDHWTemp`, `AutomatLoad`.
   - The flags (demand, release, inputs, outputs, changeover valve, ignition) and the fault code stay hidden.
+- **Oil boiler WTC-OB** (`ob` to `ob_5`): `ParameterA17` to `ParameterA43` say what they are, from the manuals ([record](evidence/wtc-ob45-sw0200-third-party-reads.md)): fan speed in pre-purge, flame stabilisation time, and so on. **The values do not change**: most are in tenths, and the label says so ("in 0.1 %"). `ParameterA37` gets the unit µA and `ParameterA43` the unit s.
 
 ## 4.10.1 (2026-12-30)
 

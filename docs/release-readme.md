@@ -593,8 +593,8 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   `5103` only. Established that way: flow and return temperature, the heating-specialist
   parameters (P12 left out: it read 0 where the panel showed 1), the statistics, the F12 / W12
   counters, the history pointer and one history entry (entry 5, a W12, equal to the panel's
-  fault memory 1). The fifteen manufacturer parameters are raw values without an established
-  meaning. The phase of a history entry reads the oil automat's list (1 to 9 from its manual, 0
+  fault memory 1). The fifteen parameters A17 to A43 are named from the manuals; their values
+  stay raw, most in tenths. The phase of a history entry reads the oil automat's list (1 to 9 from its manual, 0
   idle, 12 seen once during a W12 cutoff; the labels of the new names follow the manual); the service
   counter is in hours and is a counter of its own: a WTC-OB 18-B H-O read 903 against 3661
   burner hours. History entries are numbered
