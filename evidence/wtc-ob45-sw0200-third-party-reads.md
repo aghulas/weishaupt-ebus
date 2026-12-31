@@ -86,10 +86,10 @@ The manuals list them for the vendor's tool, not for the boiler's display. Compa
 - **The 05.20**: all 11 with a factory setting equal it, and so does A28, raw 100 for 10 s, which this boiler's workbook does not have.
 - **The two series differ in A23, A27, A38 and A39**, and each boiler has the values of its own series, A39 of this boiler excepted. This ties the numbers to their registers better than equal values would.
 - **Scale**: a tenth for A17, A26, A28, A32, A35, A36, A38, A39, A41; one for A23, A27, A37, A43. These are also the factors of the vendor tool's form
-  ([catalogue](vendor-tool-window-catalogue.toml)). A24 and A25 read 0 on both boilers: their scale, a tenth by the form, was not seen at work, and 0 lies below the range of the manual (0.1 to 6.0 %/s).
+  ([catalogue](vendor-tool-window-catalogue.toml)). A24 and A25 read 0 on both boilers: their scale, a tenth by the form, was seen in the tool's window on the simulator on 2026-12-31 (12 shown as 1.2 %/s, [record](wtc-ob-0410-windows-simulated-2026-12-25.md)). 0 lies below the range of the manual (0.1 to 6.0 %/s); for the form it is a special value.
 
 **In the definitions since**: a description for all 15, from the manuals. The values stay as the automat sends them. A unit stands on the two fields whose value is in it: `ParameterA37` (µA) and
-`ParameterA43` (s). For the values in tenths the description and the label give the step ("in 0.1 %"), because "%" on a raw 650 would mislead. A24 and A25 stay "raw value".
+`ParameterA43` (s). For the values in tenths the description and the label give the step ("in 0.1 %"), because "%" on a raw 650 would mislead. A24 and A25 say "in 0.1 %/s" since the read of the tool's window.
 
 **To decide**: the scale itself. It changes the published value (650 becomes 65), so it waits for the next incompatible release. For A37 the manual gives µA, which is large for an ionisation current; the unit is the
 manual's. Most are safety parameters: they stay read only.

@@ -3830,7 +3830,7 @@ id = "boiler-wtc-ob"
 title = "oil condensing boiler WTC-OB"
 family = "symbol and register"
 found = "hardware 51; 00ss370 (software < 04) or WHss370 (WH05370 is not shipped)"
-reads = "50 00 memory and register items (services not observed)"
+reads = "50 00 memory and 50 22 registers (seen on the simulator 2026-12-31: wtc-ob-0410-windows-simulated-2026-12-25.md)"
 symbol_files = ["0001370", "0002370", "0003370", "WH04370", "0095370", "0098370"]
 on_installation = false
 bench_profiles = ["report-issue-9 at 08", "wtc-ob-5101-w4241-fs-em at 08", "wtc-ob-alone at 08"]
@@ -3838,7 +3838,7 @@ bench_profiles = ["report-issue-9 at 08", "wtc-ob-5101-w4241-fs-em at 08", "wtc-
   [[window.tab]]
   name = "tab not resolved"
   expected = [
-    { at = "unit", service = "unknown", service_status = "not observed; the fork reads these registers at 08 with 50 22", registers = [51, 520, 620, 3144, 4099, 4141, 4147, 4148, 4150, 4151, 4157, 4163, 4164, 4165, 4166, 4167, 4168, 4169, 4170, 4171, 4172, 4173, 4174, 4175] },
+    { at = "unit", service = "50 22", service_status = "observed on the simulator 2026-12-31", registers = [51, 520, 620, 3144, 4099, 4141, 4147, 4148, 4150, 4151, 4157, 4163, 4164, 4165, 4166, 4167, 4168, 4169, 4170, 4171, 4172, 4173, 4174, 4175] },
   ]
   fields = [
     { register = 4099, at = "unit", type = "UIN", factor = 0.1, min = 80.0, max = 120.0, range = "80...120", marks = [{ fork = "FlueGasSafetyTemp (08.w.ob.HW5103)", record = ["report-issue-9", "wtc-ob-alone"], settle = ["defined"] }] },
