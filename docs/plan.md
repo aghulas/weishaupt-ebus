@@ -66,6 +66,13 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### Weighted outside temperature of the room units: -100.0 is no value (2026-12-31, in the next release)
+
+`absent = -100.0` on `OutsideWeightedTemp` of `fs1` to `fs8`, metadata only ([record](../evidence/room-units-reads.md), addition of 2026-12-31). The bridge does the same by its own code after 0.8.2, which it can drop once it carries this metadata.
+
+- Open: `ka/OutsideWeightedTemp`, never seen at -100.0, so not marked. Needs a read of `7e 0c 0a` at `15` while the manager has no outside temperature.
+- Open: the raw bytes, and whether the unit had just started. In the same moment `OutsideMixedTemp` reads 0 and `HeatDemandTemp` 45 or 0; none of these can be marked.
+
 ### Definitions 4.10.1: released 2026-12-30
 
 [Changelog](../CHANGELOG.md), "4.10.1". Compatible with 4.10.0, metadata only. One topic: what a missing sensor reads ([record](../evidence/wtc-ob-20a-25a-owner-report.md)).

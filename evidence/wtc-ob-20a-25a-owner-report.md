@@ -43,6 +43,7 @@ They are separate installations, each with one room unit and no system manager. 
   shows -60, -50 and -40 as "--" in the fault history ([record](wtc-ob-history-statistics.md)).
 - `OutsideTemp` of a room unit was not part of this report: both units have an outside temperature. On the test installation a WCM-FS 27.26 that had lost it for a moment answered -100.0 (decoded, 2026-12-25;
   its setpoints were worked out without it meanwhile, 45.0 °C for 12.9 °C). The heating modules answer the same on register 12 without a sensor ([record](heating-modules-reads.md)).
+  `OutsideWeightedTemp` reads -100.0 with it: eight readings, [record](room-units-reads.md), addition of 2026-12-31.
 - The threshold -39 takes the three codes of the fault history together. No hot water is that cold.
 - The other temperatures of the oil boiler keep no such key: nobody has seen what they read without their sensor.
 

@@ -279,7 +279,7 @@ messages of a module for software 23.xx and 67.xx at `1c`). A client that made a
   counters as unknown until its next reading, up to an hour later. ebusd's own MQTT publishes nothing for a refused answer.
 - `absent` (from 0.5.12): the decoded value this field reads when its sensor is not fitted,
   -40.0 on the boilers, -100.0 on the system manager and the heating modules, and from 4.10.1 on the room
-  units (`RoomTemp`, `OutsideTemp`). The device sends
+  units (`RoomTemp`, `OutsideTemp`; after 4.10.1 `OutsideWeightedTemp` too). The device sends
   it as an ordinary number, not the eBUS replacement value (which ebusd prints as `-` and the
   fixtures as `null`), so ebusd cannot mark it: an interface shows "no sensor" for a reading
   equal to `absent`, and not a temperature. Present only where an evidence record shows or

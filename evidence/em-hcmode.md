@@ -232,10 +232,11 @@ the room temperatures of the test site read 23.3 to 24.6 (the tables above and t
 | `ka`, `em2`, `em3`, `fs1`–`fs3` registers of signed tenths (`OutsideTemp`, `DHWTemp`, `DeCoupleTemp`, `PlateExchangerPrimaryTemp`, `SupplyHCTemp`, `OutsideMixedTemp`) | exactly -100.0 where read (the records of their entries) | `absent = -100.0`, unchanged |
 | `bc1`, `bc2` temperatures | exactly -40 | `absent = -40.0`, unchanged |
 | `fs1`–`fs3` `RoomTemp` (the room unit's own register) | the same quantity as `roomtemp`; -100.0 on a WCM-FS 27.30 without a sensor (2026-12-29, [record](wtc-ob-20a-25a-owner-report.md)) | `absent = -100.0` from 4.10.1 |
+| `fs1`–`fs8` `OutsideWeightedTemp` | exactly -100.0 on `fs1`–`fs3`, together with `OutsideTemp` (2026-12-20 to 28, [record](room-units-reads.md)); `fs4`–`fs8` as the same device | `absent = -100.0` after 4.10.1 |
 | `fs1`, `em2` `FloorDryingTemp`, `RoomThermostatTemp` | `0x8000`, the replacement value of `SIN`, which ebusd prints as `-` | none needed |
 
 So `absent_below` is applied to `roomtemp` only. `fs1`–`fs3` `RoomTemp` was a candidate until a room unit
-without a sensor was read (last but one line of the table): exactly -100.0, so `absent`.
+without a sensor was read (the line of `RoomTemp` in the table): exactly -100.0, so `absent`.
 
 **Not verified.** As above: the case was not seen on the test site; the threshold rests on the
 two third-party sources and the former range of the field.

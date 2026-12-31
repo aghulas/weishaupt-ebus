@@ -124,3 +124,45 @@ same snapshot under the layout of that time. With the layout of
 [hcmode-layout.md](hcmode-layout.md) the setpoints in the telegrams are 42.30, 43.00 and 43.80,
 the register values exactly, and the room temperatures 28, 28 and 28 in whole degrees (registers
 28.2, 28.2, 28.4). These pairs are the proof of that record.
+
+## Addition of 2026-12-31 — both outside temperatures read -100.0 together
+
+**What.** A room unit that has no outside temperature for a moment answers -100.0 for `OutsideTemp` **and** for
+`OutsideWeightedTemp`. The metadata gives both `absent = -100.0` on `fs1` to `fs8`; the definitions 4.10.1 have it on `OutsideTemp` only.
+
+**How it was established.** The recorded history of the test installation (decoded values, as the MQTT bridge read them with
+`50 22`), 2026-12-17 to 2026-12-31, looked through for every outside temperature of -40 °C or less. It holds eight, all on the
+room units (WCM-FS 27.26), on six occasions. Nothing was sent for this. Times in UTC, °C; each cell is before → during → after:
+
+| Time of the reading | Unit | `OutsideTemp` | `OutsideWeightedTemp` | `OutsideMixedTemp` | `HeatDemandTemp` | Next reading |
+|---|---|---|---|---|---|---|
+| 12-20 12:55:27 | `fs3` | 8 → -100 → 8 | 9.3 → -100 → 9.3 | 8.3 → 0 → 8.3 | 16.2 → 45 → 16.2 | 70 s later |
+| 12-21 11:58:21 | `fs1` | 7 → -100 → 7 | 8 → -100 → 8 | 7.2 → 0 → 7.2 | not recorded | 84 s later |
+| 12-21 11:58:22 | `fs2` | 7 → -100 → 7 | 8 → -100 → 8 | 7.2 → 0 → 7.2 | 19 → 0 → 19 | 84 s later |
+| 12-21 11:58:24 | `fs3` | 7 → -100 → 7 | 8 → -100 → 8 | 7.2 → 0 → 7.2 | 19.1 → 0 → 19.1 | 83 s later |
+| 12-25 18:17:02 | `fs3` | 9 → -100 → 9 | 8.3 → -100 → 8.3 | 8.8 → 0 → 8.8 | 14.9 → 45 → 14.9 | 71 s later |
+| 12-27 05:11:22 | `fs2` | 6 → -100 → 6 | 7.6 → -100 → 7.5 | 6.4 → 0 → 6.3 | 21 → 0 → 21.2 | 149 s later |
+| 12-27 18:55:03 | `fs2` | 8 → -100 → 8 | 7.6 → -100 → 7.6 | 7.9 → 0 → 7.9 | 17.2 → 0 → 17.2 | 169 s later |
+| 12-28 19:15:04 | `fs2` | 9 → -100 → 9 | 9.1 → -100 → 9.1 | 9 → 0 → 9 | 14.4 → 0 → 14.4 | 195 s later |
+
+- The two registers read -100.0 in the same pass every time, never one without the other, and the reading after was an ordinary one.
+- `HeatDemandTemp` reads 45 twice and 0 five times; `fs3` gave both. **Neither is marked**: nothing shows that they stand for
+  "no value".
+- `OutsideMixedTemp` reads 0 all eight times. Its `absent = -100.0` does not catch that, and 0 °C is an ordinary outside
+  temperature, so it cannot be marked either. A client that finds the two others absent should not trust it.
+
+**System manager: open.** `ka/OutsideWeightedTemp` gets no key. In the same history it was recorded 1155 times, never below 4.0,
+and 12 seconds before the first case it read 9.3; no record holds a -100.0 there. `ka/OutsideTemp` has the key by the
+rule for the family ([ka-reads.md](ka-reads.md)), but the weighted register does not follow a missing sensor everywhere: the heating modules
+`51` and `52` read -100.0 for `0c 00` and an ordinary 12.0 for `0c 0a` ([survey](register-survey/README.md), 2026-11-19).
+To settle: a read of `7e 0c 0a` at `15` while the manager has no outside temperature, or right after it starts.
+
+**Not verified.**
+
+- The raw bytes: the history keeps decoded values only, so there is no fixture. -100.0 in signed tenths would be `18 fc`.
+- The cause. A unit that has just started would explain it, but no start was observed. On the last three occasions the bridge had
+  recorded nothing for at least 13 minutes and had resumed one to two minutes before; how long the unit had read -100.0 by then is not known.
+  From its version 0.6.4 (2026-12-25) the bridge holds such readings back, except from a unit that has not answered an outside temperature since the bridge started.
+  So eight is a minimum, and that the last three fall just after the bridge resumed may come from this alone.
+- What a unit reads that never gets an outside temperature.
+- `fs4` to `fs8`: marked as the same device with the same register, as for `OutsideTemp`; not seen there.
