@@ -80,6 +80,8 @@ subset_files   (from the first release with such a file) <file>: {circuit, addre
 alternates     (from 4.1.0) <circuit>/<name>: a message as below plus `level` ("service")
                and `alternate`, a proven second path to a value of `messages`, see "Access
                levels"; never in `messages`
+questions      (optional, after 4.11.0) [{id, kind, level, priority, messages, ask, …}]: what to ask an
+               owner whose devices can settle it, see "Questions"
 messages       <circuit>/<name>: see below
 groups         [{family, circuit, device, id, label, members}]
 open           { poll, range, step }: keys of the messages that lack one (see "Left empty");
@@ -811,6 +813,34 @@ not know the key sees nothing of it as long as its ebusd is not granted `NOT_YET
 schema accepts the keys from the release that introduced them; an older copy of the schema
 rejects a file that has them.
 
+## Questions
+
+`questions` (optional, in no release up to 4.11.0) is a short list of what an owner can settle by comparing a value with a
+display ([design](design-field-checks.md), tool 2). It is sorted by `priority` (1 first), then `id`, and absent when there is none.
+
+| Key | |
+|---|---|
+| `id` | `q001` …, never used again for another question: a client may remember it as answered |
+| `kind` | `compare`: a value read beside what a display shows. A client skips a kind it does not know |
+| `level` | menus of the display where the value is: `display`, `user`, or `installer` (only when the owner asks for it). Never more |
+| `messages` | keys of `messages`, the same message on several circuits: ask about the first one present |
+| `fields` | the fields asked together, all of one read. Absent: the only field of the message |
+| `ask` | the question, in every language of `languages` |
+| `software` | software versions as ebusd's scan gives them; absent: any |
+| `hypothesis` | the hypothesis it is about; absent on a public message |
+| `until` | last day it is asked, `YYYY-MM-DD` |
+| `divide` | field → number: the display shows the value divided by it, cut off (starts in thousands) |
+| `step` | field → number: the value read moves in steps of this size, so the display is from the value read to less than one step above it |
+
+- A question names messages and nothing else: no bytes, no address, no value to write. A client reads it as any message, and refuses a
+  question whose message it does not have.
+- A client that does not know the key ignores it. A copy of the schema from before the key refuses the file ("Additional properties are not
+  allowed"): take the current schema. The bridge passes the key on in `bridge/metadata` without a change (0.8.2).
+- In the sidecar: `[[question]]`, with `circuits` and `message` in place of `messages`. A question that is settled is taken out, and its id goes
+  to `[question_ids] retired`. `scripts/metadata.py` refuses a question on a message that does not exist, is not read on request, is an
+  alternate path or has several fields and none named; one without a text in every language; one at a level above `installer`, or below the
+  level its hypothesis is compared at; an id taken, retired or missing.
+
 ## Compatibility
 
 The rule is in `docs/plan.md`, "Conventions", "Versions". In short, since 1.0.0 the first number of a
@@ -932,3 +962,4 @@ tool 1) and links to `issues/new?template=field-check.yml&title=…&results=…&
 `.github/ISSUE_TEMPLATE/field-check.yml` is that form: its file name and the field ids `results` and `devices` are part of the
 link and stay (tests/test_issue_forms.py). The page takes what to compare from `hypothesis.compare` of the metadata, `level`
 `display` and `user`, `installer` when the owner ticks it, never the others. A result is third-party data (rule 3).
+An answer to one of the "Questions" starts with the id of the question.

@@ -1,6 +1,6 @@
 # Field checks: four tools for tests on real installations
 
-Design, 2026-12-31. Tool 1 is written and not published; the others are not built. Four tools for the Home Assistant integration (`ha-weishaupt`) and the bridge (Weishaupt2MQTT), so that an owner who agrees can
+Design, 2026-12-31. Tools 1 and 2 are written and not published; the others are not built. Four tools for the Home Assistant integration (`ha-weishaupt`) and the bridge (Weishaupt2MQTT), so that an owner who agrees can
 answer a precise question in a few minutes, and the answer arrives in a form an evidence record can quote:
 
 1. **Compare**: one question at a time, read at the moment the owner looks at the display.
@@ -84,6 +84,20 @@ until = "2027-03-31"                # optional: not asked any more after this da
 - **A question goes** when its record is written: the next release of the definitions no longer has it. A new question needs a release of the definitions, not of the integration.
 - **Checks here**: `scripts/metadata.py` refuses a question on a message that does not exist, without a text in the six languages, at manufacturer level, or a `write` question on a setting outside the list of tool 4.
 - **Schema and contract**: a new optional key; a consumer that does not know it ignores it. An old copy of the schema refuses it, as for the keys before it: it enters with a minor release, announced in the changelog.
+
+**As built** (2026-12-31), where it differs from the above, and why:
+
+- **Two more keys, `divide` and `step`.** The boiler shows its totals in thousands of starts and hundreds of hours (I42, I43), cut off, and the starts read for I40 move in steps of 4. Compared as they are, right answers would have been called
+  *different*.
+- **Only `compare` is accepted.** `change` and `write` are refused until tools 3 and 4 exist.
+- **Ids taken out are listed** (`[question_ids] retired`). An installation remembers ids: one used again for another question would never be asked there.
+- **A new question needs the integration too, or a file.** The panel uses the metadata bundled with the integration, or a newer metadata file the owner puts in the configuration folder, not what the bridge publishes. A definitions release alone brings no
+  question to an owner. Reading `questions` from the bridge would change that; not done, as the panel would then show questions on messages its own metadata may not have.
+- **The answer is kept with its text**, not only its id, on the installation, until the owner takes it back: asked once, an answer lost with the reload of the page would never come again. Kept answers can be sent later or asked again.
+- **What is remembered**: *same*, *different* and *cannot find it*. A value that moved or a read that failed asks again at once. A weak answer (a zero, one state of a list) comes back on the next visit, after the others. *Later* is not remembered.
+- **Several values in one read**: a question on two or three values shows one field for each; one left empty counts as not found.
+- **The hypotheses without a question** are not queued after the questions: they are in the free choice of a value, which stays, folded under the question.
+- **The bridge does not change.** It passes `questions` on; with 15 questions its message grows by 18 kB, to 498 kB for a large installation, for a limit of 1.9 MB.
 
 The raw reads of `report_core.py` stay in the integration: they are bytes that no definition covers. To ship those with the definitions too would let a metadata file, which can also arrive by MQTT, choose bytes to send. Not worth it: such
 a question becomes a hypothesis first, which is a release of the definitions as well.

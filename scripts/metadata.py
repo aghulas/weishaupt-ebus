@@ -89,7 +89,13 @@ check fails (exit 1) when
     `alternate` is not read only, is a hypothesis, lacks the level on a line, or names a twin that
     is no established public read of the same circuit with evidence, or a field the twin does not
     have (docs/hypotheses.md, "Alternate paths"). The build publishes such messages under the
-    top-level key `alternates`, never under `messages`.
+    top-level key `alternates`, never under `messages`;
+  - a question of the field checks ([[question]], after 4.11.0, docs/design-field-checks.md) lacks a text in
+    every language of the labels, asks at another level than display, user or installer or at a lower one than its
+    hypothesis is compared at, is of a kind no tool reads yet (only compare), names a message that does not exist,
+    is not read on request or is an alternate path, a field it does not have, no field of a message of several, or
+    another hypothesis than the message's; its id is taken or retired, or an id below the highest is neither asked
+    nor listed in `question_ids.retired`.
 
 The polling class of a message is the one a record establishes (`poll` on its entry); failing
 that, the default the owner decided for its kind (`[poll_default]`); failing that, none.
@@ -116,6 +122,7 @@ from meta.csv_tree import (  # noqa: E402, F401
     RANGE_RE, is_carrier, num, own_files as _own_files, read_tree as _read_tree,
     strip_condition, subset_files,
 )
+from meta.questions import questions as _questions  # noqa: E402
 from meta.shared import (  # noqa: E402, F401
     register_of, shared_names, shared_stores as _shared_stores,
 )
@@ -306,6 +313,13 @@ def code_lists(side, msgs):
 
 def curves(side, msgs):
     return _curves(side, msgs, evidence_dir=EVIDENCE, langs=LANGS, has_langs=has_langs)
+
+
+def questions(side, msgs, resolved):
+    """The questions of the field checks ([[question]]), as published, and their problems."""
+    langs = _langs_of(side)
+    records = hypothesis_records() if side.get("question") else {}
+    return _questions(side, msgs, resolved, records=records, langs=langs, has_langs=lambda x: has_langs(x, langs))
 
 
 def _check_header(side, target_langs):
@@ -598,6 +612,7 @@ def _check_post_resolve(side, msgs, resolved, used_menus, target_langs):
     bad += curves(side, msgs)[2]
     # hypotheses: level NOT_YET_CONFIRMED, read only, each with its record (scripts/hypotheses.py)
     bad += hy.check_entries(side, msgs, resolved)
+    bad += questions(side, msgs, resolved)[1]
     return bad
 
 
@@ -880,6 +895,9 @@ def assemble(side, msgs, resolved, langs):
         out["subset_files"] = subset
     if alternates:
         out["alternates"] = alternates
+    asked = questions(side, msgs, resolved)[0]
+    if asked:
+        out["questions"] = asked
     out.update({
         "messages": out_msgs, "groups": list(groups.values()),
         "open": {"poll": open_poll, "range": open_range, "step": open_step, "value_labels": vprovisional},
@@ -992,6 +1010,7 @@ def main():
           + cl_summary
           + (f"; {len(data['open']['hypotheses'])} hypothesis messages (level NOT_YET_CONFIRMED)" if data["open"].get("hypotheses") else "")
           + (f"; {len(data['alternates'])} alternate paths (level service)" if data.get("alternates") else "")
+          + (f"; {len(data['questions'])} questions" if data.get("questions") else "")
           + (f"; curves {', '.join(data['curves'])} ({', '.join(data['curve_formulas'])})" if data.get("curves") else ""))
     if pos[0] == "check":
         return
