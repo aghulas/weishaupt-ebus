@@ -55,6 +55,10 @@ For five of the parameters the register survey of 2026-11-19 is a fourth source:
 `50 22` from ebusd's own address on both boilers, the registers `27 00` (80.0), `11 02` (120.0),
 `09 02` (37), `5a 01` (23.0) and `78 01` (1 on the first boiler, 2 on the second) hold the values
 of P31, P33, P35, P36 and P12 (`evidence/register-survey-findings.md`).
+For `78 01` (376) an outside source agrees: the code of
+[`zobe123/HA-Weishaupt-WCM-COM`](https://github.com/zobe123/HA-Weishaupt-WCM-COM) (Apache-2.0, read
+2026-12-31) names the WCM-COM's number 376 as the boiler address, 0 for "1" and 1 to 5 for A to E. The register
+stays out of the definitions: `InstallerParameters5` already reads P12.
 
 ### Displayed, 2026-11-22
 

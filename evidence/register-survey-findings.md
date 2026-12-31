@@ -35,7 +35,8 @@ may differ.
 | `5d 01` | `04 00` | 4 | P32 4 K, P49 4 s, or P43 | low | display |
 | `e1 01`, `e2 01` | `04 00`, `c8 00` | 4; 200 → 20.0 | a pair: P49 control inertia 4 s and P48 temperature difference 20 K (factory 4 and 20) | low-medium: two factory values side by side | display |
 | `7f 01` | `03 00` | 3 | P42 hot-water pump overrun 3 min (factory), or P14 output MFA2 = 3, or P47 3 K | low | display |
-| `78 01`, `42 01` | `01 00` | 1 | a switch at 1: P71 eBUS supply, P43 pump mode, P16 input H1 (all factory 1) | low | display |
+| `78 01` | `01 00` | 1 | **P12 boiler address**, 1 = A; `18` answered `02 00` in pass 2, 2 = B ([record](bc-installer-parameters.md)) | high | — |
+| `42 01` | `01 00` | 1 | a switch at 1: P71 eBUS supply, P43 pump mode, P16 input H1 (all factory 1) | low | display |
 | `76 01` | `0e 00` | 14 | none of the parameter list fits; a count or a code | none | pass 2; a second read later. Read with the burner on 2026-12-27: high byte like the phase, low byte unknown ([record](hot-water-start-2026-12-27.md)) |
 | `01 00`, `51 00`–`53 00`, `8a 00`, `43 01`, `60 01`, `6d 01`, `6f 01`, `70 01`, `75 01`, `77 01`, `d2 01` | `00 00` | 0 | parameters or states at 0 (P17, P20, P40 are 0 by factory) | none from one read | a read while the burner fires, pass 2. `6f 01` on 2026-12-27: probably the actual fan speed ([record](hot-water-start-2026-12-27.md)) |
 

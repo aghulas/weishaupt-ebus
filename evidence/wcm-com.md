@@ -218,7 +218,10 @@ byte by byte. None has eBUS data:
 - **WCM-SOL** (module 3), none of it in our files:
   - 2601 T1 and 2602 T2, in tenths;
   - 130 flow, in hundredths of l/min;
-  - 475 solar power, in hundredths of W;
+  - 475 solar power, in thousandths of kW (whole watts): the vendor tool's solar form
+    ([register-candidates.csv](register-candidates.csv)), WcmToMqtt and the FHEM module of
+    [topic 17718](https://forum.fhem.de/index.php/topic,17718.0/all.html) agree (read 2026-12-31).
+    foxriver76 divides by 100 and calls it W, which this record repeated until then. No value was read beside a display;
   - 118 B10 and 120 B11, in tenths.
 - **Boiler (WTC-G page "Fachmann")**:
   - 31 = P30, 39 = P31, 34 = P32 (tenths);
@@ -244,14 +247,15 @@ byte by byte. None has eBUS data:
 
 Sources:
 - [`sebastianrak/ha-weishaupt-wcm-com`](https://github.com/sebastianrak/ha-weishaupt-wcm-com),
-  which includes the gateway's own `webApp.js`;
+  whose `docs/protokoll.md` is derived from the gateway's own `webApp.js` and page scripts. The scripts
+  themselves are not in the repository (checked 2026-12-31: current files and first commits);
 - [`ThomasKeller/HomeAssistant-Weishaupt`](https://github.com/ThomasKeller/HomeAssistant-Weishaupt).
 
 Both are Home Assistant integrations from 2026-11/12, for a WCM-COM 1.0 home with a WTC-G and a
 WCM-FS 327. Neither has eBUS bytes. Read by this project's WCM-COM contact session and not
 re-verified byte by byte.
 
-- **Module types** (`webApp.js`):
+- **Module types** (from `webApp.js`, as that document gives them):
   - 0 the gateway itself and its bus scan;
   - 3 boiler / WCM-SOL;
   - 6 WCM-FS (control unit);
