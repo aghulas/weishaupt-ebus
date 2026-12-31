@@ -1,0 +1,166 @@
+# Field checks: four tools for tests on real installations
+
+Design, 2026-12-31. Nothing here is built. Four tools for the Home Assistant integration (`ha-weishaupt`) and the bridge (Weishaupt2MQTT), so that an owner who agrees can
+answer a precise question in a few minutes, and the answer arrives in a form an evidence record can quote:
+
+1. **Compare**: one question at a time, read at the moment the owner looks at the display.
+2. **Questions**: which ones to ask, shipped with the definitions.
+3. **Before and after**: the owner changes a setting at the panel, the tool shows which values moved.
+4. **Write trial**: read, write, read back, put back, report.
+
+## What exists, and what is missing
+
+| Exists | Where |
+|---|---|
+| A fixed list of reads, sent once, with raw bytes and a prefilled GitHub form; nothing is sent by the integration | `report.py`, `report_core.py`, `installation-report.yml` |
+| Every hypothesis in the metadata, with what to compare, at which level of the panel, and for which devices | `hypothesis` in the metadata ([contract](companion-contract.md), "Hypotheses") |
+| Each hypothesis read once with its bytes, when the option for experimental reads is on | `hypotheses.collect` of the bridge |
+| Settings snapshots and their comparison | `panel_snapshots.py`, `snapshots.ts` |
+| Guarded writes with read-back and journal; values put back after a side effect; a repair that names the value to set by hand | `writer.py`, `guard.py`, `put_back.py` |
+
+326 hypotheses are open; a real device has answered 245 of them, so for most what is missing is the display, not the read. Today the owner gets a list of up to fifty lines with a `?` each, after the
+read: the display is looked at minutes later, a temperature has moved meanwhile, and the file has to be attached by hand. The four tools change that, not the reads.
+
+## Rules for all four
+
+- **The owner starts each one**, an administrator of Home Assistant. No automation, no action (service) for tool 4, no reminder.
+- **Nothing leaves by itself.** The result is shown in full, then offered as a link that fills in a GitHub form, and as text to copy into a thread that is already open. No token, no account to connect.
+- **No site data**: devices, software, versions, requests, answers and what the owner typed. No host, name, address of the installation or serial number. The owner reads the text before it is sent.
+- **Only messages of the loaded definitions.** No free bytes from the owner, the form or a question: the rule of `report_core.py` stays.
+- **The setting levels of the panel are respected**: user level and display by default, installer level only when the owner ticks it, manufacturer level never asked.
+- **One at a time**: no check while a report, a boiler write or another check runs. Same pace on the bus as the report, one request every 2 s.
+- **A result is third-party data** (rule 3). It becomes a definition only through an evidence record.
+
+## 1. Compare
+
+A page of the panel, "Checks". One question fills it:
+
+```text
+Question 2 of 5                         WTC 25-A, software 03.15
+Counter I40 on the boiler's display
+Menu: info values
+What does the display show?   [ 236      ]   ( ) not shown here  ( ) skip
+                              [ Read and compare ]
+```
+
+Order, per question:
+
+1. The owner types what the display shows. **The bus value is not on the screen yet**, so that it cannot suggest the answer.
+2. *Read and compare* asks the device at once (`read -f`), twice, 5 s apart.
+3. The page shows both and says *same*, *different* or *moved during the read*. The owner may correct a typing error; both entries are then kept.
+
+Verdict: same means equal at the resolution of the display (typed `41` against 41.3: same). When the two reads differ, the typed value has to lie between them, one step of margin. The tool never says "confirmed": that is decided here.
+
+**A match can prove little.** The page marks as weak, and the report says why: a value of 0, the factory value where it is known, "no value", and a value list seen in one state only
+(a second state is needed, [hypotheses.md](hypotheses.md)). It then offers to come back once the value has changed.
+
+What the bridge needs: the key `check` of `bridge/config/set`, with the names of at most ten messages of the loaded definitions. It answers, per message, with an entry of the form of `hypotheses.entries`
+(telegram, answer, decoded, time). `refresh` does not do: it returns no bytes. Without a bridge, the integration reads through its own connection to ebusd as the report does. Hypotheses need the experimental reads, as today; when they are
+off, the page says so and still asks the questions about public messages.
+
+## 2. Questions
+
+Most questions are in the metadata already: an open hypothesis with its `compare` is one. Two things are missing: which come first, and questions about messages that are not hypotheses (I40 and I41, a scale, a value list
+seen in part). A list of its own in the sidecar, `metadata/weishaupt.toml`, published as the key `questions`:
+
+```toml
+[[question]]
+id = "q001"                         # never reused
+kind = "compare"                    # compare, change (tool 3) or write (tool 4)
+circuits = ["ga315"]
+message = "AutomatEventCounters"
+fields = ["…"]                      # one or several, asked together
+software = ["0315"]                 # empty: any
+level = "display"                   # display, user or installer
+priority = 1                        # 1 first
+ask = { en = "…", fr = "…", de = "…", nl = "…", pl = "…", it = "…" }
+hypothesis = "h477"                 # optional
+until = "2027-03-31"                # optional: not asked any more after this date
+```
+
+- **Choice on an installation**: the questions of the devices on the bus, by priority, **five at most** per session. An owner who wants more asks for the next five. The hypotheses without a question come after, on request: their `compare` text is
+  English only, and is shown as such.
+- **No repeats**: an answered question is remembered on the installation and not asked again, except when it was weak.
+- **A question goes** when its record is written: the next release of the definitions no longer has it. A new question needs a release of the definitions, not of the integration.
+- **Checks here**: `scripts/metadata.py` refuses a question on a message that does not exist, without a text in the six languages, at manufacturer level, or a `write` question on a setting outside the list of tool 4.
+- **Schema and contract**: a new optional key; a consumer that does not know it ignores it. An old copy of the schema refuses it, as for the keys before it: it enters with a minor release, announced in the changelog.
+
+The raw reads of `report_core.py` stay in the integration: they are bytes that no definition covers. To ship those with the definitions too would let a metadata file, which can also arrive by MQTT, choose bytes to send. Not worth it: such
+a question becomes a hypothesis first, which is a release of the definitions as well.
+
+## 3. Before and after
+
+For a setting or a state whose place is not known. **Nothing is written by the tool**; the owner changes the value at the panel.
+
+1. The owner picks a device and types what they will change ("setback room temperature, from 16 to 17 °C"). The tool reads the messages of that device, hypotheses included, **twice**. What differs between the two reads moves by itself (temperatures, counters) and is set apart.
+2. *Now change it at the panel.* The tool waits; the bus stays free.
+3. It reads the device once more and shows what moved, set-apart values below.
+4. *Now put it back.* A last read. **A field that moved and came back is a candidate**; one that only moved is shown as such.
+
+The report has all four reads of the fields that moved, with their bytes, and what the owner typed. It names candidates, never a meaning.
+
+Limits, told on the page: a device takes one to several minutes per read; a place that no definition reads cannot be found; some settings change others by themselves (Standby and back clears the years of the holiday period, the type of a circuit resets its
+curve). For these the page refuses the start or names the effect before it: the list is the one of `put_back.py`. It reminds the owner of the first value until the last read shows it again.
+
+No setting of a boiler to begin with: a wrong value there may stop the heating, and an owner should not be led to try one.
+
+## 4. Write trial
+
+**It adds no write.** A trial uses a write that the definitions already carry and the writer already offers, on a device or a software where nobody has seen it: the proofs come from one installation. It does not try out a hypothesis, which has no write line.
+
+**Which settings**: a closed list in the metadata, `trial = true` on the write, with the step. The first list:
+
+| Setting | On | Step | Why |
+|---|---|---|---|
+| `RoomNormalTemp`, `RoomSetbackTemp` | heating modules, room units | 0.5 K | comfort class; a wrong value is felt, not dangerous |
+| `DHWSetpoint` | room units | 1 K, downwards only | comfort class; never hotter |
+
+Never on it: every setting of a boiler (its own sequence stays), operating modes, circuit type, holiday dates, legionella functions, limits of temperature or pump speed, controller terms, manufacturer settings, and anything that clears a counter or a fault. A
+setting joins the list when its write **and its way back** are on record.
+
+Sequence, one setting per trial:
+
+1. Conditions: writes enabled by the owner in the options, as for any write; the value read twice, equal, inside its range; no other write under way; the vendor's tool not on the bus. A setting shared by several units names them.
+2. The page shows the value held, the value to be written, how long it takes and **the value to set by hand if the trial stops**. The owner confirms this one trial.
+3. The first value is stored on disk **before** the write.
+4. Write, read back at once and after 60 s.
+5. Put the first value back, through the same path, and read back at once and after 60 s. The other settings of the same device are compared with a read from before: a side effect ends up in the report.
+6. Result: *taken and put back*, *not taken*, *taken, changed again by the device*, or **not put back**.
+
+**When it stops halfway** (Home Assistant restarts, the bus is lost, the owner closes the page): nothing is written after a restart. A repair stays open with the setting, the device and the value to enter, until a read shows that value again. The way back is tried once,
+not in a loop. While that repair is open no other trial starts.
+
+**What it proves**: that this device with this software takes this write and keeps it. The proof in the metadata stays as it is until a record quotes the report. The setting is seen as in effect only when the owner also compares the display: tool 1 is offered between steps 4 and 5.
+
+On the test installation the write trials stay with the owner (rule 7), like any other.
+
+## The GitHub form
+
+A second form, `field-check.yml`, beside the installation report. A field check is short: a few lines per question fit in the link itself, so **there is no file to attach**. Of six threads with owners looked at on 2026-12-31, one has a report file attached. Fields: `devices` (models and
+software), `results`, `remarks`. Past 6 000 characters the oldest answers go to a second link. The label is `field check`; `scripts/report_from_issue.py` learns to read `results`, one JSON line per question in a folded block under the readable text.
+
+An owner who already has a thread uses *Copy as text* instead.
+
+## Order
+
+| Version | Content | Depends on |
+|---|---|---|
+| A | tool 1 on public messages and hypotheses, the form, copy as text; bridge key `check` | nothing |
+| B | tool 2: `questions` in the metadata, six languages, five at a time | A; a minor release of the definitions |
+| C | tool 3 | A |
+| D | tool 4, two settings | A; the write tests of January on the test installation |
+
+Each one ships alone. The bridge comes before the integration, the add-on last. A and B first go to the test installation, then to two owners who already asked for something to test. D goes to nobody outside before it ran at the test installation, stopped
+halfway on purpose included.
+
+**Tests without a bus**: the bench has profiles of several installations. Each tool runs against it: a value that moves, a device that does not answer, a write not taken, a restart between write and way back.
+
+## Is it worth going on
+
+After version A has been with two owners for a month: how many questions were answered, and how many records came out of them. With fewer than ten answers, C and D are not built, and asking by hand goes on.
+
+## To decide by the owner
+
+1. The start: version A alone, or A and B together.
+2. The first list of tool 4: the three settings above, or the room temperatures only.
+3. Whether tool 3 may be used for user-level settings of a boiler.
