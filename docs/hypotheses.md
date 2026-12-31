@@ -213,6 +213,13 @@ scale of a power is confirmed when the power, added up over time, gives the incr
 energy counters in at least two periods, and the other candidate scales are far off. The record gives the
 method, the figures and what stays unexplained.
 
+**Counters from the vendor's tool** (owner, 2026-12-31, h477). For a **counter**, a panel reading at the moment of the
+read is not needed when both hold: the vendor's tool, run on the simulator, showed the predicted value for known
+bytes; and a real boiler answered the request, with reads that agree with its panel at another time, worked out over
+a counter already confirmed on the same boiler. The tool alone is not enough. The record says that no panel value
+stands beside a read, and what stays unseen. First use: I41 and I40 of the WTC-A 03.15
+([record](../evidence/wtc25a-sw0315-counters-since-reset.md)).
+
 **Refuted** (the panel shows another value, or the device answers in a way the claim excludes):
 the record gets `status = "refuted"` and an `outcome` that names the evidence record of the
 reading; the message, its entry, template and translations leave `weishaupt` in the next
