@@ -3,20 +3,24 @@
 Release history of the Weishaupt / Kromschröder ebusd definitions published from
 `aghulas/ebusd-configuration`.
 
-## Next (not released)
+## 4.11.0 (2026-12-31)
 
-- **Gas boiler automat WTC-A 02.16** (`ga216`): 14 measured values leave the hypotheses, after a boiler that showed them in the vendor's service tool ([record](evidence/wtc15a-sw0216-tool-screen.md)). Nothing public is renamed, retyped or removed.
-  - Public: `AutomatFlueGasTemp`, `AutomatIonisation`, `AutomatGasSignal`, `AutomatSetpoints`, `AutomatFanSpeed`, `AutomatFanPWM`, `AutomatPumpSignalRange`, `AutomatPumpSignal`, `AutomatIonisationSetpoint`, `AutomatCycleLock`.
-  - At the level `service`, a second path to values of `KaStatus`: `AutomatOutsideTemp`, `AutomatSupplyTemp`, `AutomatDHWTemp`, `AutomatLoad`.
-  - The flags (demand, release, inputs, outputs, changeover valve, ignition) and the fault code stay hidden.
-- **Gas boilers WTC-A 03.15** (`ga315` to `ga315_5`): the burner hours and starts since the last reset, info values I41 and I40, become public as `Counters`, from a log and the panel of a WTC 25-A by [@BoomWizardry](https://github.com/BoomWizardry) and from the vendor's service tool ([record](evidence/wtc25a-sw0315-counters-since-reset.md)). The starts come in steps of 4: the panel can show up to 3 more.
-  - **What this rests on.** The panel and the read are two days apart, joined by the total counters. Nobody has noted both at the same moment yet: if you own one, I40 and I41 beside a read are wanted. Both counters are expected to start again at 0, the hours after 255.
-  - The mains switch-ons, a third field of the hidden message, were not compared and are left out.
-- **Gas boilers WTC-A 12.00 and 02.16, a hidden message renamed**: `AutomatEventCounters` is now `Counters`, `BurnerHoursToday` is `BurnerHours` and `IgnitionsToday` is `BurnerStarts`. They count since a reset (info values I41 and I40), not over a day: five boilers read 44 to 201 h ([12.00](evidence/wtc45a-third-party-data.md), [02.16](evidence/wtc15a-sw0216-tool-screen.md), [03.xx](evidence/wtc32-sw31-third-party-reads.md)). Only clients granted the level `NOT_YET_CONFIRMED` see it. If your boiler is one of them, I40 and I41 of its panel beside a read are wanted.
+4.11.0: a solar controller WCM-SOL no longer gets the settings of a system manager, and more values of four kinds of boiler can be read. Compatible with 4.10.1: no write is added, and nothing public is renamed, retyped or removed, except on a WCM-SOL, where the entries of the system manager go.
+
+- **Solar controller WCM-SOL with software 42.41 at address 15** (`wcmsol`): a file of its own ([record](evidence/wcm-sol-identification.md)). Until now ebusd took it for a system manager WCM-KA and offered that device's settings, **with their writes**. If you wrote one of them there, compare your settings with the display.
+  - The file holds one message for now, `Boiler1Status`, received from the bus. Whatever `ka` showed at that address is gone, right or wrong.
+  - That the device is a WCM-SOL is inferred from one log, not proven. Other software versions of it still get the file of the system manager.
+  - **If you own one, reads of it are wanted**: open an issue. A system manager WCM-KA keeps its file unchanged.
 - **Gas boiler WTC-GB** (`bc1`, `bc2`): `OutsideSensorConfigured`, new, read only: whether the stored configuration of the boiler (P10) has an outside sensor ([record](evidence/register-survey-findings.md)).
   Compared with the displays of two boilers, one with a sensor (HA) and one without (H). It says what was configured, not that the sensor works. The rest of P10 is not decoded.
+- **Gas boilers WTC-A 03.15** (`ga315` to `ga315_5`): `Counters`, the burner hours and starts since the last reset, info values I41 and I40. From a log and the panel of a WTC 25-A by [@BoomWizardry](https://github.com/BoomWizardry), and from the vendor's service tool ([record](evidence/wtc25a-sw0315-counters-since-reset.md)). The starts come in steps of 4: the panel can show up to 3 more.
+  - **What this rests on.** The panel and the read are two days apart, joined by the total counters. Nobody has noted both at the same moment yet: if you own one, I40 and I41 beside a read are wanted. Both counters are expected to start again at 0, the hours after 255.
+- **Gas boiler WTC-A 02.16** (`ga216`): 14 measured values, from a boiler that showed them in the vendor's service tool ([record](evidence/wtc15a-sw0216-tool-screen.md)).
+  - Public: `AutomatFlueGasTemp`, `AutomatIonisation`, `AutomatGasSignal`, `AutomatSetpoints`, `AutomatFanSpeed`, `AutomatFanPWM`, `AutomatPumpSignalRange`, `AutomatPumpSignal`, `AutomatIonisationSetpoint`, `AutomatCycleLock`.
+  - At the level `service`, a second path to values of `KaStatus`: `AutomatOutsideTemp`, `AutomatSupplyTemp`, `AutomatDHWTemp`, `AutomatLoad`.
 - **Oil boiler WTC-OB** (`ob` to `ob_5`): `ParameterA17` to `ParameterA43` say what they are, from the manuals ([record](evidence/wtc-ob45-sw0200-third-party-reads.md)): fan speed in pre-purge, flame stabilisation time, and so on. **The values do not change**: most are in tenths, and the label says so ("in 0.1 %"). `ParameterA37` gets the unit µA and `ParameterA43` the unit s.
-- **Room units `fs1` to `fs8` (metadata)**: `OutsideWeightedTemp` reads -100.0 when the unit has no value (`absent`), like `OutsideTemp` since 4.10.1. Seen eight times on `fs1` to `fs3` of the test installation, always both at once ([record](evidence/room-units-reads.md)). ebusd goes on printing the number.
+- **Room units `fs1` to `fs8` (metadata)**: `OutsideWeightedTemp` reads -100.0 when the unit has no value (`absent`), like `OutsideTemp` since 4.10.1 ([record](evidence/room-units-reads.md)). ebusd goes on printing the number.
+- **Hidden messages, seen only with the level `NOT_YET_CONFIRMED`**: on the WTC-A 12.00 and 02.16, `AutomatEventCounters` is now `Counters`, `BurnerHoursToday` is `BurnerHours` and `IgnitionsToday` is `BurnerStarts`: they count since a reset, not over a day ([12.00](evidence/wtc45a-third-party-data.md), [02.16](evidence/wtc15a-sw0216-tool-screen.md)). On the 03.15 the old message goes, and its mains switch-ons with it.
 
 ## 4.10.1 (2026-12-30)
 

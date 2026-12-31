@@ -66,7 +66,14 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
-### Weighted outside temperature of the room units: -100.0 is no value (2026-12-31, in the next release)
+### Definitions 4.11.0: prepared 2026-12-31
+
+[Changelog](../CHANGELOG.md), "4.11.0". Compatible with 4.10.1, except that a WCM-SOL 42.41 loses the entries of the system manager.
+
+- The owner decided on 2026-12-31 to make I40 and I41 of the WTC-A 03.15 public without waiting for the panel beside a read, asked on `aghulas/weishaupt-ebus#21`. An answer that does not fit reopens the record ([wtc25a-sw0315-counters-since-reset.md](../evidence/wtc25a-sw0315-counters-since-reset.md)).
+- To do in the bridge and the integration: carry the metadata of 4.11.0 with their next version.
+
+### Weighted outside temperature of the room units: -100.0 is no value (2026-12-31, in 4.11.0)
 
 `absent = -100.0` on `OutsideWeightedTemp` of `fs1` to `fs8`, metadata only ([record](../evidence/room-units-reads.md), addition of 2026-12-31). The bridge does the same by its own code after 0.8.2, which it can drop once it carries this metadata.
 

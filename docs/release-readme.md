@@ -819,6 +819,14 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.11.0, compatible with 4.10.1:** no write is added, and nothing public is renamed, retyped or removed, except on a solar controller WCM-SOL, where the entries of the system manager go.
+  **Solar controller WCM-SOL, software 42.41:** a file of its own, `15.w.wcmsol.SW4241`. Until now ebusd took this device for a system manager WCM-KA and offered that one's settings, with their writes. **If you wrote one of them there, compare your settings with the display.** Other software versions of the WCM-SOL still get the system manager's file: do not write to them.
+  **WTC-GB (`bc1`, `bc2`):** `OutsideSensorConfigured`, whether the stored configuration of the boiler (P10) has an outside sensor; not that the sensor works.
+  **WTC-A 03.15 (`ga315`):** `Counters`, the burner hours (I41) and starts (I40) since the last reset, from readings by [BoomWizardry](https://github.com/BoomWizardry) and the vendor tool. The starts come in steps of 4. Nobody has noted the panel beside a read yet.
+  **WTC-A 02.16 (`ga216`):** ten measured values become public, four more are at the level `service`.
+  **Oil boiler WTC-OB:** `ParameterA17` to `ParameterA43` are described from the manuals; the values do not change.
+  **Metadata:** -100.0 is "no value" for `OutsideWeightedTemp` of the room units.
+  **Clients:** no update is needed to go on as before; the bridge and the integration name the new readings once they carry the metadata of 4.11.0.
 - **New in 4.10.1, compatible with 4.10.0:** nothing public is renamed, retyped or removed, and no write is added. Only the metadata changes; the CSV files are those of 4.10.0.
   **Missing sensors:** the metadata now says which number means "no value" for `RoomTemp` and `OutsideTemp` of the room units (-100.0), for `DHWTemp` of the oil boiler WTC-OB (-40.0) and for the hot-water temperature in its fault history (-60, -50 or -40).
   **Clients:** ebusd prints these numbers as before. The bridge and the integration show no value instead once they carry the metadata of 4.10.1.
