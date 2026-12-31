@@ -76,7 +76,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ### Definitions 4.11.0: released 2026-12-31
 
-[Changelog](../CHANGELOG.md), "4.11.0". Compatible with 4.10.1, except that a WCM-SOL 42.41 loses the entries of the system manager.
+[Changelog](changelog-2026.md), "4.11.0". Compatible with 4.10.1, except that a WCM-SOL 42.41 loses the entries of the system manager.
 
 - The owner decided on 2026-12-31 to make I40 and I41 of the WTC-A 03.15 public without waiting for the panel beside a read, asked on `aghulas/weishaupt-ebus#21`. An answer that does not fit reopens the record ([wtc25a-sw0315-counters-since-reset.md](../evidence/wtc25a-sw0315-counters-since-reset.md)).
 - To do in the bridge and the integration: carry the metadata of 4.11.0 with their next version.
@@ -90,14 +90,14 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ### Definitions 4.10.1: released 2026-12-30
 
-[Changelog](../CHANGELOG.md), "4.10.1". Compatible with 4.10.0, metadata only. One topic: what a missing sensor reads ([record](../evidence/wtc-ob-20a-25a-owner-report.md)).
+[Changelog](changelog-2026.md), "4.10.1". Compatible with 4.10.0, metadata only. One topic: what a missing sensor reads ([record](../evidence/wtc-ob-20a-25a-owner-report.md)).
 
 - Open: the raw bytes and the scan of the WTC-OB 25-A H-O, `VersionMajor` of a WCM-FS 96.34, P12 (asked on `aghulas/weishaupt-ebus#23`, 2026-12-30). With the bytes, a profile of the bench.
 - Carried by the bridge 0.8.2 (add-on 0.17.2) and the integration 2.22.2, both released 2026-12-30.
 
 ### Definitions 4.10.0: released 2026-12-28
 
-[Changelog](../CHANGELOG.md), "4.10.0". Compatible with 4.9.3. One topic: the write of P42 on a WTC-A 03.15 ([record](../evidence/wtc-a-slot-writes.md)).
+[Changelog](changelog-2026.md), "4.10.0". Compatible with 4.9.3. One topic: the write of P42 on a WTC-A 03.15 ([record](../evidence/wtc-a-slot-writes.md)).
 
 - **It rests on an owner's report, not on a write observed by this project** (`proof` = `reported`, `open` = `check-byte`). The owner of this repository decided on 2026-12-28 to go on without waiting for the trial on a real boiler. The write has a level of its own, `boiler`, that nothing grants by default.
 - Open: raw answers of a write of P42 on a WTC 25-A, the block `0x17` to `0x3c` before, right after and two minutes after, and the status meanwhile. They settle whether the automat renews the check byte. If it does not, the write has to be decided again.
@@ -105,7 +105,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ### Definitions 4.9.3: released 2026-12-28
 
-[Changelog](../CHANGELOG.md), "4.9.3". Compatible with 4.9.2. One topic: the fourth write session on the room units ([record](../evidence/write-tests-4-2026-12-28.md)).
+[Changelog](changelog-2026.md), "4.9.3". Compatible with 4.9.2. One topic: the fourth write session on the room units ([record](../evidence/write-tests-4-2026-12-28.md)).
 
 - `DHWSwitchDiff` written on `fs1` and `fs3`; five settings of `fs2` are those of `fs1` (`shared_with`).
 - No new label or description. Prepared for that session and not tried: the order of the boilers of the manager (533, 534) and the operating mode of `fs2`.
@@ -113,7 +113,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ### Definitions 4.9.2: released 2026-12-28
 
-[Changelog](../CHANGELOG.md), "4.9.2". Compatible with 4.9.1. It did not wait for the write test of P42 on a WTC 25-A, whose result goes into a later version.
+[Changelog](changelog-2026.md), "4.9.2". Compatible with 4.9.1. It did not wait for the write test of P42 on a WTC 25-A, whose result goes into a later version.
 
 - **Room units** `fs1` to `fs3`: `BoilerSupplyTemp`, register 13, at the level `service` ([record](../evidence/room-unit-boiler-flow-register.md)); the first alternate path whose twin depends on the boiler (`ga315/Status`). Open: a value at `f5`, another boiler,
   a unit 27.xx without a manager.
@@ -124,7 +124,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ### Definitions 4.9.1: released 2026-12-28
 
-[Changelog](../CHANGELOG.md), "4.9.1". Compatible with 4.9.0, read only. From the readings of one owner of a WTC 25-A (03.15) with a WCM-FS 96.22:
+[Changelog](changelog-2026.md), "4.9.1". Compatible with 4.9.0, read only. From the readings of one owner of a WTC 25-A (03.15) with a WCM-FS 96.22:
 
 - **WTC-A 03.15** ([record](../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)): `AutomatCycleLock` (h525), `AutomatChangeoverValve` (h035) and the hot-water bit of `AutomatDemandBits` (h032) public. The same names on
   12.00, 02.16 and the WTC-GB stay hypotheses. Open: h036 (valve 1 against valve 2, VA), h033 (the release goes off with input H1 in two reads, P15 being 0), winter and chimney sweep in `21`.
@@ -136,7 +136,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ### Definitions 4.9.0: released 2026-12-27
 
-[Changelog](../CHANGELOG.md), "4.9.0". In the bridge 0.7.0, the add-on 0.16.0 and the integration 2.17.0 (2026-12-27). Next: short versions 4.9.x, one per
+[Changelog](changelog-2026.md), "4.9.0". In the bridge 0.7.0, the add-on 0.16.0 and the integration 2.17.0 (2026-12-27). Next: short versions 4.9.x, one per
 batch of what contributors prove, compatible with 4.9.0; what renames or retypes waits for 5.0.0, which has no date ([major-5.0.0.md](major-5.0.0.md)).
 
 - **Hypotheses**: 392 records, 340 open, 49 confirmed, 3 refuted (with 4.9.1; 343 open and 46 confirmed in 4.9.0). h526 (`AutomatDHWSetpoint` of the WTC-GB) confirmed from reads already on record: second path to `PowerDemand` at the level
@@ -194,7 +194,7 @@ Open:
 
 ### Definitions 4.8.0: released 2026-12-26
 
-[Changelog](../CHANGELOG.md). In the bridge 0.6.9, the add-on 0.15.0 and the integration 2.16.0 (2026-12-27).
+[Changelog](changelog-2026.md). In the bridge 0.6.9, the add-on 0.15.0 and the integration 2.16.0 (2026-12-27).
 
 - **`0x8000` is no value for a setting with a range too**: `UIN` to `SIN` on 199 lines of 12 files (32 messages of the manager, the modules, the room
   units and their hypotheses), in the type alone. A room unit WCM-FS 96.22 answered `00 80` to `SupplyMinTemp`: ebusd gave a range error, and shows `-` now
@@ -222,7 +222,7 @@ Open:
 
 ### Definitions 4.7.1: released 2026-12-26
 
-[Changelog](../CHANGELOG.md). Four topics: `0x8000` is no value in the registers of manager, modules and
+[Changelog](changelog-2026.md). Four topics: `0x8000` is no value in the registers of manager, modules and
 room units ([record](../evidence/no-value-registers.md)); live values and counters of a WTC-A 03.15 confirmed
 ([record](../evidence/wtc25a-sw0315-live-values.md)); fault codes of the WTC-A ([record](../evidence/wtc-a-fault-codes.md)); a hot-water push on a room unit without a
 system manager, descriptions only ([record](../evidence/ww-push-room-unit.md)). The Home Assistant integration 2.14.0, released the same

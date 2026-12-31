@@ -36,7 +36,7 @@ heating circuits 1 and 2), three heating circuits.
 ## What is here
 
 - `docs/plan.md` — current state, roadmap, conventions
-- `CHANGELOG.md` — release history
+- `CHANGELOG.md` — release history in short; in full up to 4.11.0 in `docs/changelog-2026.md`
 - `docs/upstream-checklist.md` — what a change must satisfy before it enters the fork or is proposed upstream
 - `docs/discoveries.md` — findings from the field that are not yet in definitions
 - `evidence/` — how each definition was established, and `evidence/fixtures.toml`

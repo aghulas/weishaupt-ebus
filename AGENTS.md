@@ -93,3 +93,5 @@ as to a definition.
    A new installation met in the field (a contributor's scan and reads, an installation report)
    gets a profile there, its bytes cited from its evidence record.
 5. Update `docs/plan.md` (and `CHANGELOG.md` on release) in the same session.
+   `CHANGELOG.md` gets a line or two per version: what changes for the user, and what to check first.
+   The details go in the notice (`docs/release-readme.md`) and the evidence records.
