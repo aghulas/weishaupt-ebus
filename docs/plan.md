@@ -16,13 +16,13 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 | `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.11.0`, 2026-12-31) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
-| `aghulas/weishaupt2mqtt` | `v0.8.2` (add-on `0.17.2`) | All-in-one MQTT bridge, definitions 4.10.1, `install` access level |
-| `aghulas/ha-weishaupt` | `v2.22.2` | Home Assistant integration, definitions 4.10.1 in 6 languages |
+| `aghulas/weishaupt2mqtt` | `v2027.1.0` (add-on `2027.1.0`) | All-in-one MQTT bridge, definitions 4.11.0, `install` access level |
+| `aghulas/ha-weishaupt` | `v2027.1.0` | Home Assistant integration, definitions 4.11.0 in 6 languages |
 
 ### Version numbers (decided 2026-12-31)
 
 - **Definitions: `<major>.<minor>.<patch>`, unchanged.** The first number says whether names or types change, and the clients check it: the bridge and the integration accept 0.6 to 5.x and refuse the rest. A year there would be refused by every installation.
-- **Integration, bridge and add-on: `<year>.<month>.<n>`, from their next version on**, as Home Assistant does: `2027.1.0`, then `2027.1.1`; `n` starts again at 0 each month, and the month has no leading zero. A pre-release adds `b<n>` or `rc<n>`.
+- **Integration, bridge and add-on: `<year>.<month>.<n>`, from 2027.1.0 (released 2026-12-31) on**, as Home Assistant does: `2027.1.0`, then `2027.1.1`; `n` starts again at 0 each month, and the month has no leading zero. A pre-release adds `b<n>` or `rc<n>`.
 - **The bridge and the add-on share one number.** A change of the add-on alone raises it for both. The integration has its own: each part still ships alone, so the numbers need not be equal.
 - These numbers no longer announce a break. A change that needs an action of the user stands first in the notes, under "What you may have to do".
 - No way back: `3.0.0` would sort before `2027.1.0`. Published versions keep their numbers.
@@ -79,11 +79,12 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 [Changelog](changelog-2026.md), "4.11.0". Compatible with 4.10.1, except that a WCM-SOL 42.41 loses the entries of the system manager.
 
 - The owner decided on 2026-12-31 to make I40 and I41 of the WTC-A 03.15 public without waiting for the panel beside a read, asked on `aghulas/weishaupt-ebus#21`. An answer that does not fit reopens the record ([wtc25a-sw0315-counters-since-reset.md](../evidence/wtc25a-sw0315-counters-since-reset.md)).
-- To do in the bridge and the integration: carry the metadata of 4.11.0 with their next version.
+- Carried by the bridge, the integration and the add-on 2027.1.0, all released 2026-12-31. They add tool 1 of the field checks, the page *Checks*.
+- For the next version: say in the descriptions of `ChangeOverTime` (532) and `BoilerSequence2First` (534) of the manager that they have no value while `SequenceChange` (531) is on a fixed order. Seen once, on 2026-12-31: both came back when 531 returned to `ByTime`. No condition for it: the manager already answers "no value". The record of the trial comes with it.
 
 ### Weighted outside temperature of the room units: -100.0 is no value (2026-12-31, in 4.11.0)
 
-`absent = -100.0` on `OutsideWeightedTemp` of `fs1` to `fs8`, metadata only ([record](../evidence/room-units-reads.md), addition of 2026-12-31). The bridge does the same by its own code after 0.8.2, which it can drop once it carries this metadata.
+`absent = -100.0` on `OutsideWeightedTemp` of `fs1` to `fs8`, metadata only ([record](../evidence/room-units-reads.md), addition of 2026-12-31). The bridge does the same by its own code since 2027.1.0, which also carries this metadata.
 
 - Open: `ka/OutsideWeightedTemp`, never seen at -100.0, so not marked. Needs a read of `7e 0c 0a` at `15` while the manager has no outside temperature.
 - Open: the raw bytes, and whether the unit had just started. In the same moment `OutsideMixedTemp` reads 0 and `HeatDemandTemp` 45 or 0; none of these can be marked.
@@ -250,7 +251,7 @@ The list, what the data prove, the effect on the clients and the order of work a
 - **No rename**: `StorageTemp`. The phases 7 to 9 of the WTC-A wait for the panel's I10 during a shutdown.
 - **One break with all of it, not before `BurnerRunning` is settled, clients first** (proposal): the bridge 0.6.9 warns on a 5.0.0 and goes on, the integration 2.16.0 refuses it. The new field of `HcMode` moves the
   later ones, so ebusd and the metadata must then be of the same release; the bridge has to check that first.
-- **Field checks** ([design](design-field-checks.md), 2026-12-31; tool 1 written in the bridge and the integration, not published): compare with the display, questions shipped with the definitions, before and after a change at the panel, write trial with the way back. Order decided: tool 1 alone on the test installation, then with two owners.
+- **Field checks** ([design](design-field-checks.md), 2026-12-31; tool 1 released in 2027.1.0, to be tried on the test installation first): compare with the display, questions shipped with the definitions, before and after a change at the panel, write trial with the way back. Order decided: tool 1 alone on the test installation, then with two owners.
 - **WTC-OB `ParameterA17` to `A43`**: described from the manuals, values still raw ([record](../evidence/wtc-ob45-sw0200-third-party-reads.md)); numbers and steps confirmed in the vendor's tool on the simulator, 2026-12-31. With the break: the scale of eleven of them (a tenth; 650 becomes 65), and names that say what they are.
 - **Value lists on published numbers**, which change the decoded output: on the WTC-OB P11, P13 to P17 and P46: codes checked and names proposed ([major-5.0.0.md](major-5.0.0.md)), P17 = 3 to decide; P19, P21, P38, P40 and P71 stay numbers there. P21 `BuildingType` in `ga12`, `ga306`, `ga315` and `ga216`.
 

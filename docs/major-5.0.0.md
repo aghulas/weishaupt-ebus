@@ -1,8 +1,8 @@
 # What waits for 5.0.0
 
 Names, types and the order of fields are frozen until the first number changes ([plan.md](plan.md), "Versions"). This page
-lists what waits for that, what the data prove, and the order of work. State of 2026-12-30: definitions 4.10.1, bridge 0.8.2,
-integration 2.22.2.
+lists what waits for that, what the data prove, and the order of work. State of 2026-12-31: definitions 4.11.0, bridge and
+integration 2027.1.0.
 
 **Decided on 2026-12-27: 5.0.0 has no date; short versions 4.9.x may come first**, each with what contributors have just proved and
 compatible with 4.9.0. The notice of 4.9.0, written before that, calls it the last version before 5.0.0; the notes of 4.9.1 correct it.
