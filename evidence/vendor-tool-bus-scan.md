@@ -208,7 +208,7 @@ From the records cited above (ebusd's form `ID;SW;HW`; all Weishaupt IDs read as
 | `08` | `0510;5101`, `0520;5103` (WTC-OB) | generation `51`, software 05 | `WH05370`, **not shipped** |
 | `f6` | `WWST` + the boiler's versions | boiler's own controller | as the boiler |
 | `f6`, `15` | `6618;ff01` (this installation) | system manager, 2.66.18 | — |
-| `f6`, `15` | `4241;5100` (one forum report) | type byte not in the `f6` list: no entry there; at `15`: system manager labelled 4241 | — |
+| `f6`, `15` | `4241;5100` (one forum report) | type byte not in the `f6` list: no entry there; at `15`: system manager labelled 4241; a WCM-SOL most probably ([record](wcm-sol-identification.md)) | — |
 | `35`, `75` | `2621`, `2633`, `2634`, `2635` | remote control | — |
 | `35`, `75`, `f5` | `2724`, `2726`, `2730` | FS 2.0 | — |
 | `35` | `9631`, `9633`, `9634` | FS 1.x | — |
@@ -291,7 +291,7 @@ software *major* only.
 | Boiler's own controller at `f6` | type `57` + generation | none (`wwst`) | **missing**; the tool reads it through the boiler's memory map |
 | System manager's heat control at `f6` | type `00`/`01` | none | missing |
 | System manager at `15` | manufacturer `50` | `15.w.ka` (no SW) | covered for 66xx; **also loads for a solar module or any other Weishaupt device at `15`** (for example the `4241;5100` device) |
-| Solar controller module WCM-SOL | type `04` at `15`/`f6` | `15.w.ka` | **wrong file possible**; no definition |
+| Solar controller module WCM-SOL | type `04` at `15`/`f6` | `15.w.wcmsol.SW4241`; any other software: `15.w.ka` | own file for 42.41 only, without a read ([record](wcm-sol-identification.md)) |
 | WRSol (other manufacturer) | not known to the tool | `tem/15..wrsol.SW2522`, `tem/fc..wrsol.SW2422` | covered by our own work |
 | FS 2.0 at `35`/`75`/`f5` | sw `27`/`72`/`23`, type `02` | `35.w.fs1`, `75.w.fs2`, `f5.w.fs3` (no SW) | covered (established on 2726) |
 | FS 2.0 at `1c`/`3c`/`7c`/`fc`/`24` (#4–#8) | as above | none | missing |

@@ -124,7 +124,7 @@ batch of what contributors prove, compatible with 4.9.0; what renames or retypes
 - **Next read-only session**: [prepared](ebusd-test-session-next/README.md), not dated, about 35 minutes without the bridge with the operator on site. It takes over the hot-water push of the session of 2026-12-26.
 - **WRSol**: `YieldTotalLow` (h660) is hidden in both WRSol files; two reads a few kWh apart, beside the partial yield, settle it. `ErrorBits` (h443) needs one read beside a listed fault number: an old
   fault 1 stays stored until reset, so no fault has to be provoked. On software 2522 the error word is not placed (`0xf436` answered `06 01`, `0xf43c` not read). File selection checked with the scan answers on
-  record: 2522 at `15` and 2422 at `fc` load their file, the 2.1 and 1.x none. WCM-SOL: still no file, no identification answer of one is on record; ask for that first ([record](../evidence/sol-identification.md)).
+  record: 2522 at `15` and 2422 at `fc` load their file, the 2.1 and 1.x none. WCM-SOL: a file for software 4241, one received message and no read, takes the place of `15.w.ka` there, prepared 2026-12-31; missing: the raw `07 04` answer and any read ([record](../evidence/wcm-sol-identification.md)).
 - **Outside owners' data** recorded, six new fixtures, no definition changed. To ask for: register 2585 on a WCM-FS 27.26 without a manager (h553), the WRSol clock and fault page beside their bytes, I38 and I39
   beside byte 6 of the status.
 - **French name of the circulation request**: "Demande de bouclage" everywhere, accepted by the owner on 2026-12-27.
@@ -193,7 +193,7 @@ Open:
 - **`AutomatFaultCode` of `bc1` to `bc5`** (h028, hidden) has the code list `wtc-gb-faults`.
 - **Holiday dates: 0 is no date** on the read lines of day and month ([record](../evidence/holiday-dates-zero.md)). Settled on 2026-12-27: a unit takes 0 for the day and the year, not the month ([record](../evidence/write-tests-2-2026-12-27.md)).
 - **Batch 18**: `BoilerSequence1Fifth`, `BoilerSequence2Fifth` (`ka`) and the screed drying programme (`fs1` to `fs8`), h625 to h635. Left out: 65006 of the manager (refuted there), 2417 of
-  the room units (no value, no caption on an FS 2.0), and the WCM-SOL: no identification answer of one is on record, so no file can be tied to it.
+  the room units (no value, no caption on an FS 2.0), and the WCM-SOL (no answer of one on record).
 
 ### Definitions 4.7.1: released 2026-12-26
 

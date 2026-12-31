@@ -84,8 +84,10 @@ SCAN_COND_DEF = re.compile(r"^\*\[([^\]=]+)\],scan,,,,(SW|HW)$", re.I)
 STATUS_KEY = ("f1", "fe", "500a")
 STATUS_TELEGRAM = "f1fe500a0d010000420054ff6c0009b30733/"
 # Circuits of a system manager: where one answers the scan, it sends the status broadcast from
-# 0xf1 (evidence/status-broadcast-owner.md). Each run is made with and without it.
-MANAGERS = ("ka",)
+# 0xf1 (evidence/status-broadcast-owner.md). Each run is made with and without it. The value is the
+# circuit whose message takes the broadcast: ka/Status is in the broadcast file, on the condition of a
+# Kromschroeder at 15, so it takes that of a WCM-SOL too (known limit, evidence/wcm-sol-identification.md).
+MANAGERS = {"ka": "ka", "wcmsol": "ka"}
 
 
 def answer(sw, hw, mf="50", ident="W    "):
@@ -291,8 +293,8 @@ def expected_status(statuses, picked):
     (names) are loaded after a scan: the system manager's where it answers (it sends the
     broadcast then), else the one of the automat's file, else the one without a fixed source."""
     circuits = {NAME.fullmatch(n)["circuit"] for n in picked}
-    for circuit in MANAGERS:
-        if circuit in circuits:
+    for device, circuit in MANAGERS.items():
+        if device in circuits:
             for _, c, msg, qq, _ in statuses:
                 if c == circuit and qq:
                     return f"{c}/{msg}"

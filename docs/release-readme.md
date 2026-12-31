@@ -713,7 +713,8 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   `08.w.ga306.SW0306` (gas boiler automat of the WTC-A series, software 03.06, its reads sent to
   the second participant `f6`, read only, third-party data, from 4.0.0), `08.w.ga216.SW0216` (the same series, software 02.16,
   read only, third-party data, from 4.8.0), `15.w.ka`
-  (system manager), `50.w.em1` (heating circuit 1, the system manager's own direct
+  (system manager), `15.w.wcmsol.SW4241` (solar controller WCM-SOL, software 42.41: only the boiler status it receives;
+  any other software of it still loads `15.w.ka`, whose settings are not its own: write nothing there), `50.w.em1` (heating circuit 1, the system manager's own direct
   circuit), `51.w.em2`, `52.w.em3` (heating modules EM#2 and EM#3, circuits 2 and 3), `53.w.em4` to
   `57.w.em8` (heating modules EM#4 to EM#8, circuits 4 to 8, settings read only, from 3.3.0), `35.w.fs1`,
   `75.w.fs2`, `f5.w.fs3`, `1c.w.fs4`, `3c.w.fs5`, `7c.w.fs6`, `fc.w.fs7`, `24.w.fs8` (the room-unit addresses of circuits 1 to 8,

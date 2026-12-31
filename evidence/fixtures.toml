@@ -1842,6 +1842,18 @@ readings = [
   { message = "Boiler1Status", master = "01 06 7f 62 33 7c ff ff 00 0b 4d 0b ff", expect = { operatingphase = "BurnerInOperation", outsidetemp = 11.0, outsideweightedtemp = 11.3 } },
 ]
 
+# wcm-sol-identification: an oil boiler to the WCM-SOL, burner off (third-party log)
+[[block]]
+evidence = "wcm-sol-identification"
+date = "2025-01-12"
+circuit = "wcmsol"
+type = "passive"
+qq = "03"
+where = "text"
+readings = [
+  { message = "Boiler1Status", master = "01 00 00 50 00 52 ff 60 00 fc 80 fd 08", expect = { operatingphase = "BurnerOff", load = 0, supplytemp = 41.0, outsidetemp = -4.0, outsideweightedtemp = -2.5 } },
+]
+
 # bc1-boiler-status: second boiler, burner off then firing; it has no outside sensor
 [[block]]
 evidence = "bc1-boiler-status"

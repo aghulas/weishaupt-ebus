@@ -485,10 +485,19 @@ def decode(items, binary, tree):
             held[n] = {(re.sub(r"^\[[^]]*\]", "", row[0])[:1], row[3]) for row in csv.reader(f)
                        if len(row) > 3 and row[0] and not row[0].startswith("*")}
 
+    # Messages of a circuit held by the broadcast file (ka/Status): in every set.
+    common = set()
+    if os.path.exists(os.path.join(lot, "broadcast.csv")):
+        with open(os.path.join(lot, "broadcast.csv"), encoding="utf-8") as f:
+            common = {(row[1].lower(), re.sub(r"^\[[^]]*\]", "", row[0])[:1], row[3]) for row in csv.reader(f)
+                      if len(row) > 3 and row[0] and not row[0].startswith("*")}
+
     def fits(it, exclude):
         if it["circuit"] not in shared:
             return True
         key = ({"read": "r", "write": "w", "passive": "u"}[it["type"]], it["message"])
+        if (it["circuit"], *key) in common:
+            return True
         return any(n.split(".")[2] == it["circuit"] and key in held[n] for n in names if n not in exclude)
 
     runs = []

@@ -140,6 +140,8 @@ automat 03.15 these two send a value and two others `ff`
 
 ### 7. The manager's status beside its own buffer broadcasts (log of 2025-01-12, added 2026-12-27)
 
+**2026-12-31:** the device `4241/5100` is a WCM-SOL most probably, not a manager ([record](wcm-sol-identification.md)).
+
 The installation of section 3 with `50` is an oil boiler `0510/5101` with a WCM device `4241/5100` at `15`
 ([third-party-forum-and-repositories.md](third-party-forum-and-repositories.md), msg1330261). The same log holds, beside
 the status, two telegrams nothing decodes yet: `f1` → `fe`, `09 03`, registers 118 (`76 00`) and 120 (`78 00`).

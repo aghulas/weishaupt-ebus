@@ -103,6 +103,8 @@ class ScanCheck(unittest.TestCase):
             st = sc.status_messages(d)
         self.assertEqual(sc.expected_status(st, {"08.w.ob.HW5103.csv", "15.w.ka.csv"}), "ka/Status")
         self.assertEqual(sc.expected_status(st, {"08.w.bc1.SW1104.csv", "15.w.ka.csv"}), "ka/Status")
+        # a WCM-SOL: the condition of ka/Status sees a Kromschroeder at 15 only
+        self.assertEqual(sc.expected_status(st, {"08.w.ob.HW5103.csv", "15.w.wcmsol.SW4241.csv"}), "ka/Status")
         self.assertEqual(sc.expected_status(st, {"08.w.ob.HW5103.csv"}), "ob/Status")
         self.assertEqual(sc.expected_status(st, {"08.w.bc1.SW1104.csv"}), "broadcast/KaStatus")
         self.assertIn("ka", sc.MANAGERS)

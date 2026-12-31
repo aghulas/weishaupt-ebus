@@ -5,11 +5,8 @@
 # Third-party data: third-party-forum-and-repositories, section 1 (scan results) and section 8
 # (the raw lines of msg1330261, an ebusd log). Every telegram below is copied from section 8.
 #
-# What the device at 15 / f6 is, is not on record: a system manager would be addressed as 10 / 15
-# (the boiler's master 03 sends it its status, 03 -> 10 50 0a, and 10 sends 03 a heat demand,
-# 10 -> 03 05 07, as a manager does), but its software 42.41 / 51.00 is no WCM-KA's we know
-# (66.18). 15.w.ka has no software condition, so ebusd loads it for any "W" answer at 15: the run
-# asserts what loads, so that a change of that file condition shows here.
+# The device at 15 / f6 is a WCM-SOL, most probably (evidence wcm-sol-identification). 15.w.ka has no software condition
+# and matches its ID too: the run asserts that 15.w.wcmsol.SW4241 is taken instead and that no write is offered at 15.
 #
 # Identification answers: only the scan results are on record. Composed as in wtc25a-0315-wrsol:
 # manufacturer 50, the ID "W" padded with spaces, software, hardware (ff ff where the result has
@@ -103,12 +100,18 @@ allowed_errors = [
 scanned = { "08" = "Kromschroeder", "15" = "Kromschroeder", "f6" = "Kromschroeder" }
 [run.files]
 "08" = "kromschroeder/08..hc.csv"             # 51.01 is not 51.03: upstream's file, as for any W automat without one of ours
-"15" = "kromschroeder/15.w.ka.csv"            # loads for 42.41 / 51.00 (no software condition): see the header
+"15" = "kromschroeder/15.w.wcmsol.SW4241.csv" # not 15.w.ka, which matches too: see the header
 "35" = "kromschroeder/35.w.fs1.csv"
 "75" = "kromschroeder/75.w.fs2.csv"
 "f6" = ""
 [run.status]
-message = "ka/Status"                         # 15.w.ka holds it; 03 -> 10 decodes as ka/Boiler1Status, no error
+message = "ka/Status"                         # of broadcast.csv, for any Kromschroeder device at 15 (known limit)
+[[run.finds]]                                 # 03 -> 10, the only message of the device's file
+query = "find -f -l * -c wcmsol"
+lines = 1
+[[run.finds]]                                 # nothing of the system manager can be written
+query = "find -f -w -l * -c ka"
+lines = 0
 [[run.finds]]                                 # known limit: a module gets every message and write of a room unit
 query = "find -f -l * -c fs2"
 lines = 191

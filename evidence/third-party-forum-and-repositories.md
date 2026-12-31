@@ -53,7 +53,7 @@ marked). Equipment is what the poster says; "–" where nothing is said.
 | `f6` | `WWST?;0405;5103` | WTC-OB 20-A W-PEA, WRSol (dnai92) | issue #6, 2026-03-06 |
 | `f6` | `WWST?;0520;5103` | WTC-OB 18-B H-O (EOSSCHFRE; first reported as "WTC-OB 14") | issue #6 (raw `0a 50 57 57 53 54 a1 05 20 51 03`) |
 | `f6` | `W ;4241;5100` | Tiff1112 | msg1330261 |
-| `15` | `W ;4241;5100` | Tiff1112 (a manager at `10` / `15`: the boiler sends it its status `03` → `10`) | msg1330261 |
+| `15` | `W ;4241;5100` | Tiff1112 (at `10` / `15`, the boiler sends it its status `03` → `10`; a WCM-SOL most probably: [record](wcm-sol-identification.md)) | msg1330261 |
 | `15` | TEM `WRSOL;0201;6521` | WRSol 2.1 (Spassat35i) | msg749385, quoted in msg1321480 |
 | `15` | TEM `17929;2522;1112` | WRSol (taschenorakel) | msg1321480 (2024-10-01) |
 | `fc` | TEM, SW `2422` | WRSol at `f7` / `fc` (DanielKnoop) | README, `docs/forks.md` |
@@ -336,7 +336,7 @@ log of 2025-01-12, ebusd 24.1, own address `31`). Masters seen, in this order: `
 | heat demand, `10` → `03` | `10030507095503450200800046ff` (twice), `10030507095506450200800046ff` (twice) |
 | heat demand, `30` → `f1` | `30f1050709bb0335020080ff46ff` |
 | heat demand, `70` → `f1` | `70f1050709bbff30020080ffffff` |
-| broadcasts `09 03` from `f1` (unknown) | `f1fe090304f4020000`, `f1fe0903048e136060`, `f1fe0903042b13b100`, `f1fe09030476009001`, `f1fe09030478009101`; [msg1323246](https://forum.fhem.de/index.php/topic,61017.msg1323246.html) adds `f1fe0903042b138c01` |
+| broadcasts `09 03` from `f1` ([registers](wcm-sol-identification.md) 756, 5006, 4907, 118, 120) | `f1fe090304f4020000`, `f1fe0903048e136060`, `f1fe0903042b13b100`, `f1fe09030476009001`, `f1fe09030478009101`; [msg1323246](https://forum.fhem.de/index.php/topic,61017.msg1323246.html) adds `f1fe0903042b138c01` |
 
 **WTC 15-A K-PEA, automat `1200/0302`** ([msg1369309](https://forum.fhem.de/index.php/topic,61017.msg1369309.html),
 2026-09-21). The post gives the scan results as ebusd's summary (`08` `W` 1200 / 0302, `51` `W`

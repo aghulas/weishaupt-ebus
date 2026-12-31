@@ -786,7 +786,10 @@ The scan answers on record, given to ebusd 26.1 with the compiled files (2026-12
 A WRSol 2.1 needs its own file: its owners read it with `10 06`, and the two `09 00` answers on record (software 0213) echo the
 address. No raw answer beside a display is posted, so nothing can enter.
 
-### WCM-SOL: no file
+### WCM-SOL: no read
+
+**2026-12-31:** a device at `15` / `f6` with software 4241 is a WCM-SOL most probably, and has a file with one received message
+([wcm-sol-identification.md](wcm-sol-identification.md)). The text below is the state before.
 
 An older configuration of the owner of this project lists 20 reads with `50 22` at `f6` under the name of a solar
 module: registers 118, 120, 130, 135 to 137, 475, 753, 1660 to 1665, 1670, 1671 and 2601 to 2604. They are the

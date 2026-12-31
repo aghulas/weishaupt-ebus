@@ -35,7 +35,7 @@ record; the rest of the column is that rule applied to the gateway's table (GW p
 | Boiler E | P12 = E | `f3` | `f8` | no | by automat software (`bc5`, `ga12_5`, `ga315_5`, `ob_5`) |
 | System manager WCM-KA | none | `10`, `f1` | `15`, `f6` | yes | `15.w.ka` |
 | Direct circuit of the manager | P311 of the KA on | – | `50` | yes | `50.w.em1` |
-| Solar controller WCM-SOL | module switch on 1 (0, E, A, F are service positions) | `10`, `f1` | `15`, `f6` | no | none; `15.w.ka` loads |
+| Solar controller WCM-SOL | module switch on 1 (0, E, A, F are service positions) | `10`, `f1` | `15`, `f6` | no | `15.w.wcmsol.SW4241` for 42.41 ([record](wcm-sol-identification.md)); any other: `15.w.ka` loads |
 | Module WCM-EM #2 … #8 | module switch 2 … 8 | – | `51` … `57` | `51` … `53` | `51.w.em2` … `57.w.em8` |
 | Room unit #1 … #3 | FS P312, FB P311 | `30`, `70`, `f0` | `35`, `75`, `f5` | yes | `fs1`, `fs2`, `fs3` |
 | Room unit #4 | the same | `17` | `1c` | a module only | `1c.w.fs4` |
@@ -112,13 +112,13 @@ one number, `50` for the manager's own circuit, no EM #1, room unit `#1+2` at `3
 | D3 *corrected* | Boilers C and D: their status and power to the manager (`33`, `73` to `10`) have no message; A and B have | `15.w.ka` | 9, three or four boilers. **2026-12-25** ([record](mixed-cascades.md)) |
 | D4 *corrected* | Heat demand of the manager to boiler A (`10` to `03`) exists only for software 1104 | `ga12`, `ga315`, `ga306`, `ob` | 9, 13, 14, 16 with another automat. **2026-12-25**, except `ga306`, which has no message of the manager ([record](mixed-cascades.md)) |
 | D5 *stated limit* | `ga306` sends its reads to `f6`, the boiler only when it stands alone; under a manager or a WCM-SOL `f6` is that device | `08.w.ga306` | 9, 14 with software 03.06. **2026-12-25**: ebusd does not tell the two cases apart safely; file unchanged, limit in the release readme ([record](wtc15a-sw0306-third-party-reads.md), section 4b) |
-| D6 | A WCM-SOL gets the manager's file, 17 write lines included, and `ka/Status`. ebusd does not see the type byte that tells them apart | `15.w.ka`, `broadcast` | 14, 15 |
+| D6 *corrected for software 42.41* | A WCM-SOL gets the manager's file, 17 write lines included, and `ka/Status`. ebusd does not see the type byte that tells them apart | `15.w.ka`, `broadcast` | 14, 15. **2026-12-31**: a file of its own for 42.41, without a write; `ka/Status` and any other software unchanged ([record](wcm-sol-identification.md)) |
 | D7 | `fs2` is built for the unit at `#1+2`: a unit at #2 alone has settings and programs nobody can write, and the metadata points to `fs1`, not loaded | `75.w.fs2`, `shared_with` | 4 |
 
 D6 was accepted on 2026-12-18 ([file-layout-proposal.md](../docs/file-layout-proposal.md)); the manuals add that a
 WCM-SOL never stands beside a WCM-KA. D7 is a stated limit of the release readme.
 
-**No file yet**: WCM-SOL; WRSol 1.1 and 2.1; hot-water modules as such: a module's number does not tell heating from hot
+**No file yet**: WCM-SOL of another software than 42.41; WRSol 1.1 and 2.1; hot-water modules as such: a module's number does not tell heating from hot
 water, and `em2` … `em8` hold heating messages only.
 
 **Address conflicts to tell users**: a WRSol at `15` cannot share the bus with a WCM-KA or WCM-SOL; a WRSol at
@@ -139,7 +139,7 @@ None: manuals and source files only.
 ## Not verified
 
 - The address of a room unit at `#L`.
-- The addresses of a WCM-SOL on a bus: no scan of one is on record.
+- The addresses of a WCM-SOL on a bus: one scan on record, 42.41 at `15` and `f6`, a WCM-SOL most probably ([record](wcm-sol-identification.md)).
 - What decides between `10` and `f1` for a message of the manager or solar controller: GW lists both.
 - Whether modules 23.xx and 67.xx answer at the room unit's address as 72.03 and 32.34 do.
 - What an automat other than 1104 broadcasts under a manager, and whether it still answers at `f6`.
