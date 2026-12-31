@@ -1,6 +1,6 @@
 # Field checks: four tools for tests on real installations
 
-Design, 2026-12-31. Tool 1 is released (2027.1.0). Tool 2 is written and not published; the others are not built. Four tools for the Home Assistant integration (`ha-weishaupt`) and the bridge (Weishaupt2MQTT), so that an owner who agrees can
+Design, 2026-12-31. Tool 1 is released (2027.1.0). Tools 2, 3 and 4 are written and not published. Four tools for the Home Assistant integration (`ha-weishaupt`) and the bridge (Weishaupt2MQTT), so that an owner who agrees can
 answer a precise question in a few minutes, and the answer arrives in a form an evidence record can quote:
 
 1. **Compare**: one question at a time, read at the moment the owner looks at the display.
@@ -159,6 +159,23 @@ not in a loop. While that repair is open no other trial starts.
 **What it proves**: that this device with this software takes this write and keeps it. The proof in the metadata stays as it is until a record quotes the report. The setting is seen as in effect only when the owner also compares the display: tool 1 is offered between steps 4 and 5.
 
 On the test installation the write trials stay with the owner (rule 7), like any other.
+
+**As built** (2026-12-31, on local branches, tried on a simulated bus only):
+
+- `write.trial = { step, down }` in the sidecar, checked against a closed list (`TRIALS` of `scripts/metadata.py`). The integration keeps the
+  same list with the steps, and offers a setting only when both agree and its writer offers it. `em1` is left out: it is the system
+  manager's own circuit. Room units and heating modules on which no write is proven have none.
+- The value goes down one step, or up one for a room temperature that cannot go down (range, or the other room temperature). At the bottom of its range the hot
+  water setpoint gets no trial. Nor does a value that could not be written back: outside the range, or between two steps.
+- Two confirmations of the facts: the reads first (nothing written), then the owner's yes for the two values shown, good for 15 minutes. The value is read once
+  more; if it moved, nothing is written.
+- Both writes must fit within the hourly limit before the first goes. Through a bridge its own count is taken, which covers every client.
+- **The way back only over the value of the trial.** Another value was set by someone, or by the device: it stays, the repair too, and the owner puts
+  the first one back or keeps the one found. A value set in the second between the read and the way back is lost; the result says so.
+- When the bus is away after the write, the reads are tried again for some four minutes; the way back is not.
+- A setting shared by two units (`shared_with`) is tried where it is kept, and names both. A setting that repeats another one is not offered.
+- The display is not compared by tool 1: the page asks during the minute, and the answer goes into the report.
+- The repair ends when a read asked for by the owner finds the first value, not on a reading that came by itself: such a reading may be older.
 
 ## The GitHub form
 

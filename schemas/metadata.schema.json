@@ -377,6 +377,16 @@
         },
         "below": { "type": "string", "minLength": 1 },
         "above": { "type": "string", "minLength": 1 },
+        "trial": {
+          "description": "The setting may be used for a write trial: moved by one step, then put back.",
+          "type": "object",
+          "required": ["step"],
+          "additionalProperties": false,
+          "properties": {
+            "step": { "type": "number", "exclusiveMinimum": 0 },
+            "down": { "description": "Lowered only.", "const": true }
+          }
+        },
         "stored": {
           "description": "Risk class boiler only: where the automat keeps the setting in its parameter block (EEPROM), and the message and field that read its working copy.",
           "type": "object",

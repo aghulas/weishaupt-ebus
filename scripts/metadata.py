@@ -154,6 +154,32 @@ PROOFS = ("captured", "change-observed", "family", "reported")
 WRITABLE_KINDS = ("setting", "program_slot")
 # Range of a write the definitions cannot carry (a fractional bound on an integer register).
 WRITE_RANGE = ("min", "max", "step")
+# The settings a write trial may be made on (docs/design-field-checks.md, tool 4), decided by the owner: message ->
+# lowered only. On the room units and the heating modules, never on a boiler or the system manager, whose own circuit em1
+# is. One more needs a decision, and its way back on record.
+TRIALS = {"RoomNormalTemp": False, "RoomSetbackTemp": False, "DHWSetpoint": True}
+TRIAL_CIRCUIT = re.compile(r"fs[1-8]|em[2-8]")
+
+
+def trial_problems(e):
+    """What is wrong with `write.trial` of a sidecar entry."""
+    w = e["write"]
+    if "trial" not in w:
+        return []
+    t, name = w["trial"], e.get("message")
+    if not isinstance(t, dict) or not set(t) <= {"step", "down"} or isinstance(t.get("step"), bool) \
+            or not isinstance(t.get("step"), (int, float)) or not t["step"] > 0 or t.get("down", True) is not True:
+        return ["write.trial must be { step = <number above 0> }, with down = true for a setting that is only lowered"]
+    bad = []
+    if name not in TRIALS:
+        bad.append(f"write.trial is only for {', '.join(TRIALS)}")
+    elif TRIALS[name] and "down" not in t:
+        bad.append("write.trial of a hot water setpoint needs down = true: never hotter")
+    if not all(isinstance(c, str) and TRIAL_CIRCUIT.fullmatch(c) for c in e.get("circuits") or [None]):
+        bad.append("write.trial is only for room units and heating modules")
+    if w.get("risk") != "comfort" or w.get("open"):
+        bad.append("write.trial needs risk comfort and no open question")
+    return bad
 STATUS = ("proposed", "accepted")
 
 
@@ -454,7 +480,7 @@ def _check_entry_head(e, where, target_langs, fieldsets):
         for bk in ("below", "above"):
             if bk in w and (not isinstance(w[bk], str) or not w[bk].strip()):
                 bad.append(f"{where}: write.{bk} must be a message name on the same circuit")
-        bad += [f"{where}: {p}" for p in stored_problems(w)]
+        bad += [f"{where}: {p}" for p in stored_problems(w) + trial_problems(e)]
     if "stored_only" in e:
         if not isinstance(e["stored_only"], bool) or e.get("family") != "program":
             bad.append(f"{where}: stored_only is a boolean for program families only")
@@ -841,6 +867,8 @@ def assemble(side, msgs, resolved, langs):
             for bk in ("below", "above"):
                 if bk in w:
                     o["write"][bk] = w[bk]
+            if "trial" in w:
+                o["write"]["trial"] = dict(w["trial"])
             if "stored" in w:
                 o["write"]["stored"] = dict(w["stored"])
             if w["proof"] == "family" and key.split("/")[1] == w.get("proof_slot"):
