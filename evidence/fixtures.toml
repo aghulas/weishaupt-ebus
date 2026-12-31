@@ -3984,6 +3984,19 @@ readings = [
   { message = "Counters", master = "d4 32 e0", slave = "00 a7 59 2a 01", expect = { firstbyte = 0, burnerhours = 167, burnerstarts = 356 }, note = "17:29 CET" },
 ]
 
+# wtc25a-sw0315-panel-2026-12-31: the same WTC 25-A (03.15), read beside its panel; user settings with a WCM-FS connected. Third-party data.
+[[block]]
+evidence = "wtc25a-sw0315-panel-2026-12-31"
+date = "2026-12-31"
+circuit = "ga315"
+where = "row"
+readings = [
+  { message = "Counters", master = "d4 32 e0", slave = "00 b6 ca 2b 01", expect = { firstbyte = 0, burnerhours = 182, burnerstarts = 808 }, note = "panel I41 182, I40 809" },
+  { message = "Counters", master = "d4 32 e0", slave = "00 b6 cd 2b 01", expect = { firstbyte = 0, burnerhours = 182, burnerstarts = 820 }, note = "panel I41 182, I40 822" },
+  { message = "PumpSpeedMin", master = "2a", slave = "35 28 29 2b 14 14", expect = { value = 40 }, note = "panel P42 40 %" },
+  { message = "UserSettings", master = "c1 62 3d", slave = "00 3c 1e 14 32 16 0f 12", expect = { firstbyte = 0, summerwintertemp = 20, dhwsetpoint = 50, roomsetpointnormal = 22, roomsetpointsetback = 15 }, note = "hidden on the panel, a WCM-FS is connected" },
+]
+
 # wtc25a-sw0315-live-values: the same WTC 25-A (03.15) as in section 12 below, live values and counters
 # beside its panel, burner off and in operation. The good answer of the counters stands last: the bench answers
 # with the last reading of a message. Third-party data.

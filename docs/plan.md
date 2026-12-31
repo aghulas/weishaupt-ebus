@@ -74,6 +74,12 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### Definitions 4.12.1: prepared
+
+[Changelog](../CHANGELOG.md), "4.12.1". From the two comments of 2026-12-31 on `aghulas/weishaupt-ebus#21` ([record](../evidence/wtc25a-sw0315-panel-2026-12-31.md)). The CSV differs from 4.11.0 in one comment.
+
+- Not known: I40 past 1020, on the panel and in the byte. `q002` and `q003` ask for the same counters on the 12.00 and the 02.16: an answer far above the value read may be a byte that went round.
+
 ### Definitions 4.12.0: released 2026-12-31
 
 [Changelog](../CHANGELOG.md), "4.12.0". Metadata only: the questions of the field checks ([design](design-field-checks.md), tool 2). An owner sees them with the integration 2027.1.1, released the same day; eleven of the fifteen are on hypotheses and need `experimental_reads` of the add-on. The bridge and the add-on stay at 2027.1.0.
@@ -85,7 +91,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 [Changelog](changelog-2026.md), "4.11.0". Compatible with 4.10.1, except that a WCM-SOL 42.41 loses the entries of the system manager.
 
-- The owner decided on 2026-12-31 to make I40 and I41 of the WTC-A 03.15 public without waiting for the panel beside a read, asked on `aghulas/weishaupt-ebus#21`. An answer that does not fit reopens the record ([wtc25a-sw0315-counters-since-reset.md](../evidence/wtc25a-sw0315-counters-since-reset.md)).
+- The owner decided on 2026-12-31 to make I40 and I41 of the WTC-A 03.15 public without waiting for the panel beside a read, asked on `aghulas/weishaupt-ebus#21`. The answer came the same day and agrees ([wtc25a-sw0315-counters-since-reset.md](../evidence/wtc25a-sw0315-counters-since-reset.md)).
 - Carried by the bridge, the integration and the add-on 2027.1.0, all released 2026-12-31. They add tool 1 of the field checks, the page *Checks*.
 - For the next version: say in the descriptions of `ChangeOverTime` (532) and `BoilerSequence2First` (534) of the manager that they have no value while `SequenceChange` (531) is on a fixed order. Seen once, on 2026-12-31: both came back when 531 returned to `ByTime`. No condition for it: the manager already answers "no value". The record of the trial comes with it.
 

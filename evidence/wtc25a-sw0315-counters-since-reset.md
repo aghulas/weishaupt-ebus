@@ -1,8 +1,8 @@
 # WTC 25-A (automat 03.15): the counters since a reset, I41 and I40
 
 Third-party data by BoomWizardry, recorded with the reporter's consent: the panel and the counters of 2026-12-25
-([aghulas/weishaupt-ebus#21](https://github.com/aghulas/weishaupt-ebus/issues/21)), and a four-hour log of 2026-12-27. Nothing was read by this project. **No panel value was noted beside a read of these two bytes.**
-What stands here is worked out from two days, and agrees with the vendor's tool.
+([aghulas/weishaupt-ebus#21](https://github.com/aghulas/weishaupt-ebus/issues/21)), and a four-hour log of 2026-12-27. Nothing was read by this project. **Since seen side by side:** on 2026-12-31 the panel agreed with two reads
+([record](wtc25a-sw0315-panel-2026-12-31.md)). What stands here was worked out before that, from two days, and agrees with the vendor's tool.
 
 ## What
 
@@ -58,8 +58,7 @@ The tool names the numbers and has the step of 4 by itself. That a real boiler a
 
 ## Not verified
 
-- **The panel beside a read.** Not seen. It was asked of the owner on 2026-12-31. One look at I40 and I41 within a minute of a read would replace the reckoning above.
-- **I40 on the panel is up to 3 above `BurnerStarts`**, as the byte moves in steps of 4. This follows from the coding; it was not seen side by side.
+- **I40 on the panel is up to 3 above `BurnerStarts`**, as the byte moves in steps of 4. Seen on 2026-12-31: 1 and 2 above.
 - **The rollover.** On the 03.06, I41 went from 255 to 0 ([record](wtc15a-sw0306-third-party-reads.md)). The same is expected here for both bytes, for the starts after 1020, and was not seen. `U1L` keeps 255 as a value. What the panel shows for I40 past
   999 is not known.
 - **Since when they count.** Both are far below the totals, so they were reset once; how is not on record. "Since reset" is the wording of the 03.06.
@@ -69,4 +68,4 @@ The tool names the numbers and has the step of 4 by itself. That a real boiler a
 
 ## Date
 
-Panel 2026-12-25, log 2026-12-27, tool and reckoning 2026-12-31.
+Panel 2026-12-25, log 2026-12-27, tool, reckoning and panel beside a read 2026-12-31.

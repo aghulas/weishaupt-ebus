@@ -6,6 +6,7 @@ A new first number means that names or types change. Every 4.x can replace the o
 
 ## 4.x
 
+- **4.12.1** (2026-12-31): I40, I41 and P42 of the WTC-A 03.15 confirmed at the display by an owner. The user settings of that boiler now say that they are its own, not those of the remote control.
 - **4.12.0** (2026-12-31): questions an owner can answer by looking at a display, for the page Checks of the integration. Metadata only. **Check** if you validate the file against your own copy of the schema: take the new one.
 - **4.11.0** (2026-12-31): a solar controller WCM-SOL 42.41 no longer gets the settings of a system manager. New readings on the WTC-GB (outside sensor configured), the WTC-A 03.15 (I40, I41) and the WTC-A 02.16. **Check** if you wrote a setting on a WCM-SOL.
 - **4.10.1** (2026-12-30): a missing sensor can be told from a temperature in four more readings. Metadata only.

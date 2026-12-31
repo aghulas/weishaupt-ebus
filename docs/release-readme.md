@@ -819,6 +819,10 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.12.1, compatible with 4.12.0:** no message, field or write is added, renamed, retyped or removed. One description and the questions change.
+  **WTC-A 03.15 (`ga315`):** [BoomWizardry](https://github.com/BoomWizardry) compared `Counters` (I40, I41) and `PumpSpeedMin` (P42) with the display of a WTC 25-A: they agree. `BurnerStarts` reads up to 3 below I40, as it moves in steps of 4, and should return to 0 after 1020.
+  **`UserSettings` of the same boiler** are its own settings. With a remote control connected they are for emergency operation only, and the display hides them: the setpoints in force are those of the remote control.
+  **Questions for owners:** two are settled and go, thirteen are left; the one on `UserSettings` is now for boilers without a remote control.
 - **New in 4.12.0, compatible with 4.11.0:** nothing public is added, renamed, retyped or removed, and no write is added. Only the metadata changes; the CSV files are those of 4.11.0.
   **Questions for owners:** the metadata carries fifteen short questions, in six languages, on values of the WTC-A (03.15, 12.00, 02.16), the WTC-GB and the WTC-OB that nobody has yet compared with a display. The page Checks of the integration asks them once it carries this metadata. The owner starts each read; nothing is written and nothing is sent by itself.
   **Clients:** one that does not know the new key `questions` ignores it. If you check the metadata against your own copy of the schema, take the new one: the former refuses the file.
