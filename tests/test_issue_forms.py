@@ -12,6 +12,7 @@ import re
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHECK_FORM = os.path.join(ROOT, ".github", "ISSUE_TEMPLATE", "field-check.yml")
 FORM = os.path.join(ROOT, ".github", "ISSUE_TEMPLATE", "installation-report.yml")
 
 
@@ -32,6 +33,21 @@ class InstallationReportForm(unittest.TestCase):
     def test_form_header(self):
         for key in ("name: Installation report", "description:", "body:"):
             self.assertIn(key, self.text)
+        self.assertNotRegex(self.text, r"\t")
+
+
+class FieldCheckForm(unittest.TestCase):
+    """The page Checks of the integration (frontend/src/checks.ts) opens it with `results` and `devices` filled in."""
+
+    def setUp(self):
+        with open(CHECK_FORM, encoding="utf-8") as fh:
+            self.text = fh.read()
+
+    def test_fields_the_link_fills_in(self):
+        self.assertEqual(re.findall(r"^    id: (\S+)$", self.text, re.MULTILINE), ["results", "devices", "remarks"])
+
+    def test_no_file_is_asked_for(self):
+        self.assertNotIn("checkboxes", self.text)
         self.assertNotRegex(self.text, r"\t")
 
 

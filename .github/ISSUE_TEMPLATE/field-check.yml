@@ -1,0 +1,32 @@
+name: Field check
+description: >-
+  You compared one or more values with the display of your heating system, on the page Checks of the Home Assistant
+  integration ha-weishaupt. No file to attach.
+title: "Field check: "
+labels: ["field check"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        The link of the page Checks filled in the two fields below. Read them before you submit: they name the devices with
+        their software version, the values read and what you typed, no address of your network and no name. The values
+        were read only; nothing was written to your heating system. This page is public.
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Filled in by the page Checks; keep the lines as they are.
+    validations:
+      required: true
+  - type: textarea
+    id: devices
+    attributes:
+      label: Devices and versions
+      description: Filled in by the page Checks.
+    validations:
+      required: true
+  - type: textarea
+    id: remarks
+    attributes:
+      label: Remarks
+      description: "Optional: where you found a value on the display, or what surprised you. A photo of the display helps."

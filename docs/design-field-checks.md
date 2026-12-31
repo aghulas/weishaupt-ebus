@@ -1,6 +1,6 @@
 # Field checks: four tools for tests on real installations
 
-Design, 2026-12-31. Nothing here is built. Four tools for the Home Assistant integration (`ha-weishaupt`) and the bridge (Weishaupt2MQTT), so that an owner who agrees can
+Design, 2026-12-31. Tool 1 is written and not published; the others are not built. Four tools for the Home Assistant integration (`ha-weishaupt`) and the bridge (Weishaupt2MQTT), so that an owner who agrees can
 answer a precise question in a few minutes, and the answer arrives in a form an evidence record can quote:
 
 1. **Compare**: one question at a time, read at the moment the owner looks at the display.
@@ -49,9 +49,9 @@ Order, per question:
 2. *Read and compare* asks the device at once (`read -f`), twice, 5 s apart.
 3. The page shows both and says *same*, *different* or *moved during the read*. The owner may correct a typing error; both entries are then kept.
 
-Verdict: same means equal at the resolution of the display (typed `41` against 41.3: same). When the two reads differ, the typed value has to lie between them, one step of margin. The tool never says "confirmed": that is decided here.
+Verdict: same means less than one unit of the last digit typed away (typed `41` against 41.3: same; a display rounds or cuts). When the two reads differ, the typed value has to lie between them, with that margin. The tool never says "confirmed": that is decided here.
 
-**A match can prove little.** The page marks as weak, and the report says why: a value of 0, the factory value where it is known, "no value", and a value list seen in one state only
+**A match can prove little.** The page marks as weak, and the report says why: a value of 0, "no value", and a value list seen in one state only
 (a second state is needed, [hypotheses.md](hypotheses.md)). It then offers to come back once the value has changed.
 
 What the bridge needs: the key `check` of `bridge/config/set`, with the names of at most ten messages of the loaded definitions. It answers, per message, with an entry of the form of `hypotheses.entries`
@@ -159,8 +159,8 @@ halfway on purpose included.
 
 After version A has been with two owners for a month: how many questions were answered, and how many records came out of them. With fewer than ten answers, C and D are not built, and asking by hand goes on.
 
-## To decide by the owner
+## Decided by the owner, 2026-12-31
 
-1. The start: version A alone, or A and B together.
-2. The first list of tool 4: the three settings above, or the room temperatures only.
-3. Whether tool 3 may be used for user-level settings of a boiler.
+1. Version A alone first, on the test installation, then with two owners.
+2. The first list of tool 4: the three settings above, not before the write tests of January.
+3. Tool 3: no setting of a boiler to begin with, only room units and modules.

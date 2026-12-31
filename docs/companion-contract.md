@@ -924,3 +924,11 @@ the link and stay (tests/test_issue_forms.py). The list itself lives in the comp
 Weishaupt2MQTT), not in the metadata: it holds requests that no definition covers yet, so it changes with what is
 being investigated here, and each change of it is a release of the companion. A report is third-party data (rule 3):
 it backs a definition only through an evidence record that quotes it.
+
+## Field check (issue form)
+
+The page *Checks* of the companion's panel compares one value at a time with the display ([design](design-field-checks.md),
+tool 1) and links to `issues/new?template=field-check.yml&title=…&results=…&devices=…` on this repository.
+`.github/ISSUE_TEMPLATE/field-check.yml` is that form: its file name and the field ids `results` and `devices` are part of the
+link and stay (tests/test_issue_forms.py). The page takes what to compare from `hypothesis.compare` of the metadata, `level`
+`display` and `user`, `installer` when the owner ticks it, never the others. A result is third-party data (rule 3).
