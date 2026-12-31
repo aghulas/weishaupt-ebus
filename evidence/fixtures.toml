@@ -4918,3 +4918,17 @@ readings = [
   { message = "ParameterA41", master = "a4 4e 10", slave = "bc 02", expect = { value = 700 } },
   { message = "ParameterA43", master = "f8 4f 10", slave = "19 00", expect = { value = 25 } },
 ]
+
+# wtc32-sw31-third-party-reads: the automat of a WTC 32, software 3.1 (last digit not known), on a table; third-party data;
+# the day is that of the first post of the sheet. Three requests of the 03.15 file.
+[[block]]
+evidence = "wtc32-sw31-third-party-reads"
+date = "2016-12-29"
+circuit = "ga315"
+where = "row"
+readings = [
+  { message = "UserSettings", master = "c1 62 3d", slave = "00 2a 21 14 32 16 0f 03", expect = { firstbyte = 0, summerwintertemp = 20, dhwsetpoint = 50, roomsetpointnormal = 22, roomsetpointsetback = 15 }, note = "winter bit" },
+  { message = "UserSettings", master = "c1 62 3d", slave = "00 2a 21 94 32 16 0f 87", expect = { firstbyte = 0, summerwintertemp = 20, dhwsetpoint = 50, roomsetpointnormal = 22, roomsetpointsetback = 15 }, note = "summer bit" },
+  { message = "InstallerParameters15", master = "e4 b2 20", slave = "00 1e 50 60 14 ff 00 00 1e 37 04 44 0f", expect = { firstbyte = 0, dhwloadtimemax = 30, separatorcontroldiff = 4, dhwsetbackreduction = "-15" } },
+  { message = "InstallerParameters16", master = "e8 b2 2c", slave = "00 1c 19 00 c6 1a 28 60 28 09 78 9e 08", expect = { firstbyte = 0, gradientcurve = 12.5, specialleveltemp = 40, serviceinterval = "off", fluegassafetytemp = 120 } },
+]

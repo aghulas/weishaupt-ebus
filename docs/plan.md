@@ -190,6 +190,8 @@ Open:
   `InstallerParameters17` and `18`, the heating circuits, P16, P60, P61, P62 and the two flags of combi boilers.
 - **`UserSettings` of the WTC-A 03.15 and 12.00 public at `08`** (h479, h468), without the fields the vendor tool did not send: the flow setpoints of the 03.15, the hot-water setpoint
   of the 12.00, the summer/winter flag of both ([record](../evidence/wtc-a-user-settings-simulated-2026-12-26.md)). Boilers B to E: hidden, h620 and h621.
+- **WTC-A 03.15, layout seen on a WTC 32 with software 3.1** ([record](../evidence/wtc32-sw31-third-party-reads.md)): third-party data, nothing changed. Lead: `AutomatEventCounters` (h477) holds I41 and I40, not
+  counters of the day; one look at the panel beside a read settles it. To decide: the summer/winter flag of `UserSettings`, now read in both states.
 - **`AutomatFaultCode` of `bc1` to `bc5`** (h028, hidden) has the code list `wtc-gb-faults`.
 - **Holiday dates: 0 is no date** on the read lines of day and month ([record](../evidence/holiday-dates-zero.md)). Settled on 2026-12-27: a unit takes 0 for the day and the year, not the month ([record](../evidence/write-tests-2-2026-12-27.md)).
 - **Batch 18**: `BoilerSequence1Fifth`, `BoilerSequence2Fifth` (`ka`) and the screed drying programme (`fs1` to `fs8`), h625 to h635. Left out: 65006 of the manager (refuted there), 2417 of

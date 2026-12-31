@@ -42,10 +42,12 @@ A setting is public when the tool showed and sent it and the automat answered it
 
 - **02.16**: all fields public. One boiler answered this very request ([record](wtc15a-sw0216-forum-reads.md)).
 - **03.15**, at `08`: all but the flow setpoints and the summer/winter flag. Two WTC 25-A gave these bytes in longer reads, `f7 b2 33` and `fb b2 3f`: `29 29 14 32 16 0f e3`
-  ([record](second-installation-ebus2mqtt.md)) and `3c 1e 14 32 16 0f 12` ([record](wtc25a-sw0315-third-party-reads.md)). No answer to `c1 62 3d` itself is on record.
+  ([record](second-installation-ebus2mqtt.md)) and `3c 1e 14 32 16 0f 12` ([record](wtc25a-sw0315-third-party-reads.md)). No answer to `c1 62 3d` itself was on record then;
+  since 2026-12-31 there are two, of a WTC 32 with software 3.1 ([record](wtc32-sw31-third-party-reads.md)).
 - **12.00**, at `08`: all but the hot-water setpoint and the summer/winter flag. The bytes are those of a WTC 45-A dump, `3c 1e 14 32 13 0f 18`, equal to the sample answer its source gives for `c1 62 3d`
   ([record](wtc45a-third-party-data.md)); that answer is not a captured telegram.
-- The flag: the tool showed both states, but a chosen winter operation was sent on the 02.16 only, and no real boiler has been read with the bit at 1.
+- The flag: the tool showed both states, but a chosen winter operation was sent on the 02.16 only, and no real boiler had been read with the bit at 1. The WTC 32 of
+  that record has since been read with the bit at 0 and at 1.
 - The bytes left out have no message of their own: a byte of a block an established message already reads stays out.
 - **Boilers B to E** (`18`, `38`, `78`, `f8`): this run says nothing about an address, and no automat of these two softwares was read there. The whole block, all fields, is a
   hidden hypothesis: h620 (12.00) and h621 (03.15).

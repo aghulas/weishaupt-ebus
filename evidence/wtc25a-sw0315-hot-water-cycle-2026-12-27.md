@@ -184,7 +184,8 @@ show. The requests are answered and decode; no value of the panel or of the vend
 - `AutomatInputs`: the two reads with H1 off fall in the two short times in which bit `08` of RAM `0x22` and bit `04` of `0x21` were off as well. P15 is 0 on this boiler, heating release at input H1
   ([slots of 2026-12-26](wtc25a-sw0315-pump-and-load.md)), so the names of the three bits fit each other. Two reads, nothing switched on purpose: not enough to confirm.
 - `FaultHistoryEntry1` to `5` hold code 14 and the pointer names entry 6, code 81. Code 14 also has by far the highest fault counter. This fits the claims, without the panel's fault memory beside it.
-- `AutomatEventCounters`: a first byte of 166 does not fit burner hours of one day.
+- `AutomatEventCounters`: a first byte of 166 does not fit burner hours of one day. It fits I41, 161 at the panel two days before
+  ([wtc32-sw31-third-party-reads.md](wtc32-sw31-third-party-reads.md), a lead).
 
 ## Not verified
 

@@ -10,6 +10,7 @@ equipment = "WTC 25-A (automat 03.15, HW 03.01), WRSol 2.0 (TEM, 25.22), WCM-EM 
 [[device]]
 slave = "08"
 circuits = ["ga315"]                          # reads: the other WTC 25-A 03.15 on record (second-installation-ebus2mqtt)
+evidence_only = ["second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads", "wtc15a-sw0315-forum-2026-12-22", "wtc25a-sw0315-live-values", "wtc15a-sw0315-third-party-data", "wtc25a-sw0315-pump-and-load", "wtc25a-sw0315-hot-water-cycle-2026-12-27"]   # software 03.15; not the 3.1 of wtc32-sw31-third-party-reads
 ident = "0a 50 57 0f 00 0f b1 03 15 03 01"   # raw answer of a WTC 03.15/03.01 (third-party-forum-and-repositories)
 [[device]]
 slave = "f6"                                  # the automat's second participant (second-installation-ebus2mqtt)

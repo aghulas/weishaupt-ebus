@@ -20,6 +20,7 @@ ident = "0a 50 57 2d 00 2d b5 12 00 04 01"   # wtc45a-third-party-data
 [[device]]
 slave = "78"
 circuits = ["ga315_4=ga315"]
+evidence_only = ["second-installation-ebus2mqtt", "wtc25a-sw0315-third-party-reads", "wtc15a-sw0315-forum-2026-12-22", "wtc25a-sw0315-live-values", "wtc15a-sw0315-third-party-data", "wtc25a-sw0315-pump-and-load", "wtc25a-sw0315-hot-water-cycle-2026-12-27"]   # software 03.15; not the 3.1 of wtc32-sw31-third-party-reads
 ident = "0a 50 57 0f 00 0f b1 03 15 03 01"   # wtc25a-sw0315-third-party-reads
 [[device]]
 slave = "f8"
