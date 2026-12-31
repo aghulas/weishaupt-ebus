@@ -1,6 +1,6 @@
 # Field checks: four tools for tests on real installations
 
-Design, 2026-12-31. Tools 1 and 2 are written and not published; the others are not built. Four tools for the Home Assistant integration (`ha-weishaupt`) and the bridge (Weishaupt2MQTT), so that an owner who agrees can
+Design, 2026-12-31. Tool 1 is released (2027.1.0). Tool 2 is written and not published; the others are not built. Four tools for the Home Assistant integration (`ha-weishaupt`) and the bridge (Weishaupt2MQTT), so that an owner who agrees can
 answer a precise question in a few minutes, and the answer arrives in a form an evidence record can quote:
 
 1. **Compare**: one question at a time, read at the moment the owner looks at the display.
@@ -89,6 +89,7 @@ until = "2027-03-31"                # optional: not asked any more after this da
 
 - **Two more keys, `divide` and `step`.** The boiler shows its totals in thousands of starts and hundreds of hours (I42, I43), cut off, and the starts read for I40 move in steps of 4. Compared as they are, right answers would have been called
   *different*.
+- **I40 and I41 of the WTC-A 03.15** are public since 4.11.0, by a reckoning. The question stays, on a public message and at priority 2: a look at the display beside a read is still missing.
 - **Only `compare` is accepted.** `change` and `write` are refused until tools 3 and 4 exist.
 - **Ids taken out are listed** (`[question_ids] retired`). An installation remembers ids: one used again for another question would never be asked there.
 - **A new question needs the integration too, or a file.** The panel uses the metadata bundled with the integration, or a newer metadata file the owner puts in the configuration folder, not what the bridge publishes. A definitions release alone brings no
