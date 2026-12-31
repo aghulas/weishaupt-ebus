@@ -173,6 +173,7 @@ On the test installation the write trials stay with the owner (rule 7), like any
 - **The way back only over the value of the trial.** Another value was set by someone, or by the device: it stays, the repair too, and the owner puts
   the first one back or keeps the one found. A value set in the second between the read and the way back is lost; the result says so.
 - When the bus is away after the write, the reads are tried again for some four minutes; the way back is not.
+- The first value is read back from the disk before the write, and nothing is written without it: Home Assistant only logs a disk that refuses.
 - A setting shared by two units (`shared_with`) is tried where it is kept, and names both. A setting that repeats another one is not offered.
 - The display is not compared by tool 1: the page asks during the minute, and the answer goes into the report.
 - The repair ends when a read asked for by the owner finds the first value, not on a reading that came by itself: such a reading may be older.
