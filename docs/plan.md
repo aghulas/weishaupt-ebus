@@ -19,6 +19,14 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 | `aghulas/weishaupt2mqtt` | `v0.8.2` (add-on `0.17.2`) | All-in-one MQTT bridge, definitions 4.10.1, `install` access level |
 | `aghulas/ha-weishaupt` | `v2.22.2` | Home Assistant integration, definitions 4.10.1 in 6 languages |
 
+### Version numbers (decided 2026-12-31)
+
+- **Definitions: `<major>.<minor>.<patch>`, unchanged.** The first number says whether names or types change, and the clients check it: the bridge and the integration accept 0.6 to 5.x and refuse the rest. A year there would be refused by every installation.
+- **Integration, bridge and add-on: `<year>.<month>.<n>`, from their next version on**, as Home Assistant does: `2027.1.0`, then `2027.1.1`; `n` starts again at 0 each month, and the month has no leading zero. A pre-release adds `b<n>` or `rc<n>`.
+- **The bridge and the add-on share one number.** A change of the add-on alone raises it for both. The integration has its own: each part still ships alone, so the numbers need not be equal.
+- These numbers no longer announce a break. A change that needs an action of the user stands first in the notes, under "What you may have to do".
+- No way back: `3.0.0` would sort before `2027.1.0`. Published versions keep their numbers.
+
 ### Open pull requests
 
 | Pull request | Branch | Status |
