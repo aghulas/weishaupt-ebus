@@ -51,7 +51,8 @@ The boiler of [wtc15a-sw1200-third-party-reads.md](wtc15a-sw1200-third-party-rea
   unit was the same in the heating and pause passes: the bit does not follow that demand.
 - **Bit `80`, `Ukn3_8`.** As bit `08` of RAM `0x28` in all four columns.
 - **Bit `10`, `Ukn3_5`.** Set at 4 °C outside, clear at 8 °C in the table. Counted by the owner: on at 4 °C or below, off at 5 °C or above in all 209 passes, bit `10` of RAM `0x22` with it. P23, the frost protection, is 5 °C here. It fits; P23 was not changed to
-  test it, and the bit stays unnamed.
+  test it, and the bit stays unnamed. A second value of P23 agrees: on a WTC 15-A with software 03.15 and P23 = 1
+  ([record](wtc15a-sw0315-forum-2026-12-22.md)) the bit is clear in a broadcast at 3 °C. One telegram, on another software version.
 
 ## Stored settings
 
@@ -65,7 +66,8 @@ The boiler of [wtc15a-sw1200-third-party-reads.md](wtc15a-sw1200-third-party-rea
 | `InstallerParameters10` | `7c 82 34` | `00 32 78 d6 08 2d f0 51 11 d7` |
 | `InstallerParameters11` | `a1 02 19` | `00 e5` |
 
-- The seven answers join without a gap, `0x17` to `0x3c`, and agree wherever two read the same byte.
+- The seven answers join without a gap, `0x17` to `0x3c`, and agree wherever two read the same byte. The byte at `0x3c`, `d7`, is the check byte that the rule of
+  [bc-parameter-block-check-byte.md](bc-parameter-block-check-byte.md) gives for the 37 bytes before it.
 - **29 values as on the panel**, compared by the owner: P11 E, P13 1, P14 1, P15 1, P17 3, P20 0, P21 0, P22 12.5, P23 5, P30 8, P31 78, P32 3, P33 120, P34 5, P35 16.0, P36 33, P37 100, P38 100, P39 0.2, P40 0, P41 3, P42 40, P43 60, P45 60, P50 15,
   P51 -7, P52 30, P70 500 (times 10 h), P72 0.5. P39, P50, P51, P70 and P72 are not at the factory setting.
 - **Nine values the panel does not show**, on the bus only: P18 60, P44 4, P53 -15, P71 on, A7 45, A8 84, A9 1, A12 0, A13 24.

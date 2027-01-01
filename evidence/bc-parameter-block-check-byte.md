@@ -105,8 +105,10 @@ Computed 2026-12-01 from reads of 2026-11-22 and 2026-11-29.
 
 ## Not verified
 
-- **Other software.** Both automats are 11.04 on hardware 05.01. Nothing is known for another
-  version; the EEPROM layout itself differs on another boiler family
+- **Other software.** Both automats are 11.04 on hardware 05.01. On a WTC 15-A with software 12.00
+  the same rule gives the byte at `0x3c` from `0x17` to `0x3b`, one block, third-party data
+  ([record](wtc15a-sw1200-raw-states-2026-12-29.md)). Nothing is known for other versions; the EEPROM
+  layout itself differs on another boiler family
   ([automat-firmware-tables.md](automat-firmware-tables.md)).
 - **What the automat does with it.** Whether it checks the byte, when, and what it does with a
   block whose byte is wrong (the old catalogue names fault F51; not seen here). No block with a
