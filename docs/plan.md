@@ -13,7 +13,7 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.13.0`, 2027-01-01) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
+| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.13.1`, 2027-01-01) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
 | `aghulas/weishaupt2mqtt` | `v2027.1.0` (add-on `2027.1.0`) | All-in-one MQTT bridge, definitions 4.11.0, `install` access level |
@@ -74,7 +74,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
-### Definitions 4.13.1: prepared
+### Definitions 4.13.1: released 2027-01-01
 
 [Changelog](../CHANGELOG.md), "4.13.1". Compatible with 4.13.0: the CSV files change in two comments of `ka`, the metadata in those descriptions and their evidence. The record of the trial of 2026-12-28 on the boiler sequences is in ([record](../evidence/sequence-change-hidden-settings-2026-12-28.md)), and the seconds of the clock on two WCM-FS
 ([record](../evidence/wtc-ob-20a-25a-owner-report.md)). The notice no longer repeats the changes before 4.8.0, except the access levels of 4.0.0: GitHub takes 125 000 characters, and 4.13.0 had 120 832.
