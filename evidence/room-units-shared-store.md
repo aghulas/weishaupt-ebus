@@ -199,6 +199,13 @@ Use in the definitions (after 4.9.1): `fs2/LegionellaStartTime` carries `shared_
 `DHWSwitchDiff` was also changed at `35`, and `75` followed. Bytes in the [record](write-tests-4-2026-12-28.md). `f5` was not compared. A write to `75` of these settings is kept: it lands in the one store.
 Use in the definitions (after 4.9.2): the five messages of `fs2` carry `shared_with = "fs1/<same name>"`; none had a write line.
 
+### 12. Operating mode (2027-01-01)
+
+`OperatingMode` (`12 01`) of `fs1` was written by the owner's client from SetbackOperation (4) to HeatingProgram1 (11). `fs2` was not written. It read 4 before the write to `fs1` and 11 at 18:55:00, in a read asked for within a minute after it.
+Raw reads of the two addresses in the write session of the same day: both `04 00` at 17:57, both `0b 00` at 19:07. Two earlier changes agree: both addresses went from 11 to 4 within the same minute of 2026-12-20, cause not established.
+`fs3` was written too, on its own. Seen in the one direction; a write to `75` was not tried.
+Use in the definitions (5.0.0): `fs2/OperatingMode` carries `shared_with = "fs1/OperatingMode"`; it had no write line.
+
 ## Established
 
 - The weekly programs of `75` are those of `35`: a write on `35` is answered at `75` within
@@ -212,6 +219,7 @@ Use in the definitions (after 4.9.2): the five messages of `fs2` carry `shared_w
   read at `75` 0.5 to 2.5 s later with no telegram to `75` in between (three writes, the full
   log of 6).
 - The settings of the legionella protection named in sections 8 and 10, the settings of section 11, the dates of summer time and the delay WTC are one value too; the hot-water priority is not.
+- The operating mode is one value, written at `35` (section 12).
 - The function of the input H1 is one value, written from either address; the circuit type is not (section 9).
 - `75` is not a mirror of `35`: the heating curve, the flow maximum and the circuit type
   differ or stay apart, and `75` runs heating circuit 2 itself (it writes its settings into
