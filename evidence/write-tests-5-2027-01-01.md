@@ -1,6 +1,6 @@
-# Write tests on the boiler boost offset of the heating modules, fifth session, 2027-01-01
+# Write tests on the boiler boost offset of the heating modules and the boiler sequences, fifth session, 2027-01-01
 
-One setting the definitions only read, `BoilerMCBoostTemp` (register `ed 11`), written at `50`, `51` and `52`: changed by 0.5 K, read back, set back, read back. All three took it. On the same day the function of the input H1 of room unit 3 was set to its second value, with a visible effect.
+One setting the definitions only read, `BoilerMCBoostTemp` (register `ed 11`), written at `50`, `51` and `52`: changed by 0.5 K, read back, set back, read back. All three took it. On the same day the function of the input H1 of room unit 3 was set to its second value, with a visible effect. In the evening, with the burners off, the two places of each boiler sequence of the manager were swapped and set back: taken too.
 
 **In the definitions (from 5.0.0):** `BoilerMCBoostTemp` of `em1`, `em2` and `em3` has a write line at the level `install`, 0 to 20 K in steps of 0.5 K: the range of the same setting of the room units (83277504 p. 60). `em4` to `em8` stay read only.
 
@@ -22,6 +22,19 @@ Times are those at which a line was finished. The 65 settings watched held their
 
 **No effect was seen.** `HeatDemandTemp` of the manager read `a6 02` (67.8) before, during and after each of the three. The room units hold the same setting in registers of their own, and they were not touched: which copy the regulation uses is not established.
 
+## The boiler sequences of the manager
+
+Parameters 533 and 534: which boiler is first and which second in sequence 1 and in sequence 2. Each sequence was swapped as the vendor tool does it, the first place and then the second, two telegrams to `15` from `ff`, read back, and set back the same way.
+The burners were off, as were the outputs MFA1 and VA, and the change of sequence stood on ByTime (531 = 2). Before the first write the bus was heard for 180 s: 262 telegrams, none from `ff` or `31`, no fault in the state telegrams.
+
+| time | sequence | read requests | before | test writes | acknowledge | read back | restoring writes | acknowledge | read back | neighbours |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 19:27:02 | 2: `BoilerSequence2First`, `BoilerSequence2Second` | `e9 d4 fd`, `b5 d5 fd` | `01 00` B, `00 00` A | `7c d4 fd 00 00`, `28 d5 fd 01 00` | `00`, `00` | `00 00` A, `01 00` B | `20 d4 fd 01 00`, `74 d5 fd 00 00` | `00`, `00` | `01 00`, `00 00` | 6 unchanged |
+| 19:27:48 | 1: `BoilerSequence1First`, `BoilerSequence1Second` | `95 ca fd`, `c9 cb fd` | `00 00` A, `01 00` B | `d0 ca fd 01 00`, `84 cb fd 00 00` | `00`, `00` | `01 00` B, `00 00` A | `8c ca fd 00 00`, `d8 cb fd 01 00` | `00`, `00` | `00 00`, `01 00` | 6 unchanged |
+
+The other sequence kept its places each time. The 65 settings watched held their values at 19:26:17, before the first line, and at 19:28:10, after the last. Between the two telegrams of a swap both places hold the same boiler; the manager took that, and no fault followed.
+No burner started, and the state the manager and the boilers exchange (`50 14`) kept its form: the effect on the order in which the boilers start was not seen.
+
 ## The input H1 of a room unit: value 2 imposes the normal level
 
 `InputH1Function` (P401) of `fs3` was written from 0 (standby with frost protection) to 2 (normal level) at 17:46, `ff f5 50 23 05 6c 5b 0a 02 00`, acknowledged and read back. The contact of the input was closed, the unit was in setback operation and a holiday was running.
@@ -39,4 +52,4 @@ The circuit pump started. So value 2 imposes the normal level while the contact 
 - An effect of the boost offset of the modules: each test value stood for about a minute, and only the copy of the module was changed.
 - The ends of its range; only 1.0 to 2.5 were written. The range is that of the room units, not of a form for the modules.
 - Value 1 of `InputH1Function`.
-- The lines on the boiler sequences of the manager, prepared for this session: they want the burners off, and were not run.
+- An effect of the boiler sequences: the burners were off. A swap while a burner runs was not tried, nor a value other than A and B, nor an empty place (240).
