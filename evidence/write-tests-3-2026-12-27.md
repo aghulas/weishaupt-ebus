@@ -179,7 +179,7 @@ The parameter numbers 521 to 526 are those the tool showed on this installation 
 
 - The entries of the lists that were not written: one other value per setting was tried. For the mode of the manager that leaves 1 (standby), which the definitions can write. For the circuit type neither a floor type nor the convector, so not whether a unit lowers the maximum flow temperature to 50 °C by itself.
 - Which of the two writes of lines 12 to 14 rewrites the slope, and the maximum flow temperature of `fs1`. A read of both while the other type stands would tell.
-- That value 1 of the room units' `InputH1Function` imposes the setback level: the selected mode gave the same setpoint (lines 9 to 11).
+- That value 1 of the room units' `InputH1Function` imposes the setback level: the selected mode gave the same setpoint (lines 9 to 11). Value 2 imposes the normal level, seen on 2027-01-01 ([record](write-tests-5-2027-01-01.md)).
 - The effect of lines 1 to 8 on a pump, a boiler or the cascade.
 - The weekly programs: they were not among the settings compared.
 - The type stored in the modules (their own register 2419).

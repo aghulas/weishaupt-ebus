@@ -1,0 +1,42 @@
+# Write tests on the boiler boost offset of the heating modules, fifth session, 2027-01-01
+
+One setting the definitions only read, `BoilerMCBoostTemp` (register `ed 11`), written at `50`, `51` and `52`: changed by 0.5 K, read back, set back, read back. All three took it. On the same day the function of the input H1 of room unit 3 was set to its second value, with a visible effect.
+
+**In the definitions:** no write line yet for `BoilerMCBoostTemp` of `em1`, `em2` and `em3`.
+
+## Equipment
+
+The installation of the [third session](write-tests-3-2026-12-27.md): a system manager WCM-KA (`15`), two room units WCM-FS (`35` and `75`; `f5`), two heating modules WCM-EM (`51`, `52`), two WTC-GB boilers. `50` is the direct circuit of the manager, not a third module. The software versions were not read again. Circuit 3 was heating, the burners were on.
+
+## The boost offset
+
+As in the sessions before, a program that can send only the telegrams of its table, with reads from `31` and writes from `ff`. Before the first line it listened for 180 s: 277 telegrams, none from `ff` or `31`, no fault in the state telegrams.
+
+| time | message | read request | before | test write | acknowledge | read back | restoring write | acknowledge | read back | neighbours |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 18:03:51 | `em1` BoilerMCBoostTemp | `ed 11 01` | `14 00` 2.0 | `80 11 01 19 00` 2.5 | `00` | `19 00` | `a8 11 01 14 00` | `00` | `14 00` | 5 unchanged |
+| 18:05:26 | `em2` BoilerMCBoostTemp | `ed 11 01` | `14 00` 2.0 | `80 11 01 19 00` 2.5 | `00` | `19 00` | `a8 11 01 14 00` | `00` | `14 00` | 7 unchanged |
+| 18:07:00 | `em3` BoilerMCBoostTemp | `ed 11 01` | `0a 00` 1.0 | `a4 11 01 0f 00` 1.5 | `00` | `0f 00` | `d4 11 01 0a 00` | `00` | `0a 00` | 5 unchanged |
+
+Times are those at which a line was finished. The 65 settings watched held their values at 18:02:19, before the first line, and at 18:07:21, after the last.
+
+**No effect was seen.** `HeatDemandTemp` of the manager read `a6 02` (67.8) before, during and after each of the three. The room units hold the same setting in registers of their own, and they were not touched: which copy the regulation uses is not established.
+
+## The input H1 of a room unit: value 2 imposes the normal level
+
+`InputH1Function` (P401) of `fs3` was written from 0 (standby with frost protection) to 2 (normal level) at 17:46, `ff f5 50 23 05 6c 5b 0a 02 00`, acknowledged and read back. The contact of the input was closed, the unit was in setback operation and a holiday was running.
+
+| value | before | after |
+|---|---|---|
+| room setpoint | 8 | 21 |
+| flow setpoint of the circuit | 18.1 | 59.8 |
+| heat demand | 20.1 | 61.8 |
+
+The circuit pump started. So value 2 imposes the normal level while the contact is closed, ahead of the operating mode and of the holiday. The setting was kept, at the request of the operator.
+
+## Not verified
+
+- An effect of the boost offset of the modules: each test value stood for about a minute, and only the copy of the module was changed.
+- The ends of its range; only 1.0 to 2.5 were written.
+- Value 1 of `InputH1Function`.
+- The lines on the boiler sequences of the manager, prepared for this session: they want the burners off, and were not run.
