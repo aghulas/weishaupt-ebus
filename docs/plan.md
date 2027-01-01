@@ -13,11 +13,11 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.12.1`, 2026-12-31) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
+| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.13.0`, 2027-01-01) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
 | `aghulas/weishaupt2mqtt` | `v2027.1.0` (add-on `2027.1.0`) | All-in-one MQTT bridge, definitions 4.11.0, `install` access level |
-| `aghulas/ha-weishaupt` | `v2027.1.1` | Home Assistant integration, definitions 4.12.0 in 6 languages |
+| `aghulas/ha-weishaupt` | `v2027.1.2` | Home Assistant integration, definitions 4.13.0 in 6 languages |
 
 ### Version numbers (decided 2026-12-31)
 
@@ -74,9 +74,9 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
-### Definitions 4.13.0: prepared
+### Definitions 4.13.0: released 2027-01-01
 
-[Changelog](../CHANGELOG.md), "4.13.0". From the comment of 2026-12-31 on `aghulas/weishaupt-ebus#17` ([record](../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)): h048 and h053 public on `ga12` to `ga12_5`, the seven requests for stored settings answered with the values of the panel. Compatible with 4.12.1. Carries the key `trial` of the field checks, tool 4 ([design](design-field-checks.md)), for the integration 2027.1.2, which brings the tools 3 and 4.
+[Changelog](../CHANGELOG.md), "4.13.0". From the comment of 2026-12-31 on `aghulas/weishaupt-ebus#17` ([record](../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)): h048 and h053 public on `ga12` to `ga12_5`, the seven requests for stored settings answered with the values of the panel. Compatible with 4.12.1. Carries the key `trial` of the field checks, tool 4 ([design](design-field-checks.md)), for the integration 2027.1.2, released the same day, which brings the tools 3 and 4.
 
 - Tool 4 has run on a simulated bus only. The first real trial is the owner's, in January, on `RoomNormalTemp` of `fs3`.
 
@@ -272,7 +272,7 @@ The list, what the data prove, the effect on the clients and the order of work a
 - **No rename**: `StorageTemp`. The phases 7 to 9 of the WTC-A wait for the panel's I10 during a shutdown.
 - **One break with all of it, not before `BurnerRunning` is settled, clients first** (proposal): the bridge 0.6.9 warns on a 5.0.0 and goes on, the integration 2.16.0 refuses it. The new field of `HcMode` moves the
   later ones, so ebusd and the metadata must then be of the same release; the bridge has to check that first.
-- **Field checks** ([design](design-field-checks.md), 2026-12-31; tool 1 released in 2027.1.0 and tried on the test installation with known values; tool 2 released with 4.12.0 and the integration 2027.1.1): compare with the display, questions shipped with the definitions, before and after a change at the panel, write trial with the way back. Order decided: tool 1 alone on the test installation, then with two owners.
+- **Field checks** ([design](design-field-checks.md), 2026-12-31; tool 1 released in 2027.1.0 and tried on the test installation with known values; tool 2 released with 4.12.0 and the integration 2027.1.1, tools 3 and 4 with 4.13.0 and 2027.1.2, tool 4 not yet tried on real devices): compare with the display, questions shipped with the definitions, before and after a change at the panel, write trial with the way back. Order decided: tool 1 alone on the test installation, then with two owners.
 - **WTC-OB `ParameterA17` to `A43`**: described from the manuals, values still raw ([record](../evidence/wtc-ob45-sw0200-third-party-reads.md)); numbers and steps confirmed in the vendor's tool on the simulator, 2026-12-31. With the break: the scale of eleven of them (a tenth; 650 becomes 65), and names that say what they are.
 - **Value lists on published numbers**, which change the decoded output: on the WTC-OB P11, P13 to P17 and P46: codes checked and names proposed ([major-5.0.0.md](major-5.0.0.md)), P17 = 3 to decide; P19, P21, P38, P40 and P71 stay numbers there. P21 `BuildingType` in `ga12`, `ga306`, `ga315` and `ga216`.
 
