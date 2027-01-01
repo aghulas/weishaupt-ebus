@@ -65,6 +65,15 @@ So the writes of `fs1` are taken by a 96.34 and by a 27.30 without a system mana
 
 Both units broadcast the time without a second (`ff`) and take over the time sent from `31`. Corrected in the bridge 0.8.1 and in the integration 2.22.1; the definitions decode the broadcast as before.
 
+**The seconds are taken over.** Counted by the owner on 2026-12-31 from the logs of both installations ([comment](https://github.com/aghulas/weishaupt2mqtt/pull/25#issuecomment-8255718771)), about 700 broadcasts each over almost 12 hours, with the bridge setting the clock every 30 minutes:
+
+| Room unit | Most broadcasts arrive at second |
+|---|---|
+| WCM-FS 96.34 | 00 or 01 |
+| WCM-FS 27.30 | 02 or 03 |
+
+Before the clock was set, the 96.34 broadcast at second 21. On both, the broadcast of every tenth minute comes 4 to 5 seconds later than the others; the latest was seen at second 09. Only the broadcasts were looked at, not the displays; the logs are not on record here.
+
 ## Fault history
 
 20-A: one entry, W15. 25-A H-O: 16 entries, from the newest F23 (3), F36, W36, F21 (11). Not compared with the panel. The codes are on the list of the oil boiler ([record](wtc-ob-fault-codes.md)).
@@ -77,4 +86,4 @@ Both units broadcast the time without a second (`ff`) and take over the time sen
 
 ## Date
 
-2026-12-29 (report), recorded on 2026-12-30.
+2026-12-29 (report), recorded on 2026-12-30; the seconds of the clock 2026-12-31, recorded on 2027-01-01.
