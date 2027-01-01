@@ -5,7 +5,8 @@
 1. **A WTC-GB 11.04 takes a memory write `50 01` in its EEPROM.** P32 went from 4 to 5 K and back to 4 K, its check byte with it in the same telegram.
 2. **It answers each of them with `50 02`, data `00`**, a master telegram of its own to the writer. Seen until now from the simulator only.
 3. **The EEPROM is the master, the RAM its copy.** A value written in the RAM alone was gone within 18 s; a value written in the EEPROM alone stood in the RAM within 18 s.
-4. **Register 34 (`FlowDifferential`) did not follow** during the 23 s the new value stood.
+4. **Register 34 (`FlowDifferential`) did not follow**: not during the 23 s the new value stood in the first test, nor during the 5 min 22 s it was read in the second.
+5. **The guarded sequence of the bridge wrote it on the same boiler** two hours later, there and back, each time confirmed (`ok`).
 
 One definition follows: `bc1`, `bc2` `SupplySwitchDiff`, P32 by itself, written at the level `boiler` by the guarded sequence of the bridge only. `bc1` rests on the same automat software; the boiler written was `18`. `FlowDifferential` stays read only.
 
@@ -46,6 +47,23 @@ Value and check byte, `0x1d` `0x51` in the EEPROM and `0xad` `0xe1` in the RAM. 
 
 Each reading took the 55 bytes of both blocks: no other byte changed. One EEPROM reading, at 20:27:25, failed and succeeded 4 s later. The blocks of boiler `08` were the same before and after. No fault was reported; the counter of fault 51 stood at 0 and the fault history had not moved afterwards.
 
+## The second test, by the code of the bridge
+
+The same evening, same boiler, burners off, ordered by the operator. The code of the bridge that writes boiler settings, unchanged, in a temporary program without MQTT; ebusd of the fork loaded with the definition `SupplySwitchDiff` of `18` as its only write line. Each write includes the reading of the block twice before, once just after and once two minutes later, and the watch of the boiler status in between.
+
+| Time | What | Result |
+|---|---|---|
+| 22:16:06 | both blocks read, error status of the manager | `18` as in the first test, `08` adds up, no error |
+| 22:16:07 | `SupplySwitchDiff` read by itself (`a5 02 1d`) | first byte 0, 4 K; register 34: 4.0 |
+| 22:16:35 | `ff 13 50 01 07 8f 02 1d 45 02 51 3f` | sent once |
+| 22:18:56 | verdict of the bridge, 4 to 5 K | `ok`: 5 K stored, check byte right, no other byte changed, no fault |
+| 22:18:56 to 22:21:57, seven readings | `SupplySwitchDiff` by itself, RAM copy, register 34 | 5 K, `45`, 4.0 each time |
+| 22:22:27 | `ff 13 50 01 07 70 02 1d 44 02 51 c8` | sent once |
+| 22:24:47 | verdict of the bridge, 5 to 4 K | `ok` |
+| 22:24:50 | both blocks, error status | the 55 bytes of `18` and of `08` as before, no error |
+
+The answer `50 02` was not looked at in this test: the log level did not show it.
+
 ## What follows
 
 - The way in of the vendor tool for its other boilers works on a WTC-GB too, where its own settings page refused to write in the simulator.
@@ -54,8 +72,7 @@ Each reading took the 55 bytes of both blocks: no other byte changed. One EEPROM
 
 ## Not verified
 
-- The read of the one byte that `SupplySwitchDiff` sends, `a5 02 1d`: built by the scheme of the other reads, not seen answered yet.
-- Whether the boiler works with the new value: P32 was not observed in operation, and register 34 did not show it. When register 34 follows is open.
+- Whether the boiler works with the new value: P32 was not observed in operation, and register 34 did not show it. When register 34 follows is open: not within five minutes with the burner off.
 - Any other setting, value, boiler version or a write with a burner on.
 - What the automat does with a wrong check byte, and the refusal `01`.
 - Two settings in one change: the groups of three no longer fit in one telegram with the check byte (seven bytes after the checksum).
