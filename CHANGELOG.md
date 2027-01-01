@@ -2,7 +2,11 @@
 
 What each version of the definitions changes for you, in a line or two. In full: the notice of each [release](https://github.com/aghulas/ebusd-configuration/releases) and, up to 4.11.0, [docs/changelog-2026.md](docs/changelog-2026.md).
 
-A new first number means that names or types change. Every 4.x can replace the one before it, except where a line says **check**.
+A new first number means that names or types change. Every 4.x can replace the 4.x before it, except where a line says **check**.
+
+## 5.x
+
+- **5.0.0** (not released): names and values that were wrong or bare numbers change, on gas boilers WTC-A, oil boilers WTC-OB, and in two messages between the devices. Nothing changes for a WTC-GB with its manager and room units, in what Home Assistant shows. **Check** first that the bridge is 0.7.0 or later and the integration 2.17.0 or later; then take ebusd's files and the metadata of the same version.
 
 ## 4.x
 

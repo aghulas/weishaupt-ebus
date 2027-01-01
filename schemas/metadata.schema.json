@@ -460,7 +460,7 @@
           "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
         },
         "boiler_code_lists": {
-          "description": "From 4.7.1: device type of a boiler -> the list its fault numbers are read in, for a field that relays the number of whatever boiler is installed. Only beside code_lists, which keeps its content.",
+          "description": "From 4.7.1: device type of a boiler -> the list its fault numbers are read in, for a field that relays the number of whatever boiler is installed. Only beside code_lists; from 5.0.0 that one names the codes of the manager alone.",
           "type": "object",
           "minProperties": 1,
           "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },

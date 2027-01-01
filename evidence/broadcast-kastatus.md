@@ -111,7 +111,7 @@ sections 2 and 5); meanings in our words.
   same source reports without a name, are not added: no source names them, and the same byte
   carries fault numbers from 11 (above).
 
-## Two lists for the WTC-A (2026-12-26, open)
+## Two lists for the WTC-A (2026-12-26, settled 2027-01-01)
 
 Three manuals of the series give the phases of info value I10, and they differ from phase 7 on; meanings in our words.
 
@@ -131,8 +131,26 @@ Three manuals of the series give the phases of info value I10, and they differ f
 - The other log of that WTC 25-A ([wtc25a-sw0315-live-values.md](wtc25a-sw0315-live-values.md)) has only the phases 0 and 6. No phase 7 or 9 is on record.
 - A WTC-G shows the same split: 0 to 9 in the manual of 2005, 0 to 8 in that of 2016, and its owner sees 8 right after the burner and never 9
   ([wcm-com.md](wcm-com.md), "Operating phase 373 of a WTC-G"; a statement, another series).
-- Whether the automat changed or only the manual, and which list holds for 03.06, 03.15 and 12.00, is not known. **So nothing is renamed.** It would take the
-  panel's I10 and the gas valves, or the fan speed, during one shutdown of each software.
+- Whether the automat changed or only the manual is not known.
+
+**2027-01-01: the sequence, counted in two raw logs of several hours.** One status every 30 s (03.15) or one per pass (12.00), so a short phase is often missed.
+
+| | WTC 25-A, 03.15 ([log](wtc25a-sw0315-hot-water-cycle-2026-12-27.md), 465 telegrams) | WTC 15-A, 12.00 ([log](wtc15a-sw1200-raw-states-2026-12-29.md), 209 passes) |
+|---|---|---|
+| Phase 8 | 8 times: 6 before, 0 after, every time | 14 times: 6 before, 0 after, every time |
+| Bytes 2 and 3 in phase 8 | `47 02`: flame and both gas valves off, pump on | the same |
+| Load in phase 8 | 48 to 82 | 36 to 84 |
+| Phase 7 | 3 times: 0 before, 6 after; `77 42`: both gas valves on, flame off, load 79 | none |
+| Phase 9 | none | none |
+| Phases 12 and 13, no manual names them | 12 twice, 13 once: 0 before, 6 after; `7f 42`: flame and both gas valves on, load 82, bit `80` clear | none |
+| End of a burner run with no phase 8 seen | 15, phase 0 follows | 7, phase 0 follows |
+
+- **Phase 8 is the post-purge on both**: 22 times out of 22 it follows the flame directly and comes before the rest, both valves closed. In the list of 2005 it would be the check of valve V2, with
+  a phase 9 after it; no phase 9 in 674 statuses.
+- **Phase 7** comes at a start on the 03.15, both valves open and the flame not yet reported. The list of 2005 has one valve there; the later list "the check of the gas valve relays". Three telegrams, one owner.
+- None of these stands beside the panel's I10, and 03.06 is not in the logs (its file has no such list).
+- **In the definitions since 5.0.0**: 7 `GasValveCheck`, 8 `PostPurge`, no 9, as on the WTC-GB and in the two later manuals. Decided by the owner of the project.
+- **`Error`**, bit `80` of byte 2, named with the same release: the one case below (33), and never set in the 674 statuses above, without a fault. A second fault is still wanted.
 
 ## A fault number in the phase of a WTC-A (2026-12-26)
 

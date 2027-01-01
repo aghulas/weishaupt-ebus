@@ -140,8 +140,6 @@ def boiler_lists(use, lists, types, where):
     if unknown:
         return bad + [f"{where}: by_boiler: '{x}' is not in [vendor_code_lists]" for x in unknown]
     ids = use["lists"]
-    if not set(by.values()) & set(ids):
-        bad.append(f"{where}: by_boiler: none of its lists is in lists, which a consumer without the key reads")
     # A number is looked up first in the lists that hold for every installation: it must be in no boiler's.
     fixed = {str(raw): lid for lid in ids if lid not in by.values() for raw in (lists[lid].get("entries") or {})}
     for lid in dict.fromkeys(by.values()):

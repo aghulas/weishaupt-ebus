@@ -603,7 +603,7 @@ A gas automat with software 12.00 or 03.15 at 08 gets the file `08.w.ga12.SW1200
 
 | Topic | Definitions 3.0.x | Definitions 3.1 |
 |---|---|---|
-| `ga12/state` or `ga315/state` | — | `Status`, the status broadcast: `operatingphase` (with `GasValve1Check`, `GasValve2Check`), `flame`, `gasvalve1`, `gasvalve2`, `pump`, `burnerrunning`, `load`, `supplytemp`, `storagetemp`, `dhwtemp`, `outsidetemp`, `outsideweightedtemp`, `supplysettemp`, `status1`; `InstallerParameters` (12.00: P31, P32, P41, P42; 03.15: P42, P43); on 03.15 `SupplyMinTemp` (P30) and `OutsideTempCorrection` (P20) |
+| `ga12/state` or `ga315/state` | — | `Status`, the status broadcast: `operatingphase` (with `GasValveCheck`, `PostPurge`), `flame`, `gasvalve1`, `gasvalve2`, `pump`, `error`, `burnerheating`, `load`, `supplytemp`, `storagetemp`, `dhwtemp`, `outsidetemp`, `outsideweightedtemp`, `supplysettemp`, `status1`; `InstallerParameters` (12.00: P31, P32, P41, P42; 03.15: P42, P43); on 03.15 `SupplyMinTemp` (P30) and `OutsideTempCorrection` (P20) |
 | `broadcast/state` | `KaStatus` | not read there (ebusd leaves it empty); a `KaStatus` retained by an earlier run is taken out |
 
 - **Nothing is ever written to them**: `ga12` and `ga315` are boiler circuits, like `bc1`, `bc2`

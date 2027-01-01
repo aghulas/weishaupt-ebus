@@ -99,7 +99,7 @@ type = "passive"
 qq = "70"
 where = "row"
 readings = [
-  { message = "HcMode", master = "03 00 31 9a 12 00 40", slave = "00 01 b3 2a 00 9c 04 78 10", expect = { supplyhcsettemp = 49.6, roomtemp = 18, supplyhctemp = 42.7, outsidetemp = -100.0, boilermcboosttemp = 2.0, supplyhcmaxtemp = 60.0, supplyhcmintemp = 8.0 }, case = "no-sensor", note = "last byte 40: the hot-water setpoint in force, 32.0" },
+  { message = "HcMode", master = "03 00 31 9a 12 00 40", slave = "00 01 b3 2a 00 9c 04 78 10", expect = { supplyhcsettemp = 49.6, roomtemp = 18, dhwsettemp = 32.0, supplyhctemp = 42.7, outsidetemp = -100.0, boilermcboosttemp = 2.0, supplyhcmaxtemp = 60.0, supplyhcmintemp = 8.0 }, case = "no-sensor", note = "last byte 40: the hot-water setpoint in force, 32.0" },
 ]
 
 # no-value-registers: a room unit WCM-FS 96.22 answers 0x8000, no value, to three
@@ -166,10 +166,10 @@ qq = "f1"
 where = "row"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 06 7f 4a 1a 4a 4a 72 00 08 cf 07 2f", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerrunning = "on", load = 26, supplytemp = 37.0, storagetemp = 37.0, dhwtemp = 57.0, outsidetemp = 8.0, supplysettemp = 47 }, note = "gas WTC-60 firing for heating" },
-  { message = "Status", master = "01 06 7f 4a 25 52 56 70 00 08 cf 07 2f", expect = { operatingphase = "BurnerInOperation", burnerrunning = "on", load = 37, supplytemp = 41.0, storagetemp = 43.0, dhwtemp = 56.0, supplysettemp = 47 }, note = "150 s later: byte 6 up 6 K, the flue gas (i31) unchanged" },
-  { message = "Status", master = "01 06 7f 4a 38 5c 60 6a 00 06 04 08 3e", expect = { operatingphase = "BurnerInOperation", burnerrunning = "on", load = 56, supplytemp = 46.0, storagetemp = 48.0, dhwtemp = 53.0, outsidetemp = 6.0, supplysettemp = 62 }, note = "third log, 2026-12-27 11:57:55; i39 on the panel: 48" },
-  { message = "Status", master = "01 06 7f 0a 3f 68 6e 68 00 06 04 08 3e", expect = { operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", burnerrunning = "off", load = 63, supplytemp = 52.0, storagetemp = 55.0, dhwtemp = 52.0, supplysettemp = 62 }, note = "third log, 11:59:25: the bit off with the flame on" },
+  { message = "Status", master = "01 06 7f 4a 1a 4a 4a 72 00 08 cf 07 2f", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerheating = "on", load = 26, supplytemp = 37.0, storagetemp = 37.0, dhwtemp = 57.0, outsidetemp = 8.0, supplysettemp = 47 }, note = "gas WTC-60 firing for heating" },
+  { message = "Status", master = "01 06 7f 4a 25 52 56 70 00 08 cf 07 2f", expect = { operatingphase = "BurnerInOperation", burnerheating = "on", load = 37, supplytemp = 41.0, storagetemp = 43.0, dhwtemp = 56.0, supplysettemp = 47 }, note = "150 s later: byte 6 up 6 K, the flue gas (i31) unchanged" },
+  { message = "Status", master = "01 06 7f 4a 38 5c 60 6a 00 06 04 08 3e", expect = { operatingphase = "BurnerInOperation", burnerheating = "on", load = 56, supplytemp = 46.0, storagetemp = 48.0, dhwtemp = 53.0, outsidetemp = 6.0, supplysettemp = 62 }, note = "third log, 2026-12-27 11:57:55; i39 on the panel: 48" },
+  { message = "Status", master = "01 06 7f 0a 3f 68 6e 68 00 06 04 08 3e", expect = { operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", burnerheating = "off", load = 63, supplytemp = 52.0, storagetemp = 55.0, dhwtemp = 52.0, supplysettemp = 62 }, note = "third log, 11:59:25: the bit off with the flame on" },
 ]
 [[block]]
 evidence = "wtc60-sw1200-third-party-log"
@@ -179,7 +179,7 @@ type = "passive"
 qq = "70"
 where = "row"
 readings = [
-  { message = "HcMode", master = "03 00 2d 4d 13 00 64", slave = "00 05 66 1d 00 9c 04 82 10", expect = { supplyhcsettemp = 45.3, roomtemp = 19, supplyhctemp = 29.4, outsidetemp = -100.0, boilermcboosttemp = 2.0, supplyhcmaxtemp = 65.0, supplyhcmintemp = 8.0 }, case = "no-sensor", note = "last byte 64: the hot-water setpoint 50.0" },
+  { message = "HcMode", master = "03 00 2d 4d 13 00 64", slave = "00 05 66 1d 00 9c 04 82 10", expect = { supplyhcsettemp = 45.3, roomtemp = 19, dhwsettemp = 50.0, supplyhctemp = 29.4, outsidetemp = -100.0, boilermcboosttemp = 2.0, supplyhcmaxtemp = 65.0, supplyhcmintemp = 8.0 }, case = "no-sensor", note = "last byte 64: the hot-water setpoint 50.0" },
 ]
 [[block]]
 evidence = "wtc60-sw1200-third-party-log"
@@ -200,8 +200,8 @@ qq = "70"
 where = "row"
 without = ["ka"]
 readings = [
-  { message = "PowerDemand", master = "bb 03 f5 02 00 80 ff 64 ff", expect = { status = 187, ukn2 = 3, heatdemandtemp = 47.31, modulation = "-", dhwsettemp = 50.0 }, case = "not-available" },
-  { message = "PowerDemand", master = "bb 04 f5 02 00 80 ff 64 ff", expect = { status = 187, ukn2 = 4, heatdemandtemp = 47.31, dhwsettemp = 50.0 } },
+  { message = "PowerDemand", master = "bb 03 f5 02 00 80 ff 64 ff", expect = { status = 187, action = "CirculationOff", heatdemandtemp = 47.31, modulation = "-", dhwsettemp = 50.0 }, case = "not-available" },
+  { message = "PowerDemand", master = "bb 04 f5 02 00 80 ff 64 ff", expect = { status = 187, action = "CirculationOn", heatdemandtemp = 47.31, dhwsettemp = 50.0 } },
 ]
 [[block]]
 evidence = "wtc60-sw1200-third-party-log"
@@ -1957,9 +1957,9 @@ date = "2026-12-14"
 circuit = "ob"
 where = "row"
 readings = [
-  { message = "InstallerParameters1", master = "fe b2 3a", slave = "00 00 00 ff 00 ff 00 00 00 00 00 00 00", expect = { firstbyte = 0, fluegasdamper = 0 } },
-  { message = "InstallerParameters2", master = "82 b2 46", slave = "00 00 01 00 00 b1 00 04 01 04 00 00 3c", expect = { firstbyte = 0, pumpcontinuous = 0, ebussupply = 1, dhwpumpafterseparator = 0, configuration = 177, functionmfa1 = 4, functionmfa2 = 1, functionva1 = 4, functionh1 = 0, functionh2 = 0, specialleveltemp = 60 } },
-  { message = "InstallerParameters3", master = "96 b2 52", slave = "00 fe 00 1e 05 08 4b 0a 01 05 00 00 05", expect = { firstbyte = 0, outsidetempcorrection = -2, buildingtype = 0, gradientcurve = 15.0, frostprotectiontemp = 5, supplymintemp = 8, supplymaxtemp = 75, supplyswitchdiff = 10, pumpcontrolmode = 1, pumpcontrolinertia = 5, burnerblockingtime = 0, burnerstagemode = 0, pumprunonheating = 5 } },
+  { message = "InstallerParameters1", master = "fe b2 3a", slave = "00 00 00 ff 00 ff 00 00 00 00 00 00 00", expect = { firstbyte = 0, fluegasdamper = "off" } },
+  { message = "InstallerParameters2", master = "82 b2 46", slave = "00 00 01 00 00 b1 00 04 01 04 00 00 3c", expect = { firstbyte = 0, pumpcontinuous = 0, ebussupply = 1, dhwpumpafterseparator = 0, configuration = 177, functionmfa1 = "DHWPump", functionmfa2 = "FaultSignal", functionva1 = "DHWPump", functionh1 = "HeatingRelease", functionh2 = "DHWRelease", specialleveltemp = 60 } },
+  { message = "InstallerParameters3", master = "96 b2 52", slave = "00 fe 00 1e 05 08 4b 0a 01 05 00 00 05", expect = { firstbyte = 0, outsidetempcorrection = -2, buildingtype = 0, gradientcurve = 15.0, frostprotectiontemp = 5, supplymintemp = 8, supplymaxtemp = 75, supplyswitchdiff = 10, pumpcontrolmode = "BurnerRating", pumpcontrolinertia = 5, burnerblockingtime = 0, burnerstagemode = 0, pumprunonheating = 5 } },
   { message = "InstallerParameters4", master = "9a b2 5e", slave = "00 3c 3c 04 14 3c 23 0a 05 32 0f 02 19", expect = { firstbyte = 0, pumploadstage1 = 60, pumploadstage2 = 60, separatorcontroldiff = 4, flowreturndifftemp = 20, pumploaddhw = 60, pumploadburneroff = 35, dhwboosttemp = 10, dhwswitchdiff = 5, dhwloadtimemax = 50, dhwsetbackreduction = 15, circulationpumprunon = 2, serviceinterval = 2500 } },
 ]
 
@@ -3828,12 +3828,12 @@ qq = "f1"
 where = "row"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 06 7f 42 1a 4c ff ff 00 09 de 0a 1f", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerrunning = "on", load = 26, supplytemp = 38.0, storagetemp = "-", dhwtemp = "-", outsidetemp = 9.0, outsideweightedtemp = 10.867, supplysettemp = 31 }, case = "not-available", note = "gas WTC 45-A, single boiler: burner on minimum load, no flue gas sensor, no tank" },
-  { message = "Status", master = "01 00 47 02 1d 48 ff ff 00 09 de 0a 1f", expect = { status1 = 1, operatingphase = "BurnerOff", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "on", burnerrunning = "off", supplytemp = 36.0, outsidetemp = 9.0, outsideweightedtemp = 10.867, supplysettemp = 31 }, note = "burner off, the pump in continuous run" },
-  { message = "Status", master = "01 08 47 02 1a 54 ff ff 00 09 bd 0a 23", expect = { operatingphase = "GasValve2Check", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "on", burnerrunning = "off", load = 26, supplytemp = 42.0, supplysettemp = 35 }, note = "phase 8, seen once, after the flame and both gas valves went off" },
-  { message = "Status", master = "01 00 47 02 00 4e ff ff 00 09 bd 0a 23", expect = { operatingphase = "BurnerOff", burnerrunning = "off", load = 0, supplytemp = 39.0, outsidetemp = 9.0, outsideweightedtemp = 10.738, supplysettemp = 35 } },
-  { message = "Status", master = "01 06 7f 42 48 40 ff ff 00 09 d8 0a 23", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerrunning = "on", load = 72, supplytemp = 32.0, storagetemp = "-", dhwtemp = "-", outsidetemp = 9.0, outsideweightedtemp = 10.844, supplysettemp = 35 }, case = "not-available", note = "first broadcast after a start: load near the ignition load (73 %)" },
-  { message = "Status", master = "01 00 47 02 00 48 ff ff 00 0a b9 0a 23", expect = { status1 = 1, operatingphase = "BurnerOff", flame = "off", pump = "on", burnerrunning = "off", load = 0, supplytemp = 36.0, outsidetemp = 10.0, outsideweightedtemp = 10.723, supplysettemp = 35 }, note = "outside temperature 10.0 once in three hours (9.0 otherwise)" },
+  { message = "Status", master = "01 06 7f 42 1a 4c ff ff 00 09 de 0a 1f", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerheating = "on", load = 26, supplytemp = 38.0, storagetemp = "-", dhwtemp = "-", outsidetemp = 9.0, outsideweightedtemp = 10.867, supplysettemp = 31 }, case = "not-available", note = "gas WTC 45-A, single boiler: burner on minimum load, no flue gas sensor, no tank" },
+  { message = "Status", master = "01 00 47 02 1d 48 ff ff 00 09 de 0a 1f", expect = { status1 = 1, operatingphase = "BurnerOff", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "on", burnerheating = "off", supplytemp = 36.0, outsidetemp = 9.0, outsideweightedtemp = 10.867, supplysettemp = 31 }, note = "burner off, the pump in continuous run" },
+  { message = "Status", master = "01 08 47 02 1a 54 ff ff 00 09 bd 0a 23", expect = { operatingphase = "PostPurge", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "on", burnerheating = "off", load = 26, supplytemp = 42.0, supplysettemp = 35 }, note = "phase 8, seen once, after the flame and both gas valves went off" },
+  { message = "Status", master = "01 00 47 02 00 4e ff ff 00 09 bd 0a 23", expect = { operatingphase = "BurnerOff", burnerheating = "off", load = 0, supplytemp = 39.0, outsidetemp = 9.0, outsideweightedtemp = 10.738, supplysettemp = 35 } },
+  { message = "Status", master = "01 06 7f 42 48 40 ff ff 00 09 d8 0a 23", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerheating = "on", load = 72, supplytemp = 32.0, storagetemp = "-", dhwtemp = "-", outsidetemp = 9.0, outsideweightedtemp = 10.844, supplysettemp = 35 }, case = "not-available", note = "first broadcast after a start: load near the ignition load (73 %)" },
+  { message = "Status", master = "01 00 47 02 00 48 ff ff 00 0a b9 0a 23", expect = { status1 = 1, operatingphase = "BurnerOff", flame = "off", pump = "on", burnerheating = "off", load = 0, supplytemp = 36.0, outsidetemp = 10.0, outsideweightedtemp = 10.723, supplysettemp = 35 }, note = "outside temperature 10.0 once in three hours (9.0 otherwise)" },
 ]
 
 # second-installation-ebus2mqtt: the status broadcast of a gas WTC 25-A (automat software 03.15)
@@ -3848,9 +3848,9 @@ qq = "f1"
 where = "text"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 06 7f 52 22 52 ff ff 00 03 02 03 2d", expect = { operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerrunning = "on", load = 34, supplytemp = 41.0, outsidetemp = 3.0, outsideweightedtemp = 3.008, supplysettemp = 45 }, note = "gas WTC 25-A, single boiler, burner on" },
-  { message = "Status", master = "01 13 47 12 51 4a ff ff 00 03 02 03 2d", expect = { flame = "off", pump = "on", burnerrunning = "off", load = 81, supplytemp = 37.0 }, note = "phase 19, burner starting: a phase no manual names, ebusd prints the number" },
-  { message = "Status", master = "01 00 47 12 00 4e ff ff 00 03 02 03 2d", expect = { operatingphase = "BurnerOff", flame = "off", pump = "on", burnerrunning = "off", load = 0, supplytemp = 39.0 } },
+  { message = "Status", master = "01 06 7f 52 22 52 ff ff 00 03 02 03 2d", expect = { operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerheating = "on", load = 34, supplytemp = 41.0, outsidetemp = 3.0, outsideweightedtemp = 3.008, supplysettemp = 45 }, note = "gas WTC 25-A, single boiler, burner on" },
+  { message = "Status", master = "01 13 47 12 51 4a ff ff 00 03 02 03 2d", expect = { flame = "off", pump = "on", burnerheating = "off", load = 81, supplytemp = 37.0 }, note = "phase 19, burner starting: a phase no manual names, ebusd prints the number" },
+  { message = "Status", master = "01 00 47 12 00 4e ff ff 00 03 02 03 2d", expect = { operatingphase = "BurnerOff", flame = "off", pump = "on", burnerheating = "off", load = 0, supplytemp = 39.0 } },
 ]
 
 # second-installation-ebus2mqtt: memory read and display slots of the same WTC 25-A (03.15), given
@@ -3886,7 +3886,7 @@ qq = "f1"
 where = "row"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 06 7f 42 25 68 52 64 00 0c 00 0c 28", expect = { status1 = 1, operatingphase = "BurnerInOperation", burnerrunning = "on", load = 37, supplytemp = 52.0, storagetemp = 41.0, dhwtemp = 50.0, outsidetemp = 12.0, supplysettemp = 40 }, note = "burner firing; panel: boiler 52, Calorifer 41.0, warm water 50.0, outside 12.0" },
+  { message = "Status", master = "01 06 7f 42 25 68 52 64 00 0c 00 0c 28", expect = { status1 = 1, operatingphase = "BurnerInOperation", burnerheating = "on", load = 37, supplytemp = 52.0, storagetemp = 41.0, dhwtemp = 50.0, outsidetemp = 12.0, supplysettemp = 40 }, note = "burner firing; panel: boiler 52, Calorifer 41.0, warm water 50.0, outside 12.0" },
 ]
 [[block]]
 evidence = "wtc25a-sw0315-third-party-reads"
@@ -3908,7 +3908,7 @@ qq = "f1"
 where = "row"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 06 7f 4a 22 5e 5a 68 00 03 00 03 2d", expect = { status1 = 1, operatingphase = "BurnerInOperation", burnerrunning = "on", load = 34, supplytemp = 47.0, storagetemp = 45.0, dhwtemp = 52.0, outsidetemp = 3.0, supplysettemp = 45 } },
+  { message = "Status", master = "01 06 7f 4a 22 5e 5a 68 00 03 00 03 2d", expect = { status1 = 1, operatingphase = "BurnerInOperation", burnerheating = "on", load = 34, supplytemp = 47.0, storagetemp = 45.0, dhwtemp = 52.0, outsidetemp = 3.0, supplysettemp = 45 } },
 ]
 
 [[block]]
@@ -3920,7 +3920,7 @@ qq = "30"
 where = "row"
 without = ["ka"]
 readings = [
-  { message = "PowerDemand", master = "bb 03 c5 02 00 80 ff 5a ff", expect = { status = 187, ukn2 = 3, heatdemandtemp = 44.31, modulation = "-", dhwsettemp = 45.0 }, case = "not-available" },
+  { message = "PowerDemand", master = "bb 03 c5 02 00 80 ff 5a ff", expect = { status = 187, action = "CirculationOff", heatdemandtemp = 44.31, modulation = "-", dhwsettemp = 45.0 }, case = "not-available" },
 ]
 
 # wtc25a-sw0315-third-party-reads, section 13: the bus log of the same installation, 2026-12-17: boiler at
@@ -3945,7 +3945,7 @@ type = "passive"
 qq = "70"
 where = "row"
 readings = [
-  { message = "HcMode", master = "03 00 28 66 12 00 64", slave = "00 01 1a 27 00 9c 04 96 10", expect = { supplyhcsettemp = 40.4, roomtemp = 18, supplyhctemp = 39.1, outsidetemp = -100.0, boilermcboosttemp = 2.0, supplyhcmaxtemp = 75.0, supplyhcmintemp = 8.0 } },
+  { message = "HcMode", master = "03 00 28 66 12 00 64", slave = "00 01 1a 27 00 9c 04 96 10", expect = { supplyhcsettemp = 40.4, roomtemp = 18, dhwsettemp = 50.0, supplyhctemp = 39.1, outsidetemp = -100.0, boilermcboosttemp = 2.0, supplyhcmaxtemp = 75.0, supplyhcmintemp = 8.0 } },
 ]
 
 [[block]]
@@ -3957,7 +3957,7 @@ qq = "70"
 where = "row"
 without = ["ka"]
 readings = [
-  { message = "PowerDemand", master = "55 03 a6 02 00 80 ff 64 ff", expect = { status = 85, ukn2 = 3, heatdemandtemp = 42.38, modulation = "-", dhwsettemp = 50.0 }, case = "not-available" },
+  { message = "PowerDemand", master = "55 03 a6 02 00 80 ff 64 ff", expect = { status = 85, action = "CirculationOff", heatdemandtemp = 42.38, modulation = "-", dhwsettemp = 50.0 }, case = "not-available" },
 ]
 
 # wtc25a-sw0315-third-party-reads: the status broadcast of a second gas WTC 25-A (03.15), posted on
@@ -3972,7 +3972,7 @@ qq = "f1"
 where = "text"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 00 07 00 00 4e 60 68 00 0b f6 0b 08", expect = { status1 = 1, operatingphase = "BurnerOff", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "off", burnerrunning = "off", load = 0, supplytemp = 39.0, storagetemp = 48.0, dhwtemp = 52.0, outsidetemp = 11.0, outsideweightedtemp = 11.961, supplysettemp = 8 }, note = "burner and pump off; byte 3 reads 00 (bit 02 clear); panel at the same time: Calorifer 48.0, warm water 52.0, boiler 39" },
+  { message = "Status", master = "01 00 07 00 00 4e 60 68 00 0b f6 0b 08", expect = { status1 = 1, operatingphase = "BurnerOff", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "off", burnerheating = "off", load = 0, supplytemp = 39.0, storagetemp = 48.0, dhwtemp = 52.0, outsidetemp = 11.0, outsideweightedtemp = 11.961, supplysettemp = 8 }, note = "burner and pump off; byte 3 reads 00 (bit 02 clear); panel at the same time: Calorifer 48.0, warm water 52.0, boiler 39" },
 ]
 
 # wtc25a-sw0315-third-party-reads: the parameter block of the second WTC 25-A (03.15), section 11
@@ -4154,8 +4154,8 @@ qq = "f1"
 where = "text"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 00 47 08 3c 62 ff 5e 00 07 aa 05 08", expect = { status1 = 1, operatingphase = "BurnerOff", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "on", burnerrunning = "off", load = 60, supplytemp = 49.0, storagetemp = "-", dhwtemp = 47.0, outsidetemp = 7.0, outsideweightedtemp = 5.66, supplysettemp = 8 }, note = "17:44:29 CET, about 1.5 min after a restart of the room unit; aa in the data, sent as a9 01" },
-  { message = "Status", master = "01 00 47 08 00 5c ff 5e 00 07 aa 05 2b", expect = { status1 = 1, operatingphase = "BurnerOff", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "on", burnerrunning = "off", load = 0, supplytemp = 46.0, storagetemp = "-", dhwtemp = 47.0, outsidetemp = 7.0, outsideweightedtemp = 5.66, supplysettemp = 43 }, note = "17:44:59 CET; aa in the data, sent as a9 01" },
+  { message = "Status", master = "01 00 47 08 3c 62 ff 5e 00 07 aa 05 08", expect = { status1 = 1, operatingphase = "BurnerOff", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "on", burnerheating = "off", load = 60, supplytemp = 49.0, storagetemp = "-", dhwtemp = 47.0, outsidetemp = 7.0, outsideweightedtemp = 5.66, supplysettemp = 8 }, note = "17:44:29 CET, about 1.5 min after a restart of the room unit; aa in the data, sent as a9 01" },
+  { message = "Status", master = "01 00 47 08 00 5c ff 5e 00 07 aa 05 2b", expect = { status1 = 1, operatingphase = "BurnerOff", flame = "off", gasvalve1 = "off", gasvalve2 = "off", pump = "on", burnerheating = "off", load = 0, supplytemp = 46.0, storagetemp = "-", dhwtemp = 47.0, outsidetemp = 7.0, outsideweightedtemp = 5.66, supplysettemp = 43 }, note = "17:44:59 CET; aa in the data, sent as a9 01" },
 ]
 
 [[block]]
@@ -4167,7 +4167,7 @@ qq = "f1"
 where = "text"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 06 7f 5a 29 50 ff 70 00 ff 75 01 28", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerrunning = "on", load = 41, supplytemp = 40.0, storagetemp = "-", dhwtemp = 56.0, outsidetemp = -1.0, outsideweightedtemp = 1.46, supplysettemp = 40 }, note = "08:06:35 CET; the room unit's flow 40, outside -1" },
+  { message = "Status", master = "01 06 7f 5a 29 50 ff 70 00 ff 75 01 28", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerheating = "on", load = 41, supplytemp = 40.0, storagetemp = "-", dhwtemp = 56.0, outsidetemp = -1.0, outsideweightedtemp = 1.46, supplysettemp = 40 }, note = "08:06:35 CET; the room unit's flow 40, outside -1" },
 ]
 
 [[block]]
@@ -4179,7 +4179,7 @@ qq = "f1"
 where = "text"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 06 7f 5a 20 4e ff 5e 00 03 1b 04 26", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerrunning = "on", load = 32, supplytemp = 39.0, storagetemp = "-", dhwtemp = 47.0, outsidetemp = 3.0, outsideweightedtemp = 4.11, supplysettemp = 38 }, note = "08:27:30 CET; the room unit's flow 39, outside 3" },
+  { message = "Status", master = "01 06 7f 5a 20 4e ff 5e 00 03 1b 04 26", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerheating = "on", load = 32, supplytemp = 39.0, storagetemp = "-", dhwtemp = 47.0, outsidetemp = 3.0, outsideweightedtemp = 4.11, supplysettemp = 38 }, note = "08:27:30 CET; the room unit's flow 39, outside 3" },
 ]
 
 [[block]]
@@ -4191,7 +4191,7 @@ qq = "f1"
 where = "text"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 06 7f 4a 29 48 ff 56 00 05 29 07 24", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerrunning = "on", load = 41, supplytemp = 36.0, storagetemp = "-", dhwtemp = 43.0, outsidetemp = 5.0, outsideweightedtemp = 7.16, supplysettemp = 36 }, note = "17:13:32 CET; the room unit's flow 36, outside 5" },
+  { message = "Status", master = "01 06 7f 4a 29 48 ff 56 00 05 29 07 24", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerheating = "on", load = 41, supplytemp = 36.0, storagetemp = "-", dhwtemp = 43.0, outsidetemp = 5.0, outsideweightedtemp = 7.16, supplysettemp = 36 }, note = "17:13:32 CET; the room unit's flow 36, outside 5" },
 ]
 
 [[block]]
@@ -4203,8 +4203,8 @@ qq = "f1"
 where = "text"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 06 7f 4a 21 4c ff 5c 00 05 78 05 24", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerrunning = "on", load = 33, supplytemp = 38.0, storagetemp = "-", dhwtemp = 46.0, outsidetemp = 5.0, outsideweightedtemp = 5.47, supplysettemp = 36 }, note = "10:21:49 CET; the room unit's flow 37, outside 5" },
-  { message = "Status", master = "01 06 7f 4a 20 4c ff 5e 00 07 e0 05 23", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerrunning = "on", load = 32, supplytemp = 38.0, storagetemp = "-", dhwtemp = 47.0, outsidetemp = 7.0, outsideweightedtemp = 5.88, supplysettemp = 35 }, note = "15:28:29 CET; the room unit's flow 38, outside 7" },
+  { message = "Status", master = "01 06 7f 4a 21 4c ff 5c 00 05 78 05 24", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerheating = "on", load = 33, supplytemp = 38.0, storagetemp = "-", dhwtemp = 46.0, outsidetemp = 5.0, outsideweightedtemp = 5.47, supplysettemp = 36 }, note = "10:21:49 CET; the room unit's flow 37, outside 5" },
+  { message = "Status", master = "01 06 7f 4a 20 4c ff 5e 00 07 e0 05 23", expect = { status1 = 1, operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", pump = "on", burnerheating = "on", load = 32, supplytemp = 38.0, storagetemp = "-", dhwtemp = 47.0, outsidetemp = 7.0, outsideweightedtemp = 5.88, supplysettemp = 35 }, note = "15:28:29 CET; the room unit's flow 38, outside 7" },
 ]
 # decouple-min-range: the operator's write of 50.5 above the former bound, and its read; source ff
 [[block]]
@@ -4762,9 +4762,9 @@ qq = "30"
 where = "row"
 without = ["ka"]
 readings = [
-  { message = "PowerDemand", master = "bb 03 1b 03 00 80 ff 50 ff", expect = { status = 187, ukn2 = 3, heatdemandtemp = 49.69, modulation = "-", dhwsettemp = 40.0 }, case = "not-available" },
-  { message = "PowerDemand", master = "bb 04 1b 03 00 80 ff 64 ff", expect = { status = 187, ukn2 = 4, heatdemandtemp = 49.69, dhwsettemp = 50.0 } },
-  { message = "PowerDemand", master = "bb 03 1b 03 00 80 ff 64 ff", expect = { status = 187, ukn2 = 3, heatdemandtemp = 49.69, dhwsettemp = 50.0 } },
+  { message = "PowerDemand", master = "bb 03 1b 03 00 80 ff 50 ff", expect = { status = 187, action = "CirculationOff", heatdemandtemp = 49.69, modulation = "-", dhwsettemp = 40.0 }, case = "not-available" },
+  { message = "PowerDemand", master = "bb 04 1b 03 00 80 ff 64 ff", expect = { status = 187, action = "CirculationOn", heatdemandtemp = 49.69, dhwsettemp = 50.0 } },
+  { message = "PowerDemand", master = "bb 03 1b 03 00 80 ff 64 ff", expect = { status = 187, action = "CirculationOff", heatdemandtemp = 49.69, dhwsettemp = 50.0 } },
 ]
 
 # ww-push-room-unit: a push on a unit of software 27.26, WTC-OB 20-A without a system manager
@@ -4777,7 +4777,7 @@ qq = "30"
 where = "row"
 without = ["ka"]
 readings = [
-  { message = "PowerDemand", master = "bb 04 c0 03 00 80 ff 64 ff", expect = { status = 187, ukn2 = 4, heatdemandtemp = 60.0, dhwsettemp = 50.0 } },
+  { message = "PowerDemand", master = "bb 04 c0 03 00 80 ff 64 ff", expect = { status = 187, action = "CirculationOn", heatdemandtemp = 60.0, dhwsettemp = 50.0 } },
 ]
 
 # ww-push-room-unit: the two registers of the same unit through a scheduled reduction, a push and its end
@@ -4820,9 +4820,9 @@ qq = "f1"
 where = "row"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 07 77 42 4f 52 ff 64 00 08 05 08 32", expect = { flame = "off", burnerrunning = "on", load = 79, supplytemp = 41.0, dhwtemp = 50.0, supplysettemp = 50 }, note = "start of a heating run, no flame yet" },
-  { message = "Status", master = "01 06 7f 42 22 5c ff 64 00 08 05 08 32", expect = { operatingphase = "BurnerInOperation", flame = "on", burnerrunning = "on", load = 34, supplytemp = 46.0 }, note = "heating run" },
-  { message = "Status", master = "01 06 7f 82 3b 8e ff 50 00 08 05 08 32", expect = { operatingphase = "BurnerInOperation", flame = "on", burnerrunning = "off", load = 59, supplytemp = 71.0, dhwtemp = 40.0 }, note = "hot water: the bit is off with the flame on" },
+  { message = "Status", master = "01 07 77 42 4f 52 ff 64 00 08 05 08 32", expect = { flame = "off", burnerheating = "on", load = 79, supplytemp = 41.0, dhwtemp = 50.0, supplysettemp = 50 }, note = "start of a heating run, no flame yet" },
+  { message = "Status", master = "01 06 7f 42 22 5c ff 64 00 08 05 08 32", expect = { operatingphase = "BurnerInOperation", flame = "on", burnerheating = "on", load = 34, supplytemp = 46.0 }, note = "heating run" },
+  { message = "Status", master = "01 06 7f 82 3b 8e ff 50 00 08 05 08 32", expect = { operatingphase = "BurnerInOperation", flame = "on", burnerheating = "off", load = 59, supplytemp = 71.0, dhwtemp = 40.0 }, note = "hot water: the bit is off with the flame on" },
 ]
 
 # room-unit-time-register: register 9 of a room unit WCM-FS 96.22, the time in one register. Third-party data.
@@ -4859,7 +4859,7 @@ qq = "30"
 where = "row"
 without = ["ka"]
 readings = [
-  { message = "PowerDemand", master = "bb 04 20 03 00 80 ff 50 ff", expect = { status = 187, ukn2 = 4, heatdemandtemp = 50.0, dhwsettemp = 40.0 } },
+  { message = "PowerDemand", master = "bb 04 20 03 00 80 ff 50 ff", expect = { status = 187, action = "CirculationOn", heatdemandtemp = 50.0, dhwsettemp = 40.0 } },
 ]
 
 [[block]]
@@ -4961,20 +4961,20 @@ readings = [
   { message = "IgnitionThreshold", master = "04 2d 10", slave = "46 00", expect = { value = 70 } },
   { message = "FanSpeedStage2", master = "08 36 10", slave = "8c 00", expect = { value = 140 } },
   { message = "FanSpeedStage1", master = "54 37 10", slave = "67 00", expect = { value = 103 } },
-  { message = "ParameterA17", master = "8c 43 10", slave = "e8 03", expect = { value = 1000 } },
-  { message = "ParameterA23", master = "44 44 10", slave = "01 00", expect = { value = 1 } },
-  { message = "ParameterA24", master = "18 45 10", slave = "00 00", expect = { value = 0 } },
-  { message = "ParameterA25", master = "fc 46 10", slave = "00 00", expect = { value = 0 } },
-  { message = "ParameterA26", master = "32 6c 02", slave = "e8 03", expect = { value = 1000 } },
-  { message = "ParameterA27", master = "a0 47 10", slave = "01 00", expect = { value = 1 } },
-  { message = "ParameterA32", master = "30 48 10", slave = "e8 03", expect = { value = 1000 } },
-  { message = "ParameterA35", master = "6c 49 10", slave = "8a 02", expect = { value = 650 } },
-  { message = "ParameterA36", master = "88 4a 10", slave = "58 02", expect = { value = 600 } },
-  { message = "ParameterA37", master = "d4 4b 10", slave = "28 00", expect = { value = 40 } },
-  { message = "ParameterA38", master = "1c 4c 10", slave = "05 00", expect = { value = 5 } },
-  { message = "ParameterA39", master = "40 4d 10", slave = "0f 00", expect = { value = 15 } },
-  { message = "ParameterA41", master = "a4 4e 10", slave = "bc 02", expect = { value = 700 } },
-  { message = "ParameterA43", master = "f8 4f 10", slave = "19 00", expect = { value = 25 } },
+  { message = "CombustionAirCorrection", master = "8c 43 10", slave = "e8 03", expect = { value = 100.0 } },
+  { message = "FlameStabilisationStage", master = "44 44 10", slave = "01 00", expect = { value = 1 } },
+  { message = "ModulationUpRate", master = "18 45 10", slave = "00 00", expect = { value = 0.0 } },
+  { message = "ModulationDownRate", master = "fc 46 10", slave = "00 00", expect = { value = 0.0 } },
+  { message = "PrePurgeFanSpeed", master = "32 6c 02", slave = "e8 03", expect = { value = 100.0 } },
+  { message = "IgnitionStage", master = "a0 47 10", slave = "01 00", expect = { value = 1 } },
+  { message = "IgnitionFanSpeedCorrection", master = "30 48 10", slave = "e8 03", expect = { value = 100.0 } },
+  { message = "Stage2OpenFanSpeed", master = "6c 49 10", slave = "8a 02", expect = { value = 65.0 } },
+  { message = "Stage2CloseFanSpeed", master = "88 4a 10", slave = "58 02", expect = { value = 60.0 } },
+  { message = "FlameSensorThreshold", master = "d4 4b 10", slave = "28 00", expect = { value = 40 } },
+  { message = "ChamberPressureRiseStage1", master = "1c 4c 10", slave = "05 00", expect = { value = 0.5 } },
+  { message = "ChamberPressureRiseStage2", master = "40 4d 10", slave = "0f 00", expect = { value = 1.5 } },
+  { message = "PostPurgeFanSpeed", master = "a4 4e 10", slave = "bc 02", expect = { value = 70.0 } },
+  { message = "FlueGasDamperMaxRunTime", master = "f8 4f 10", slave = "19 00", expect = { value = 25 } },
 ]
 
 # wtc32-sw31-third-party-reads: the automat of a WTC 32, software 3.1 (last digit not known), on a table; third-party data;
@@ -5002,10 +5002,10 @@ qq = "f1"
 where = "row"
 without = ["ka"]
 readings = [
-  { message = "Status", master = "01 06 7f 42 20 42 ff 80 00 08 88 05 1f", expect = { operatingphase = "BurnerInOperation", flame = "on", pump = "on", burnerrunning = "on", load = 32, supplytemp = 33.0, storagetemp = "-", dhwtemp = 64.0, outsidetemp = 8.0, supplysettemp = 31 }, case = "not-available", note = "heating, burner on" },
-  { message = "Status", master = "01 00 47 02 00 40 ff 80 00 08 8b 05 1f", expect = { operatingphase = "BurnerOff", flame = "off", burnerrunning = "off", load = 0, supplytemp = 32.0, supplysettemp = 31 }, note = "heating, burner pausing" },
-  { message = "Status", master = "01 06 7f 92 64 88 ff 60 00 04 bd 05 21", expect = { operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", burnerrunning = "off", load = 100, supplytemp = 68.0, dhwtemp = 48.0, outsidetemp = 4.0, supplysettemp = 33 }, note = "hot water, burner on: the bit off with the flame on" },
-  { message = "Status", master = "01 00 47 92 14 8e ff 6e 00 04 bb 05 21", expect = { operatingphase = "BurnerOff", flame = "off", burnerrunning = "off", load = 20, supplytemp = 71.0, dhwtemp = 55.0, supplysettemp = 33 }, note = "just after hot water, burner off" },
+  { message = "Status", master = "01 06 7f 42 20 42 ff 80 00 08 88 05 1f", expect = { operatingphase = "BurnerInOperation", flame = "on", pump = "on", burnerheating = "on", load = 32, supplytemp = 33.0, storagetemp = "-", dhwtemp = 64.0, outsidetemp = 8.0, supplysettemp = 31 }, case = "not-available", note = "heating, burner on" },
+  { message = "Status", master = "01 00 47 02 00 40 ff 80 00 08 8b 05 1f", expect = { operatingphase = "BurnerOff", flame = "off", burnerheating = "off", load = 0, supplytemp = 32.0, supplysettemp = 31 }, note = "heating, burner pausing" },
+  { message = "Status", master = "01 06 7f 92 64 88 ff 60 00 04 bd 05 21", expect = { operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", burnerheating = "off", load = 100, supplytemp = 68.0, dhwtemp = 48.0, outsidetemp = 4.0, supplysettemp = 33 }, note = "hot water, burner on: the bit off with the flame on" },
+  { message = "Status", master = "01 00 47 92 14 8e ff 6e 00 04 bb 05 21", expect = { operatingphase = "BurnerOff", flame = "off", burnerheating = "off", load = 20, supplytemp = 71.0, dhwtemp = 55.0, supplysettemp = 33 }, note = "just after hot water, burner off" },
 ]
 [[block]]
 evidence = "wtc15a-sw1200-raw-states-2026-12-29"

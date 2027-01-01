@@ -4,15 +4,16 @@ Names, types and the order of fields are frozen until the first number changes (
 lists what waits for that, what the data prove, and the order of work. State of 2026-12-31: definitions 4.11.0, bridge and
 integration 2027.1.0.
 
-**Decided on 2026-12-27: 5.0.0 has no date; short versions 4.9.x may come first**, each with what contributors have just proved and
-compatible with 4.9.0. The notice of 4.9.0, written before that, calls it the last version before 5.0.0; the notes of 4.9.1 correct it.
-Versions 4.10.x follow the same rule. 4.9.0 says in its notice what will change,
-and the bridge and the integration released with it already accept 5.0.0 (steps 2 and 3 of "Order of work"). Which rows of the table
-enter 5.0.0 is not decided yet; a row without its proof waits for the next first number.
+**Decided by the owner of the project on 2027-01-01, and written on a branch of its own; not released:** every row below except `StorageTemp`, the value lists of the
+WTC-OB, and its parameters A17 to A43 with names and their real scale. What the choices came down to:
 
-**Proposal: one break with all of it, once `BurnerRunning` is settled.** `BurnerRunning` is the only name a user sees that says something wrong,
-and its new name is to be looked at again: the bit comes before the flame. `Action`, `Error` and byte 6 of `HcMode` are ready or nearly so, but hidden: alone they
-do not justify asking every installation to change the bridge, the integration and ebusd.
+- `BurnerRunning` → `BurnerHeating`, the name both released clients already know. The bit comes before the flame, so the label says "Burner requested for heating".
+- `Error`: public, on one fault seen; a second is still wanted.
+- Phases 7 to 9: the later list, after a count of the sequences in two logs ([record](../evidence/broadcast-kastatus.md)).
+- P17 = 3: `BurnerLock`, the manual's text.
+- `wtc-gb-faults` leaves `code_lists` of the manager's fault fields, as announced with 4.9.0.
+
+What follows is the state before that decision.
 
 ## Decisions
 
@@ -67,7 +68,7 @@ added later in the same way.
 
 ## Clients
 
-Neither client takes a 5.0.0 today.
+The bridge from 0.7.0 and the integration from 2.17.0 accept 5.x; the table is the state before them.
 
 | | Bridge 0.6.9 | Integration 2.16.0 |
 |---|---|---|

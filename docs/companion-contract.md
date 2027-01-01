@@ -267,7 +267,7 @@ messages of a module for software 23.xx and 67.xx at `1c`). A client that made a
   bit without a known meaning or a field the devices of the entry never fill (they always
   send the replacement value; from 0.5.10, `modulation` and `dhwsettemp` of the room units'
   `PowerDemand`; without a system manager, a unit that handles the hot water does fill `dhwsettemp` and
-  `ukn2`, the others send `ff` there too; both stay skipped: [record](../evidence/ww-push-room-unit.md)). `compose: true` on the message means a field label needs the
+  `action` (`ukn2` before 5.0.0), the others send `ff` there too; both stay skipped: [record](../evidence/ww-push-room-unit.md)). `compose: true` on the message means a field label needs the
   message label in front to be unique on the device ("Boiler 1 status" + "Flame");
   `compose: false` means the field label stands alone.
 - `guard: true` (the field `firstbyte` of the memory reads): the reading is valid only when
@@ -592,12 +592,12 @@ the number of whatever boiler is installed, and a WTC-A or a WTC-OB means other 
 fields carry one more key:
 
 ```
-"code_lists": ["wtc-gb-faults", "wcm-faults"],
+"code_lists": ["wcm-faults"],
 "boiler_code_lists": { "boiler": "wtc-gb-faults", "gas_boiler_a": "wtc-a-faults", "oil_boiler": "wtc-ob-faults" }
 ```
 
-The keys are values of `devices.<id>.type`. `code_lists` is unchanged: a consumer that does not know the new key does what it did,
-and so shows the label of the WTC-GB on every site. One that knows it:
+The keys are values of `devices.<id>.type`. Up to 4.13.1 `code_lists` named `wtc-gb-faults` too, for a consumer that does not know the key: it
+showed the label of the WTC-GB on every site. From 5.0.0 such a consumer shows the number of a boiler's fault, with no label. One that knows it:
 
 1. looks the number up in the lists of `code_lists` that are no value of `boiler_code_lists` (the WCM codes). Found: done;
 2. otherwise takes the types of the boilers present ("present" as above: ebusd loaded the file of the circuit at its address). One
@@ -607,7 +607,7 @@ and so shows the label of the WTC-GB on every site. One that knows it:
 4. with no boiler known, a present type that is no key of `boiler_code_lists` (`gas_boiler_a_early`), or a boiler address (`08`, `18`, `38`, `78`,
    `f8`) that answers without a loaded file, shows the number.
 
-`scripts/metadata.py check` fails when a key is no device type, a value no list, none of the lists is in `lists`, one of them shares
+`scripts/metadata.py check` fails when a key is no device type, a value no list, one of them shares
 a number with a list that is no boiler's, or the record does not name them all. That a WTC-A or a WTC-OB number is passed on
 unchanged is inferred from the WTC-GB ([record](../evidence/vendor-codes.md), "The list by type of boiler").
 

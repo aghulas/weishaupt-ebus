@@ -74,6 +74,11 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### Definitions 5.0.0: prepared, not released
+
+Content decided on 2027-01-01: [major-5.0.0.md](major-5.0.0.md); old and new names in the notice. Branch `suite/5.0` in the fork and here, so that a 4.x stays possible. Pre-release first, run with both clients; then the final, then the
+integration and the add-on that carry it. Still wanted, blocks nothing: a second fault of a WTC-A with the raw status, and the panel's I10 beside a phase 8.
+
 ### Definitions 4.13.1: released 2027-01-01
 
 [Changelog](../CHANGELOG.md), "4.13.1". Compatible with 4.13.0: the CSV files change in two comments of `ka`, the metadata in those descriptions and their evidence. The record of the trial of 2026-12-28 on the boiler sequences is in ([record](../evidence/sequence-change-hidden-settings-2026-12-28.md)), and the seconds of the clock on two WCM-FS
@@ -266,20 +271,11 @@ Open from the fourth topic:
 - registers 3 and 2575 at such a unit, before, during and after a push: read on 2026-12-26, in 4.8.0. A push with a cold tank followed on 2026-12-27
   ([record](../evidence/ww-push-room-unit.md)); registers 3 and 2575 were not read through it.
 
-### Candidates for 5.0.0 (names and types are frozen until then)
+### Candidates for the first number after 5.0.0
 
-The list, what the data prove, the effect on the clients and the order of work are in [major-5.0.0.md](major-5.0.0.md). In short:
-
-- **Ready**: `Ukn2` of `PowerDemand` → `Action` (3 `CirculationOff`, 4 `CirculationOn`, 5 `HeatingOff`, 6 `HeatingOn`; no other value in any log), and byte 6 of the answer of `HcMode` → `DHWSetTemp`.
-  Both are hidden or not decoded today. With `Action`, the choice on `ukn2` and `dhwsettemp` of the room units.
-- **Likely**: `Ukn2_8` of the WTC-A status → `Error`; one more fault wanted.
-- **Name wrong on 03.15 and 12.00**: `BurnerRunning` of the WTC-A status → `BurnerHeating`, off with the flame on for hot water ([03.15](../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md), [12.00](../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)). It comes on before the flame, so the new name is to be looked at again. It is the only visible name that is wrong.
-- **No rename**: `StorageTemp`. The phases 7 to 9 of the WTC-A wait for the panel's I10 during a shutdown.
-- **One break with all of it, not before `BurnerRunning` is settled, clients first** (proposal): the bridge 0.6.9 warns on a 5.0.0 and goes on, the integration 2.16.0 refuses it. The new field of `HcMode` moves the
-  later ones, so ebusd and the metadata must then be of the same release; the bridge has to check that first.
+- **No rename**: `StorageTemp`, until its sensor is known.
 - **Field checks** ([design](design-field-checks.md), 2026-12-31; tool 1 released in 2027.1.0 and tried on the test installation with known values; tool 2 released with 4.12.0 and the integration 2027.1.1, tools 3 and 4 with 4.13.0 and 2027.1.2, tool 4 not yet tried on real devices): compare with the display, questions shipped with the definitions, before and after a change at the panel, write trial with the way back. Order decided: tool 1 alone on the test installation, then with two owners.
-- **WTC-OB `ParameterA17` to `A43`**: described from the manuals, values still raw ([record](../evidence/wtc-ob45-sw0200-third-party-reads.md)); numbers and steps confirmed in the vendor's tool on the simulator, 2026-12-31. With the break: the scale of eleven of them (a tenth; 650 becomes 65), and names that say what they are.
-- **Value lists on published numbers**, which change the decoded output: on the WTC-OB P11, P13 to P17 and P46: codes checked and names proposed ([major-5.0.0.md](major-5.0.0.md)), P17 = 3 to decide; P19, P21, P38, P40 and P71 stay numbers there. P21 `BuildingType` in `ga12`, `ga306`, `ga315` and `ga216`.
+- **Value lists on published numbers**, which change the decoded output: on the WTC-OB P19, P21, P38, P40 and P71 stay numbers there. P21 `BuildingType` in `ga12`, `ga306`, `ga315` and `ga216`.
 
 Not breaking, but labels to accept: "(P32)" and "(P34)" on `FlowDifferential` and `ShortCycleLock` of `bc1`, which the other boilers already carry.
 

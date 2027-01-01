@@ -91,8 +91,8 @@ The manuals list them for the vendor's tool, not for the boiler's display. Compa
 **In the definitions since**: a description for all 15, from the manuals. The values stay as the automat sends them. A unit stands on the two fields whose value is in it: `ParameterA37` (µA) and
 `ParameterA43` (s). For the values in tenths the description and the label give the step ("in 0.1 %"), because "%" on a raw 650 would mislead. A24 and A25 say "in 0.1 %/s" since the read of the tool's window.
 
-**To decide**: the scale itself. It changes the published value (650 becomes 65), so it waits for the next incompatible release. For A37 the manual gives µA, which is large for an ionisation current; the unit is the
-manual's. Most are safety parameters: they stay read only.
+**From 5.0.0**: a name for each instead of `ParameterAxx`, and the value in its unit (650 reads 65.0 %), as in the manuals and the vendor's form. For A37 the manual gives µA, which is large for an
+ionisation current; the unit is the manual's. Most are safety parameters: they stay read only.
 
 ## Memory reads of the same boiler
 

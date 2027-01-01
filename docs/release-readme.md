@@ -28,7 +28,8 @@ sees the write unless ebusd grants it the level `boiler`. **It rests on the repo
 boiler: whether the boiler renews the check byte of its stored settings. If not, it may lock with fault 51.** Do not write it with ebusd
 alone ("A setting of a boiler", under "Write").
 
-**4.9.0 is not the last version before 5.0.0**, as its notice said: short versions 4.9.x, compatible with 4.9.0, come first. 5.0.0 changes names and values and has no date. Update the bridge and the integration before you install it ("Changes").
+**5.0.0 changes names and values**, on the gas boilers WTC-A, the oil boilers WTC-OB, and in two messages between the devices. Update the bridge (0.7.0 or later) and the integration (2.17.0 or later) before you install it, and take the CSV files
+and the metadata of the same version: the table of old and new names is under "Changes".
 
 **4.7.0 withdraws reads that 4.5.0 and 4.6.0 had made public**, because no device has answered them at these
 addresses. They are hypotheses again, which ebusd hides from a client not granted the level `NOT_YET_CONFIRMED`:
@@ -559,7 +560,7 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   were compared with a panel or recorded settings (not P18, P44, P71, A7, A8, A9, A12 and A13); from 4.8.0 `UserSettings` on both, coded as the vendor tool shows and writes
   them, the request itself not seen answered; without the flow setpoints on 0315, the hot-water setpoint on 1200 and the summer/winter flag on both, which the tool was not seen sending; for the boiler at `08` only; from 4.7.1 the flue gas
   temperature, the ionisation signal and the total counters, read beside the panel of that third WTC 25-A.
-  Phases 7, 8 and 9: later manuals of the series (2013, 2020) give 7 as the check of the gas valve relays and 8 as the post-purge, without 9; the names here follow the manual of 2005. The flue gas byte of the broadcast is not established on these boilers.
+  Phases 7 and 8 follow the later manuals of the series (2013, 2020): 7 is the check of the gas valve relays and 8 the post-purge, without 9; the manual of 2005 differs. The flue gas byte of the broadcast is not established on these boilers.
 - **Gas boiler automat software 03.06 (`08.w.ga306.SW0306`, from 4.0.0), read only, third-party
   data.** Loaded at `08` for software `0306` (seen on WTC 15-A), in place of upstream's `08..hc`;
   its reads go to `f6`, the automat's second participant. It first sent only the three memory
@@ -815,6 +816,42 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **5.0.0 is not compatible with 4.13.1:** names, values and the place of fields change. No write is added or removed.
+  **Before you install it**, update the bridge (0.7.0 or later) and the integration (2.17.0 or later); older ones refuse it or read it wrongly. Then take the CSV files and the metadata **of the same version**:
+  a field is added in the middle of `HcMode`, and with files of two versions a client may read the flow temperature as the outside temperature. The add-on brings both together.
+  **Who notices:** owners of a WTC-A or a WTC-OB, and anyone whose scripts read MQTT or ebusd by name. Home Assistant keeps the entity and the history of what is renamed.
+
+  | Up to 4.13.1 | From 5.0.0 | Value |
+  |---|---|---|
+  | `ga12/Status`, `ga315/Status`: `burnerrunning` | `burnerheating` | the same: on when the burner is requested for heating, a little before the flame; off for hot water. `flame` says whether it burns |
+  | the same: `ukn2_8` (hidden) | `error` | 0, 1 → `off`, `on`; the phase then holds the number of the fault. Seen with one fault so far |
+  | the same: `operatingphase` 7, 8, 9 | the same field | 7 `GasValve1Check` → `GasValveCheck`; 8 `GasValve2Check` → `PostPurge`; 9 `PostPurge` → the number, never seen |
+  | `PowerDemand`: `ukn2` (hidden) | `action` | 3, 4, 5, 6 → `CirculationOff`, `CirculationOn`, `HeatingOff`, `HeatingOn` |
+  | `HcMode` | the same, with `dhwsettemp` before `opmode` | the hot-water setpoint in force, where the room unit sends it |
+  | `ob/InstallerParameters1`: `fluegasdamper` (P11) | the same field | 0, 1 → `off`, `on` |
+  | `ob/InstallerParameters2`: `functionmfa1`, `functionmfa2`, `functionva1` (P13 to P15) | the same fields | 0 to 7 → `OperationSignal`, `FaultSignal`, `FeedPump`, `HeatingPump`, `DHWPump`, `CirculationPump`, `CirculationPumpByRoomUnit`, `HeatingPumpByRoomUnit` |
+  | the same: `functionh1` (P16) | the same field | 0 to 3 → `HeatingRelease`, `HeatingReducedNormal`, `NotUsed`, `StandbyFrostProtection` |
+  | the same: `functionh2` (P17) | the same field | 0 to 4 → `DHWRelease`, `DHWReducedNormal`, `SpecialLevel`, `BurnerLock`, `CirculationPump` |
+  | `ob/InstallerParameters3`: `pumpcontrolmode` (P46) | the same field | 0, 1, 2 → `NotUsed`, `BurnerRating`, `FlowReturnDifference` |
+  | `ob/ParameterA17` | `ob/CombustionAirCorrection` | 1000 → 100.0 % |
+  | `ob/ParameterA23` | `ob/FlameStabilisationStage` | 1 → 1 |
+  | `ob/ParameterA24` | `ob/ModulationUpRate` | 12 → 1.2 %/s |
+  | `ob/ParameterA25` | `ob/ModulationDownRate` | 12 → 1.2 %/s |
+  | `ob/ParameterA26` | `ob/PrePurgeFanSpeed` | 1000 → 100.0 % |
+  | `ob/ParameterA27` | `ob/IgnitionStage` | 1 → 1 |
+  | `ob/ParameterA28` | `ob/FlameStabilisationTime` | 100 → 10.0 s |
+  | `ob/ParameterA32` | `ob/IgnitionFanSpeedCorrection` | 1000 → 100.0 % |
+  | `ob/ParameterA35` | `ob/Stage2OpenFanSpeed` | 650 → 65.0 % |
+  | `ob/ParameterA36` | `ob/Stage2CloseFanSpeed` | 600 → 60.0 % |
+  | `ob/ParameterA37` | `ob/FlameSensorThreshold` | 40 → 40 µA |
+  | `ob/ParameterA38` | `ob/ChamberPressureRiseStage1` | 5 → 0.5 mbar |
+  | `ob/ParameterA39` | `ob/ChamberPressureRiseStage2` | 15 → 1.5 mbar |
+  | `ob/ParameterA41` | `ob/PostPurgeFanSpeed` | 700 → 70.0 % |
+  | `ob/ParameterA43` | `ob/FlueGasDamperMaxRunTime` | 25 → 25 s |
+
+  The same names hold for `ob_2` to `ob_5`. An automation that compares one of these values must be changed: `GasValve2Check`, or 650 for A35.
+  **Phases of the WTC-A:** two manuals of the series differ. In two logs of several hours, on 03.15 and 12.00, phase 8 came 22 times, always right after the flame, with both gas valves closed: a post-purge.
+  **Fault numbers of the system manager and the room units:** the metadata no longer names the list of the WTC-GB for every installation, only the list for each type of boiler (`boiler_code_lists`, from 4.7.1).
 - **New in 4.13.1, compatible with 4.13.0:** nothing is added, renamed, retyped or removed, and no write is added. Two descriptions change, in the CSV files of all languages.
   **System manager (`ka`):** `ChangeOverTime` (532) and `BoilerSequence2First` (534) have no value while `SequenceChange` (531) is `Sequence1`. The setting is not lost: it is back when 531 is on `ByTime` again. Seen on one installation; the other fixed sequence was not tried.
   **This notice** no longer repeats the changes before 4.8.0; see "Older versions" below.

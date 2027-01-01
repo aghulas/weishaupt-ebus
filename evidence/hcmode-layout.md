@@ -13,7 +13,7 @@ module) was defined up to 3.4.0 as: flag byte, `SupplyHCSetTemp` `D2B` (bytes 1â
 | 2â€“3 | `SupplyHCSetTemp`: whole degrees, then the fraction in 1/256 (a `D2B` in big-endian order) | `SIR` with divisor 256 (`temp2r`) |
 | 4 | `RoomTemp`: signed whole degrees, `9c` = -100 when the room unit sends none | `SCH` (`rtemp0s`) |
 | 5 | flags, `DHW` bit 3 | unchanged (`Ukn2_*`, `DHW`) |
-| 6 | `ff` in every telegram of this project; not interpreted | `IGN` (`ign2`) |
+| 6 | `ff` in every telegram of this project; not interpreted | `DHWSetTemp` from 5.0.0 (`IGN` before) |
 
 The old layout read byte 3, the fraction of the setpoint, as the fraction of the room
 temperature: setpoints came out truncated to whole degrees, room temperatures with a fraction

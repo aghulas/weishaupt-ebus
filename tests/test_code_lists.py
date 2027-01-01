@@ -242,7 +242,6 @@ class TestCodeLists(unittest.TestCase):
         self.assertProblem(base + USE_BY_BOILER.replace("oil_boiler =", "heat_pump ="), "no device of type 'heat_pump'")
         self.assertProblem(base + USE_BY_BOILER.replace('= "oil-faults"', '= "other"'),
                            "'other' is not in [vendor_code_lists]")
-        self.assertProblem(base + USE_BY_BOILER.replace('boiler = "boiler-faults", ', ""), "none of its lists is in lists")
         self.assertProblem(base + USE + "by_boiler = {}\n", "a table of device type")
         # a WCM number in a boiler's list would be read as a WCM code on every installation
         shared = OTHER_LIST + '181 = { codes = ["F181"], label = { en = "x", fr = "x" } }\n'
