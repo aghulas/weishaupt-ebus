@@ -74,6 +74,13 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### Definitions 4.13.1: prepared
+
+[Changelog](../CHANGELOG.md), "4.13.1". Compatible with 4.13.0: the CSV files change in two comments of `ka`, the metadata in those descriptions and their evidence. The record of the trial of 2026-12-28 on the boiler sequences is in ([record](../evidence/sequence-change-hidden-settings-2026-12-28.md)), and the seconds of the clock on two WCM-FS
+([record](../evidence/wtc-ob-20a-25a-owner-report.md)). The notice no longer repeats the changes before 4.8.0, except the access levels of 4.0.0: GitHub takes 125 000 characters, and 4.13.0 had 120 832.
+
+- The exchange of two boilers needs another method: the first place of sequence 2 cannot be read back while 531 is on `Sequence1`.
+
 ### Definitions 4.13.0: released 2027-01-01
 
 [Changelog](../CHANGELOG.md), "4.13.0". From the comment of 2026-12-31 on `aghulas/weishaupt-ebus#17` ([record](../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)): h048 and h053 public on `ga12` to `ga12_5`, the seven requests for stored settings answered with the values of the panel. Compatible with 4.12.1. Carries the key `trial` of the field checks, tool 4 ([design](design-field-checks.md)), for the integration 2027.1.2, released the same day, which brings the tools 3 and 4.
@@ -93,7 +100,6 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 [Changelog](../CHANGELOG.md), "4.12.0". Metadata only: the questions of the field checks ([design](design-field-checks.md), tool 2). An owner sees them with the integration 2027.1.1, released the same day; eleven of the fifteen are on hypotheses and need `experimental_reads` of the add-on. The bridge and the add-on stay at 2027.1.0.
 
 - The owner decided on 2026-12-31 not to wait for the trial of tool 1 before a display; the page was tried on the test installation with known values.
-- Not in it: the description of 532 and 534 without a value while 531 is on a fixed order (it changes the CSV comments).
 
 ### Definitions 4.11.0: released 2026-12-31
 
@@ -101,7 +107,6 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 - The owner decided on 2026-12-31 to make I40 and I41 of the WTC-A 03.15 public without waiting for the panel beside a read, asked on `aghulas/weishaupt-ebus#21`. The answer came the same day and agrees ([wtc25a-sw0315-counters-since-reset.md](../evidence/wtc25a-sw0315-counters-since-reset.md)).
 - Carried by the bridge, the integration and the add-on 2027.1.0, all released 2026-12-31. They add tool 1 of the field checks, the page *Checks*.
-- For the next version: say in the descriptions of `ChangeOverTime` (532) and `BoilerSequence2First` (534) of the manager that they have no value while `SequenceChange` (531) is on a fixed order. Seen once, on 2026-12-31: both came back when 531 returned to `ByTime`. No condition for it: the manager already answers "no value". The record of the trial comes with it.
 
 ### Weighted outside temperature of the room units: -100.0 is no value (2026-12-31, in 4.11.0)
 

@@ -6,6 +6,7 @@ A new first number means that names or types change. Every 4.x can replace the o
 
 ## 4.x
 
+- **4.13.1** (2027-01-01): the descriptions of two settings of the system manager (532, 534) say that they have no value while the boiler sequence is fixed. Nothing else changes.
 - **4.13.0** (2027-01-01): flue gas temperature and changeover valve of the WTC-A 12.00, and its stored settings confirmed at the display by an owner. The metadata names the three settings a write trial may be made on. **Check** if you validate the file against your own copy of the schema: take the new one.
 - **4.12.1** (2026-12-31): I40, I41 and P42 of the WTC-A 03.15 confirmed at the display by an owner. The user settings of that boiler now say that they are its own, not those of the remote control.
 - **4.12.0** (2026-12-31): questions an owner can answer by looking at a display, for the page Checks of the integration. Metadata only. **Check** if you validate the file against your own copy of the schema: take the new one.
