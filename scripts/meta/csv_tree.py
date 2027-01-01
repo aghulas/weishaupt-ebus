@@ -73,6 +73,16 @@ def with_ignored(written, read):
     return [f if f["type"].startswith("IGN") else next(rest) for f in read]
 
 
+MEMORY_WRITE = [("storedbyte", "UCH"), ("checkaddress", "HEX:2"), ("checkbyte", "UCH")]
+
+
+def memory_write(row, fields):
+    """Whether a write line is that of one byte of a boiler's settings with the check byte of their block (50 01, the
+    EEPROM, level boiler). It holds the whole byte, not the value the read shows: the writer computes both."""
+    return ([(f["name"], f["type"]) for f in fields] == MEMORY_WRITE and row[7] == "5001" and row[2].strip() == "boiler"
+            and len(row[8]) == 6 and row[8][2:4] == "02")
+
+
 def read_tree(tree, *, lot, lot_broadcast, own, marker):
     """Messages of the lot files: {key: message}, key = <circuit>/<name>, in file order.
     The read and the write line of a setting are one message."""
@@ -176,7 +186,7 @@ def read_tree(tree, *, lot, lot_broadcast, own, marker):
                 "qq": row[5].lower(), "zz": (row[6] or address).lower(),
             })
             if kind == "w" and (row[6] or address).lower() != msg["zz"]:
-                fields = with_ignored(fields, msg["fields"])
+                fields = msg["fields"] if memory_write(row, fields) else with_ignored(fields, msg["fields"])
             msg["ids"][kind] = row[7] + row[8]
             msg.setdefault("levels", {})[kind] = row[2].strip()
             msg.setdefault("ranges", {})[kind] = [(f.get("min"), f.get("max"), f.get("step")) for f in fields]

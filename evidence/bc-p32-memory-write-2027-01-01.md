@@ -7,7 +7,7 @@
 3. **The EEPROM is the master, the RAM its copy.** A value written in the RAM alone was gone within 18 s; a value written in the EEPROM alone stood in the RAM within 18 s.
 4. **Register 34 (`FlowDifferential`) did not follow** during the 23 s the new value stood.
 
-No definition follows: one setting, one value, one boiler. `FlowDifferential` stays read only.
+One definition follows: `bc1`, `bc2` `SupplySwitchDiff`, P32 by itself, written at the level `boiler` by the guarded sequence of the bridge only. `bc1` rests on the same automat software; the boiler written was `18`. `FlowDifferential` stays read only.
 
 ## Equipment
 
@@ -54,6 +54,7 @@ Each reading took the 55 bytes of both blocks: no other byte changed. One EEPROM
 
 ## Not verified
 
+- The read of the one byte that `SupplySwitchDiff` sends, `a5 02 1d`: built by the scheme of the other reads, not seen answered yet.
 - Whether the boiler works with the new value: P32 was not observed in operation, and register 34 did not show it. When register 34 follows is open.
 - Any other setting, value, boiler version or a write with a burner on.
 - What the automat does with a wrong check byte, and the refusal `01`.
