@@ -74,6 +74,14 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
+### Definitions 4.13.0: prepared
+
+[Changelog](../CHANGELOG.md), "4.13.0". From the comment of 2026-12-31 on `aghulas/weishaupt-ebus#17` ([record](../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)): h048 and h053 public on `ga12` to `ga12_5`, the seven requests for stored settings answered with the values of the panel. Compatible with 4.12.1. Carries the key `trial` of the field checks, tool 4 ([design](design-field-checks.md)), for the integration 2027.1.2, which brings the tools 3 and 4.
+
+- Tool 4 has run on a simulated bus only. The first real trial is the owner's, in January, on `RoomNormalTemp` of `fs3`.
+
+- Open on 12.00: h044 to h047, h049, h050 and h055 have bytes and no panel value; a log from before a start to after a stop, for what bit `40` of the status does before the flame, whether it goes with bit `01` of RAM `0x21`, and for the phases 7 to 9; bit `10` of byte 3 against P23.
+
 ### Definitions 4.12.1: released 2026-12-31
 
 [Changelog](../CHANGELOG.md), "4.12.1". From the two comments of 2026-12-31 on `aghulas/weishaupt-ebus#21` ([record](../evidence/wtc25a-sw0315-panel-2026-12-31.md)). The CSV differs from 4.11.0 in one comment. The integration 2027.1.1 still carries the questions of 4.12.0: its page changes with the next version of the integration.
@@ -260,7 +268,7 @@ The list, what the data prove, the effect on the clients and the order of work a
 - **Ready**: `Ukn2` of `PowerDemand` → `Action` (3 `CirculationOff`, 4 `CirculationOn`, 5 `HeatingOff`, 6 `HeatingOn`; no other value in any log), and byte 6 of the answer of `HcMode` → `DHWSetTemp`.
   Both are hidden or not decoded today. With `Action`, the choice on `ukn2` and `dhwsettemp` of the room units.
 - **Likely**: `Ukn2_8` of the WTC-A status → `Error`; one more fault wanted.
-- **Proven on 03.15, open on 12.00**: `BurnerRunning` of the WTC-A status → `BurnerHeating`, off with the flame on through a whole hot-water charge ([record](../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)). It is the only visible name that is wrong.
+- **Name wrong on 03.15 and 12.00**: `BurnerRunning` of the WTC-A status → `BurnerHeating`, off with the flame on for hot water ([03.15](../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md), [12.00](../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)). It comes on before the flame, so the new name is to be looked at again. It is the only visible name that is wrong.
 - **No rename**: `StorageTemp`. The phases 7 to 9 of the WTC-A wait for the panel's I10 during a shutdown.
 - **One break with all of it, not before `BurnerRunning` is settled, clients first** (proposal): the bridge 0.6.9 warns on a 5.0.0 and goes on, the integration 2.16.0 refuses it. The new field of `HcMode` moves the
   later ones, so ebusd and the metadata must then be of the same release; the bridge has to check that first.
@@ -278,7 +286,7 @@ Not breaking, but labels to accept: "(P32)" and "(P34)" on `FlowDifferential` an
   (`InstallerParameters8` to `11`). 03.06: 8 public (`InstallerParameters12`, `13`) and 16 as the hypothesis h444
   (`InstallerParameters14`, no real byte on record). 03.15: 30, public
   (28 of the 31, P32 and P38): 22 at the end of the five messages it had, 8 in `InstallerParameters15` and `16`. Open:
-  - the four requests of 12.00 were not seen answered: ask an owner for one read of each beside the panel. 03.06: `InstallerParameters12` and `13` answered on
+  - the requests of 12.00 are answered, 29 values as on the panel ([record](../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)). 03.06: `InstallerParameters12` and `13` answered on
     2026-12-25 ([record](../evidence/wtc15a-sw0306-third-party-reads.md), section 3e), P44, P45 and P71 not compared, `14` (h444) not answered;
   - 03.15: every request for stored settings has been seen answered, and since 2026-12-25 some of its live values (below). A third 25-A matched its panel and
     its recorded settings ([record](../evidence/wtc25a-sw0315-third-party-reads.md), section 12); P70 raw 9 is `off` (`---`), seen on its owner's installation with 4.6.0;
@@ -289,7 +297,7 @@ Not breaking, but labels to accept: "(P32)" and "(P34)" on `FlowDifferential` an
   so, and the other values are hypotheses h445 to h457.
   **03.15, in 4.7.1**: flow, flue gas, outside and hot-water temperature, ionisation and the total counters confirmed beside the panel of a WTC 25-A
   ([record](../evidence/wtc25a-sw0315-live-values.md)): h039, h040, h043, h445, h448, h478. h450, the actual fan speed, and h530, h537, h538 in 4.8.0. h032, h035 and h525 in 4.9.1. Open: h036 (valve 1 against valve 2, VA);
-  the phases 7 to 9 ([record](../evidence/broadcast-kastatus.md), "Two lists for the WTC-A"); nothing of 12.00 has bytes on record.
+  the phases 7 to 9 ([record](../evidence/broadcast-kastatus.md), "Two lists for the WTC-A"); on 12.00, h048 and h053 are confirmed and seven more have bytes ([record](../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)).
 - **WCM-FB** ([record](../evidence/vendor-tool-wcm-fb-simulated-2026-12-24.md)): read with `09 02` only; nine single registers confirmed
   in the tool, programme slots at the predicted places, start and end swapped; the program does so on purpose
   ([record](../evidence/vendor-tool-write-acknowledge-2026-12-24.md)), and h315 to h419 now have the start in the first byte. Open: one real
@@ -371,13 +379,7 @@ To ask the reporter: the bytes behind P32.
 [weishaupt-ebus#17](https://github.com/aghulas/weishaupt-ebus/issues/17), record
 [wtc15a-sw1200-third-party-reads.md](../evidence/wtc15a-sw1200-third-party-reads.md). RobinSkoge agreed
 on 2026-12-23 to the reads being added and credited. The comment and label of `BurnerRunning` now say
-"for heating"; h044 to h055 stay hypotheses, now reported to answer. Open, announced by the reporter:
-
-- raw bytes (`Status` and the `50 00` reads), one `grab` output per state: hot water, heating, burner
-  off, and a burner pause with demand; `AutomatStandby` in each; the flue gas temperature and the H1 / H2
-  settings on the panel. They settle the promotion of hypotheses and the name of `BurnerRunning`
-  (byte 3 bit `40` of `GasAStatus`, a published field: a rename touches 12.00 and 03.15, the metadata,
-  fixtures, translations and clients, and needs a new first number).
+"for heating". The raw bytes came on 2026-12-31 ([record](../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)); what they settle is under 4.13.0 above.
 
 ### Batch 6 of hypotheses: the register survey versioned and the cases it unblocks (2026-12-22, released in 4.1.0)
 

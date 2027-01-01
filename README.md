@@ -157,7 +157,8 @@ reviews from their own installations; what they provided is marked as third-part
   paths in 4.1.0, and the grouped reads of the three counter pairs, alternate paths in 4.2.0 ([issue 2](https://github.com/B-o-r-i-s-M/Weishaupt-WTC-OB-ebusd-Home-Assistant/issues/2)).
 - [@RobinSkoge](https://github.com/RobinSkoge): the first reads of the memory of a WTC 15-A with
   automat software 12.00, compared with its status broadcast, which corrected the description of
-  the status bit `burnerrunning`
+  the status bit `burnerrunning`; then the raw bytes of 15 hours in heating and hot water, and its stored settings
+  beside the panel, which confirmed 29 of them, the flue gas temperature and the changeover valve
   ([issue 17](https://github.com/aghulas/weishaupt-ebus/issues/17)).
 - [@guido4096](https://github.com/guido4096): the scan answers and two bus logs of a WTC-60
   (automat software 12.00) with three mixed circuits and a WCM-COM, which became a bench profile;

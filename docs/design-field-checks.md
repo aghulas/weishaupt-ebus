@@ -194,8 +194,8 @@ An owner who already has a thread uses *Copy as text* instead.
 | C | tool 3 | A |
 | D | tool 4, two settings | A; the write tests of January on the test installation |
 
-Each one ships alone. The bridge comes before the integration, the add-on last. A and B first go to the test installation, then to two owners who already asked for something to test. D goes to nobody outside before it ran at the test installation, stopped
-halfway on purpose included.
+Each one ships alone. The bridge comes before the integration, the add-on last. A and B first go to the test installation, then to two owners who already asked for something to test. D was to go to nobody outside before it ran at the test installation, stopped
+halfway on purpose included; the owner decided on 2027-01-01 to release C and D together, and the release notes say that D has run on a simulated installation only.
 
 **Tests without a bus**: the bench has profiles of several installations. Each tool runs against it: a value that moves, a device that does not answer, a write not taken, a restart between write and way back.
 

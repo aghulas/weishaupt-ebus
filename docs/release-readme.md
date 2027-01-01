@@ -435,11 +435,9 @@ the workbench.
 
 Some read-only messages are in the archive at the ebusd access level `NOT_YET_CONFIRMED`: their
 meaning comes from the vendor's service tool alone (its forms and symbol files), and no display
-comparison has established it. Most answered on the test installation. The RAM bytes of the older
-gas automats have **no recorded bytes behind them** on `ga12` (software 12.00): no test
-installation has these automats, and the ground is that they answer the established `50 00`
-reads of their EEPROM. One owner of a WTC 15-A reports that those of `ga12` answer, most of them in step
-with the status broadcast. On `ga315` the owner of a WTC 25-A read ten of them and the total counters (EEPROM) beside the panel: five and the
+comparison has established it. Most answered on the test installation. On `ga12` (software 12.00)
+the owner of a WTC 15-A gave the bytes of nine RAM reads in four states: the flue gas temperature and the changeover valve command are
+confirmed from 4.13.0, the seven others have no panel value beside them. On `ga315` the owner of a WTC 25-A read ten of them and the total counters (EEPROM) beside the panel: five and the
 counters are confirmed from 4.7.1, the actual fan speed, the pump signal, its range and the burner load from 4.8.0, the outputs in part. From 4.9.1 the burner cycle lock, the changeover valve command and the hot-water demand are confirmed too. After 4.10.1, `Counters` gives I41 and I40, the burner hours and starts since the last reset, the starts in steps of 4.
 The same boiler has answered every other request of `ga315`, without a panel value beside the bytes. If you own one, your raw bytes beside the
 panel are wanted, above all while it shows a fault: one fault number of a WTC-A is on record, 33 (outside sensor), in the phase of the status
@@ -550,11 +548,9 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   software `0315` (WTC 15-A and 25-A); other software of this series still gets upstream's
   `08..hc`. Both read the status broadcast, with the phase names of the vendor manual of the
   WTC 15-A to 32-A. The 1200 file reads P31, P32, P41 and P42 from memory: established from
-  memory dumps of one WTC 45-A taken around changes on its panel; the request itself was never
-  seen answered by a 1200 automat. After 3.6.0 it also reads P34 (changed with the panel in the
-  same dumps), P11 and P43 (placed by the vendor tool's table, one unchanged value each), with a
-  request never seen answered by a 1200 automat either; from 4.6.0 the other 28 settings, coded as the vendor
-  tool shows them on a simulated automat, with requests not seen answered. The 0315 file reads P42 and P43 from memory, compared with
+  memory dumps of one WTC 45-A taken around changes on its panel. After 3.6.0 it also reads P34, P11
+  and P43; from 4.6.0 the other 28 settings, coded as the vendor tool shows them on a simulated automat. A WTC 15-A
+  answers all these requests, and the 29 values its panel shows are the same. The 0315 file reads P42 and P43 from memory, compared with
   the display of one WTC 25-A; P30 and P20 through the display, compared with the displays of
   two WTC 25-A (from 3.2.3; before, the two reads sent a wrong request and showed a wrong value);
   and, from 3.5.0, P20 and P30 from memory too, compared with the display of one WTC 25-A; from
@@ -819,6 +815,11 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 4.13.0, compatible with 4.12.1:** two readings are added for a WTC-A with software 12.00; no write is added, and nothing public is renamed, retyped or removed.
+  **WTC-A 12.00 (`ga12`):** `AutomatFlueGasTemp`, the flue gas temperature (I31), and `AutomatChangeoverValve`, the changeover valve on hot water, as the boiler commands it, not the position of the valve. Both from reads by [RobinSkoge](https://github.com/RobinSkoge) on a WTC 15-A. Home Assistant discovery may offer them as new entities.
+  **Stored settings of the same boiler** (`InstallerParameters`, `2`, `3`, `8` to `11`): the boiler answers these requests, and the 29 values its panel shows are the same. The nine it does not show (P18, P44, P53, P71, A7, A8, A9, A12, A13) are still from the vendor service tool alone.
+  **Write trials:** the metadata marks three settings, `RoomNormalTemp`, `RoomSetbackTemp` and `DHWSetpoint` of the room units and heating modules, as fit for a trial (new key `trial`): one step, read back, then the first value again. It opens no write; a client that does not know the key ignores it. If you check the metadata against your own copy of the schema, take the new one: the former refuses the file.
+  **`BurnerRunning` of `Status`** is off while the burner heats hot water, on 12.00 as on 03.15. Use `Flame` to know whether the burner is on.
 - **New in 4.12.1, compatible with 4.12.0:** no message, field or write is added, renamed, retyped or removed. One description and the questions change.
   **WTC-A 03.15 (`ga315`):** [BoomWizardry](https://github.com/BoomWizardry) compared `Counters` (I40, I41) and `PumpSpeedMin` (P42) with the display of a WTC 25-A: they agree. `BurnerStarts` reads up to 3 below I40, as it moves in steps of 4, and should return to 0 after 1020.
   **`UserSettings` of the same boiler** are its own settings. With a remote control connected they are for emergency operation only, and the display hides them: the setpoints in force are those of the remote control.
@@ -1319,7 +1320,8 @@ reviews from their own installations; what they provided is marked as third-part
   paths in 4.1.0, and the grouped reads of the three counter pairs, alternate paths in 4.2.0 ([issue 2](https://github.com/B-o-r-i-s-M/Weishaupt-WTC-OB-ebusd-Home-Assistant/issues/2)).
 - [RobinSkoge](https://github.com/RobinSkoge): the first reads of the memory of a WTC 15-A with
   automat software 12.00, compared with its status broadcast, which corrected the description of
-  the status bit `burnerrunning`
+  the status bit `burnerrunning`; then the raw bytes of 15 hours in heating and hot water, and its stored settings
+  beside the panel, which confirmed 29 of them, the flue gas temperature and the changeover valve
   ([issue 17](https://github.com/aghulas/weishaupt-ebus/issues/17)).
 - [guido4096](https://github.com/guido4096): the scan answers and two bus logs of a WTC-60
   (automat software 12.00) with three mixed circuits and a WCM-COM, which became a bench profile;
