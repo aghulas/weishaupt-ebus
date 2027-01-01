@@ -6,7 +6,7 @@ A new first number means that names or types change. Every 4.x can replace the 4
 
 ## 5.x
 
-- **5.0.0** (not released): names and values that were wrong or bare numbers change, on gas boilers WTC-A, oil boilers WTC-OB, and in two messages between the devices. The boiler boost offset of the system manager and the heating modules can be written. Otherwise nothing changes for a WTC-GB with its manager and room units, in what Home Assistant shows. **Check** first that the bridge is 0.7.0 or later and the integration 2.17.0 or later; then take ebusd's files and the metadata of the same version.
+- **5.0.0** (not released): names and values that were wrong or bare numbers change, on gas boilers WTC-A, oil boilers WTC-OB, and in two messages between the devices. The boiler boost offset of the system manager and the heating modules, and the order of two boilers, can be written. Otherwise nothing changes for a WTC-GB with its manager and room units, in what Home Assistant shows. **Check** first that the bridge is 0.7.0 or later and the integration 2.17.0 or later; then take ebusd's files and the metadata of the same version.
 
 ## 4.x
 

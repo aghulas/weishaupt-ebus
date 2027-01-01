@@ -3,6 +3,7 @@
 One setting the definitions only read, `BoilerMCBoostTemp` (register `ed 11`), written at `50`, `51` and `52`: changed by 0.5 K, read back, set back, read back. All three took it. On the same day the function of the input H1 of room unit 3 was set to its second value, with a visible effect. In the evening, with the burners off, the two places of each boiler sequence of the manager were swapped and set back: taken too.
 
 **In the definitions (from 5.0.0):** `BoilerMCBoostTemp` of `em1`, `em2` and `em3` has a write line at the level `install`, 0 to 20 K in steps of 0.5 K: the range of the same setting of the room units (83277504 p. 60). `em4` to `em8` stay read only.
+`BoilerSequence1First`, `BoilerSequence1Second`, `BoilerSequence2First` and `BoilerSequence2Second` of `ka` have one too, at the same level, with the two values written here, A and B: for a cascade of two boilers.
 
 ## Equipment
 

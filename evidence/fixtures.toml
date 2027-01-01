@@ -1193,6 +1193,25 @@ readings = [
   { message = "BoilerMCBoostTemp", master = "d4 11 01 0a 00", slave = "", expect = { value = 1.0 } },
 ]
 
+# write-tests-5-2027-01-01: the boiler sequences, each swapped and set back
+[[block]]
+evidence = "write-tests-5-2027-01-01"
+date = "2027-01-01"
+circuit = "ka"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "BoilerSequence2First", master = "7c d4 fd 00 00", slave = "", expect = { value = "A" } },
+  { message = "BoilerSequence2Second", master = "28 d5 fd 01 00", slave = "", expect = { value = "B" } },
+  { message = "BoilerSequence2First", master = "20 d4 fd 01 00", slave = "", expect = { value = "B" } },
+  { message = "BoilerSequence2Second", master = "74 d5 fd 00 00", slave = "", expect = { value = "A" } },
+  { message = "BoilerSequence1First", master = "d0 ca fd 01 00", slave = "", expect = { value = "B" } },
+  { message = "BoilerSequence1Second", master = "84 cb fd 00 00", slave = "", expect = { value = "A" } },
+  { message = "BoilerSequence1First", master = "8c ca fd 00 00", slave = "", expect = { value = "A" } },
+  { message = "BoilerSequence1Second", master = "d8 cb fd 01 00", slave = "", expect = { value = "B" } },
+]
+
 # write-tests-5-2027-01-01: input H1 of room unit 3 set to the normal level
 [[block]]
 evidence = "write-tests-5-2027-01-01"

@@ -345,6 +345,10 @@ the workbench.
 | Circuits | Message | Values | Step | Unit | Source | Level |
 |---|---|---|---|---|---|---|
 | ka | `BlockingTime` | 0 to 30 | 1 | min | `ff` | `install` |
+| ka | `BoilerSequence1First` | A, B |  |  | `ff` | `install` |
+| ka | `BoilerSequence1Second` | A, B |  |  | `ff` | `install` |
+| ka | `BoilerSequence2First` | A, B |  |  | `ff` | `install` |
+| ka | `BoilerSequence2Second` | A, B |  |  | `ff` | `install` |
 | ka | `CalorifierExcessTemp` | 0 to 10 | 0.5 | K | `ff` | `install` |
 | ka | `CalorifierSwitchDiff` | 1 to 7 | 0.5 | K | `ff` | `install` |
 | ka | `ChangeOverTime` | 0 to 250 | 1 | h | `ff` | `install` |
@@ -816,7 +820,7 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
-- **5.0.0 is not compatible with 4.13.1:** names, values and the place of fields change. Three writes are added, none is removed.
+- **5.0.0 is not compatible with 4.13.1:** names, values and the place of fields change. Seven writes are added, none is removed.
   **Before you install it**, update the bridge (0.7.0 or later) and the integration (2.17.0 or later); older ones refuse it or read it wrongly. Then take the CSV files and the metadata **of the same version**:
   a field is added in the middle of `HcMode`, and with files of two versions a client may read the flow temperature as the outside temperature. The add-on brings both together.
   **Who notices:** owners of a WTC-A or a WTC-OB, and anyone whose scripts read MQTT or ebusd by name. Home Assistant keeps the entity and the history of what is renamed.
@@ -852,6 +856,8 @@ The history of every release is in
   The same names hold for `ob_2` to `ob_5`. An automation that compares one of these values must be changed: `GasValve2Check`, or 650 for A35.
   **New writes:** the boiler boost offset `BoilerMCBoostTemp` of `em1`, `em2` and `em3`, 0 to 20 K, at the level `install`, as on the room units. Each was changed and set back on the bus. No effect was seen in the minute it stood:
   a room unit holds the same setting, and which copy the regulation uses is not known.
+  **The order of the boilers** (533, 534): `BoilerSequence1First`, `BoilerSequence1Second`, `BoilerSequence2First` and `BoilerSequence2Second` of `ka`, A or B, at the level `install`, for a cascade of two boilers. Swap them in pairs: write the first place, then the second at once; in between both name the same boiler.
+  The first place of sequence 2 has no value while `SequenceChange` is `Sequence1`: change it while `SequenceChange` is `ByTime`, as in the test. Each was changed and set back with the burners off; the effect on the order of the starts was not seen.
   **Phases of the WTC-A:** two manuals of the series differ. In two logs of several hours, on 03.15 and 12.00, phase 8 came 22 times, always right after the flame, with both gas valves closed: a post-purge.
   **Fault numbers of the system manager and the room units:** the metadata no longer names the list of the WTC-GB for every installation, only the list for each type of boiler (`boiler_code_lists`, from 4.7.1).
 - **New in 4.13.1, compatible with 4.13.0:** nothing is added, renamed, retyped or removed, and no write is added. Two descriptions change, in the CSV files of all languages.
