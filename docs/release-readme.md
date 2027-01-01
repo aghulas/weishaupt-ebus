@@ -394,6 +394,7 @@ the workbench.
 | em1, fs1, fs2, fs3 | `SupplyMinTemp` | 8 to 82 | 0.5 | °C | `ff` | `install` |
 | em2, em3 | `CirculationReturnSetTemp` | 8 to 60 | 0.5 | °C | `ff` | `install` |
 | em2, em3 | `FrostProtectionTemp` | -10 to 10 | 0.5 | °C | `ff` | `install` |
+| em2, em3 | `InputH1Function` | StandbyFrostProtection, HeatSourceLock, CirculationRequest |  |  | `ff` | `install` |
 | em2, em3 | `MaxDHWChargingTime` | 0 to 180 | 10 | min | `ff` | `install` |
 | em2, em3 | `MixerParameter` | 1 to 24 | 1 | K | `ff` | `install` |
 | em2, em3 | `NormalSupplyTemp` | 8 to 85 | 0.5 | °C | `ff` | `install` |
@@ -820,7 +821,7 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
-- **5.0.0 is not compatible with 4.13.1:** names, values and the place of fields change. Seven writes are added, none is removed.
+- **5.0.0 is not compatible with 4.13.1:** names, values and the place of fields change. Nine writes are added, none is removed.
   **Before you install it**, update the bridge (0.7.0 or later) and the integration (2.17.0 or later); older ones refuse it or read it wrongly. Then take the CSV files and the metadata **of the same version**:
   a field is added in the middle of `HcMode`, and with files of two versions a client may read the flow temperature as the outside temperature. The add-on brings both together.
   **Who notices:** owners of a WTC-A or a WTC-OB, and anyone whose scripts read MQTT or ebusd by name. Home Assistant keeps the entity and the history of what is renamed.
@@ -856,6 +857,7 @@ The history of every release is in
   The same names hold for `ob_2` to `ob_5`. An automation that compares one of these values must be changed: `GasValve2Check`, or 650 for A35.
   **New writes:** the boiler boost offset `BoilerMCBoostTemp` of `em1`, `em2` and `em3`, 0 to 20 K, at the level `install`, as on the room units. Each was changed and set back on the bus. No effect was seen in the minute it stood:
   a room unit holds the same setting, and which copy the regulation uses is not known.
+  **Input H1 of the heating modules:** `InputH1Function` of `em2` and `em3` (P402), at the level `install`. Each took a new value and was set back; what it does on a module that runs a heating circuit was not seen.
   **The order of the boilers** (533, 534): `BoilerSequence1First`, `BoilerSequence1Second`, `BoilerSequence2First` and `BoilerSequence2Second` of `ka`, A or B, at the level `install`, for a cascade of two boilers. Swap them in pairs: write the first place, then the second at once; in between both name the same boiler.
   The first place of sequence 2 has no value while `SequenceChange` is `Sequence1`: change it while `SequenceChange` is `ByTime`, as in the test. Each was changed and set back with the burners off; the effect on the order of the starts was not seen.
   **Phases of the WTC-A:** two manuals of the series differ. In two logs of several hours, on 03.15 and 12.00, phase 8 came 22 times, always right after the flame, with both gas valves closed: a post-purge.

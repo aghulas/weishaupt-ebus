@@ -5,7 +5,7 @@ the manager. 15 were changed over the bus, read back changed, and set back. Chan
 
 **In the definitions (after 4.8.0)**, by the owner's decision of the same day, 12 of the 15 have a write line, all at the level `install`: the seven of `ka`, `HeatingCircuitType` of `fs1`, `fs2` and `fs3`, `InputH1Function` of `fs1` and `fs3`.
 The lists are those of the vendor tool (section "Lists"); the mode of the manager is written with 1, 5 and 11 only. `InputH1Function` of `fs2` is read there and written on `fs1` (`shared_with`).
-`InputH1Function` of `em2` and `em3` stays read only: whether it does anything on such a module is not known.
+`InputH1Function` of `em2` and `em3` has one too from 5.0.0, at the same level; whether it does anything on a module that runs a heating circuit is still not known.
 
 ## Equipment
 

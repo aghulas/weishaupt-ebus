@@ -1193,6 +1193,32 @@ readings = [
   { message = "BoilerMCBoostTemp", master = "d4 11 01 0a 00", slave = "", expect = { value = 1.0 } },
 ]
 
+# write-tests-3-2026-12-27: the writes, the change and the way back
+[[block]]
+evidence = "write-tests-3-2026-12-27"
+date = "2026-12-27"
+circuit = "em2"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "InputH1Function", master = "24 65 0a 01 00", slave = "", expect = { value = "HeatSourceLock" } },
+  { message = "InputH1Function", master = "78 65 0a 00 00", slave = "", expect = { value = "StandbyFrostProtection" } },
+]
+
+# write-tests-3-2026-12-27: the writes, the change and the way back
+[[block]]
+evidence = "write-tests-3-2026-12-27"
+date = "2026-12-27"
+circuit = "em3"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "InputH1Function", master = "24 65 0a 01 00", slave = "", expect = { value = "HeatSourceLock" } },
+  { message = "InputH1Function", master = "78 65 0a 00 00", slave = "", expect = { value = "StandbyFrostProtection" } },
+]
+
 # write-tests-5-2027-01-01: the boiler sequences, each swapped and set back
 [[block]]
 evidence = "write-tests-5-2027-01-01"
