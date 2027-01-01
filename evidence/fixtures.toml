@@ -1115,6 +1115,19 @@ readings = [
   { message = "GradientCurve", master = "4c 0e 01 d2 00", slave = "", expect = { value = 21.0 } },
 ]
 
+# sequence-change-hidden-settings-2026-12-28: two settings without a value while the sequence is fixed
+[[block]]
+evidence = "sequence-change-hidden-settings-2026-12-28"
+date = "2026-12-28"
+circuit = "ka"
+where = "row"
+readings = [
+  { message = "ChangeOverTime", master = "3d ec fd", slave = "00 80", expect = { value = "-" }, case = "not-available", note = "SequenceChange on Sequence1" },
+  { message = "BoilerSequence2First", master = "e9 d4 fd", slave = "00 80", expect = { value = "-" }, case = "not-available", note = "SequenceChange on Sequence1" },
+  { message = "BoilerSequence2First", master = "e9 d4 fd", slave = "01 00", expect = { value = "B" } },
+  { message = "BoilerSequence2Second", master = "b5 d5 fd", slave = "00 00", expect = { value = "A" } },
+]
+
 # write-tests-4-2026-12-28: the hot-water differential of a room unit, the change and the way back
 [[block]]
 evidence = "write-tests-4-2026-12-28"
