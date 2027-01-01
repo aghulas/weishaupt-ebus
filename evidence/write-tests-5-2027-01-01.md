@@ -18,7 +18,7 @@ As in the sessions before, a program that can send only the telegrams of its tab
 | 18:05:26 | `em2` BoilerMCBoostTemp | `ed 11 01` | `14 00` 2.0 | `80 11 01 19 00` 2.5 | `00` | `19 00` | `a8 11 01 14 00` | `00` | `14 00` | 7 unchanged |
 | 18:07:00 | `em3` BoilerMCBoostTemp | `ed 11 01` | `0a 00` 1.0 | `a4 11 01 0f 00` 1.5 | `00` | `0f 00` | `d4 11 01 0a 00` | `00` | `0a 00` | 5 unchanged |
 
-Times are those at which a line was finished. The 65 settings watched held their values at 18:02:19, before the first line, and at 18:07:21, after the last.
+Times are those at which a line was finished. The 65 settings watched held their values at 18:02:19, before the first line, and at 18:07:21, after the last. At 18:19, 12 minutes after the last write, the three and 58 others were as before.
 
 **No effect was seen.** `HeatDemandTemp` of the manager read `a6 02` (67.8) before, during and after each of the three. The room units hold the same setting in registers of their own, and they were not touched: which copy the regulation uses is not established.
 
