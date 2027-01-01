@@ -2,7 +2,7 @@
 
 One setting the definitions only read, `BoilerMCBoostTemp` (register `ed 11`), written at `50`, `51` and `52`: changed by 0.5 K, read back, set back, read back. All three took it. On the same day the function of the input H1 of room unit 3 was set to its second value, with a visible effect.
 
-**In the definitions:** no write line yet for `BoilerMCBoostTemp` of `em1`, `em2` and `em3`.
+**In the definitions (from 5.0.0):** `BoilerMCBoostTemp` of `em1`, `em2` and `em3` has a write line at the level `install`, 0 to 20 K in steps of 0.5 K: the range of the same setting of the room units (83277504 p. 60). `em4` to `em8` stay read only.
 
 ## Equipment
 
@@ -37,6 +37,6 @@ The circuit pump started. So value 2 imposes the normal level while the contact 
 ## Not verified
 
 - An effect of the boost offset of the modules: each test value stood for about a minute, and only the copy of the module was changed.
-- The ends of its range; only 1.0 to 2.5 were written.
+- The ends of its range; only 1.0 to 2.5 were written. The range is that of the room units, not of a form for the modules.
 - Value 1 of `InputH1Function`.
 - The lines on the boiler sequences of the manager, prepared for this session: they want the burners off, and were not run.

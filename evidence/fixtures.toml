@@ -1154,6 +1154,57 @@ readings = [
   { message = "DHWSwitchDiff", master = "f7 40 01 e2 ff", slave = "", expect = { value = -3.0 } },
 ]
 
+# write-tests-5-2027-01-01: the boiler boost offset, the change and the way back
+[[block]]
+evidence = "write-tests-5-2027-01-01"
+date = "2027-01-01"
+circuit = "em1"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "BoilerMCBoostTemp", master = "80 11 01 19 00", slave = "", expect = { value = 2.5 } },
+  { message = "BoilerMCBoostTemp", master = "a8 11 01 14 00", slave = "", expect = { value = 2.0 } },
+]
+
+# write-tests-5-2027-01-01: the boiler boost offset, the change and the way back
+[[block]]
+evidence = "write-tests-5-2027-01-01"
+date = "2027-01-01"
+circuit = "em2"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "BoilerMCBoostTemp", master = "80 11 01 19 00", slave = "", expect = { value = 2.5 } },
+  { message = "BoilerMCBoostTemp", master = "a8 11 01 14 00", slave = "", expect = { value = 2.0 } },
+]
+
+# write-tests-5-2027-01-01: the boiler boost offset, the change and the way back
+[[block]]
+evidence = "write-tests-5-2027-01-01"
+date = "2027-01-01"
+circuit = "em3"
+type = "write"
+qq = "ff"
+where = "row"
+readings = [
+  { message = "BoilerMCBoostTemp", master = "a4 11 01 0f 00", slave = "", expect = { value = 1.5 } },
+  { message = "BoilerMCBoostTemp", master = "d4 11 01 0a 00", slave = "", expect = { value = 1.0 } },
+]
+
+# write-tests-5-2027-01-01: input H1 of room unit 3 set to the normal level
+[[block]]
+evidence = "write-tests-5-2027-01-01"
+date = "2027-01-01"
+circuit = "fs3"
+type = "write"
+qq = "ff"
+where = "text"
+readings = [
+  { message = "InputH1Function", master = "6c 5b 0a 02 00", slave = "", expect = { value = "NormalLevel" } },
+]
+
 # hot-water-start-2026-12-27: day and time of the legionella charge, changed and set back; source ff
 [[block]]
 evidence = "hot-water-start-2026-12-27"

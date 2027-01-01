@@ -407,7 +407,7 @@ the workbench.
 | em2, em3 | `SupplyMaxTemp` | 8 to 82 | 0.5 | °C | `31` | `install` |
 | em2, em3 | `SupplyMinTemp` | 8 to 82 | 0.5 | °C | `31` | `install` |
 | em3 | `SetbackSupplyTemp` | 8 to 80 | 0.5 | °C | `ff` | `install` |
-| fs1, fs2, fs3 | `BoilerMCBoostTemp` | 0 to 20 | 0.5 | K | `ff` | `install` |
+| em1, em2, em3, fs1, fs2, fs3 | `BoilerMCBoostTemp` | 0 to 20 | 0.5 | K | `ff` | `install` |
 | fs1, fs3 | `BuildingConstruction` | Heavy, Light |  |  | `ff` | `install` |
 | fs1, fs2, fs3 | `ControlVariation` | ConstantFlow, Outside, OutsideAndRoom, Room |  |  | `ff` | `install` |
 | fs1, fs2, fs3 | `DHWLoadingPriority` | Priority, Sliding, Parallel |  |  | `ff` | `install` |
@@ -742,11 +742,11 @@ Counts, and where each comes from:
   folders, the Wolf and general files included.
 - **@META_COUNT@ messages** in the metadata file: the Weishaupt messages by name, a read and a write line of
   the same name counting once.
-- **Written: 192 settings** of `15.w.ka`, `35.w.fs1`, `75.w.fs2`, `f5.w.fs3`, `50.w.em1`,
-  `51.w.em2` and `52.w.em3` (138 numbers, 51 choices, 3 times of day; the six holiday dates of `fs2` counted), **252 program slots** (the five programs of
+- **Written: 195 settings** of `15.w.ka`, `35.w.fs1`, `75.w.fs2`, `f5.w.fs3`, `50.w.em1`,
+  `51.w.em2` and `52.w.em3` (141 numbers, 51 choices, 3 times of day; the six holiday dates of `fs2` counted), **252 program slots** (the five programs of
   `35.w.fs1` and of `f5.w.fs3`, the hot-water and circulation programs of `50.w.em1`) and the
   date and time broadcast. Each setting was changed on the test installation, read back with the
-  new value and restored: 93 up to 4.8.0, by one step, and 97 on 2026-12-27 and 2 on 2026-12-28, to one other value,
+  new value and restored: 93 up to 4.8.0, by one step, 97 on 2026-12-27, 2 on 2026-12-28 and 3 on 2027-01-01, to one other value,
   by a program that sends only the telegrams of its table through ebusd; for the programs, one slot of each of
   the 12 was, the others follow the same register scheme. The writes up to 4.8.0 went through ebusd with
   the files loaded, which sent each telegram only after matching it to a write line of the files.
@@ -816,7 +816,7 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
-- **5.0.0 is not compatible with 4.13.1:** names, values and the place of fields change. No write is added or removed.
+- **5.0.0 is not compatible with 4.13.1:** names, values and the place of fields change. Three writes are added, none is removed.
   **Before you install it**, update the bridge (0.7.0 or later) and the integration (2.17.0 or later); older ones refuse it or read it wrongly. Then take the CSV files and the metadata **of the same version**:
   a field is added in the middle of `HcMode`, and with files of two versions a client may read the flow temperature as the outside temperature. The add-on brings both together.
   **Who notices:** owners of a WTC-A or a WTC-OB, and anyone whose scripts read MQTT or ebusd by name. Home Assistant keeps the entity and the history of what is renamed.
@@ -850,6 +850,8 @@ The history of every release is in
   | `ob/ParameterA43` | `ob/FlueGasDamperMaxRunTime` | 25 → 25 s |
 
   The same names hold for `ob_2` to `ob_5`. An automation that compares one of these values must be changed: `GasValve2Check`, or 650 for A35.
+  **New writes:** the boiler boost offset `BoilerMCBoostTemp` of `em1`, `em2` and `em3`, 0 to 20 K, at the level `install`, as on the room units. Each was changed and set back on the bus. No effect was seen in the minute it stood:
+  a room unit holds the same setting, and which copy the regulation uses is not known.
   **Phases of the WTC-A:** two manuals of the series differ. In two logs of several hours, on 03.15 and 12.00, phase 8 came 22 times, always right after the flame, with both gas valves closed: a post-purge.
   **Fault numbers of the system manager and the room units:** the metadata no longer names the list of the WTC-GB for every installation, only the list for each type of boiler (`boiler_code_lists`, from 4.7.1).
 - **New in 4.13.1, compatible with 4.13.0:** nothing is added, renamed, retyped or removed, and no write is added. Two descriptions change, in the CSV files of all languages.
