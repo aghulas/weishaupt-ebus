@@ -1,7 +1,7 @@
 # WTC 15-A (automat 12.00): raw reads in four states, and the stored settings beside the panel
 
 Third-party data by RobinSkoge, whose reads may be added and credited (2026-12-23), from a [comment](https://github.com/aghulas/weishaupt-ebus/issues/17#issuecomment-8262979405) of 2026-12-31 on
-aghulas/weishaupt-ebus#17. Nothing was read or sent by this project. "Counted by the owner" marks what rests on the owner's own count over all passes: only the bytes below are on record.
+aghulas/weishaupt-ebus#17. Nothing was read or sent by this project. "Counted by the owner" marks what rests on the owner's own count over all passes; their log, published on 2027-01-01, is read further down.
 
 ## What
 
@@ -54,6 +54,17 @@ The boiler of [wtc15a-sw1200-third-party-reads.md](wtc15a-sw1200-third-party-rea
   test it, and the bit stays unnamed. A second value of P23 agrees: on a WTC 15-A with software 03.15 and P23 = 1
   ([record](wtc15a-sw0315-forum-2026-12-22.md)) the bit is clear in a broadcast at 3 °C. One telegram, on another software version.
 
+## The log of the 209 passes
+
+Published by the owner on 2027-01-01 ([comment](https://github.com/aghulas/weishaupt-ebus/issues/17#issuecomment-8281138835), [gist](https://gist.github.com/RobinSkoge/641b23f99edc545bba91fc7dbb0d658a)): each pass has the status broadcast from just before the reads, the reads, and ebusd's `grab`. Times are local. Five reads failed, none of `AutomatDemandBits`.
+Counted again here, without the try-out pass at the head of the file.
+
+- **Bit `40` of status byte 3 and bit `01` of RAM `0x21`** agree in 207 passes. The two others (19:22:53, 19:28:25) are a burner stop and a start between the broadcast and the read; the next broadcast agreed. The bit goes off with the flow at 34 to 35 °C and on again at 27 to 29 °C in the runs at setpoint 31: it follows the burner cycle, off in each pause.
+  Off in the 7 passes with the burner on for hot water. No vendor symbol for bit `01` is on record and no field is defined for it.
+- **Before the flame.** At 18:25:39 (phase 0) and 18:46:12 (phase 2) bit `40` is on with the flame and gas valve bits of byte 2 off. At 18:25:39 bit `01` was read on with the flame bit of RAM `0x27` off. The flame is on with bit `40` off in the 7 hot-water passes only.
+- **Bit `10` of byte 3** is bit `10` of RAM `0x22` in all 209 passes: set with the outside temperature byte of `03 01 5f` at 3 or 4, clear from 5 to 8.
+- **Phases** in the broadcasts: 0, 2, 6, 8 and 13. Neither 7 nor 9.
+
 ## Stored settings
 
 | Message | Request | Answer |
@@ -74,7 +85,7 @@ The boiler of [wtc15a-sw1200-third-party-reads.md](wtc15a-sw1200-third-party-rea
 
 ## Not verified
 
-- No log of the 209 passes is on record, and no panel value has its bytes and its time beside it, except as the owner reports them.
+- The log carries no panel value: none has its bytes and its time beside it, except as the owner reports them.
 - Which valve command a boiler with a charging pump at the output MFA gives on this software.
 - Flue gas temperature below 0 °C or without a sensor.
 - `inputh1` reads on with nothing connected to H1, P15 being 1: not explained. `inputh2` off fits an open contact (P17 3, a floor heating thermostat that had not tripped).

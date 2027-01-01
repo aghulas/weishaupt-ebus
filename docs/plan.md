@@ -80,7 +80,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 - Tool 4 has run on a simulated bus only. The first real trial is the owner's, in January, on `RoomNormalTemp` of `fs3`.
 
-- Open on 12.00: h044 to h047, h049, h050 and h055 have bytes and no panel value; a log from before a start to after a stop, for what bit `40` of the status does before the flame, whether it goes with bit `01` of RAM `0x21`, and for the phases 7 to 9; bit `10` of byte 3 against P23.
+- Open on 12.00: h044 to h047, h049, h050 and h055 have bytes and no panel value; the phases 7 and 9; bit `10` of byte 3 against P23. The log of 2027-01-01 answers the rest: bit `40` of the status comes on before the flame and goes with bit `01` of RAM `0x21` through each burner cycle for heating.
 
 ### Definitions 4.12.1: released 2026-12-31
 
