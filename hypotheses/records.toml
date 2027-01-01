@@ -792,12 +792,12 @@ batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatStandby"
 memory = { area = "ram", address = 0x20, length = 1, mask = 0x02 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
-claim = "RAM byte 0x20 of the gas automat 12.xx holds standby flag (vendor symbol ESTANDBY) (mask 0x02), as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
+claim = "RAM byte 0x20 of the gas automat 12.xx holds standby flag (vendor symbol ESTANDBY) (mask 0x02), as the vendor tool's symbol file 0012366 places it; answered on one WTC 15-A, not established."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-20-estandby: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports off, read once with the burner off, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc15a-sw1200-raw-states-2026-12-29.md", answer = "00 74", note = "WTC 15-A 12.00, its owner, 2026-12-28 and 29: the claimed bit off in all four states, 74 and 50 in heating, 70 and 30 in hot water, burner on and off" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
@@ -810,12 +810,12 @@ batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatDemandBits"
 memory = { area = "ram", address = 0x21, length = 1, mask = 0x0e }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
-claim = "RAM byte 0x21 of the gas automat 12.xx holds hot-water demand (mask 0x02); winter operation, off = summer (vendor symbol WI_SO) (mask 0x04); chimney sweep (vendor symbol TKKB) (mask 0x08), as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
+claim = "RAM byte 0x21 of the gas automat 12.xx holds hot-water demand (mask 0x02); winter operation, off = summer (vendor symbol WI_SO) (mask 0x04); chimney sweep (vendor symbol TKKB) (mask 0x08), as the vendor tool's symbol file 0012366 places it; answered on one WTC 15-A, not established."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-21-ww_anf, wtc-0012366-ram-21-wi_so, wtc-0012366-ram-21-tkkb: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the answer and values, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc15a-sw1200-raw-states-2026-12-29.md", answer = "00 f6", note = "WTC 15-A 12.00, its owner, 2026-12-28 and 29: bit 02 set with the burner on for hot water only: 55 and 74 in heating, f6 and 54 in hot water" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
@@ -828,12 +828,12 @@ batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatReleaseBits"
 memory = { area = "ram", address = 0x22, length = 1, mask = 0x64 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
-claim = "RAM byte 0x22 of the gas automat 12.xx holds heating release (mask 0x04); flag of the vendor symbol ThFrS_HZ (heating), meaning not known (mask 0x20); flag of the vendor symbol ThFrS_WW (hot water), meaning not known (mask 0x40), as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
+claim = "RAM byte 0x22 of the gas automat 12.xx holds heating release (mask 0x04); flag of the vendor symbol ThFrS_HZ (heating), meaning not known (mask 0x20); flag of the vendor symbol ThFrS_WW (hot water), meaning not known (mask 0x40), as the vendor tool's symbol file 0012366 places it; answered on one WTC 15-A, not established."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-22-hz_frei, wtc-0012366-ram-22-thfrs_hz, wtc-0012366-ram-22-thfrs_ww: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the heating release on and the two other bits off in 107 reads, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc15a-sw1200-raw-states-2026-12-29.md", answer = "00 85", note = "WTC 15-A 12.00, its owner, 2026-12-28 and 29: 85 in heating, 95 in hot water; bit 10, not in the claim, was on at 4 °C outside or below" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
@@ -846,12 +846,12 @@ batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatInputs"
 memory = { area = "ram", address = 0x27, length = 1, mask = 0x0b }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
-claim = "RAM byte 0x27 of the gas automat 12.xx holds input H1 (mask 0x01); input H2 (vendor symbol WW_STOP) (mask 0x02); flame (mask 0x08), as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
+claim = "RAM byte 0x27 of the gas automat 12.xx holds input H1 (mask 0x01); input H2 (vendor symbol WW_STOP) (mask 0x02); flame (mask 0x08), as the vendor tool's symbol file 0012366 places it; answered on one WTC 15-A, not established."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-27-eh1, wtc-0012366-ram-27-ww_stop, wtc-0012366-ram-27-fl: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the answer and values, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc15a-sw1200-raw-states-2026-12-29.md", answer = "00 fd", note = "WTC 15-A 12.00, its owner, 2026-12-28 and 29: fd with the burner on, f5 off: the flame bit follows the status; H1 on with nothing connected, H2 off with its contact open" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
@@ -859,21 +859,22 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 
 [[hypothesis]]
 id = "h048"
-status = "open"
+status = "confirmed"
 batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatChangeoverValve"
 memory = { area = "ram", address = 0x28, length = 1, mask = 0x08 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
-claim = "RAM byte 0x28 of the gas automat 12.xx holds changeover valve, on = hot water, off = heating (vendor symbol PUWWANF) (mask 0x08), as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
+claim = "RAM byte 0x28 of the gas automat 12.xx holds changeover valve, on = hot water, off = heating (vendor symbol PUWWANF) (mask 0x08), as the vendor tool's symbol file 0012366 places it: the command, not the position of a valve."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-28-puwwanf: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the answer and values, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc15a-sw1200-raw-states-2026-12-29.md", answer = "00 1c", note = "WTC 15-A 12.00, its owner, 2026-12-28 and 29: 14 and 10 in heating, 1c and 18 in hot water, run-on included; I20 showed W with the bit on" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "its bytes and the panel value at the same moment, from the owner of such an automat, settle it; reports through the add-on's GitHub report" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw1200-raw-states-2026-12-29", by = "RobinSkoge", summary = "on in both hot-water states, off in both heating ones, as bit 80 of byte 3 of the status; by the owner's count in all passes; I20 W beside it" }
 
 [[hypothesis]]
 id = "h049"
@@ -882,12 +883,12 @@ batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatOutputs"
 memory = { area = "ram", address = 0x2b, length = 1, mask = 0x4f }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
-claim = "RAM byte 0x2b of the gas automat 12.xx holds gas valve 1 (mask 0x01); gas valve 2 (mask 0x02); output MFA (vendor symbol VV) (mask 0x04); output VA (vendor symbol VM) (mask 0x08); pump (mask 0x40), as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
+claim = "RAM byte 0x2b of the gas automat 12.xx holds gas valve 1 (mask 0x01); gas valve 2 (mask 0x02); output MFA (vendor symbol VV) (mask 0x04); output VA (vendor symbol VM) (mask 0x08); pump (mask 0x40), as the vendor tool's symbol file 0012366 places it; answered on one WTC 15-A, not established."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-2b-v1, wtc-0012366-ram-2b-v2, wtc-0012366-ram-2b-vv, wtc-0012366-ram-2b-vm, wtc-0012366-ram-2b-puhz: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the answer and values, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc15a-sw1200-raw-states-2026-12-29.md", answer = "00 63", note = "WTC 15-A 12.00, its owner, 2026-12-28 and 29: 63 and e3 with the burner on, 40 and c0 off: pump and both gas valves follow the status; the valves only seen together" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
@@ -900,12 +901,12 @@ batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatIgnition"
 memory = { area = "ram", address = 0x2c, length = 1, mask = 0x20 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
-claim = "RAM byte 0x2c of the gas automat 12.xx holds ignition (mask 0x20), as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
+claim = "RAM byte 0x2c of the gas automat 12.xx holds ignition (mask 0x20), as the vendor tool's symbol file 0012366 places it; answered on one WTC 15-A, not established."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-2c-ssza: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the answer and values, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc15a-sw1200-raw-states-2026-12-29.md", answer = "00 40", note = "WTC 15-A 12.00, its owner, 2026-12-28 and 29: 40 with the burner on, 01 off; the claimed bit not seen on" },
 ]
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
@@ -918,7 +919,7 @@ batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSeparatorByte"
 memory = { area = "ram", address = 0x5b, length = 1 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
+unread = { established = "AutomatFlueGasTemp", evidence = "wtc15a-sw1200-raw-states-2026-12-29", note = "no answer to this very request is on record with its bytes; the automat answers nine other one-byte RAM reads" }
 claim = "RAM byte 0x5b of the gas automat 12.xx holds raw byte (vendor symbol MENU_NR), as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-5b-menu_nr: symbol file 0012366, boiler window; the simulator did not answer these items" },
@@ -936,7 +937,7 @@ batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatOutsideTemp"
 memory = { area = "ram", address = 0x5f, length = 1 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
+unread = { established = "AutomatFlueGasTemp", evidence = "wtc15a-sw1200-raw-states-2026-12-29", note = "no answer to this very request is on record with its bytes; the automat answers nine other one-byte RAM reads" }
 claim = "RAM byte 0x5f of the gas automat 12.xx holds outside temperature, sensor B1, as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-5f-taussen: symbol file 0012366, boiler window; the simulator did not answer these items" },
@@ -949,21 +950,22 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 
 [[hypothesis]]
 id = "h053"
-status = "open"
+status = "confirmed"
 batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFlueGasTemp"
 memory = { area = "ram", address = 0x60, length = 1 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
-claim = "RAM byte 0x60 of the gas automat 12.xx holds flue gas temperature, as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
+claim = "RAM byte 0x60 of the gas automat 12.xx holds flue gas temperature, as the vendor tool's symbol file 0012366 places it."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-60-tabgas: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the answer and values, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc15a-sw1200-raw-states-2026-12-29.md", answer = "00 1d", note = "WTC 15-A 12.00, its owner, 2026-12-28 and 29: 29 °C; read and I31 agreed twice, at 29 and 54 °C" },
 ]
 expect = { range = [-40, 127], unit = "°C" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "its bytes and the panel value at the same moment, from the owner of such an automat, settle it; reports through the add-on's GitHub report" }
+outcome = { date = "2026-12-31", evidence = "wtc15a-sw1200-raw-states-2026-12-29", by = "RobinSkoge", summary = "29 and 54 beside I31 29 and 54; below 0 °C and without a sensor not seen" }
 
 [[hypothesis]]
 id = "h054"
@@ -972,7 +974,7 @@ batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatBufferTemp"
 memory = { area = "ram", address = 0x66, length = 1 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
+unread = { established = "AutomatFlueGasTemp", evidence = "wtc15a-sw1200-raw-states-2026-12-29", note = "no answer to this very request is on record with its bytes; the automat answers nine other one-byte RAM reads" }
 claim = "RAM byte 0x66 of the gas automat 12.xx holds buffer temperature, sensor B10, as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-66-anain4: symbol file 0012366, boiler window; the simulator did not answer these items" },
@@ -990,12 +992,12 @@ batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSupplyTemp"
 memory = { area = "ram", address = 0x68, length = 1 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
-claim = "RAM byte 0x68 of the gas automat 12.xx holds flow temperature of the eSTB sensor, as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
+claim = "RAM byte 0x68 of the gas automat 12.xx holds flow temperature of the eSTB sensor, as the vendor tool's symbol file 0012366 places it; answered on one WTC 15-A, not established."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-68-tvist: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the answer and values, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc15a-sw1200-raw-states-2026-12-29.md", answer = "00 22", note = "WTC 15-A 12.00, its owner, 2026-12-28 and 29: 34, 31, 68 and 68 °C against 33, 32, 68 and 71 in the status of the same pass; not compared with the panel" },
 ]
 expect = { range = [-40, 127], unit = "°C" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
@@ -4164,7 +4166,7 @@ batch = 10
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatIonisation"
 memory = { area = "ram", address = 0x61, length = 1 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
+unread = { established = "AutomatFlueGasTemp", evidence = "wtc15a-sw1200-raw-states-2026-12-29", note = "no answer to this very request is on record with its bytes; the automat answers nine other one-byte RAM reads" }
 claim = "RAM byte 0x61 of the gas automat 12.xx holds ionisation signal, raw; no answer with these bytes on record."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: two values set in this byte, both shown as claimed (12.00); no real automat" },
@@ -4180,7 +4182,7 @@ batch = 10
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFaultCode"
 memory = { area = "ram", address = 0x65, length = 1 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
+unread = { established = "AutomatFlueGasTemp", evidence = "wtc15a-sw1200-raw-states-2026-12-29", note = "no answer to this very request is on record with its bytes; the automat answers nine other one-byte RAM reads" }
 claim = "RAM byte 0x65 of the gas automat 12.xx holds current fault code; no answer with these bytes on record."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: two values set in this byte, both shown as claimed (12.00); no real automat" },
@@ -4196,7 +4198,7 @@ batch = 10
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatDHWTemp"
 memory = { area = "ram", address = 0x6a, length = 1 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
+unread = { established = "AutomatFlueGasTemp", evidence = "wtc15a-sw1200-raw-states-2026-12-29", note = "no answer to this very request is on record with its bytes; the automat answers nine other one-byte RAM reads" }
 claim = "RAM byte 0x6a of the gas automat 12.xx holds hot-water temperature; no answer with these bytes on record."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: two values set in this byte, both shown as claimed (12.00); no real automat" },
@@ -4212,7 +4214,7 @@ batch = 10
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSetpoints"
 memory = { area = "ram", address = 0x6e, length = 2 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
+unread = { established = "AutomatFlueGasTemp", evidence = "wtc15a-sw1200-raw-states-2026-12-29", note = "no answer to this very request is on record with its bytes; the automat answers nine other one-byte RAM reads" }
 claim = "RAM bytes 0x6e and 0x6f of the gas automat 12.xx hold flow setpoint; hot-water setpoint; no answer with these bytes on record."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: two values set in these bytes, both shown as claimed (12.00); no real automat" },
@@ -4228,7 +4230,7 @@ batch = 10
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFanSpeed"
 memory = { area = "ram", address = 0x70, length = 2 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
+unread = { established = "AutomatFlueGasTemp", evidence = "wtc15a-sw1200-raw-states-2026-12-29", note = "no answer to this very request is on record with its bytes; the automat answers nine other one-byte RAM reads" }
 claim = "RAM bytes 0x70 and 0x71 of the gas automat 12.xx hold set fan speed; actual fan speed, each byte times 30 in 1/min; no answer with these bytes on record."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: two values set in these bytes, both shown as claimed (12.00); no real automat" },
@@ -4244,7 +4246,7 @@ batch = 10
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatFanPWM"
 memory = { area = "ram", address = 0x77, length = 1 }
-unread = { established = "InstallerParameters", evidence = "wtc45a-third-party-data", note = "no answer of this automat to a RAM read is on record with its bytes (one owner reports answers, evidence/wtc15a-sw1200-third-party-reads.md); it answers the service in the established read, the 50 00 reads of EEPROM 0x10 to 0x47 behind the three memory dumps of a WTC 45-A" }
+unread = { established = "AutomatFlueGasTemp", evidence = "wtc15a-sw1200-raw-states-2026-12-29", note = "no answer to this very request is on record with its bytes; the automat answers nine other one-byte RAM reads" }
 claim = "RAM byte 0x77 of the gas automat 12.xx holds fan PWM signal, raw, 0.4 % a step; no answer with these bytes on record."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: two values set in this byte, both shown as claimed (12.00); no real automat" },

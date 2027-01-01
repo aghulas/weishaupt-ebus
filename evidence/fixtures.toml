@@ -4977,3 +4977,40 @@ readings = [
   { message = "InstallerParameters15", master = "e4 b2 20", slave = "00 1e 50 60 14 ff 00 00 1e 37 04 44 0f", expect = { firstbyte = 0, dhwloadtimemax = 30, separatorcontroldiff = 4, dhwsetbackreduction = "-15" } },
   { message = "InstallerParameters16", master = "e8 b2 2c", slave = "00 1c 19 00 c6 1a 28 60 28 09 78 9e 08", expect = { firstbyte = 0, gradientcurve = 12.5, specialleveltemp = 40, serviceinterval = "off", fluegassafetytemp = 120 } },
 ]
+
+# wtc15a-sw1200-raw-states-2026-12-29: a WTC 15-A (12.00), one pass in each of four states, and its stored settings,
+# 29 of them as on the panel. Third-party data.
+[[block]]
+evidence = "wtc15a-sw1200-raw-states-2026-12-29"
+date = "2026-12-29"
+circuit = "ga12"
+type = "passive"
+qq = "f1"
+where = "row"
+without = ["ka"]
+readings = [
+  { message = "Status", master = "01 06 7f 42 20 42 ff 80 00 08 88 05 1f", expect = { operatingphase = "BurnerInOperation", flame = "on", pump = "on", burnerrunning = "on", load = 32, supplytemp = 33.0, storagetemp = "-", dhwtemp = 64.0, outsidetemp = 8.0, supplysettemp = 31 }, case = "not-available", note = "heating, burner on" },
+  { message = "Status", master = "01 00 47 02 00 40 ff 80 00 08 8b 05 1f", expect = { operatingphase = "BurnerOff", flame = "off", burnerrunning = "off", load = 0, supplytemp = 32.0, supplysettemp = 31 }, note = "heating, burner pausing" },
+  { message = "Status", master = "01 06 7f 92 64 88 ff 60 00 04 bd 05 21", expect = { operatingphase = "BurnerInOperation", flame = "on", gasvalve1 = "on", gasvalve2 = "on", burnerrunning = "off", load = 100, supplytemp = 68.0, dhwtemp = 48.0, outsidetemp = 4.0, supplysettemp = 33 }, note = "hot water, burner on: the bit off with the flame on" },
+  { message = "Status", master = "01 00 47 92 14 8e ff 6e 00 04 bb 05 21", expect = { operatingphase = "BurnerOff", flame = "off", burnerrunning = "off", load = 20, supplytemp = 71.0, dhwtemp = 55.0, supplysettemp = 33 }, note = "just after hot water, burner off" },
+]
+[[block]]
+evidence = "wtc15a-sw1200-raw-states-2026-12-29"
+date = "2026-12-29"
+circuit = "ga12"
+where = "row"
+readings = [
+  { message = "AutomatChangeoverValve", master = "74 01 28", slave = "00 14", expect = { firstbyte = 0, changeovervalvedhw = "off" }, note = "heating, burner on" },
+  { message = "AutomatChangeoverValve", master = "74 01 28", slave = "00 10", expect = { firstbyte = 0, changeovervalvedhw = "off" }, note = "heating, burner pausing" },
+  { message = "AutomatChangeoverValve", master = "74 01 28", slave = "00 1c", expect = { firstbyte = 0, changeovervalvedhw = "on" }, note = "hot water, burner on" },
+  { message = "AutomatChangeoverValve", master = "74 01 28", slave = "00 18", expect = { firstbyte = 0, changeovervalvedhw = "on" }, note = "just after hot water, burner off" },
+  { message = "AutomatFlueGasTemp", master = "3c 01 60", slave = "00 4e", expect = { firstbyte = 0, fluegastemp = 78 }, note = "hot water, burner on" },
+  { message = "AutomatFlueGasTemp", master = "3c 01 60", slave = "00 1d", expect = { firstbyte = 0, fluegastemp = 29 }, note = "heating, burner on" },
+  { message = "InstallerParameters", master = "ef 92 17", slave = "00 4e 03 e5 6e 82 54 54 ff 03 28", expect = { firstbyte = 0, supplymaxtemp = 78, supplyswitchdiff = 3, pumprunonheating = 3, pumploadmin = 40 }, note = "all as on the panel" },
+  { message = "InstallerParameters2", master = "dd b2 19", slave = "00 e5 6e 82 54 54 ff 03 28 3c 64 0f ff", expect = { firstbyte = 0, burnerblockingtime = 5, gastype = "naturalGas", pumploadmax = 60 }, note = "all as on the panel" },
+  { message = "InstallerParameters3", master = "54 82 1c", slave = "00 54 54 ff 03 28 3c 64 0f ff", expect = { firstbyte = 0, loadmin = "33", loadmaxheating = "100", loadmaxdhw = "100" }, note = "all as on the panel" },
+  { message = "InstallerParameters8", master = "d8 b2 1c", slave = "00 54 54 ff 03 28 3c 64 0f ff 02 00 1e", expect = { firstbyte = 0, buildingtype = 0, pumpcontinuous = "off", dhwswitchdiff = "-7", pumploaddhw = 60, dhwboosttemp = 15, o2correction = 0.2, dhwloadtimemax = 30 }, note = "all as on the panel" },
+  { message = "InstallerParameters9", master = "ec b2 28", slave = "00 50 51 34 0f 8f 19 00 92 20 2b 61 3c", expect = { firstbyte = 0, separatorcontroldiff = 4, dhwsetbackreduction = "-15", gradientcurve = 12.5, outsidetempcorrection = 0, gasstartamount = 16.0, functionh2 = "EmergencyStop", frostprotectiontemp = "5", functionh1 = "HeatingReducedNormal", sensorspreadmax = "24", specialleveltemp = 60 }, note = "as on the panel, except P44, P53, A13 and P18, which it does not show" },
+  { message = "InstallerParameters10", master = "7c 82 34", slave = "00 32 78 d6 08 2d f0 51 11 d7", expect = { firstbyte = 0, serviceinterval = "5000", fluegassafetytemp = 120, ignitionload = "84", supplymintemp = 8, flowfluegasspreadmax = 45, supplygradientmax = "1", parametera12 = 0, o2correctionlow = "0.5", functionmfa = "LockoutSignal", functionva = "LockoutSignal" }, note = "as on the panel, except A7, A8, A9 and A12, which it does not show" },
+  { message = "InstallerParameters11", master = "a1 02 19", slave = "00 e5", expect = { firstbyte = 0, ebussupply = "on" }, note = "P71, not shown by the panel" },
+]

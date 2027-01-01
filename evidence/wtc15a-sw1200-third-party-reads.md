@@ -5,7 +5,7 @@
 Third-party data, read here only: one owner's report of 45 minutes of reads with the released
 definitions. **Counts and ranges as the owner reports them; no raw bytes are on record**, so
 nothing here is a fixture and no hypothesis is promoted by it. Nothing was sent to any bus for
-this record.
+this record. The bytes came on 2026-12-31: [wtc15a-sw1200-raw-states-2026-12-29.md](wtc15a-sw1200-raw-states-2026-12-29.md).
 
 Source: `aghulas/weishaupt-ebus#17`, opened 2026-12-22 by `RobinSkoge`, with a
 [second comment](https://github.com/aghulas/weishaupt-ebus/issues/17#issuecomment-8009645864) of
