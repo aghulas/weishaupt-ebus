@@ -32,7 +32,7 @@ Times are those at which a line was finished. The 65 settings watched held their
 | flow setpoint of the circuit | 18.1 | 59.8 |
 | heat demand | 20.1 | 61.8 |
 
-The circuit pump started. So value 2 imposes the normal level while the contact is closed, ahead of the operating mode and of the holiday. The setting was kept, at the request of the operator.
+The circuit pump started. So value 2 imposes the normal level while the contact is closed, ahead of the operating mode and of the holiday. The operator had the setting put back to 0 the same evening: read as 0 at 18:55, with a room setpoint of 8 and a heat demand of 22.2 again.
 
 ## Not verified
 
