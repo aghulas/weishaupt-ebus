@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="440" rx="12" fill="#f8fafc"/>
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Weishaupt eBUS Ecosystem (v2027.1.x / Definitions 5.0.0)</text>
+  <text x="480" y="54" text-anchor="middle" font-size="12" fill="#64748b">Recommended path: Weishaupt2MQTT add-on/container → MQTT → ha-weishaupt</text>
+
+  <!-- Column 1: Heating System -->
+  <g filter="url(#shadow)">
+    <rect x="24" y="82" width="185" height="250" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="24" y="82" width="185" height="34" rx="10" fill="#1e293b"/>
+    <rect x="24" y="106" width="185" height="10" fill="#1e293b"/>
+    <text x="116" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Heating System</text>
+
+    <rect x="38" y="130" width="157" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="116" y="149" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">Boilers (08, 18…)</text>
+    <text x="116" y="165" text-anchor="middle" font-size="10.5" fill="#78350f">WTC-GB · WTC-A · WTC-OB</text>
+
+    <rect x="38" y="184" width="157" height="44" rx="6" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/>
+    <text x="116" y="203" text-anchor="middle" font-size="12" font-weight="600" fill="#075985">Controllers</text>
+    <text x="116" y="219" text-anchor="middle" font-size="10.5" fill="#0369a1">WCM-KA · WCM-EM · WCM-FS</text>
+
+    <rect x="38" y="238" width="157" height="38" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+    <text x="116" y="256" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Solar Controllers</text>
+    <text x="116" y="270" text-anchor="middle" font-size="10" fill="#475569">WRSol 2.0 / 2.40 · WCM-SOL</text>
+
+    <rect x="38" y="286" width="157" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+    <text x="116" y="307" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">eBUS Adapter (USB / LAN)</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="209" y1="205" x2="251" y2="205" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="230" y="195" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">eBUS</text>
+  <text x="230" y="220" text-anchor="middle" font-size="9.5" fill="#64748b">ens / enh</text>
+
+  <!-- Column 2: Weishaupt2MQTT -->
+  <g filter="url(#shadow)">
+    <rect x="255" y="74" width="265" height="266" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+    <rect x="255" y="74" width="265" height="38" rx="10" fill="#0284c7"/>
+    <rect x="255" y="102" width="265" height="10" fill="#0284c7"/>
+    <text x="387" y="96" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Weishaupt2MQTT 2027.1.1</text>
+
+    <!-- ebusd box -->
+    <rect x="271" y="124" width="233" height="58" rx="6" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
+    <text x="387" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">ebusd v26.1-weishaupt.3</text>
+    <text x="387" y="159" text-anchor="middle" font-size="10.5" fill="#0c4a6e">Loopback 127.0.0.1:8888 (internal)</text>
+    <text x="387" y="173" text-anchor="middle" font-size="10" fill="#0369a1">Runtime [WCRC] checksum · composite reads</text>
+
+    <!-- definitions box -->
+    <rect x="271" y="192" width="233" height="54" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+    <text x="387" y="211" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Definitions weishaupt-5.0.0</text>
+    <text x="387" y="227" text-anchor="middle" font-size="10.5" fill="#065f46">CSV + metadata JSON (6 languages)</text>
+    <text x="387" y="240" text-anchor="middle" font-size="10" fill="#047857">Access levels: user · install · NOT_YET_CONFIRMED</text>
+
+    <!-- bridge box -->
+    <rect x="271" y="256" width="233" height="72" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+    <text x="387" y="275" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Python Bridge &amp; Write Guards</text>
+    <text x="387" y="291" text-anchor="middle" font-size="10.5" fill="#78350f">Polling · null for missing sensors · fault history</text>
+    <text x="387" y="305" text-anchor="middle" font-size="10.5" fill="#78350f">Rate limit · source addr (ff/31) · read-back</text>
+    <text x="387" y="319" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">Boiler guard (WTC-GB / WTC-A 03.15)</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="520" y1="205" x2="578" y2="205" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="549" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">MQTT</text>
+  <text x="549" y="220" text-anchor="middle" font-size="9.5" fill="#64748b">weishaupt/#</text>
+
+  <!-- Column 3: MQTT + Home Assistant -->
+  <g filter="url(#shadow)">
+    <rect x="582" y="82" width="128" height="250" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="582" y="82" width="128" height="34" rx="10" fill="#475569"/>
+    <rect x="582" y="106" width="128" height="10" fill="#475569"/>
+    <text x="646" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">MQTT Broker</text>
+
+    <text x="646" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Published</text>
+    <text x="646" y="159" text-anchor="middle" font-size="10" fill="#475569">bridge/state &amp; info</text>
+    <text x="646" y="174" text-anchor="middle" font-size="10" fill="#475569">bridge/metadata</text>
+    <text x="646" y="189" text-anchor="middle" font-size="10" fill="#475569">&lt;circuit&gt;/state</text>
+    <text x="646" y="204" text-anchor="middle" font-size="10" fill="#475569">&lt;circuit&gt;/program/*</text>
+    <text x="646" y="219" text-anchor="middle" font-size="10" fill="#475569">&lt;circuit&gt;/faults</text>
+
+    <line x1="598" y1="234" x2="694" y2="234" stroke="#e2e8f0" stroke-width="1"/>
+
+    <text x="646" y="254" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">Commands</text>
+    <text x="646" y="271" text-anchor="middle" font-size="10" fill="#78350f">&lt;circuit&gt;/set</text>
+    <text x="646" y="286" text-anchor="middle" font-size="10" fill="#78350f">&lt;circuit&gt;/installer/set</text>
+    <text x="646" y="301" text-anchor="middle" font-size="10" fill="#78350f">&lt;circuit&gt;/boiler/set</text>
+    <text x="646" y="316" text-anchor="middle" font-size="10" fill="#78350f">program/&lt;id&gt;/set</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="710" y1="205" x2="746" y2="205" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Column 4: ha-weishaupt -->
+  <g filter="url(#shadow)">
+    <rect x="750" y="82" width="186" height="250" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="1.5"/>
+    <rect x="750" y="82" width="186" height="34" rx="10" fill="#0369a1"/>
+    <rect x="750" y="106" width="186" height="10" fill="#0369a1"/>
+    <text x="843" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">ha-weishaupt 2027.1.3</text>
+
+    <rect x="764" y="128" width="158" height="44" rx="6" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/>
+    <text x="843" y="147" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0c4a6e">HA Devices &amp; Entities</text>
+    <text x="843" y="162" text-anchor="middle" font-size="10" fill="#0369a1">Sensors, numbers, selects, repairs</text>
+
+    <rect x="764" y="182" width="158" height="68" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="843" y="201" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Weishaupt Panel</text>
+    <text x="843" y="217" text-anchor="middle" font-size="10" fill="#475569">Overview &amp; Flow Chart</text>
+    <text x="843" y="231" text-anchor="middle" font-size="10" fill="#475569">Data Logger · Checks · Journal</text>
+    <text x="843" y="244" text-anchor="middle" font-size="10" fill="#475569">Snapshots · CSV / Print Report</text>
+
+    <rect x="764" y="260" width="158" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="843" y="279" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Dashboard Cards</text>
+    <text x="843" y="295" text-anchor="middle" font-size="10" fill="#475569">Installation Card</text>
+    <text x="843" y="309" text-anchor="middle" font-size="10" fill="#475569">Flow Chart · Weekly Program</text>
+  </g>
+
+  <!-- Bottom note: Direct ebusd alternative -->
+  <rect x="24" y="362" width="912" height="56" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 3"/>
+  <text x="42" y="385" font-size="12" font-weight="600" fill="#334155">Alternative (advanced): Direct ebusd mode</text>
+  <text x="42" y="403" font-size="11" fill="#475569">ha-weishaupt can also connect directly via TCP (port 8888) to ebusd v26.1-weishaupt.3 (or stock ebusd 26.1 for reading / non-boiler writes).</text>
+  <path d="M 387 340 L 387 356 L 843 356 L 843 336" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+</svg>

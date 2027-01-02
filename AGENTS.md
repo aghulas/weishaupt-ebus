@@ -3,7 +3,7 @@
 Read this file first, then `docs/plan.md` (what to do next) and `docs/upstream-checklist.md` (what a
 change must satisfy before it enters the fork, and before it is proposed upstream). A message whose
 meaning comes from the vendor's software alone goes to `weishaupt` as a hypothesis, at the ebusd
-user level `NOT_YET_CONFIRMED`: `docs/hypotheses.md`.
+user level `NOT_YET_CONFIRMED`: `docs/reference/hypotheses.md`.
 
 ## Goal
 
@@ -35,7 +35,7 @@ live in the forks, cloned under `repos/` (not versioned here, see `scripts/setup
 The Home Assistant integration (`aghulas/ha-weishaupt`) is a separate project and is out of scope.
 What it needs from here is one generated file per release, the metadata asset: its source is
 `metadata/weishaupt.toml` on `weishaupt` in the configuration fork, its format is in
-`docs/companion-contract.md` (with JSON Schemas under `schemas/`), and rules 3 and 4 apply to it
+`docs/reference/companion-contract.md` (with JSON Schemas under `schemas/`), and rules 3 and 4 apply to it
 as to a definition.
 
 ## Rules
@@ -50,14 +50,14 @@ as to a definition.
    with the vendor service tool). No evidence, no definition. One exception: a read-only
    hypothesis from the vendor's software may enter `weishaupt` at the ebusd user level
    `NOT_YET_CONFIRMED` on every line of its message, with its record in `hypotheses/`
-   (`docs/hypotheses.md`): no client sees it unless granted that level, and it has no write
+   (`docs/reference/hypotheses.md`): no client sees it unless granted that level, and it has no write
    line. The checks refuse an unleveled message without evidence, a leveled message that is not
    a hypothesis, and a hypothesis that writes. Promotion removes the level and adds the
    evidence record. The test channel (branch `weishaupt-test`, pre-releases
    `weishaupt-<x.y.z>-test.<n>`) retired with the transition release 4.0.0, the first stable
    release that carries its hypotheses at the level. A proven, read-only second path to a value
    a public message reads or receives enters at the level `service` on every line, naming its twin,
-   in its own circuit or another (`alternate` in the sidecar; `docs/hypotheses.md`, "Alternate paths").
+   in its own circuit or another (`alternate` in the sidecar; `docs/reference/hypotheses.md`, "Alternate paths").
 4. **Nothing site-specific.** No building, organisation or person names, no IP addresses, host names,
    credentials or serial numbers, in files, commit messages or pull request texts. Describe the test
    site only by its equipment. One exception: an outside contributor is credited by their public
@@ -86,7 +86,7 @@ as to a definition.
 4. Run `scripts/integrate.sh` (which runs `scripts/check.sh` with `METADATA=required` in a clean
    worktree) and `python3 -m unittest discover -s tests -v` when workbench scripts or schemas
    change. Fix until clean. `BENCH=1 scripts/integrate.sh` adds the test bench
-   (`docs/bench.md`): the installations of `bench/profiles/` run end to end on a simulated bus,
+   (`docs/reference/bench.md`): the installations of `bench/profiles/` run end to end on a simulated bus,
    with stock and fork ebusd, those the changed CSV files can reach (`BENCH=full`: all);
    `scripts/release.sh` runs it in full on the archive before any release (runs that passed on
    the same tree are cached).

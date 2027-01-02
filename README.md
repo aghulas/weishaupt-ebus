@@ -4,6 +4,8 @@ Workbench for eBUS message definitions of Weishaupt heating systems for
 [ebusd](https://github.com/john30/ebusd): they are published from a fork and proposed to the
 official project in parallel.
 
+![Weishaupt eBUS Ecosystem](docs/images/architecture.svg)
+
 **In Home Assistant**, the recommended way is the MQTT bridge
 [weishaupt2mqtt](https://github.com/aghulas/weishaupt2mqtt): one add-on (**Weishaupt2MQTT**, from
 the add-on repository `https://github.com/aghulas/ha-addons#weishaupt`) that holds ebusd, the
@@ -35,13 +37,13 @@ heating circuits 1 and 2), three heating circuits.
 
 ## What is here
 
-- `docs/plan.md` — current state, roadmap, conventions
-- `CHANGELOG.md` — release history in short; in full up to 4.11.0 in `docs/changelog-2026.md`
+- `docs/plan.md` — current state, roadmap, conventions (index in `docs/README.md`)
+- `CHANGELOG.md` — release history in short; in full up to 4.11.0 in `docs/archive/changelog-2026.md`
 - `docs/upstream-checklist.md` — what a change must satisfy before it enters the fork or is proposed upstream
 - `docs/discoveries.md` — findings from the field that are not yet in definitions
 - `evidence/` — how each definition was established, and `evidence/fixtures.toml`
-- `docs/companion-contract.md` — the metadata and fixtures files released with the definitions
-- `docs/mqtt-contract.md` — the MQTT topics and payloads of the bridge `weishaupt2mqtt`
+- `docs/reference/companion-contract.md` — the metadata and fixtures files released with the definitions
+- `docs/reference/mqtt-contract.md` — the MQTT topics and payloads of the bridge `weishaupt2mqtt`
 - `schemas/` — JSON Schemas (Draft 2020-12) for metadata (schema 1) and fixtures (schema 2)
 - `scripts/` — setup, checks (commit hygiene, format, compile, `ebusd --checkconfig`, translations, metadata, fixtures, schema validation), integration worktree check, release archive
 - `tests/` — unit tests for the workbench scripts and schemas
@@ -60,7 +62,7 @@ releases are published and upstream pull requests are cut on demand.
 | [weishaupt-3.9.0](https://github.com/aghulas/ebusd-configuration/releases/tag/weishaupt-3.9.0) (last of 3.x, for clients before 4.0) | definitions without access levels, in English, French, German and Dutch (integration 2.1.0–2.6.0, bridge 0.2.1–0.4.7) |
 | [weishaupt-2.5.1](https://github.com/aghulas/ebusd-configuration/releases/tag/weishaupt-2.5.1) (last of 2.x, for clients before 3.x) | the definitions: compiled ebusd CSV in English, French, German and Dutch with the installation notice, and the metadata file the Home Assistant integration reads (integration 1.6.0 and later, bridge 0.1.5 and later read the 2.x files) |
 | [ebusd v26.1-weishaupt.3](https://github.com/aghulas/ebusd/releases/tag/v26.1-weishaupt.3) | ebusd with the run-time checksum (john30/ebusd#1825), composite reads and IDs longer than 7 bytes; it computes the checksum, but a stock ebusd 26.1 writes the settings here end to end, so it is not required for writing; two static executables. For Home Assistant the same build is the add-on "eBUSd (Weishaupt CRC)": add `https://github.com/aghulas/ha-addons#weishaupt` in the add-on store (that form is for the store only; to read it in a browser, open [`/tree/weishaupt`](https://github.com/aghulas/ha-addons/tree/weishaupt)) |
-| [weishaupt2mqtt](https://github.com/aghulas/weishaupt2mqtt) 2027.1.1 (definitions 5.0.0), reads the definitions 2.x–5.x | the MQTT bridge: ebusd v26.1-weishaupt.3, the definitions and the write guards in one container; a Home Assistant add-on (**Weishaupt2MQTT**, same add-on repository as above) or a Docker image built from the repository; topics in `docs/mqtt-contract.md` |
+| [weishaupt2mqtt](https://github.com/aghulas/weishaupt2mqtt) 2027.1.1 (definitions 5.0.0), reads the definitions 2.x–5.x | the MQTT bridge: ebusd v26.1-weishaupt.3, the definitions and the write guards in one container; a Home Assistant add-on (**Weishaupt2MQTT**, same add-on repository as above) or a Docker image built from the repository; topics in `docs/reference/mqtt-contract.md` |
 | [ha-weishaupt](https://github.com/aghulas/ha-weishaupt/releases) 2027.1.3 (definitions 5.0.0) | the Home Assistant integration, over the MQTT bridge or over ebusd; accepts 5.x from 2.17.0, 4.x from 2.7.0 (3.x from 2.0.0, 2.x from 1.6.0), in six languages |
 | [ebus-typespec 0.31.0-weishaupt.6](https://github.com/aghulas/ebus-typespec/releases/tag/v0.31.0-weishaupt.6) | library build with the `@crc`, `@wcrc` and `@fills` decorators and the bit-field types these definitions use, needed only to compile the definitions from source |
 
@@ -77,7 +79,7 @@ releases are published and upstream pull requests are cut on demand.
 ```sh
 scripts/setup.sh   # clones the forks under repos/
 scripts/check.sh   # commit hygiene, format check, compile, ebusd --checkconfig, i18n, metadata, fixtures
-scripts/integrate.sh   # checks `weishaupt` in a clean worktree (out/integration); jobs, timing and caches: docs/check.md
+scripts/integrate.sh   # checks `weishaupt` in a clean worktree (out/integration); jobs, timing and caches: docs/reference/check.md
 scripts/release.sh <version>   # builds reproducible CSV archives, JSON assets and checksums under out/release/
 python3 -m unittest discover -s tests -v   # unit tests for workbench scripts and schemas
 ```
