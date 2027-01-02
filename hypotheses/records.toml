@@ -8120,3 +8120,21 @@ expect = { range = [1, 240], unit = "", read_here = "not read here (no WCM-SOL o
 compare = { what = "parameter A64 on the display or in the vendor tool", level = "installer", code = "A64" }
 targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
 note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h712"
+status = "open"
+batch = 20
+circuits = ["em2", "em3"]
+message = "DHWAcceptance"
+register = 128
+claim = "Register 128 of a WCM-EM module holds the hot-water acceptance limit, parameter P134, in tenths of a kelvin, 0 for off."
+sources = [
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "room unit FS 2.0 with its modules: register 128, UIN factor 0.1, K, 0 off, up to 20.0, read at the module; the form of the earlier room unit goes up to 50.0" },
+  { kind = "bus-read", ref = "evidence/register-survey/README.md", note = "how a survey row is read: single requests are the message's own; grouped ones answer eight bytes in request order" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "51 (em2), survey pass 1 of 2026-11-19: grouped read 51 50 22 09 9c 7d 00 7e 00 7f 00 80 00 of 4 registers, this register is number 4; not the message's own request; answer bytes `00 00` = 0.0 (off)" },
+  { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "52 (em3), survey pass 2 of 2026-11-19: grouped read 52 50 22 09 44 70 00 72 00 80 00 81 00 of 4 registers, this register is number 3; not the message's own request; answer bytes `00 00` = 0.0 (off)" },
+]
+expect = { range = [0, 50], unit = "K", read_here = "0.0 on 51; 0.0 on 52" }
+compare = { what = "parameter P134 on the room unit or in the vendor tool", level = "installer", code = "P134" }
+targets = { devices = ["WCM-EM heating module behind a WCM-FS room unit"], software = ["any"], note = "a module with the limit set to another value than off settles it" }
