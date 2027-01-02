@@ -168,6 +168,9 @@ reviews from their own installations; what they provided is marked as third-part
   the first answers of a module at `53`; the module that answers at `1c` for a circuit without room
   unit; and the writes of a WCM-COM with its address
   ([issue 18](https://github.com/aghulas/weishaupt-ebus/issues/18)).
+- [@rouzbeh](https://github.com/rouzbeh): the absence button of a heat pump's room unit (software 380.02) with the register that
+  follows it, its check-byte tests, and the list of our room-unit registers that answer there
+  ([pull request 1](https://github.com/rouzbeh/ebusd-configuration/pull/1)).
 
 ## License
 

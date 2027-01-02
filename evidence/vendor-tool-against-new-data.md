@@ -27,7 +27,8 @@ room-unit forms create an item for 274 too, but the extraction finds no list on 
 
 Consequence: the heat-pump room unit's "standby WTC" (value 20, [heatpump-room-unit-8002.md](heatpump-room-unit-8002.md))
 has a vendor-tool source for its label; mode 255 "as control station" keeps only the vendor-UI
-sources of the roadmap, row 9.
+sources of the roadmap, row 9. (2027-01-02: that unit's author took the name from the earlier repository of this
+project and never read 20, so the vendor tool is the only source of the label.)
 
 Decision (owner, 2026-12-18): value 20 is added to `_operatingMode` as `BoilerStandby` from
 3.7.0, on the room units and modules that carry the list, although this form is the system
@@ -44,7 +45,8 @@ manager's and the gateway manual's range for those devices stops at 13; the basi
 The register means a reduced hot-water setpoint on both forms; only its P-number depends on the
 device family. The tool has no form for the 8002 heat-pump room unit, so it says nothing about
 that unit itself; but its author's P573 has the meaning of our `fs*` P133, and the two readings
-do not conflict. No own-bus read needed for the meaning (roadmap (e)3 closed).
+do not conflict. (2027-01-02: the P573 came from the earlier repository of this project, not from that unit.)
+No own-bus read needed for the meaning (roadmap (e)3 closed).
 
 ## 3. How the tool chooses a form for a non-boiler device
 

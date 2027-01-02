@@ -3,7 +3,8 @@
 Source: a pull request on its author's own fork,
 [rouzbeh/ebusd-configuration#1](https://github.com/rouzbeh/ebusd-configuration/pull/1)
 (2026-10-30, branch `weishaupt-heatpump`). This project's contact session read it on 2026-12-18 and
-compared it with the 3.5.0 files. Nothing here was read on this project's bus. The author published
+compared it with the 3.5.0 files. The author answered our questions on 2027-01-02: see
+[the last section](#answer-of-2027-01-02), which corrects some points. Nothing here was read on this project's bus. The author published
 the definitions he checked against the display, but no telegrams.
 
 ## Equipment
@@ -11,7 +12,8 @@ the definitions he checked against the display, but no telegrams.
 - Room unit `Kromschroeder;W;8002` at `35`.
 - A Weishaupt heat pump at `f6` (manufacturer byte `0x00`), model not named.
   john30/ebusd-configuration#461 shows the same 8002 with a WWP L7.
-- 26 read-only `50 22` messages. The author states that each value equals the display.
+- 26 read-only `50 22` messages. The author stated that each value equals the display, and
+  withdrew it on 2027-01-02 for `0x028a`, `0x0181` and mode 20.
 
 ## Check bytes
 
@@ -51,9 +53,62 @@ This is the third independent source, after the esp-ebus WTC-60 writes and the W
 ([wcm-com.md](wcm-com.md)). The polarity is the same: 1 = absent. It is the first source tied to
 the physical absence button on the unit. While absent, `0x06a7` drops to the setback setpoint.
 
-**Not established:** whether pressing the button puts a `50 23` write on the bus.
+Pressing the button puts no write of `0x006d` on the bus (answer of 2027-01-02).
 
-## Not verified
+## Answer of 2027-01-02
 
-- No telegram or answer byte is published.
-- The heat pump model is not named.
+Source: [the author's comment on the same pull request](https://github.com/rouzbeh/ebusd-configuration/pull/1#issuecomment-8309102357),
+which allows its use with credit. All of it is third-party data. Every check byte below agrees with our routine.
+Where this section and the ones above differ, this one is right.
+
+**Equipment.** Heat pump WWP L 11 AERS. Scan: `35` = `Kromschroeder;W ;8002;-`, `f6` = `0;;0381;0381`, the same
+lines as the WWP L7 of john30/ebusd-configuration#461: a scan does not tell the two apart. The room unit reads 380
+in `0x0199` and 2 in `0x019a`: software 380.02, which gives the scan code 8002 as 327.26 gives 2726.
+
+**Absence button.** `0x006d` read at `35` is 0, then 1, then 0 over two presses. No message on the bus carries it:
+`grab result all` held twelve different `50 23` messages, all from `30` to `f1`, none with `0x006d`. What changes is
+what the unit writes to the heat pump every 30 seconds (times within 3 s; the same pattern on 2026-10-16):
+
+```
+15:19:14  30 f1 50 23 09 7c a7 06 b9 00 5d 01 00 00   0x06a7 = 18.5
+15:19:14  30 f1 50 23 09 bc b4 06 b9 00 5d 01 00 00   0x06b4 = 18.5
+15:19:41  0x006d reads 1
+15:19:45  30 f1 50 23 09 44 a7 06 a0 00 5d 01 00 00   0x06a7 = 16.0
+15:19:45  30 f1 50 23 09 84 b4 06 a0 00 5d 01 00 00   0x06b4 = 16.0
+15:20:29  0x006d reads 0
+```
+
+18.5 and 16.0 are the normal and the setback setpoint (`0x06bf`, `0x06c1`).
+
+**Check byte on reads.** The right byte, `00` and a wrong one get the same answer on both devices:
+
+```
+35 50 22 03 92 a8 06 -> 02 ca 00    f6 50 22 03 22 41 06 -> 02 78 00
+35 50 22 03 00 a8 06 -> 02 ca 00    f6 50 22 03 00 41 06 -> 02 78 00
+35 50 22 03 93 a8 06 -> 02 ca 00    f6 50 22 03 23 41 06 -> 02 78 00
+```
+
+**Withdrawn: `0x028a`, `0x0181` and mode 20 were not compared with the display.** The name of mode 20
+("standbyWtc") and that of `0x028a` (P573, minimum) came from the earlier repository of this project, so neither is
+an independent reading. The author has seen only 11 and 12 in `0x0112`, with programs 1 and 2 on the display.
+`0x028a` reads 400 = 40.0: the lower limit of the hot-water setting P132 on the display (45 °C, 40 to 65), and also
+the factory value of the reduced setpoint P133 of a WCM-FS 2.0. The unit has shown a reduced hot-water status while
+`0x06b1` read 450. Open on this unit. P132 agrees with `0x06b1`.
+
+**Our `fs1` registers, read one by one** (the 3.5.0 file was not loaded): all 161 reply, 136 with a value. Below
+`0x1000`, 27 of 52 do, among them `0x0011`, the same room temperature as `0x06a8`. These 25 return `0x8000`:
+
+```
+0002 0004 0005 0008 000c 0012 0013 0023 0028 010e 0110 0111 012b
+0141 02be 0587 0973 09b1 0a0c 0a13 0a14 0a1a 0a1d 0b9c 0b9d
+```
+
+Heating programs 1 to 3, the hot-water and circulation programs and the summer time dates give a value; only
+program 1 was compared with the display. So the expectation above holds for `0x0005`, `0x0008`, `0x0012` and
+`0x0013`, not for `0x0011`.
+
+**Writes, tried by the author on this unit: none was taken.** The form of a WCM-COM to `30` for the mode
+(`ff 30 50 23 09 ec 12 01 04 00 5d 01 00 00`) and for the presence (`ff 30 50 23 09 70 6d 00 01 00 5d 01 00 00`),
+from `ff` and from `31`; the same with the ending `9d 01 00 00`; the presence as a 5-byte `50 23` to `35` from all
+25 master addresses; the presence as `09 03` to `35` from `ff`. No unit 8002 that takes a write is on record: the
+write lines of `35.w.fs1` are proven on software 2726 only.

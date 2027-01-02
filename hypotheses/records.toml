@@ -3846,6 +3846,7 @@ sources = [
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass1-results.csv", note = "35 (fs1), survey pass 1 of 2026-11-19: grouped read 35 50 22 09 e8 6c 00 6d 00 6e 00 6f 00 of 4 registers, this register is number 2; not the message's own request; answer bytes `00 00` = 0 (present)" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "75 (fs2), survey pass 2 of 2026-11-19: grouped read 75 50 22 09 90 69 00 6a 00 6c 00 6d 00 of 4 registers, this register is number 4; not the message's own request; answer bytes `00 00` = 0 (present)" },
   { kind = "bus-read", ref = "evidence/register-survey/register-survey-pass2-results.csv", note = "f5 (fs3), survey pass 2 of 2026-11-19: grouped read f5 50 22 09 90 69 00 6a 00 6c 00 6d 00 of 4 registers, this register is number 4; not the message's own request; answer bytes `00 00` = 0 (present)" },
+  { kind = "report", ref = "evidence/heatpump-room-unit-8002.md", note = "room unit of a heat pump, software 380.02 (scan 8002), not a WCM-FS: the register reads 0, 1 and 0 over two presses of the absence button (2027-01-02); answer bytes not given" },
 ]
 expect = { values = { 0 = "Present", 1 = "Absent" }, read_here = "0 (present) on 35; 0 (present) on 75; 0 (present) on f5" }
 compare = { what = "the absence key of the room unit: the value before and after pressing it", level = "user", menu = "room unit" }

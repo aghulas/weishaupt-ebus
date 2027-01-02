@@ -92,8 +92,9 @@ the list, and the comment of the definition says so:
 - the vendor service tool's **system-manager** form lists value 20 of register 274 as a standby
   of the boiler (WTC) ([vendor-tool-against-new-data.md](vendor-tool-against-new-data.md),
   section 1); its room-unit forms have an item for 274 but no list;
-- a third party names the same value "standbyWtc" on a heat-pump room unit, software 8002,
-  without bytes ([heatpump-room-unit-8002.md](heatpump-room-unit-8002.md));
+- withdrawn 2027-01-02: the name "standbyWtc" of a third party on a heat-pump room unit, software 8002, was
+  counted here as a second source; its author took it from the earlier repository of this project and never read
+  20 ([heatpump-room-unit-8002.md](heatpump-room-unit-8002.md)). The form of the vendor tool is the only source;
 - it lies outside the range 1 to 13 the gateway manual gives a room unit or a heating module;
 - it has never been read on this project's bus.
 
