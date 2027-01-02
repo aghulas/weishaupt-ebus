@@ -630,6 +630,8 @@ not `git pull`. Between releases it may hold changes that passed our checks but 
   file from this folder, or the upstream Wolf file of the same address (`08..hc`, `50..mc`): its
   values are then decoded with another manufacturer's definitions. `ebusctl info` shows which file
   each address got.
+- **Room unit of a heat pump (software 8002, `35.w.fs1`).** One installation, third-party data. Only the five `Hp` readings (from
+  5.0.1) are made for it; the other messages are those of a WCM-FS, and many have no value there. No write is known to work: do not write.
 - **Room unit 2 (`75.w.fs2`).** On the test installation one room unit is addressed for circuits
   1 and 2 and answers at `35` and `75`. `75` answers heating programs 1, 2 and 3, the stored
   hot-water and circulation programs, and the setback and frost setpoints from the store of `35`:
@@ -826,6 +828,11 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 5.0.1, compatible with 5.0.0:** five readings are added for one room unit; no write is added, and nothing public is renamed, retyped or removed.
+  **Room unit of a heat pump (`fs1`, software 8002; probably the remote control WP-FS):** `HpRoomTemp` (room temperature), `HpRoomSetpointTemp` (setpoint in effect), `HpRoomNormalTemp` and `HpRoomSetbackTemp` (normal and setback setpoints, P112 and P113) and `HpDHWSetpoint` (hot water, P132).
+  This unit keeps these values in registers of its own; most of the readings known from a WCM-FS have no value there. ebusd lists the five only when the unit at `35` identifies as software 8002, so other installations see no change.
+  They rest on the reads of [rouzbeh](https://github.com/rouzbeh), two of them compared with the display after a change, and on a simulated bus. **Do not write to this unit:** the write lines of `fs1` are listed there too, but they are those of a WCM-FS, and no write this owner tried was taken.
+  On the same unit the hypothesis `SolarYieldDHWCondition` is no longer listed: its register holds the hot-water setpoint there.
 - **5.0.0 is not compatible with 4.13.1:** names, values and the place of fields change. Writes are added, none is removed.
   **Before you install it**, update the bridge and the integration: 2027.1.1 and 2027.1.3 come out with it. Bridges before 0.7.0 and integrations before 2.17.0 refuse it or read it wrongly; those in between read it, but do not write the boiler settings. Then take the CSV files and the metadata **of the same version**:
   a field is added in the middle of `HcMode`, and with files of two versions a client may read the flow temperature as the outside temperature. The add-on brings both together.

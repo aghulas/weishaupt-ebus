@@ -115,7 +115,7 @@ write lines of `35.w.fs1` are proven on software 2726 only.
 
 ## In the definitions
 
-Five reads of `35.w.fs1`, listed by ebusd only when the unit identifies as software 8002, read only:
+From 5.0.1: five reads of `35.w.fs1`, listed by ebusd only when the unit identifies as software 8002, read only:
 
 | Message | Register | What it rests on |
 |---|---|---|
