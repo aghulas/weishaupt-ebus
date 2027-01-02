@@ -28,8 +28,9 @@ sees the write unless ebusd grants it the level `boiler`. **It rests on the repo
 boiler: whether the boiler renews the check byte of its stored settings. If not, it may lock with fault 51.** Do not write it with ebusd
 alone ("A setting of a boiler", under "Write").
 
-**5.0.0 changes names and values**, on the gas boilers WTC-A, the oil boilers WTC-OB, and in two messages between the devices. Update the bridge (0.7.0 or later) and the integration (2.17.0 or later) before you install it, and take the CSV files
-and the metadata of the same version: the table of old and new names is under "Changes".
+**5.0.0 changes names and values**, on the gas boilers WTC-A, the oil boilers WTC-OB, and in two messages between the devices. Update the bridge (2027.1.1) and the integration (2027.1.3) before you install it, and take the CSV files
+and the metadata of the same version: the table of old and new names is under "Changes". **It also lets the bridge write stored settings of a
+WTC-GB**, off by default: the boiler was not seen working with a changed value. Read "Changes" before you turn this on.
 
 **4.7.0 withdraws reads that 4.5.0 and 4.6.0 had made public**, because no device has answered them at these
 addresses. They are hypotheses again, which ebusd hides from a client not granted the level `NOT_YET_CONFIRMED`:
@@ -315,8 +316,10 @@ address, read-back, a confirmation for the settings that act on the regulation).
 
 ### A setting of a boiler (level `boiler`)
 
-`PumpSpeedMin` of `ga315` (P42, 20 to 99 %, not above P43) is the only setting of a boiler with a write line. It is not in the table
-below: it was not changed on a boiler by this project. One owner of a WTC 25-A with software 03.15 reports writing it this way and
+Two boilers have settings with a write line: the WTC-A with software 03.15, for one setting, and the WTC-GB, for 30 (from 5.0.0). None is in the table
+below.
+
+**WTC-A 03.15:** `PumpSpeedMin` of `ga315` (P42, 20 to 99 %, not above P43). It is not in the table: it was not changed on a boiler by this project. One owner of a WTC 25-A with software 03.15 reports writing it this way and
 reading it back on the display slot and in the permanent memory; the raw answers were not given.
 
 The boiler keeps its settings in one block with a check byte. Whether it renews that byte after this write was not seen on a real
@@ -327,6 +330,13 @@ no hot water until its settings are entered again.
 after, follows the status of the boiler, and blocks further writes when something does not fit. A fault that shows up only after this
 check, at the next start of the boiler for example, is not seen. The bridge was tried on a simulated boiler
 only. Its option is off by default. ebusd shows and accepts the write line only with `--accesslevel=install;boiler`.
+
+**WTC-GB (`bc1`, `bc2`), from 5.0.0:** this boiler acknowledges the write of a register and does not take it. The write lines go to its
+permanent memory instead, the value together with the check byte of its block. ebusd cannot work that byte out: the sender must read the whole block
+just before. A wrong byte can lock the boiler with fault 51. **Leave it to the bridge Weishaupt2MQTT 2027.1.1**, option `boiler_writes_enabled`, off by default.
+It refuses while the burner is on, and some settings have a bound that depends on another one (P30 stays below P31 by P32 at least).
+25 settings were changed and set back on one real boiler with software 11.04; five (P13, P16, P17, A14, A33) on a simulated boiler only.
+Not seen: that the boiler works with the new value. Other software versions of the WTC-GB were not tried.
 
 ### What can be written
 
@@ -821,8 +831,8 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
-- **5.0.0 is not compatible with 4.13.1:** names, values and the place of fields change. Nine writes are added, none is removed.
-  **Before you install it**, update the bridge (0.7.0 or later) and the integration (2.17.0 or later); older ones refuse it or read it wrongly. Then take the CSV files and the metadata **of the same version**:
+- **5.0.0 is not compatible with 4.13.1:** names, values and the place of fields change. Writes are added, none is removed.
+  **Before you install it**, update the bridge and the integration: 2027.1.1 and 2027.1.3 come out with it. Bridges before 0.7.0 and integrations before 2.17.0 refuse it or read it wrongly; those in between read it, but do not write the boiler settings. Then take the CSV files and the metadata **of the same version**:
   a field is added in the middle of `HcMode`, and with files of two versions a client may read the flow temperature as the outside temperature. The add-on brings both together.
   **Who notices:** owners of a WTC-A or a WTC-OB, and anyone whose scripts read MQTT or ebusd by name. Home Assistant keeps the entity and the history of what is renamed.
 
@@ -830,6 +840,8 @@ The history of every release is in
   |---|---|---|
   | `ga12/Status`, `ga315/Status`: `burnerrunning` | `burnerheating` | the same: on when the burner is requested for heating, a little before the flame; off for hot water. `flame` says whether it burns |
   | the same: `ukn2_8` (hidden) | `error` | 0, 1 → `off`, `on`; the phase then holds the number of the fault. Seen with one fault so far |
+  | the same: `ukn3_5` (hidden) | `frostprotection` | 0, 1 → `off`, `on`: frost protection of the boiler, by its outside sensor and P23 |
+  | the same: `ukn3_8` (hidden) | `dhwoperation` | 0, 1 → `off`, `on`: the boiler works for hot water, run-on of the pump included |
   | the same: `operatingphase` 7, 8, 9 | the same field | 7 `GasValve1Check` → `GasValveCheck`; 8 `GasValve2Check` → `PostPurge`; 9 `PostPurge` → the number, never seen |
   | `PowerDemand`: `ukn2` (hidden) | `action` | 3, 4, 5, 6 → `CirculationOff`, `CirculationOn`, `HeatingOff`, `HeatingOn` |
   | `HcMode` | the same, with `dhwsettemp` before `opmode` | the hot-water setpoint in force, where the room unit sends it |
@@ -855,11 +867,20 @@ The history of every release is in
   | `ob/ParameterA43` | `ob/FlueGasDamperMaxRunTime` | 25 → 25 s |
 
   The same names hold for `ob_2` to `ob_5`. An automation that compares one of these values must be changed: `GasValve2Check`, or 650 for A35.
-  **New writes:** the boiler boost offset `BoilerMCBoostTemp` of `em1`, `em2` and `em3`, 0 to 20 K, at the level `install`, as on the room units. Each was changed and set back on the bus. No effect was seen in the minute it stood:
+  **New: 30 stored settings of a WTC-GB can be written** (27 on a boiler with a flue gas damper), such as the temperature limits P30 and P31, the pump P40 to P51, the burner rating P36 to P38, frost protection P23 and the outputs P14 and P15.
+  They stand in the memory of the boiler, where the boiler room panel keeps them, next to a check byte that must fit: a wrong one locks the boiler with a fault. So ebusd shows these writes only at the level `boiler`, and only the bridge 2027.1.1 should send them:
+  it reads the whole block first, refuses while the burner runs, writes the value with its check byte, and reads the block again. Off by default. Do not write them with ebusd alone.
+  25 were changed and set back on one real boiler (software 11.04): each time the setting and its check byte had moved, and nothing else. **Not seen: that the boiler works with the new value.** P13, P16, P17, A14 and A33 were tried on a simulated boiler only.
+  Gas type, flue gas and ignition (P11, P33, P35) and the address and supply of the bus (P12, P71) stay read only, on purpose.
+  **New writes of the manager and the modules:** the boiler boost offset `BoilerMCBoostTemp` of `em1`, `em2` and `em3`, 0 to 20 K, at the level `install`, as on the room units. Each was changed and set back on the bus. No effect was seen in the minute it stood:
   a room unit holds the same setting, and which copy the regulation uses is not known.
   **Input H1 of the heating modules:** `InputH1Function` of `em2` and `em3` (P402), at the level `install`. Each took a new value and was set back; what it does on a module that runs a heating circuit was not seen.
   **The order of the boilers** (533, 534): `BoilerSequence1First`, `BoilerSequence1Second`, `BoilerSequence2First` and `BoilerSequence2Second` of `ka`, A or B, at the level `install`, for a cascade of two boilers. Swap them in pairs: write the first place, then the second at once; in between both name the same boiler.
   The first place of sequence 2 has no value while `SequenceChange` is `Sequence1`: change it while `SequenceChange` is `ByTime`, as in the test. Each was changed and set back with the burners off; the effect on the order of the starts was not seen.
+  **WTC-A 12.00 (`ga12`):** `AutomatDemandBits` shows the hot-water demand. The outside and the flow temperature can be read at once, at the level `service`, instead of waiting for the next status; on the boilers of a cascade they are public.
+  All three from a log of 210 passes by [RobinSkoge](https://github.com/RobinSkoge).
+  **Solar controller WCM-SOL 42.41 (`wcmsol`):** 51 readings (temperatures, pump, yield, settings) as hypotheses: they come from the vendor's service tool, and no real controller has answered them yet. ebusd hides them, unless a client is granted the level `NOT_YET_CONFIRMED`.
+  If you have one, its answers would settle them. `DHWAcceptance` (P134) of `em2` and `em3` is a hypothesis too.
   **Phases of the WTC-A:** two manuals of the series differ. In two logs of several hours, on 03.15 and 12.00, phase 8 came 22 times, always right after the flame, with both gas valves closed: a post-purge.
   **Fault numbers of the system manager and the room units:** the metadata no longer names the list of the WTC-GB for every installation, only the list for each type of boiler (`boiler_code_lists`, from 4.7.1).
 - **New in 4.13.1, compatible with 4.13.0:** nothing is added, renamed, retyped or removed, and no write is added. Two descriptions change, in the CSV files of all languages.
