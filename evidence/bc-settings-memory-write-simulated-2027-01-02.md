@@ -79,6 +79,15 @@ Written and put back from the panel of Home Assistant on two simulated boilers: 
 
 The bounds between settings are those the vendor tool checks before a write ([record](vendor-tool-simulator-2026-12-22.md)). The model of the boiler is in no message. A14 (`2e`, the rating during the heating delay) has the same lowest value for each model (manual, p. 60), and nothing here writes it: P36 is taken from A14 on, or from 26 % on when A14 is higher. On the boilers here P36 and A14 are both 23 and the model is a WTC 250.
 
+Written and put back from the panel of Home Assistant on two simulated boilers, one without and one with a flue gas damper: all four on both, one byte and the check byte moved, both blocks the same at the end. Refused without a telegram, A14 and P36 at 23: 22 for P36, P37 and P38, 21 for P36, 101 for P37, 20 for P23.
+
+| Setting, to `03` | From, to | There | Back |
+|---|---|---|---|
+| P23 | 5, -5 | `03 50 01 07 79 02 42 1f 02 51 d9` | `03 50 01 07 c8 02 42 09 02 51 d8` |
+| P36 | 23, 30 | `03 50 01 07 5a 02 2d 1e 02 51 c6` | `03 50 01 07 0c 02 2d 17 02 51 d8` |
+| P37 | 100, 80 | `03 50 01 07 ec 02 2f 50 02 51 08` | `03 50 01 07 c0 02 2f 64 02 51 d8` |
+| P38 | 100, 90 | `03 50 01 07 28 02 3f 5a 02 51 6c` | `03 50 01 07 30 02 3f 64 02 51 d8` |
+
 ## From Home Assistant
 
 On 2027-01-02 the seventeen settings (P32 among them) were also changed and put back from the panel of the integration in a Home Assistant 2026.12.4, through the bridge and ebusd of the fork, on the same kind of simulated bus (the waits of the bridge shortened). Every value was read back, nothing but the byte and the check byte moved, and the block was the same at the end. Refused without a telegram: a value outside the range left by the other settings, off its step or not in the list, a burner on, a value changed at the panel since the confirmation. After a write made doubtful on purpose the bridge blocked every other one until the repair was confirmed.
