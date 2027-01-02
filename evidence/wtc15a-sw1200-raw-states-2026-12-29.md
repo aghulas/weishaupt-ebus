@@ -11,7 +11,10 @@ aghulas/weishaupt-ebus#17. Nothing was read or sent by this project. "Counted by
 | `AutomatFlueGasTemp` | RAM `0x60` | `3c 01 60` | h053 | confirmed beside I31, twice |
 | `InstallerParameters`, `2`, `3`, `8` to `11` | EEPROM `0x17` to `0x3c` | below | | the requests answer; 29 values as on the panel |
 | `Status`, byte 3 bit `40` (`BurnerRunning`) | broadcast `50 0a` | | | on with the burner for heating, off with the burner for hot water |
-| seven other RAM reads | below | below | h044 to h047, h049, h050, h055 | answer, bytes on record; stay hypotheses |
+| `AutomatDemandBits`, bit `02` | RAM `0x21` | `7d 01 21` | h045 | confirmed for hot-water demand (log); bits `04` and `08` leave the message |
+| `AutomatOutsideTemp` | RAM `0x5f` | `03 01 5f` | h052 | confirmed beside the broadcast (log) |
+| `AutomatSupplyTemp` | RAM `0x68` | `34 01 68` | h055 | confirmed beside the broadcast (log) |
+| seven other RAM reads | below | below | h044, h046, h047, h049 to h051, h054 | answer, bytes on record; stay hypotheses |
 
 ## Equipment
 
@@ -41,8 +44,8 @@ The boiler of [wtc15a-sw1200-third-party-reads.md](wtc15a-sw1200-third-party-rea
 - **Changeover valve.** Bit `08` is set in both hot-water columns and clear in both heating ones, as on the 03.15 ([record](wtc25a-sw0315-hot-water-cycle-2026-12-27.md)). Counted by the owner: on in all 7 passes with the burner on for
   hot water and just after the burner went off (08:00:32), off again by 08:03:35, never on in heating. I20 of the panel showed `H` in heating and `W` during a hot-water run on 2026-12-31 with the bit on. It is the command; nothing here reports where the valve stands.
 - **Flue gas temperature.** Counted by the owner: the read and I31 agreed both times they were compared, 29 °C in heating and 54 °C during hot water. `1d` is 29; the byte of the 54 is not given.
-- **Flow temperature.** 34, 31, 68, 68 against 33, 32, 68, 71 in the broadcast of the same pass. Not compared with the panel: h055 stays open.
-- **Hot-water demand.** Bit `02` of `21` is set with the burner on for hot water only, as on the 03.15. Not compared with anything else: h045 stays open.
+- **Flow temperature.** 34, 31, 68, 68 against 33, 32, 68, 71 in the broadcast of the same pass. Not compared with the panel; the log below settles h055.
+- **Hot-water demand.** Bit `02` of `21` is set with the burner on for hot water only, as on the 03.15. The log below settles h045.
 
 ## `Status`, byte 3
 
@@ -64,6 +67,22 @@ Counted again here, without the try-out pass at the head of the file.
 - **Before the flame.** At 18:25:39 (phase 0) and 18:46:12 (phase 2) bit `40` is on with the flame and gas valve bits of byte 2 off. At 18:25:39 bit `01` was read on with the flame bit of RAM `0x27` off. The flame is on with bit `40` off in the 7 hot-water passes only.
 - **Bit `10` of byte 3** is bit `10` of RAM `0x22` in all 209 passes: set with the outside temperature byte of `03 01 5f` at 3 or 4, clear from 5 to 8.
 - **Phases** in the broadcasts: 0, 2, 6, 8 and 13. Neither 7 nor 9.
+
+Counted on 2027-01-02, the try-out pass included (210 passes), each read against the last broadcast of its own pass:
+
+| Read | Against | Result |
+|---|---|---|
+| `03 01 5f` | outside temperature, byte 9 | equal in 210 of 210, 3 to 8 °C: `00 08` with 8 |
+| `34 01 68` | flow temperature, byte 5 | 208 pairs, 22 to 71 °C: within 1 °C in 181, within 5 in all. The read comes some ten seconds after the broadcast |
+| `7d 01 21`, bit `02` | byte 3 bit `80`, hot water | agree in 209 of 210, on in 7. The other one, 08:00:32, is the pass just after the burner went off (`00 54` above): demand off, broadcast still on hot water |
+| `7b 01 27`, bit `08`, flame | byte 2, flame | agree in 207 of 210; the others are a start or a stop of the burner |
+| `77 01 2b`, bits `01` and `02`, gas valves | byte 2, gas valves | agree in 205 of 209, the two bits always together; the others are starts and stops |
+| `70 01 2c`, bit `20`, ignition | | on once, at 18:25:39, in phase 0 before the flame |
+
+- **Still open.** The two gas valves were never seen apart, and the outputs MFA and VA never on, here and on the 03.15 ([record](wtc25a-sw0315-hot-water-cycle-2026-12-27.md)): h049 stays a hypothesis.
+  The inputs H1 (always on) and H2 (always off) did not change: h047 stays one too, for its flame bit repeats what the broadcast carries. One pass is not enough for the ignition (h050).
+- `07 01 5b` answered `00 b8` and `3a 01 66` `00 7f` in every pass: a raw byte that never moved (h051), and the buffer temperature of a boiler without a buffer (h054). Neither tells a meaning.
+- **Bits `04` and `08` of RAM `0x21`**, winter operation and chimney sweep in the vendor tool, were on and off in all 210 passes: no state to compare, so the message leaves them out, as on the 03.15.
 
 ## Stored settings
 

@@ -805,12 +805,12 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 
 [[hypothesis]]
 id = "h045"
-status = "open"
+status = "confirmed"
 batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatDemandBits"
-memory = { area = "ram", address = 0x21, length = 1, mask = 0x0e }
-claim = "RAM byte 0x21 of the gas automat 12.xx holds hot-water demand (mask 0x02); winter operation, off = summer (vendor symbol WI_SO) (mask 0x04); chimney sweep (vendor symbol TKKB) (mask 0x08), as the vendor tool's symbol file 0012366 places it; answered on one WTC 15-A, not established."
+memory = { area = "ram", address = 0x21, length = 1, mask = 0x02 }
+claim = "RAM byte 0x21 of the gas automat 12.xx holds hot-water demand (mask 0x02), as the vendor tool's symbol file 0012366 places it. The claims on two more bits, winter operation (mask 0x04) and chimney sweep (mask 0x08), were dropped from the message on 2027-01-02."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-21-ww_anf, wtc-0012366-ram-21-wi_so, wtc-0012366-ram-21-tkkb: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the answer and values, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
@@ -820,6 +820,7 @@ sources = [
 expect = { values = { 0 = "off", 1 = "on" } }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "its bytes and the panel value at the same moment, from the owner of such an automat, settle it; reports through the add-on's GitHub report" }
+outcome = { date = "2027-01-02", evidence = "wtc15a-sw1200-raw-states-2026-12-29", by = "RobinSkoge", summary = "as the hot-water bit of the status broadcast in 209 of 210 passes, on in 7; the other pass stands in the run-on of the pump. Bit 04 (winter) was on and bit 08 (chimney sweep) off throughout: neither confirmed, both removed" }
 
 [[hypothesis]]
 id = "h046"
@@ -919,12 +920,12 @@ batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSeparatorByte"
 memory = { area = "ram", address = 0x5b, length = 1 }
-unread = { established = "AutomatFlueGasTemp", evidence = "wtc15a-sw1200-raw-states-2026-12-29", note = "no answer to this very request is on record with its bytes; the automat answers nine other one-byte RAM reads" }
 claim = "RAM byte 0x5b of the gas automat 12.xx holds raw byte (vendor symbol MENU_NR), as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-5b-menu_nr: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the answer and values, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc15a-sw1200-raw-states-2026-12-29.md", answer = "00 b8", note = "WTC 15-A 12.00, its owner, 2026-12-28: the same byte in all 209 passes" },
 ]
 expect = { range = [-128, 127], unit = "" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
@@ -932,21 +933,22 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 
 [[hypothesis]]
 id = "h052"
-status = "open"
+status = "confirmed"
 batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatOutsideTemp"
 memory = { area = "ram", address = 0x5f, length = 1 }
-unread = { established = "AutomatFlueGasTemp", evidence = "wtc15a-sw1200-raw-states-2026-12-29", note = "no answer to this very request is on record with its bytes; the automat answers nine other one-byte RAM reads" }
-claim = "RAM byte 0x5f of the gas automat 12.xx holds outside temperature, sensor B1, as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
+claim = "RAM byte 0x5f of the gas automat 12.xx holds outside temperature, sensor B1, as the vendor tool's symbol file 0012366 places it."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-5f-taussen: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the answer and values, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc15a-sw1200-raw-states-2026-12-29.md", answer = "00 08", note = "WTC 15-A 12.00, its owner, 2026-12-28 and 29: 8 °C, as in the status broadcast of the same pass" },
 ]
 expect = { range = [-40, 127], unit = "°C" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
 targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software = ["1200"], note = "its bytes and the panel value at the same moment, from the owner of such an automat, settle it; reports through the add-on's GitHub report" }
+outcome = { date = "2027-01-02", evidence = "wtc15a-sw1200-raw-states-2026-12-29", by = "RobinSkoge", summary = "equal to the outside temperature of the status broadcast in 210 passes of 210, 3 to 8 °C; below 0 °C and without a sensor not seen" }
 
 [[hypothesis]]
 id = "h053"
@@ -974,12 +976,12 @@ batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatBufferTemp"
 memory = { area = "ram", address = 0x66, length = 1 }
-unread = { established = "AutomatFlueGasTemp", evidence = "wtc15a-sw1200-raw-states-2026-12-29", note = "no answer to this very request is on record with its bytes; the automat answers nine other one-byte RAM reads" }
 claim = "RAM byte 0x66 of the gas automat 12.xx holds buffer temperature, sensor B10, as the vendor tool's symbol file 0012366 places it; reported to answer on one WTC 15-A, not established."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-66-anain4: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the answer and values, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
   { kind = "vendor-tool", ref = "evidence/vendor-tool-wtc-a-live-values-2026-12-24.md", note = "boiler window of the tool on a simulated bus: place and coding shown as claimed; no real automat" },
+  { kind = "report", ref = "evidence/wtc15a-sw1200-raw-states-2026-12-29.md", answer = "00 7f", note = "WTC 15-A 12.00, its owner, 2026-12-28 and 29: 127 in every pass, a boiler without a buffer" },
 ]
 expect = { range = [-40, 127], unit = "°C" }
 compare = { what = "the same value on the boiler display or in the vendor tool at the same moment", level = "display" }
@@ -987,12 +989,12 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 
 [[hypothesis]]
 id = "h055"
-status = "open"
+status = "confirmed"
 batch = 4
 circuits = ["ga12", "ga12_2", "ga12_3", "ga12_4", "ga12_5"]
 message = "AutomatSupplyTemp"
 memory = { area = "ram", address = 0x68, length = 1 }
-claim = "RAM byte 0x68 of the gas automat 12.xx holds flow temperature of the eSTB sensor, as the vendor tool's symbol file 0012366 places it; answered on one WTC 15-A, not established."
+claim = "RAM byte 0x68 of the gas automat 12.xx holds flow temperature of the eSTB sensor, as the vendor tool's symbol file 0012366 places it."
 sources = [
   { kind = "vendor-tool", ref = "evidence/vendor-tool-hypotheses-2026-12-19.toml", note = "wtc-0012366-ram-68-tvist: symbol file 0012366, boiler window; the simulator did not answer these items" },
   { kind = "report", ref = "evidence/wtc15a-sw1200-third-party-reads.md", note = "one owner reports the answer and values, no bytes (WTC 15-A, software 12.00, 2026-12-22)" },
@@ -1007,6 +1009,7 @@ targets = { devices = ["WTC-A with the gas automat 12.xx (board 366)"], software
 # Fb<name>, in the room-unit files on the condition hardware 0000 (from 4.0.0; before, in files of
 # their own keyed by hardware 0000).
 # No remote control was read: no answer of one is on record (owner, 2026-12-20, "Variante 09 02").
+outcome = { date = "2027-01-02", evidence = "wtc15a-sw1200-raw-states-2026-12-29", by = "RobinSkoge", summary = "within 1 °C of the flow temperature of the status broadcast in 181 passes of 208, within 5 in all, between 22 and 71 °C, the read some ten seconds after the broadcast; that both come from the same sensor is not proven" }
 
 [[hypothesis]]
 id = "h300"
