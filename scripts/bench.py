@@ -309,7 +309,7 @@ def early_stop(profile, run, minimum=25):
 
 
 from bench_checks import (  # noqa: E402, F401
-    check_finds, check_run, check_steps, compare, hidden, log_errors, parse_values,
+    HIDDEN_ANSWER, check_finds, check_run, check_steps, compare, hidden, log_errors, parse_values,
 )
 
 

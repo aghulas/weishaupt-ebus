@@ -8,8 +8,9 @@ import busim
 
 
 def _bn():
+    """The bench module, imported or run as the script: its constants and its settle."""
     mod = sys.modules.get("bench")
-    if mod is not None and hasattr(mod, "_bn().settle"):
+    if mod is not None and hasattr(mod, "settle"):
         return mod
     return sys.modules["__main__"]
 
@@ -102,7 +103,7 @@ def check_steps(ebusd, profile, steps, pause=2):
     return bad
 
 
-_bn().HIDDEN_ANSWER = "ERR: element not found"
+HIDDEN_ANSWER = "ERR: element not found"
 
 
 def hidden(m):
@@ -142,7 +143,7 @@ def check_run(ebusd, profile, run, tree, msgs):
         values = parse_values(answer)
         m = msgs.get(f"{circuit}/{message}", {})
         if hidden(m) and _bn().read_levels(run) != "*":  # a circuit that borrows the readings of another, where this one is not confirmed
-            if values is not None or _bn().HIDDEN_ANSWER not in answer:
+            if values is not None or HIDDEN_ANSWER not in answer:
                 read_bad.append(f"{circuit}/{message}: a hypothesis, ebusd must hide it, it answered: {answer}")
             continue
         fields = {f["name"]: f for f in m.get("fields", [])}
@@ -173,13 +174,8 @@ def check_run(ebusd, profile, run, tree, msgs):
         "scanned": sorted(addrs),
         "reads": reads,
         "reads_failed": len(read_bad),
-        "_bn().status_holders": holders,
+        "status_holders": holders,
         "errors": errors[:50],
         "retries": len([line for line in log_text.splitlines() if line.rstrip().endswith(", retry")]),
     }
     return result, bad
-
-
-# ---------------------------------------------------------------------------------------------
-
-

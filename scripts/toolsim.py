@@ -621,11 +621,8 @@ class ToolBus:
 # the link
 
 
-TOOL_READINGS = os.path.join(ROOT, "bench", "toolsim-readings.toml")
-
-
 from toolsim_server import (  # noqa: E402, F401
-    ActiveLink, _steps_from, build, console, console_command, cyclic_traffic,
+    TOOL_READINGS, ActiveLink, _steps_from, build, console, console_command, cyclic_traffic,
     load_state_file, parse_step, save, seeded_text, serve_steps, serve_tcp,
     sum16, switch_profile, tool_readings,
 )

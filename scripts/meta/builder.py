@@ -215,7 +215,6 @@ def assemble(side, msgs, resolved, langs):
     return out
 
 
-
 def counts(data):
     by_kind, by_device, by_poll = {}, {}, {}
     for m in data["messages"].values():

@@ -8,6 +8,9 @@ import time
 
 from meta.shared import load_toml
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOOL_READINGS = os.path.join(ROOT, "bench", "toolsim-readings.toml")
+
 
 def _ts():
     mod = sys.modules.get("toolsim")
@@ -220,17 +223,15 @@ def _steps_from(bus, conn):
 # ---------------------------------------------------------------------------------------------
 
 
-def tool_readings(path=None):
+def tool_readings(path=TOOL_READINGS):
     """The readings of bench/toolsim-readings.toml: what the tool asks for that no message
     defines, as recorded (that file says how)."""
-    if path is None:
-        path = _ts().TOOL_READINGS
     if not path or not os.path.exists(path):
         return []
     return load_toml(path).get("reading", [])
 
 
-def build(profile_path, fixtures_path, extra_path=None):
+def build(profile_path, fixtures_path, extra_path=TOOL_READINGS):
     profile = _ts().busim.Profile(profile_path)
     readings = _ts().busim.fixture_readings(fixtures_path)
     extra = tool_readings(extra_path)
@@ -245,14 +246,14 @@ def build(profile_path, fixtures_path, extra_path=None):
 
 
 def cyclic_traffic(profile_path, tree, fixtures_path):
-    """The cyclic telegrams of _ts().CYCLIC whose circuits the profile has, with the bytes of the
-    fixtures and the IDs of the release in `tree`. A separate _ts().busim profile builds them, so that
+    """The cyclic telegrams of CYCLIC whose circuits the profile has, with the bytes of the
+    fixtures and the IDs of the release in `tree`. A separate busim profile builds them, so that
     the devices' state stays the only source of the answers to the tool."""
     p = _ts().busim.Profile(profile_path)
     have = {src for d in p.devices.values() for _, src in d.circuits}
     spec = [{"fixture": f, "every": every, "first": first} for f, need, every, first in _ts().CYCLIC if need in have]
     # the profile's own passive telegrams, recorded on its installation (a status broadcast,
-    # a room unit's demand, another master's scan), unless _ts().CYCLIC already sends the same message;
+    # a room unit's demand, another master's scan), unless CYCLIC already sends the same message;
     # its scan cycles are ebusd's, not the installation's, and stay out
     known = {t["fixture"] for t in spec}
     spec += [t for t in p.traffic_spec if "telegram" in t or t.get("fixture") not in known | {None}]

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Check and synchronize shared modules between ha-weishaupt and weishaupt2mqtt.
 
-  scripts/sync_shared.py [--check | --sync] [--ha PATH] [--w2m PATH]
+  scripts/sync_shared.py [--check | --sync-from ha|w2m] [--ha PATH] [--w2m PATH]
 
 Exact-parity files (kept byte-for-byte identical): check_core.py, report_core.py.
-When --sync is passed, the newer file (by mtime) is copied to the older one.
+--sync-from copies them from the named side to the other: the side is named, never guessed
+from file dates, which a checkout resets.
 With --check (default), exits 1 if any exact-parity file differs.
 """
 import argparse
@@ -26,7 +27,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="verify exact-parity files (default)")
-    mode.add_argument("--sync", action="store_true", help="copy newer exact-parity files to older side")
+    mode.add_argument("--sync-from", choices=("ha", "w2m"), help="copy the exact-parity files from this side")
     ap.add_argument("--ha", default=DEFAULT_HA, help="path to ha-weishaupt component dir")
     ap.add_argument("--w2m", default=DEFAULT_W2M, help="path to weishaupt2mqtt package dir")
     args = ap.parse_args(argv)
@@ -43,9 +44,9 @@ def main(argv=None):
             same = fa.read() == fb.read()
         if same:
             print(f"OK      {name} (identical)")
-        elif args.sync:
-            src, dst = (pa, pb) if os.path.getmtime(pa) >= os.path.getmtime(pb) else (pb, pa)
-            shutil.copy2(src, dst)
+        elif args.sync_from:
+            src, dst = (pa, pb) if args.sync_from == "ha" else (pb, pa)
+            shutil.copyfile(src, dst)
             print(f"SYNCED  {name}: {src} -> {dst}")
         else:
             print(f"DIFF    {name} (out of sync)")
