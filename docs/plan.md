@@ -16,8 +16,8 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 | `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-5.0.0`, 2027-01-02) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
-| `aghulas/weishaupt2mqtt` | `v2027.1.0` (add-on `2027.1.0`) | All-in-one MQTT bridge, definitions 4.11.0, `install` access level |
-| `aghulas/ha-weishaupt` | `v2027.1.2` | Home Assistant integration, definitions 4.13.0 in 6 languages |
+| `aghulas/weishaupt2mqtt` | `v2027.1.1` (add-on `2027.1.1`) | All-in-one MQTT bridge, definitions 5.0.0, `install` access level |
+| `aghulas/ha-weishaupt` | `v2027.1.3` | Home Assistant integration, definitions 5.0.0 in 6 languages |
 
 ### Version numbers (decided 2026-12-31)
 
@@ -76,8 +76,8 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ### Definitions 5.0.0: released 2027-01-02
 
-Release candidate `weishaupt-5.0.0-rc.1` the same day. Full bench 84 of 84, both clients tested against the final. Next: the add-on 2027.1.1 and the integration
-2027.1.3, which carry it; no published version does yet.
+Release candidate `weishaupt-5.0.0-rc.1` the same day. Full bench 84 of 84, both clients tested against the final. Carried by the bridge and the add-on
+2027.1.1 and the integration 2027.1.3, released the same day.
 
 Changed since the candidate, for the final: four bits of the WTC-GB named, `inputh1`, `inputh2`, `mfa2` and `pump` ([record](../evidence/automat-statistics-inventory.md), two starts of 2027-01-02).
 
