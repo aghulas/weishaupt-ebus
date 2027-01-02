@@ -137,7 +137,8 @@ The remote control WCM-FB (software 26xx, hardware `00 00`) has no file of its o
 hypotheses (`Fb<name>`, status `hypothesis`, level `NOT_YET_CONFIRMED`) are messages of that
 file on the condition that the scan answer gives hardware `0000`: ebusd lists them (`find`, without
 `-a`) only for a remote control. A consumer tells the two by the hardware of the scan answer in
-`info`, not by the file name. `subset_files` is a top-level key, so a
+`info`, not by the file name. In the same way the room unit of a heat pump (software 8002) at `35` lists the public
+reads `Hp<name>` of `35.w.fs1`, on the condition of this software. `subset_files` is a top-level key, so a
 consumer that does not know it reads the rest of the file as before; the schema lists it.
 
 Devices of one type share their names: a message name (and a field name in it) has one label

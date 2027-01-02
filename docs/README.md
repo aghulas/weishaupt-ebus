@@ -8,7 +8,8 @@
   - [release-readme.md](release-readme.md) — template of the release notice (read by `scripts/release.sh` and `scripts/settings-table.py`)
   - [outside-commits.txt](outside-commits.txt) — outside commits accepted under their author (read by `scripts/check.sh`)
 - **Specifications and references (`reference/`)**
-  - [ebus-protocol.md](reference/ebus-protocol.md) — the Weishaupt / Kromschröder protocol on eBUS
+  - [weishaupt-ebus.md](reference/weishaupt-ebus.md) — technical synthesis: addressing, telegrams, CRCs, multiple access, registers & memory spaces, and TypeSpec/`ebusd` definition architecture
+  - [ebus-protocol.md](reference/ebus-protocol.md) — the Weishaupt / Kromschröder protocol on eBUS (initial bus study)
   - [companion-contract.md](reference/companion-contract.md) — JSON contract of the metadata and the fixtures
   - [mqtt-contract.md](reference/mqtt-contract.md) — MQTT contract of `weishaupt2mqtt`
   - [ebusd-extension-spec.md](reference/ebusd-extension-spec.md) — specification of the ebusd extensions (`[WCRC]`, composite reads)

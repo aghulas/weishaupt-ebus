@@ -112,3 +112,22 @@ program 1 was compared with the display. So the expectation above holds for `0x0
 from `ff` and from `31`; the same with the ending `9d 01 00 00`; the presence as a 5-byte `50 23` to `35` from all
 25 master addresses; the presence as `09 03` to `35` from `ff`. No unit 8002 that takes a write is on record: the
 write lines of `35.w.fs1` are proven on software 2726 only.
+
+## In the definitions
+
+Five reads of `35.w.fs1`, listed by ebusd only when the unit identifies as software 8002, read only:
+
+| Message | Register | What it rests on |
+|---|---|---|
+| `HpRoomTemp` | `0x06a8` | answer `ca 00` = 20.2; `0x0011` gives the same temperature |
+| `HpRoomSetpointTemp` | `0x06a7` | 18.5, and 16.0 while the absence button is on |
+| `HpRoomNormalTemp` | `0x06bf` | P112 on the display, read back after a change on the unit |
+| `HpRoomSetbackTemp` | `0x06c1` | P113 on the display, read back after a change on the unit |
+| `HpDHWSetpoint` | `0x06b1` | 450, with P132 at 45 °C on the display |
+
+On the other room units `0x06b1` carries the hypothesis `SolarYieldDHWCondition` (register 1713); on `fs1` ebusd lists
+it for every software but 8002.
+
+`0x06b4` is left out: it follows `0x06a7` in the trace, and nothing tells the two apart. The unit's other messages,
+writes included, are those of the WCM-FS. The installation is composed on the bench
+(`bench/profiles/heatpump-room-unit-8002.toml`).

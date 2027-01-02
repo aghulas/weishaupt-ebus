@@ -1,0 +1,58 @@
+# The room unit of a heat pump WWP L 11 AERS (software 380.02, scan 8002) and the heat pump at f6, from the scan lines
+# and values of evidence/heatpump-room-unit-8002.md. The identification answers are composed from the scan lines. The
+# answer to 0x06a8 is the author's; the others are composed from the values given (18.5, 18.5, 16.0, 45.0).
+# It checks that the five Hp reads are there for this software and give these values.
+
+name = "heatpump-room-unit-8002"
+equipment = "room unit 80.02 of a heat pump at 35, heat pump (03.81) at f6; composed"
+
+[[device]]
+slave = "35"
+ident = "0a 50 57 02 00 08 80 80 02 ff ff"   # composed
+circuits = []
+[[device.answers]]
+request = "50 22 03 92 a8 06"
+answer = "ca 00"
+[[device.answers]]
+request = "50 22 03 02 a7 06"
+answer = "b9 00"
+[[device.answers]]
+request = "50 22 03 ea bf 06"
+answer = "b9 00"
+[[device.answers]]
+request = "50 22 03 d2 c1 06"
+answer = "a0 00"
+[[device.answers]]
+request = "50 22 03 26 b1 06"
+answer = "c2 01"
+
+[[device]]
+slave = "f6"
+ident = "0a 00 00 00 00 00 00 03 81 03 81"   # composed
+circuits = []
+
+[[run]]
+scan = "35"
+scanned = { "35" = "Kromschroeder" }
+[run.files]
+"35" = "kromschroeder/35.w.fs1.csv"
+[run.status]
+message = ""
+[[run.finds]]
+query = "read -f -c fs1 HpRoomTemp"
+answer = "20.2"
+[[run.finds]]
+query = "read -f -c fs1 HpRoomSetpointTemp"
+answer = "18.5"
+[[run.finds]]
+query = "read -f -c fs1 HpRoomNormalTemp"
+answer = "18.5"
+[[run.finds]]
+query = "read -f -c fs1 HpRoomSetbackTemp"
+answer = "16.0"
+[[run.finds]]
+query = "read -f -c fs1 HpDHWSetpoint"
+answer = "45.0"
+[[run.finds]]                                 # read only
+query = "find -f -w -l Hp* -c fs1"
+lines = 0
