@@ -93,7 +93,7 @@ what the unit writes to the heat pump every 30 seconds (times within 3 s; the sa
 an independent reading. The author has seen only 11 and 12 in `0x0112`, with programs 1 and 2 on the display.
 `0x028a` reads 400 = 40.0: the lower limit of the hot-water setting P132 on the display (45 °C, 40 to 65), and also
 the factory value of the reduced setpoint P133 of a WCM-FS 2.0. The unit has shown a reduced hot-water status while
-`0x06b1` read 450. Open on this unit. P132 agrees with `0x06b1`.
+`0x06b1` read 450. Open on this unit; its manual speaks against P133 (last section). P132 agrees with `0x06b1`.
 
 **Our `fs1` registers, read one by one** (the 3.5.0 file was not loaded): all 161 reply, 136 with a value. Below
 `0x1000`, 27 of 52 do, among them `0x0011`, the same room temperature as `0x06a8`. These 25 return `0x8000`:
@@ -131,3 +131,28 @@ it for every software but 8002.
 `0x06b4` is left out: it follows `0x06a7` in the trace, and nothing tells the two apart. The unit's other messages,
 writes included, are those of the WCM-FS. The installation is composed on the bench
 (`bench/profiles/heatpump-room-unit-8002.toml`).
+
+## The manual of the remote control (read 2027-01-02)
+
+The manual of the hydraulic unit of the WWP L 7 and L 11 AERS-HE (83279604, p. 29 and 51) connects one remote control
+to its eBUS, the WP-FS, so the unit 8002 is taken to be a WP-FS; its type plate was not seen. From the WP-FS manual
+(83279704, 1/2013-08), which names no register:
+
+| Parameter | Meaning | Range | Factory value | Here |
+|---|---|---|---|---|
+| P112 (p. 16) | room setpoint, heating | 16 to 35 °C | 21.5 | `0x06bf` |
+| P113 (p. 16) | setback room setpoint, heating | 4 to 21.5 °C | 16 | `0x06c1` |
+| P114, P115 (p. 16) | the same two for cooling | 18 to 28, 24 to 40 °C | 24, 28 | register not known |
+| P132 (p. 17) | hot-water setpoint | 40 to 65 °C | 45 | `0x06b1` |
+
+- **P112 to P115 act only with room influence on the unit's sensor** (P315 = WP-FS, p. 21).
+- **There is no P133 and no reduced hot-water setpoint.** The reduced hot-water status (p. 12) means that the electric
+  heater of the tank is locked. So that status does not support reading `0x028a` as P133 on this unit. 40.0 is the lower
+  limit of P132: the author's first reading, a hot-water minimum, fits better. `0x0181`, which the author read as the
+  maximum, would then hold 65.0; its value was not given.
+- **P134 is another setting** here (pump of heating circuit 1) than on a WCM-FS.
+- **The fault codes (p. 33 to 35) are a list of their own**, 03 to 200: the labels of the WCM codes do not apply to
+  `0x0b9b` of this unit.
+
+The vendor's Modbus TCP table for heat pumps (83807304, 1/2025-11, p. 3) covers the WAB, WBB, WSB and WGB series, not the
+WWP L, and numbers its data points its own way: nothing in it applies to this unit.
