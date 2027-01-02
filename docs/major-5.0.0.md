@@ -4,7 +4,7 @@ Names, types and the order of fields are frozen until the first number changes (
 lists what waits for that, what the data prove, and the order of work. State of 2026-12-31: definitions 4.11.0, bridge and
 integration 2027.1.0.
 
-**Decided by the owner of the project on 2027-01-01, and written on a branch of its own; not released:** every row below except `StorageTemp`, the value lists of the
+**Decided by the owner of the project on 2027-01-01, and released with 5.0.0:** every row below except `StorageTemp`, the value lists of the
 WTC-OB, and its parameters A17 to A43 with names and their real scale. What the choices came down to:
 
 - `BurnerRunning` → `BurnerHeating`, the name both released clients already know. The bit comes before the flame, so the label says "Burner requested for heating".

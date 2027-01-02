@@ -74,7 +74,7 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
-### Definitions 5.0.0: release candidate published 2027-01-02, final not released
+### Definitions 5.0.0: final prepared, release candidate published 2027-01-02
 
 `weishaupt-5.0.0-rc.1`, a GitHub pre-release; 4.13.1 stays the Latest. Full bench 84 of 84, both clients tested against it. No add-on or integration
 carries it: theirs (2027.1.1 and 2027.1.3) come out with the final.

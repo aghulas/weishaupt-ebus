@@ -6,7 +6,7 @@ A new first number means that names or types change. Every 4.x can replace the 4
 
 ## 5.x
 
-- **5.0.0** (not released): 30 stored settings of a WTC-GB can be written through the bridge, off by default; the boiler boost offset, the input H1 of the modules and the order of two boilers too. Names and values that were wrong or bare numbers change, on gas boilers WTC-A, oil boilers WTC-OB, and in two messages between the devices. **Check**: update the bridge (2027.1.1) and the integration (2027.1.3) first, then take ebusd's files and the metadata of the same version.
+- **5.0.0** (2027-01-02): 30 stored settings of a WTC-GB can be written through the bridge, off by default; the boiler boost offset, the input H1 of the modules and the order of two boilers too. Names and values that were wrong or bare numbers change, on gas boilers WTC-A, oil boilers WTC-OB, and in two messages between the devices. **Check**: update the bridge (2027.1.1) and the integration (2027.1.3) first, then take ebusd's files and the metadata of the same version.
 
 ## 4.x
 
