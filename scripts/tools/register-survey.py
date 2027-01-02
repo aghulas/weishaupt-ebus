@@ -102,11 +102,12 @@ def main():
             plan += [(zz, blk) for blk in blocks(regs, SIZE[typ])]
     else:
         answered, failed = {}, {}
-        for row in csv.DictReader(open(sys.argv[3], encoding="utf-8")):
-            if row["status"] == "ok" and row["raw"] not in ("00 80", ""):
-                answered.setdefault(row["zz"], set()).add(int(row["reg_dec"]))
-            elif row["status"] != "ok":
-                failed.setdefault(row["zz"], set()).add(int(row["reg_dec"]))
+        with open(sys.argv[3], encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                if row["status"] == "ok" and row["raw"] not in ("00 80", ""):
+                    answered.setdefault(row["zz"], set()).add(int(row["reg_dec"]))
+                elif row["status"] != "ok":
+                    failed.setdefault(row["zz"], set()).add(int(row["reg_dec"]))
         extra = catalogue_extra(sys.argv[4] if len(sys.argv) > 4 else "evidence/register-candidates.csv")
         # pass-1 devices: the failed requests again, one register each, and the catalogue's
         # on-installation registers outside the pass-1 ranges

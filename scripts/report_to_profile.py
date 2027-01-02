@@ -49,10 +49,10 @@ import os
 import re
 import sys
 import tempfile
-import tomllib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from meta.shared import load_toml  # noqa: E402
 ROOT = os.path.dirname(HERE)
 
 KIND = "weishaupt_installation_report"
@@ -656,8 +656,7 @@ def fixtures_block(name, source, date, readings):
 def load_supplement(path):
     if path is None:
         return None
-    with open(path, "rb") as f:
-        doc = tomllib.load(f)
+    doc = load_toml(path)
     if not doc.get("reason"):
         raise Refused(f"{path}: a supplement needs its reason")
     for key in doc:

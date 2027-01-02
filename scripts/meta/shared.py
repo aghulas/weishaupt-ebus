@@ -5,6 +5,12 @@ import re
 import tomllib
 
 
+def load_toml(path):
+    """Read and parse a TOML file."""
+    with open(path, "rb") as f:
+        return tomllib.load(f)
+
+
 def shared_names(data):
     """Names that devices of one type share. An interface names an entity by device type and message
     (`boiler_supplytemp`, `boiler_installerparameters4_pumploaddhw`) or by device type and group
@@ -54,8 +60,7 @@ def shared_stores(msgs, resolved, *, profiles_dir, evidence_dir):
     """Problems of the [[shared_store]] tables of the bench profiles."""
     bad = []
     for path in sorted(glob.glob(os.path.join(profiles_dir, "*.toml"))):
-        with open(path, "rb") as f:
-            prof = tomllib.load(f)
+        prof = load_toml(path)
         pname = os.path.basename(path)[:-5]
         for n, st in enumerate(prof.get("shared_store", [])):
             where = f"bench profile {pname}, shared_store {n + 1}"

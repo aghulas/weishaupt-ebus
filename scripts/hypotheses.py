@@ -41,7 +41,9 @@ HYPOTHESES_FILE  the records (default: hypotheses/records.toml of the workbench)
 import os
 import re
 import sys
-import tomllib
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from meta.shared import load_toml  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_FILE = os.path.join(ROOT, "hypotheses", "records.toml")
@@ -91,8 +93,7 @@ def load(file=None):
     file = file or path()
     if not os.path.exists(file):
         return {}, []
-    with open(file, "rb") as f:
-        doc = tomllib.load(f)
+    doc = load_toml(file)
     out, bad = {}, []
     for n, h in enumerate(doc.get("hypothesis", []), 1):
         hid = h.get("id")

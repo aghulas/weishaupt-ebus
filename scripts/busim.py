@@ -36,9 +36,9 @@ import socket
 import sys
 import threading
 import time
-import tomllib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from meta.shared import load_toml  # noqa: E402
 
 SYN, ESC, ACK, NAK, BROADCAST = 0xAA, 0xA9, 0x00, 0xFF, 0xFE
 BYTE_TIME = 10 / 2400  # 2400 baud, 10 bits per symbol
@@ -189,8 +189,7 @@ class Profile:
     expects. Format: bench/profiles/README.md."""
 
     def __init__(self, path, tree=None, fixtures_path=None):
-        with open(path, "rb") as f:
-            self.doc = tomllib.load(f)
+        self.doc = load_toml(path)
         self.path = path
         self.name = self.doc.get("name", os.path.basename(path)[:-5])
         self.devices = {}

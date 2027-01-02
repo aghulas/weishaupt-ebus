@@ -76,11 +76,11 @@ import subprocess
 import sys
 import tempfile
 import threading
-import tomllib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import docker_lock  # noqa: E402
 import metadata as md  # noqa: E402
+from meta.shared import load_toml  # noqa: E402
 
 ROOT = md.ROOT
 SCHEMA = 2
@@ -99,8 +99,7 @@ NA = "-"  # ebusd prints this for a replacement value
 
 def load(path):
     """Readings of the source, the keys of their block filled in."""
-    with open(path, "rb") as f:
-        doc = tomllib.load(f)
+    doc = load_toml(path)
     if doc.get("schema") != SCHEMA:
         sys.exit(f"{os.path.basename(path)}: schema is {doc.get('schema')}, this script knows {SCHEMA}")
     out = []
@@ -630,7 +629,8 @@ def examples_of(folder):
     `namespace x {` before it (a circuit namespace of the lot, as in the file names)."""
     found = []
     for path in sorted(glob.glob(os.path.join(folder, "*.tsp"))):
-        text = open(path, encoding="utf-8").read()
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
         # an example the pattern cannot read (symbol arrays, a constant) is reported, not skipped
         for m in ANY_EXAMPLE.finditer(text):
             if not EXAMPLE.match(text, m.start()):
@@ -652,7 +652,8 @@ def parts_of(folder):
     """Shared part (a `namespace x_inc`) -> the circuits whose file lists it in a union."""
     users = {}
     for path in sorted(glob.glob(os.path.join(folder, "*.tsp"))):
-        text = open(path, encoding="utf-8").read()
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
         for m in PART.finditer(text):
             spaces = list(NAMESPACE.finditer(text, 0, m.start()))
             if spaces:
