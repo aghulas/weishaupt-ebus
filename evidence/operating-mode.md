@@ -100,7 +100,8 @@ the list, and the comment of the definition says so:
 
 The entry only names a 20 if a unit sends one; without it ebusd showed the number. The existing
 values, their names and the message are unchanged. The message was read only then; the write
-lines added after 4.8.0 have a list without 20, so no write can send it. Chosen over leaving the value unnamed to serve the 8002 installation now.
+lines added after 4.8.0 have a list without 20, so no write can send it. Chosen over leaving the value unnamed to serve the 8002 installation;
+that reason fell on 2027-01-02: its author has only seen 11 and 12. The entry stays, on the form of the vendor tool.
 
 **Value 5 on the system manager (2026-12-27).** Written to `15` (`5c 12 01 05 00`), read back (`05 00`), then 11 again ([record](write-tests-3-2026-12-27.md), line 15). While it stood, the room setpoint and the flow setpoint of the
 three heating circuits read 5.0; the modes stored in the room units and modules were the same before and after. The vendor tool calls 5 summer on the manager. The message of `ka` has a write line since, at the level `install`, with 1, 5 and 11: not 0 (service) nor 20 (standby of the boiler). 1 has not been written to a manager.
