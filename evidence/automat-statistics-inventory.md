@@ -556,6 +556,12 @@ Not candidates: the counters of the day of the WTC-GB (defined; only 0 seen, so 
 stays the symbols' until one moves), the run-time RAM / XRAM counters, the stored lockout codes
 and the flags.
 
+**Listening of 2027-01-02, no start seen.** Both boilers' RAM `0x20` to `0x2b` was read 343 times in 15 minutes (read only),
+outside temperature 3 °C, supply 72 to 73 °C. No burner started: `0x27` stayed `ad`, `0x2b` stayed `80`; only
+`0x20` changed from one reading to the next, and `0x26` once on boiler B (`3d` for `39`). So the neutral names of the two bytes stay,
+and so do h026 and h027 (`0x21` stayed `40`, `0x25` stayed `80`: bit 1 of both clear, no hot-water demand and no heating release). A
+listening through a start is what separates MFA2 from the pump and the two gas valves.
+
 ## Not verified
 
 - **What was read for this record** is in sections 4 and 5 only (2026-12-16, the tool's
