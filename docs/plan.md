@@ -1,6 +1,6 @@
 # Plan
 
-State verified on 2027-01-02 (release `weishaupt-5.0.0`). When this file and a repository disagree, the repository is right: correct this file. Release history is in `CHANGELOG.md`; earlier milestones are in [archive/](archive/).
+State verified on 2027-01-02 (release `weishaupt-5.0.1`). When this file and a repository disagree, the repository is right: correct this file. Release history is in `CHANGELOG.md`; earlier milestones are in [archive/](archive/).
 
 ## Current state
 
@@ -8,7 +8,7 @@ State verified on 2027-01-02 (release `weishaupt-5.0.0`). When this file and a r
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (`weishaupt-5.0.0`, 2027-01-02) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, access levels `install` / `NOT_YET_CONFIRMED` |
+| `aghulas/ebusd-configuration` | `weishaupt` (`weishaupt-5.0.1`, 2027-01-02) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
 | `aghulas/weishaupt2mqtt` | `v2027.1.1` (add-on `2027.1.1`) | All-in-one MQTT bridge, definitions 5.0.0, `install` & `boiler` guards |
@@ -38,7 +38,7 @@ Also posted (2026-11): `john30/ebusd#1814` (arbitration data point) and `john30/
 
 ## Open
 
-### Candidates after 5.0.0
+### Candidates after 5.0.1
 
 - **No rename**: `StorageTemp`, until its sensor is known.
 - **Field checks** ([design](archive/design-field-checks.md)): tool 4 (write trial) released in `4.13.0` / `2027.1.2`, not yet tried on real devices (first trial planned on `fs3/RoomNormalTemp`).
@@ -59,6 +59,7 @@ Also posted (2026-11): `john30/ebusd#1814` (arbitration data point) and `john30/
 
 ### Controllers, solar & gateways
 
+- **Room unit 8002 of a heat pump**: `0x0181` asked (650 would make `0x028a` and `0x0181` the limits of P132), `0x06b4`, and why it takes no write ([record](../evidence/heatpump-room-unit-8002.md)).
 - **WCM-FB**: need real 2- and 6-byte answers from a `26.xx` unit (`h300`–`h419` stay open).
 - **WCM-COM** ([record](../evidence/wcm-com.md), [design](design/design-wcm-com.md)): client `OperatingMode` select, foreign master detection/refresh, and bench capture.
 - **WRSol / Larger installations**: real captures for `WRSol 2.1` (`6`..`16`), `bc3`–`bc5`, `em4`–`em8`, `fs4`–`fs8`; `em2` building construction.
