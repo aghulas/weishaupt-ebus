@@ -88,6 +88,17 @@ Written and put back from the panel of Home Assistant on two simulated boilers, 
 | P37 | 100, 80 | `03 50 01 07 ec 02 2f 50 02 51 08` | `03 50 01 07 c0 02 2f 64 02 51 d8` |
 | P38 | 100, 90 | `03 50 01 07 28 02 3f 5a 02 51 6c` | `03 50 01 07 30 02 3f 64 02 51 d8` |
 
+## Two that the panel does not show: A14 and A33
+
+`LoadHeatingDelay` (A14) and `PumpLoadPrePurge` (A33). No real boiler took either. Neither is in the menus of the boiler: the vendor service tool sets them, so a value cannot be put back at the panel.
+
+| Setting | Byte | Coding, limits |
+|---|---|---|
+| A14 | `2e` | %, the rating during the heating delay (manual, p. 60), from the lowest rating of the model (26, 23 or 22) to P37. `17` on both boilers, 23 %, the factory value of a WTC 250 |
+| A33 | `30` | %, the output of the pump during pre-purge, 20 to 100 in the form of the vendor tool, between P44 and P45 by its checks. `32` on both boilers, 50 %. The manual does not list it |
+
+The addresses are those of the symbol table of the vendor tool, the limits those of its form and its checks ([catalogue](vendor-tool-window-catalogue.toml), [record](vendor-tool-simulator-2026-12-22.md)). With A14 written too, P36 and A14 no longer stand for the lowest rating of the model on their own: neither goes below 26 %, or below the lower of the two as the boiler holds them now.
+
 ## From Home Assistant
 
 On 2027-01-02 the seventeen settings (P32 among them) were also changed and put back from the panel of the integration in a Home Assistant 2026.12.4, through the bridge and ebusd of the fork, on the same kind of simulated bus (the waits of the bridge shortened). Every value was read back, nothing but the byte and the check byte moved, and the block was the same at the end. Refused without a telegram: a value outside the range left by the other settings, off its step or not in the list, a burner on, a value changed at the panel since the confirmation. After a write made doubtful on purpose the bridge blocked every other one until the repair was confirmed.
@@ -101,5 +112,5 @@ ebusd loads one message for one request. `PumpContinuous` (bit 7) asks for the c
 - Here, any of the sixteen on a real boiler. That one takes them is in [the later record](bc-settings-memory-write-2027-01-02.md); whether it works with the new values is still open.
 - The stored value of "off" (`---`) of P42 and P70: not offered.
 - P47 above 7 K.
-- P23, P36, P37 and P38 on a real boiler.
+- P23, P36, P37, P38, A14 and A33 on a real boiler.
 - Any of the seven on a real boiler, and P13, P16 and P17 on one without a flue gas damper: the two boilers here have one.
