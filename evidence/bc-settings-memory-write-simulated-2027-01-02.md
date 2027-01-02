@@ -112,5 +112,5 @@ ebusd loads one message for one request. `PumpContinuous` (bit 7) asks for the c
 - Here, any of the sixteen on a real boiler. That one takes them is in [the later record](bc-settings-memory-write-2027-01-02.md); whether it works with the new values is still open.
 - The stored value of "off" (`---`) of P42 and P70: not offered.
 - P47 above 7 K.
-- P23, P36, P37, P38, A14 and A33 on a real boiler.
-- Any of the seven on a real boiler, and P13, P16 and P17 on one without a flue gas damper: the two boilers here have one.
+- A14 and A33 on a real boiler. P23 and P36 to P38 were written on one later ([record](bc-eight-settings-memory-write-2027-01-02.md)).
+- P13, P16 and P17 on a real boiler without a flue gas damper: the two boilers here have one. The four others of the seven were written on a real one later (same record).
