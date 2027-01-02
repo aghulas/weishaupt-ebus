@@ -1,10 +1,10 @@
-# bc2 — twelve settings written in the memory of a WTC-GB and put back, 2027-01-02
+# bc2 — sixteen settings written in the memory of a WTC-GB and put back, 2027-01-02
 
 ## What
 
-`ServiceInterval` (P70), `SpecialLevelTemp` (P18), `OutsideTempCorrection` (P20), `FlowReturnDiffTemp` (P48), `PumpControlInterval` (P49), `PumpRunOnHeating` (P41), `PumpRunOnDHW` (P42), `PumpLoadMin` (P44), `PumpLoadMax` (P45), `PumpLoadDHW` (P46), `DHWBoostTemp` (P50) and `DHWSwitchDiff` (P51) of a WTC-GB 11.04 take the telegram P32 took the day before ([record](bc-p32-memory-write-2027-01-01.md)). Each was changed by one step and put back, one at a time: 24 writes, 24 times `ok` from the guarded sequence of the bridge. The metadata gives them `change-observed` and drops `not-tried`. `bc1` rests on the same automat software; the boiler written was `18`.
+`ServiceInterval` (P70), `SpecialLevelTemp` (P18), `OutsideTempCorrection` (P20), `FlowReturnDiffTemp` (P48), `PumpControlInterval` (P49), `PumpRunOnHeating` (P41), `PumpRunOnDHW` (P42), `PumpLoadMin` (P44), `PumpLoadMax` (P45), `PumpLoadDHW` (P46), `DHWBoostTemp` (P50), `DHWSwitchDiff` (P51), `SupplyMinTemp` (P30), `SupplyMaxTemp` (P31), `PumpContinuous` (P40) and `PumpControlMode` (P43) of a WTC-GB 11.04 take the telegram P32 took the day before ([record](bc-p32-memory-write-2027-01-01.md)). Each was changed by one step and put back, one at a time: 32 writes, 32 times `ok` from the guarded sequence of the bridge. The metadata gives them `change-observed` and drops `not-tried`. `bc1` rests on the same automat software; the boiler written was `18`.
 
-The other four settings of [the simulation](bc-settings-memory-write-simulated-2027-01-02.md), P30, P31, P40 and P43, have still not been written on a real boiler.
+These are all the settings of [the simulation](bc-settings-memory-write-simulated-2027-01-02.md), and the telegrams are the same, byte for byte.
 
 ## Equipment
 
@@ -40,19 +40,27 @@ Source `ff`, destination `13`.
 | 02:58:11 | P50 | 11, 10 K | `50 01 07 5c 02 3c 0a 02 51 c8` |
 | 03:01:04 | P51 | -5, -4 K | `50 01 07 8e 02 3b 40 02 51 26` |
 | 03:03:58 | P51 | -4, -5 K | `50 01 07 e0 02 3b 50 02 51 c8` |
+| 04:31:38 | P30 | 8, 9 °C | `50 01 07 37 02 1c 09 02 51 07` |
+| 04:34:30 | P30 | 9, 8 °C | `50 01 07 f0 02 1c 08 02 51 c8` |
+| 04:37:24 | P31 | 80, 79 °C | `50 01 07 1d 02 1b 4f 02 51 71` |
+| 04:40:46 | P31 | 79, 80 °C | `50 01 07 5c 02 1b 50 02 51 c8` |
+| 04:43:38 | P40 | off, on | `50 01 07 28 02 38 81 02 51 f4` |
+| 04:46:32 | P40 | on, off | `50 01 07 38 02 38 01 02 51 c8` |
+| 04:49:27 | P43 | PlateHeatExchanger, BurnerRating | `50 01 07 db 02 4b 02 02 51 b3` |
+| 04:52:20 | P43 | BurnerRating, PlateHeatExchanger | `50 01 07 34 02 4b c2 02 51 c8` |
 
 ## The checks
 
 - About 140 s after each write the whole block was read: the byte written, its check byte and nothing else had moved.
-- The setting read by itself gave the new value: 4100, 59, -1, 19, 6, 2, 4, 49, 99, 99, 11, -4.
-- The RAM copy of the byte had followed when it was read, some 140 s after the write: `29`, `3b`, `ff`, `13`, `63`, `02`, `04`, `31`, `63`, `63`, `0b`, `40`.
+- The setting read by itself gave the new value: 4100, 59, -1, 19, 6, 2, 4, 49, 99, 99, 11, -4, 9, 79, on, BurnerRating.
+- The RAM copy of the byte had followed when it was read, some 140 s after the write: `29`, `3b`, `ff`, `13`, `63`, `02`, `04`, `31`, `63`, `63`, `0b`, `40`, `09`, `4f`, `81`, `02`.
 - After each way back the block was the one of before, byte for byte, the check byte of the other boiler right, and the manager without a fault.
 
-Three times a read before the way back failed on the bus (P42, P45, P46): the bridge refused (`read_failed`), sent nothing, and wrote at a later try.
+Three times a read before the way back failed on the bus (P42, P45, P46): the bridge refused (`read_failed`), sent nothing, and wrote at a later try. Before P30 the burner was on: the bridge refused (`boiler_busy`) and wrote once it was off, six minutes later.
 
 The check bytes `c7` (P49 = 6) and `51` (P41 = 2) are those read on 2026-11-29 after the same changes at the panel ([record](bc-parameter-block-check-byte.md)). `ff` for -1 K is so confirmed as the coding of a negative P20, known until now from the simulator.
 
 ## Not verified
 
-- That the boiler works with the new values. P70 shows its effect after hours only; the boiler written has no outside sensor of its own (P20), its special level is not called (P18), and its pump mode does not use P48. The pump and hot water settings (P41, P42, P44 to P46, P49 to P51) were written with the burner off: the pumps and a hot water charge were not watched with them.
+- That the boiler works with the new values. P70 shows its effect after hours only; the boiler written has no outside sensor of its own (P20), its special level is not called (P18), and its pump mode does not use P48. The pump and hot water settings (P40 to P46, P49 to P51) were written with the burner off: the pumps and a hot water charge were not watched with them, nor was the pump during the three minutes of P40 on and of the other mode of P43. P30 and P31 were not seen to limit a flow temperature.
 - Its next start after a power cut.

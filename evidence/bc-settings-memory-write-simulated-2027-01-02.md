@@ -4,7 +4,7 @@
 
 `SupplyMaxTemp` (P31), `SupplyMinTemp` (P30), `SpecialLevelTemp` (P18), `OutsideTempCorrection` (P20), `ServiceInterval` (P70), `PumpLoadMin` (P44), `PumpLoadMax` (P45), `PumpControlInterval` (P49), `FlowReturnDiffTemp` (P48), `PumpContinuous` (P40), `PumpRunOnHeating` (P41), `DHWSwitchDiff` (P51), `DHWBoostTemp` (P50), `PumpLoadDHW` (P46), `PumpRunOnDHW` (P42) and `PumpControlMode` (P43) get the telegram a real boiler took for P32 ([record](bc-p32-memory-write-2027-01-01.md)): one byte of the block and the check byte of the block, `50 01`, area 2.
 
-**No real boiler was written with any of them.** The metadata says so: `proof` `family` (that of `SupplySwitchDiff`), `open` `not-tried`.
+This record is about a simulated bus. The sixteen were written on a real boiler later the same day: [record](bc-settings-memory-write-2027-01-02.md).
 
 ## What each part rests on
 
@@ -46,7 +46,6 @@ ebusd loads one message for one request. `PumpContinuous` (bit 7) asks for the c
 
 ## Not verified
 
-- Any of the sixteen on a real boiler: whether it takes them, and whether it works with the new value.
+- Here, any of the sixteen on a real boiler. That one takes them is in [the later record](bc-settings-memory-write-2027-01-02.md); whether it works with the new values is still open.
 - The stored value of "off" (`---`) of P42 and P70: not offered.
-- P40 on at a real boiler: bit 7 is that of the vendor tool's symbol table.
 - P47 stays out: the tool reads three bits, the manual gives up to 12 K.
