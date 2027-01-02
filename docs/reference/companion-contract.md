@@ -172,6 +172,8 @@ underscore is that of the boiler. The names at `08` and at every address release
 - The boilers B to E have no `Status`, and boiler E no `PowerDemand`: the telegrams are the manager's, or not on record.
 - Conditional on another device's scan answer, so not to be counted as missing: `PowerDemand` of `ob`, `ga12`, `ga315` (a manager at `15`),
   `ka/Boiler3Status`, `ka/Boiler3Power` (a boiler at `38`), `ka/Boiler4Status`, `ka/Boiler4Power` (a boiler at `78`).
+- Conditional on the device's own software (from 5.0.1): the five `fs1/Hp…` messages, held only where the scan answer at `35` gives software
+  8002, the room unit of a heat pump. Elsewhere not to be counted as missing, nor offered.
 - `fs4` to `fs8` list only the messages of a module where the scan finds one at their address. `fs2` and `fs3` do not: a module there gets every
   message and every write of a room unit ([why](../../evidence/room-unit-or-module.md)). A client offers no write on `fs2` or `fs3` where
   `VersionMajor` of the circuit, read from the device, is 323 or 372 (modules 23.05 and 72.03; up to 4.7.0 only 372 was named here). 196 (96.22 and 96.33) and 327

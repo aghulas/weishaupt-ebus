@@ -54,5 +54,8 @@ answer = "16.0"
 query = "read -f -c fs1 HpDHWSetpoint"
 answer = "45.0"
 [[run.finds]]                                 # read only
-query = "find -f -w -l Hp* -c fs1"
+query = "find -f -w -c fs1 HpRoom"
+lines = 0
+[[run.finds]]
+query = "find -f -w -c fs1 HpDHW"
 lines = 0
