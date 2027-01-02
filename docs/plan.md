@@ -79,6 +79,8 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 `weishaupt-5.0.0-rc.1`, a GitHub pre-release; 4.13.1 stays the Latest. Full bench 84 of 84, both clients tested against it. No add-on or integration
 carries it: theirs (2027.1.1 and 2027.1.3) come out with the final.
 
+Changed since the candidate, for the final: four bits of the WTC-GB named, `inputh1`, `inputh2`, `mfa2` and `pump` ([record](../evidence/automat-statistics-inventory.md), two starts of 2027-01-02).
+
 Content decided on 2027-01-01: [major-5.0.0.md](major-5.0.0.md); old and new names in the notice. Branch `suite/5.0` in the fork and here, so that a 4.x stays possible. Pre-release first, run with both clients; then the final, then the
 integration and the add-on that carry it. Still wanted, blocks nothing: a second fault of a WTC-A with the raw status, and the panel's I10 beside a phase 8.
 

@@ -839,6 +839,8 @@ The history of every release is in
   | the same: `ukn3_8` (hidden) | `dhwoperation` | 0, 1 → `off`, `on`: the boiler works for hot water, run-on of the pump included |
   | the same: `operatingphase` 7, 8, 9 | the same field | 7 `GasValve1Check` → `GasValveCheck`; 8 `GasValve2Check` → `PostPurge`; 9 `PostPurge` → the number, never seen |
   | `PowerDemand`: `ukn2` (hidden) | `action` | 3, 4, 5, 6 → `CirculationOff`, `CirculationOn`, `HeatingOff`, `HeatingOn` |
+  | `bc1/Inputs` to `bc5/Inputs`: `ukn4`, `ukn5` (hidden) | `inputh1`, `inputh2` | 0, 1 → `off`, `on`: the inputs H1 and H2; with a flue gas damper, damper open and damper closed |
+  | `bc1/Outputs` to `bc5/Outputs`: `ukn5`, `ukn6` (hidden) | `mfa2`, `pump` | 0, 1 → `off`, `on`: the output MFA2 and the pump of the boiler |
   | `HcMode` | the same, with `dhwsettemp` before `opmode` | the hot-water setpoint in force, where the room unit sends it |
   | `ob/InstallerParameters1`: `fluegasdamper` (P11) | the same field | 0, 1 → `off`, `on` |
   | `ob/InstallerParameters2`: `functionmfa1`, `functionmfa2`, `functionva1` (P13 to P15) | the same fields | 0 to 7 → `OperationSignal`, `FaultSignal`, `FeedPump`, `HeatingPump`, `DHWPump`, `CirculationPump`, `CirculationPumpByRoomUnit`, `HeatingPumpByRoomUnit` |

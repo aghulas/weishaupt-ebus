@@ -547,7 +547,7 @@ One answer is a single telegram as captured: `77 01 2b` → `02 00 fd` (boiler B
    and a stop of boiler A were captured in bytes (2026-12-17): settled are the ignition
    (`0x2b` bit 1), the valve group (`0x2b` bits 0, 2, 3), MFA1 (`0x2b` bit 4), the air pressure
    switch (`0x27` bit 1), the flame (`0x27` bit 6) and the heat request pair (`0x27` bits 4, 5);
-   the assumed order of `0x2b` is wrong. Open: the names of `0x2b` bits 5–7 and `0x27` bit 7,
+   the assumed order of `0x2b` is wrong. Named in 5.0.0, below: `0x27` bits 4, 5 and `0x2b` bits 5, 6. Open: the names of `0x2b` bit 7 and `0x27` bit 7,
    and which valve bit is which. Defined (3.2.1 draft) as `Inputs` and `Outputs`, section 6.
 9. **WTC-GB, a name for `EventCounters.Ukn6` (`EEA_N_KON`)**: not a new message, a rename. Needs
    the value to change once, with what happened (a mains interruption, a reset, a cold start).
@@ -580,6 +580,12 @@ bytes were read through the bridge, read only. Both boilers have P13 = 9 (flue g
   The symbols name bit 5 MFA2, bit 6 the pump, bit 7 VA. Bits 5 and 6 still moved together, and bit 7 stayed set.
 - `0x27` bit 7 is clear after the stop on boiler B, as seen in December; no symbol names it and its meaning stays open.
 - The gas valve bits 2 and 3 again moved together.
+
+**Names taken from it (5.0.0).** `Inputs.InputH1` and `InputH2` (bits 4 and 5, `Ukn4` and `Ukn5` before), `Outputs.MFA2` and
+`Pump` (bits 5 and 6, `Ukn5` and `Ukn6` before), all off / on. The symbol names of the two bytes also agree with every bit
+settled on 2026-12-17: ignition, valves 1 and 2, MFA1, air pressure switch, flame. The order refused in section 6 was the one
+assumed for the graph, not this one. Which of bits 5 and 6 is the pump rests on the symbols alone. VA keeps its neutral name:
+it did not move. So do the gas valves, which the symbols number but no reading separates from bit 0.
 
 ## Not verified
 

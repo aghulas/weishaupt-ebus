@@ -4332,15 +4332,15 @@ date = "2026-12-17"
 circuit = "bc1"
 where = "row"
 readings = [
-  { message = "Inputs", master = "7b 01 27", slave = "00 dd", expect = { firstbyte = 0, ukn0 = 1, airpressureswitch = "off", ukn2 = 1, ukn3 = 1, ukn4 = 1, ukn5 = 0, flame = "on", ukn7 = 1 } },
-  { message = "Inputs", master = "7b 01 27", slave = "00 9f", expect = { firstbyte = 0, ukn0 = 1, airpressureswitch = "on", ukn2 = 1, ukn3 = 1, ukn4 = 1, ukn5 = 0, flame = "off", ukn7 = 1 } },
-  { message = "Inputs", master = "7b 01 27", slave = "00 df", expect = { firstbyte = 0, ukn0 = 1, airpressureswitch = "on", ukn2 = 1, ukn3 = 1, ukn4 = 1, ukn5 = 0, flame = "on", ukn7 = 1 } },
-  { message = "Inputs", master = "7b 01 27", slave = "00 ad", expect = { firstbyte = 0, ukn0 = 1, airpressureswitch = "off", ukn2 = 1, ukn3 = 1, ukn4 = 0, ukn5 = 1, flame = "off", ukn7 = 1 } },
-  { message = "Outputs", master = "77 01 2b", slave = "00 fd", expect = { firstbyte = 0, gasvalvesbit0 = "on", ignition = "off", gasvalvesbit2 = "on", gasvalvesbit3 = "on", mfa1 = "on", ukn5 = 1, ukn6 = 1, ukn7 = 1 } },
-  { message = "Outputs", master = "77 01 2b", slave = "00 f0", expect = { firstbyte = 0, gasvalvesbit0 = "off", ignition = "off", gasvalvesbit2 = "off", gasvalvesbit3 = "off", mfa1 = "on", ukn5 = 1, ukn6 = 1, ukn7 = 1 } },
-  { message = "Outputs", master = "77 01 2b", slave = "00 ff", expect = { firstbyte = 0, gasvalvesbit0 = "on", ignition = "on", gasvalvesbit2 = "on", gasvalvesbit3 = "on", mfa1 = "on", ukn5 = 1, ukn6 = 1, ukn7 = 1 } },
-  { message = "Outputs", master = "77 01 2b", slave = "00 e0", expect = { firstbyte = 0, gasvalvesbit0 = "off", ignition = "off", gasvalvesbit2 = "off", gasvalvesbit3 = "off", mfa1 = "off", ukn5 = 1, ukn6 = 1, ukn7 = 1 } },
-  { message = "Outputs", master = "77 01 2b", slave = "00 80", expect = { firstbyte = 0, gasvalvesbit0 = "off", ignition = "off", gasvalvesbit2 = "off", gasvalvesbit3 = "off", mfa1 = "off", ukn5 = 0, ukn6 = 0, ukn7 = 1 } },
+  { message = "Inputs", master = "7b 01 27", slave = "00 dd", expect = { firstbyte = 0, ukn0 = 1, airpressureswitch = "off", ukn2 = 1, ukn3 = 1, inputh1 = "on", inputh2 = "off", flame = "on", ukn7 = 1 } },
+  { message = "Inputs", master = "7b 01 27", slave = "00 9f", expect = { firstbyte = 0, ukn0 = 1, airpressureswitch = "on", ukn2 = 1, ukn3 = 1, inputh1 = "on", inputh2 = "off", flame = "off", ukn7 = 1 } },
+  { message = "Inputs", master = "7b 01 27", slave = "00 df", expect = { firstbyte = 0, ukn0 = 1, airpressureswitch = "on", ukn2 = 1, ukn3 = 1, inputh1 = "on", inputh2 = "off", flame = "on", ukn7 = 1 } },
+  { message = "Inputs", master = "7b 01 27", slave = "00 ad", expect = { firstbyte = 0, ukn0 = 1, airpressureswitch = "off", ukn2 = 1, ukn3 = 1, inputh1 = "off", inputh2 = "on", flame = "off", ukn7 = 1 } },
+  { message = "Outputs", master = "77 01 2b", slave = "00 fd", expect = { firstbyte = 0, gasvalvesbit0 = "on", ignition = "off", gasvalvesbit2 = "on", gasvalvesbit3 = "on", mfa1 = "on", mfa2 = "on", pump = "on", ukn7 = 1 } },
+  { message = "Outputs", master = "77 01 2b", slave = "00 f0", expect = { firstbyte = 0, gasvalvesbit0 = "off", ignition = "off", gasvalvesbit2 = "off", gasvalvesbit3 = "off", mfa1 = "on", mfa2 = "on", pump = "on", ukn7 = 1 } },
+  { message = "Outputs", master = "77 01 2b", slave = "00 ff", expect = { firstbyte = 0, gasvalvesbit0 = "on", ignition = "on", gasvalvesbit2 = "on", gasvalvesbit3 = "on", mfa1 = "on", mfa2 = "on", pump = "on", ukn7 = 1 } },
+  { message = "Outputs", master = "77 01 2b", slave = "00 e0", expect = { firstbyte = 0, gasvalvesbit0 = "off", ignition = "off", gasvalvesbit2 = "off", gasvalvesbit3 = "off", mfa1 = "off", mfa2 = "on", pump = "on", ukn7 = 1 } },
+  { message = "Outputs", master = "77 01 2b", slave = "00 80", expect = { firstbyte = 0, gasvalvesbit0 = "off", ignition = "off", gasvalvesbit2 = "off", gasvalvesbit3 = "off", mfa1 = "off", mfa2 = "off", pump = "off", ukn7 = 1 } },
 ]
 
 # boiler-firing-values: the output byte of boiler B firing, one telegram through ebusd (hex)
@@ -4350,7 +4350,7 @@ date = "2026-11-22"
 circuit = "bc2"
 where = "text"
 readings = [
-  { message = "Outputs", master = "77 01 2b", slave = "00 fd", expect = { firstbyte = 0, gasvalvesbit0 = "on", ignition = "off", gasvalvesbit2 = "on", gasvalvesbit3 = "on", mfa1 = "on", ukn5 = 1, ukn6 = 1, ukn7 = 1 } },
+  { message = "Outputs", master = "77 01 2b", slave = "00 fd", expect = { firstbyte = 0, gasvalvesbit0 = "on", ignition = "off", gasvalvesbit2 = "on", gasvalvesbit3 = "on", mfa1 = "on", mfa2 = "on", pump = "on", ukn7 = 1 } },
 ]
 
 # sol-identification: the WRSol 2.0 (software 2522) at 15, read with 09 00 by ebusd (master 31),
