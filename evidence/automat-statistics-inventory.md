@@ -562,6 +562,25 @@ outside temperature 3 °C, supply 72 to 73 °C. No burner started: `0x27` stayed
 and so do h026 and h027 (`0x21` stayed `40`, `0x25` stayed `80`: bit 1 of both clear, no hot-water demand and no heating release). A
 listening through a start is what separates MFA2 from the pump and the two gas valves.
 
+**Two starts and a stop, 2027-01-02, 11:59 to 12:02.** A heat demand (flow demand 72 °C) started both boilers; the two
+bytes were read through the bridge, read only. Both boilers have P13 = 9 (flue gas damper), P14 = 2 (feed pump) and P15 = 7.
+
+| Moment | `0x27` | `0x2b` |
+|---|---|---|
+| idle, both boilers | `ad` | `80` |
+| boiler A, before the ignition (12:02:01) | `9f` | `f0` |
+| boiler A, ignition (12:02:13, 12:02:15) | `9f` | `ff` |
+| boiler B, flame just lit (11:59:16) | `df` | `fd` |
+| boiler B, firing (11:59:27 to 11:59:55, five readings) | `dd` | `fd` |
+| boiler B, burner off for 8 s and 20 s (12:02:06, 12:02:17) | `2d` | `e0` |
+
+- `0x27` bits 4 and 5 swap on both boilers, set and clear during the cycle, clear and set at rest. That fits the vendor's
+  symbols, H1 and H2, and the functions these inputs have with a damper: feedback open (H1) and closed (H2).
+- `0x2b` bit 4 drops at the stop while bits 5 and 6 stay set: it follows the damper output (MFA1), they follow a pump.
+  The symbols name bit 5 MFA2, bit 6 the pump, bit 7 VA. Bits 5 and 6 still moved together, and bit 7 stayed set.
+- `0x27` bit 7 is clear after the stop on boiler B, as seen in December; no symbol names it and its meaning stays open.
+- The gas valve bits 2 and 3 again moved together.
+
 ## Not verified
 
 - **What was read for this record** is in sections 4 and 5 only (2026-12-16, the tool's
