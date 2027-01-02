@@ -40,6 +40,10 @@ To `13`, source `ff`, on the block of the boiler at `18`. The simulated automat 
 
 Each was written and put back by the code of the bridge through ebusd of the fork: confirmed both ways, one byte and the check byte moved and nothing else, the block at the end as at the start.
 
+## From Home Assistant
+
+On 2027-01-02 the seventeen settings (P32 among them) were also changed and put back from the panel of the integration in a Home Assistant 2026.12.4, through the bridge and ebusd of the fork, on the same kind of simulated bus (the waits of the bridge shortened). Every value was read back, nothing but the byte and the check byte moved, and the block was the same at the end. Refused without a telegram: a value outside the range left by the other settings, off its step or not in the list, a burner on, a value changed at the panel since the confirmation. After a write made doubtful on purpose the bridge blocked every other one until the repair was confirmed.
+
 ## P40 and P41 share a byte
 
 ebusd loads one message for one request. `PumpContinuous` (bit 7) asks for the check byte besides, which gives it a request of its own, and has no write line: it goes by that of `PumpRunOnHeating` (bits 0 to 6). `PumpRunOnHeating` of `InstallerParameters3` read the whole byte: with P40 on it would have shown 128 min too much. It reads seven bits now; P40 was off in every read on record.
