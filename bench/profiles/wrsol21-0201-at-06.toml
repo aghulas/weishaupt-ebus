@@ -11,7 +11,7 @@
 # Discovery: what made ebusd scan 06 on that bus is not on record (no telegram of master 01 in the
 # log). The run names the address. Expected: the controller identified as TEM, no file (the
 # release has a WRSol file for software 25.22 at 15 only); the 2.1 family reads through 10 06, not
-# yet defined (docs/plan.md, "Roadmap after 3.6.0", row 4).
+# yet defined (docs/archive/plan-archive-2026-12.md, "Roadmap after 3.6.0", row 4).
 
 name = "wrsol21-0201-at-06"
 equipment = "WRSol 2.1 (TEM, software 02.01, HW 65.21) at 06, alone"

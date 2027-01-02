@@ -186,7 +186,7 @@ class Device:
 
 class Profile:
     """An installation: its devices (slaves that answer), its periodic telegrams, what a run
-    expects. Format: bench/profiles/README.md."""
+    expects. Format: docs/reference/bench.md, "Profiles"."""
 
     def __init__(self, path, tree=None, fixtures_path=None):
         self.doc = load_toml(path)

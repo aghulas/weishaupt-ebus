@@ -466,7 +466,7 @@ targets = { devices = ["WCM-FS room unit"], software = ["any"], note = "the pane
 # From the candidate catalogue evidence/vendor-tool-hypotheses-2026-12-19.toml (ids r5-*): the
 # items of the vendor tool's boiler window whose bytes both test boilers answered on 2026-12-18.
 # The other memory candidates (automats 03.xx, 04.xx, 12.xx and the controller at f6) have no
-# answer on record and stay out until a read (docs/plan.md).
+# answer on record and stay out until a read (docs/archive/plan-archive-2026-12.md).
 outcome = { date = "2026-12-23", evidence = "start-optimisation-and-p32", by = "owner", summary = "register 315 read 24 on 35 and f5 on 2026-11-29 while both room-unit displays showed 503 Réel 00:24 h; ff ff = none" }
 
 [[hypothesis]]
