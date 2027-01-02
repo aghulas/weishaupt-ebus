@@ -54,6 +54,18 @@ Each was written and put back by the code of the bridge through ebusd of the for
 
 With a flue gas damper (P11) the boiler imposes P13, P16 and P17 whatever is stored: ebusd does not offer them, and the bridge refuses them when the bit of the damper is set in the block it reads.
 
+Written and put back from the panel of Home Assistant on two simulated boilers: all seven on the one without a damper, P34, P14, P15 and P47 on the one with it, where the other three were not offered. Each telegram held the byte of the setting and a check byte that fits; both blocks were the same at the end as before. The damper set afterwards in the first boiler: P16 refused, nothing sent.
+
+| Setting, to `03` | From, to | There | Back |
+|---|---|---|---|
+| P34 | 0, 5 | `03 50 01 07 1c 02 1e 05 02 51 fc` | `03 50 01 07 10 02 1e 00 02 51 d8` |
+| P14 | FeedPump, OperationSignal | `03 50 01 07 fc 02 48 02 02 51 7c` | `03 50 01 07 04 02 48 22 02 51 d8` |
+| P15 | HeatingPumpByRoomUnit, OperationSignal | `03 50 01 07 83 02 49 a0 02 51 3b` | `03 50 01 07 58 02 49 a7 02 51 d8` |
+| P47 | 2, 3 | `03 50 01 07 0c 02 4b c3 02 51 f8` | `03 50 01 07 24 02 4b c2 02 51 d8` |
+| P16 | HeatingReducedNormal, HeatingRelease | `03 50 01 07 1e 02 47 40 02 51 9a` | `03 50 01 07 54 02 47 41 02 51 d8` |
+| P17 | DHWRelease, SpecialLevel | `03 50 01 07 70 02 47 51 02 51 7c` | `03 50 01 07 54 02 47 41 02 51 d8` |
+| P13 | FeedPump, OperationSignal | `03 50 01 07 56 02 48 20 02 51 9a` | `03 50 01 07 04 02 48 22 02 51 d8` |
+
 ## From Home Assistant
 
 On 2027-01-02 the seventeen settings (P32 among them) were also changed and put back from the panel of the integration in a Home Assistant 2026.12.4, through the bridge and ebusd of the fork, on the same kind of simulated bus (the waits of the bridge shortened). Every value was read back, nothing but the byte and the check byte moved, and the block was the same at the end. Refused without a telegram: a value outside the range left by the other settings, off its step or not in the list, a burner on, a value changed at the panel since the confirmation. After a write made doubtful on purpose the bridge blocked every other one until the repair was confirmed.

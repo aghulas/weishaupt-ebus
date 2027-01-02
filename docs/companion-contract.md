@@ -157,9 +157,9 @@ broadcast file with a condition on the scan answer at `15`: without a manager eb
 unavailable and lists it only with `find -a`, never with `find` or `find -f`; `info` is
 unchanged. A consumer that lists a circuit with `find -a` must not take that for a device.
 
-From 4.3.0, `InstallerParameters9` of `bc1` to `bc4` has a condition on a value: ebusd lists it with `find -f`
-only once `InstallerParameters8` has been read and gives no flue gas damper. A consumer must not count it as
-missing, and may see it appear some seconds after the start.
+From 4.3.0, `InstallerParameters9` of `bc1` to `bc4`, and from 5.0.0 `FunctionH1`, `FunctionH2` and `FunctionMFA1`
+of `bc1` and `bc2`, have a condition on a value: ebusd lists them with `find -f` only once
+`InstallerParameters8` has been read and gives no flue gas damper. A consumer must not count them as missing, and may see them appear some seconds after the start.
 
 **Larger installations** (from 4.7.0). New circuits, each with its device in the metadata: `bc5` (boiler E, `f8`); `ga12_<n>`,
 `ga315_<n>` and `ob_<n>`, n = 2 to 5, for a WTC-A or a WTC-OB at boiler address B to E (`18`, `38`, `78`, `f8`); `fs5` to `fs8`
