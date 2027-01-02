@@ -26,7 +26,7 @@ at `f6`. Bus adapter in enhanced mode; ebusd 26.1 (the store's eBUSd add-on, sto
 ## How it was established
 
 - **Files.** Two CSV files of `r1` read messages made by
-  `docs/ebusd-test-session-2026-12-19/mkprobe.py`; `--checkconfig` in `john30/ebusd:v26.1` with
+  `docs/archive/sessions-2026-12/ebusd-test-session-2026-12-19/mkprobe.py`; `--checkconfig` in `john30/ebusd:v26.1` with
   the window's arguments: 59 messages, 59 poll. Every line is `r1` on `09 02`; no ID holds `a9`
   or `aa`; register 2970 (the History selector) is in neither file. Their SHA-256 were checked on
   the host against `probe/SHA256SUMS` before the run.

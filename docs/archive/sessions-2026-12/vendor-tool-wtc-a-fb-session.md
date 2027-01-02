@@ -1,11 +1,11 @@
 # Vendor service tool on the simulator: WTC-A settings and the remote control WCM-FB
 
 **Prepared 2026-12-24, not run.** For the session that drives the tool on the PC without eBUS adapter, against
-`scripts/toolsim.py`. The safety rules of [vendor-tool-simulator.md](vendor-tool-simulator.md) and the connection proof
+`scripts/toolsim.py`. The safety rules of [vendor-tool-simulator.md](../../reference/vendor-tool-simulator.md) and the connection proof
 of [vendor-tool-write-tests.md](vendor-tool-write-tests.md) apply. **Read only: no Write press in this session.**
 
 Purpose: the coding (scale, sign, unit, list) of the settings mapped in
-[wtc-a-stored-settings-map.md](../evidence/wtc-a-stored-settings-map.md), and the service the tool uses for a WCM-FB.
+[wtc-a-stored-settings-map.md](../../../evidence/wtc-a-stored-settings-map.md), and the service the tool uses for a WCM-FB.
 It never proves that a real device answers.
 
 ## W1: WTC-A 12.00
@@ -126,7 +126,7 @@ first, they are probably wrong. A real answer still decides.
 
 Profile `wtc25a-0315-wrsol`, the unit at `08`. Steps 61 to 64: set R, set B, set C, set R again; the engineer tab read each time and every
 field compared. Set R is not composed: it is the block of a real WTC 25-A 03.15 (dump `0x00` to `0xdf`,
-[second-installation-ebus2mqtt.md](../evidence/second-installation-ebus2mqtt.md), section 7), check byte `dd` as recorded. B and C are the sets
+[second-installation-ebus2mqtt.md](../../../evidence/second-installation-ebus2mqtt.md), section 7), check byte `dd` as recorded. B and C are the sets
 of W1.
 
 Expected for set R, written before the run (P11 and the functions as list places):
@@ -192,7 +192,7 @@ signal 180.0 (03.15), PWM 50 % if `77` or 78 % if `74`.
 ## W8: writes of the WTC-A with the answer the program waits for, on the simulated bus only
 
 Same installation and start values as W4 (WTC-A 03.06, set A). After each `50 01` the simulator now sends `03 ff 50 02 01 00 53` as the
-automat ([record](../evidence/vendor-tool-write-acknowledge-2026-12-24.md)). Question: does the `b` build go on, and does it then send what the
+automat ([record](../../../evidence/vendor-tool-write-acknowledge-2026-12-24.md)). Question: does the `b` build go on, and does it then send what the
 code of 5.5.19 says: the changed EEPROM bytes in ascending order, the check byte `0x3c`, then the RAM copies (address + `0x69`)
 with the copy of the check byte, no read-back. Expected:
 

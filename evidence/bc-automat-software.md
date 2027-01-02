@@ -93,7 +93,7 @@ The upstream Wolf file of address `08`, the file every Weishaupt boiler at `08` 
 official configuration before these definitions existed. 40 message lines, none polled: 28 reads
 and 10 writes of registers (`50 22` / `50 23`), a heat demand `05 07` and a setpoint `08 00` as
 writes to master `03`. Every one of the 38 register IDs starts with `00`; computed with the
-check-byte routine of `docs/ebus-protocol.md` (section 3, `scripts/register-survey.py`, `crc`),
+check-byte routine of `docs/reference/ebus-protocol.md` (section 3, `scripts/register-survey.py`, `crc`),
 that byte is wrong for all 38 registers. What a Weishaupt automat does with such a read is not
 established (a WTC 25-A did not answer a `50 00` read with a wrong check byte, once); in any case
 the Wolf names and codecs say nothing about a Weishaupt automat. Nothing is sent unless asked, or

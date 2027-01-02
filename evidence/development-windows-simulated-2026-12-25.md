@@ -45,7 +45,7 @@ already use. For h494 it confirms place, width and byte order; the counters of a
 - No write asked for a confirmation. Each telegram was `50 01` to the master address `03`; the simulator answered `50 02` `01 00`.
 - The check bytes of steps 19 and 21 (`92`, `ba`) follow the rule of [bc-parameter-block-check-byte.md](bc-parameter-block-check-byte.md).
 - Step 18: the third row of the End user tab, the hot-water setpoint, stays grey, and the access violation on opening comes back on a freshly started
-  tool. It belongs to this window, as [vendor-tool-write-tests.md](../docs/vendor-tool-write-tests.md) (W6) had read in the code. h493 cannot be shown on this tab.
+  tool. It belongs to this window, as [vendor-tool-write-tests.md](../docs/archive/sessions-2026-12/vendor-tool-write-tests.md) (W6) had read in the code. h493 cannot be shown on this tab.
 - After step 23 the tool sent nothing more. On a new connection it sent its waiting requests at once and never asked for the transparent mode, without
   which the simulator ignores bus telegrams: the bus scan found nothing. What a real adapter would have done is not known.
 

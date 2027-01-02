@@ -38,7 +38,7 @@ while the status gave 52 and 58, and in the seventh it gave 51 while `AutomatSup
 
 ## Definitions
 
-- `BoilerSupplyTemp` of `fs1` to `fs3` at the level `service`, an alternate path ([hypotheses.md](../docs/hypotheses.md), "Alternate paths").
+- `BoilerSupplyTemp` of `fs1` to `fs3` at the level `service`, an alternate path ([hypotheses.md](../docs/reference/hypotheses.md), "Alternate paths").
 - **The twin is in another circuit and depends on the boiler.** An entry names one message, so it names the one the register was compared with, `ga315/Status`. With another boiler that circuit is not loaded; the status of
   that boiler would then be the twin, which nobody has compared.
 - **Which units.** `fs1`: raw answers. `fs2`: a value at `75`, one moment, by the other read service. `fs3`: a unit at `f5` answers the register, with no value so far, and the vendor's tool asks it there under the same name; it gets the message like the two others.

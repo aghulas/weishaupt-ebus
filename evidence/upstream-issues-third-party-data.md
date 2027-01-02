@@ -199,7 +199,7 @@ Room unit to module, without a definition here (`70 → 51`, every 20 s or so):
 |---|---|---|---|---|
 | `09 02` read | `0c 0a` | `4a 00` | 74 (7.4 in tenths: the weighted outside temperature of `KaStatus` reads 7.4; on #311, `32 00` = 5.0 next to a weighted 5.000) | the same read, `room-units-shared-store.md` |
 | `09 02` read | `29 0a` | `00 00` | 0 | `H1Status` of `em2` (`50 22` `32 29 0a`) |
-| `09 02` read | `0e 00` | `18 fc` | −1000 (−100.0 in tenths, the "no sensor" value) | single read in the dumps of 2026-11-29 (`docs/old-csv-hypotheses.md`) |
+| `09 02` read | `0e 00` | `18 fc` | −1000 (−100.0 in tenths, the "no sensor" value) | single read in the dumps of 2026-11-29 (`docs/archive/old-csv-hypotheses.md`) |
 | `09 02` read | `59 03` | `00 00` | 0 | the same read here |
 | `09 03` write | `20 0a`, `85 02` | `00 00` | 0 | the same two writes every 20 s here |
 | `09 03` write | `28 00` | `ee 02` | 75.0 °C | `SupplyMaxTemp` of `em2`; the same write here |

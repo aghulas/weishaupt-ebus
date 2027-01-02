@@ -3,12 +3,12 @@
 Status: proposal, 2026-12-18. Prototype on the local fork branch `file-layout` (one commit on
 top of the 3.8.0 preparation, not pushed). The owner decides what goes into a release. Update
 2026-12-21: from 4.0.0 the remote control WCM-FB has no file of its own; its hypotheses are in
-`35.w.fs1` / `75.w.fs2` on a hardware condition ([typespec-decorators.md](typespec-decorators.md)).
+`35.w.fs1` / `75.w.fs2` on a hardware condition ([typespec-decorators.md](../reference/typespec-decorators.md)).
 The `HW0000` files below are the layout up to 4.0.0-rc.3.
 
-Source: the vendor tool's bus scan ([vendor-tool-bus-scan.md](../evidence/vendor-tool-bus-scan.md),
+Source: the vendor tool's bus scan ([vendor-tool-bus-scan.md](../../evidence/vendor-tool-bus-scan.md),
 workbench branch `vendor-tool-bus-scan`) and its register catalogue
-([register-candidates.csv](../evidence/register-candidates.csv)).
+([register-candidates.csv](../../evidence/register-candidates.csv)).
 
 ## Résumé pour le propriétaire
 
@@ -135,15 +135,15 @@ a bus. Where the record gives only the scan result, the answer is composed (`W` 
 
 "Wrong" is measured against the tool's own tables: for each message of our file, is its
 register on the tool's form for that family, with the same type and factor? The tables are in
-[register-candidates.csv](../evidence/register-candidates.csv). The comparison for the room-unit
-families is in [remote-control-registers.md](../evidence/remote-control-registers.md). A write
+[register-candidates.csv](../../evidence/register-candidates.csv). The comparison for the room-unit
+families is in [remote-control-registers.md](../../evidence/remote-control-registers.md). A write
 to a register the device does not have, or has at another scale, ranks above a read.
 
 | Rank | Family | What our file does there today | Proposal | Renames |
 |---|---|---|---|---|
 | 1 | **Remote control WCM-FB** at `35`, `75` (26xx, HW 0000) | `fs1` / `fs2`, with every write of the room unit (124 write lines in `fs1`, 17 in `fs2`), though no read or write on a remote control is on record. The settings and programs are on the FB form. Some written registers are not: the holiday years, `HolidayTempLevel`, `ControlVariation`, `FrostProtectionLimitTemp`; `SwitchOnRuntime` has factor 1/15 there (×15 min in ours). Five values are signed where the form is unsigned (one of them, `BoilerMCBoostTemp`, written). | **Narrow, new file under the same circuit, read only:** `35.w.fs1.HW0000`, `75.w.fs2.HW0000`, with only the messages the form shows with the same type and factor. Writes come back message by message once a remote control's answers are on record. **Prototyped.** | none: same circuit, same message names; release metadata unchanged |
-| 2 | **Module answering at `f5`** (3234 / 0001, misc2000) | the room-unit file `f5.w.fs3`, with all its writes, on a module. *2026-12-25: neither a condition on the software nor a file by hardware is safe for a real room unit ([record](../evidence/room-unit-or-module.md))* | Same mechanism: `f5.w.fs3.HW0001`, the subset confirmed by the module rows of the FB form. Or leave it, since the tool reads that module at `52`, not at `f5`. Ask a contributor (J0EK3R or misc2000) what `f5` answers. | none |
-| 3 | **WTC-OB 04.xx** (0405 / 51.03, dnai92) | `08.w.ob.HW5103`, established on 05.20. Its memory reads use the `WH04370` layout, which matches on 05.20 except i11 / i21 ([wtc-ob-third-party-reads.md](../evidence/wtc-ob-third-party-reads.md)). | **Leave.** Narrowing to `SW0520` would take the file away from the 04.05 unit of a known contact, and the file is if anything closer to 04.xx. Ask dnai92 for a memory read of the `WH04370` block. | (narrowing would rename the file) |
+| 2 | **Module answering at `f5`** (3234 / 0001, misc2000) | the room-unit file `f5.w.fs3`, with all its writes, on a module. *2026-12-25: neither a condition on the software nor a file by hardware is safe for a real room unit ([record](../../evidence/room-unit-or-module.md))* | Same mechanism: `f5.w.fs3.HW0001`, the subset confirmed by the module rows of the FB form. Or leave it, since the tool reads that module at `52`, not at `f5`. Ask a contributor (J0EK3R or misc2000) what `f5` answers. | none |
+| 3 | **WTC-OB 04.xx** (0405 / 51.03, dnai92) | `08.w.ob.HW5103`, established on 05.20. Its memory reads use the `WH04370` layout, which matches on 05.20 except i11 / i21 ([wtc-ob-third-party-reads.md](../../evidence/wtc-ob-third-party-reads.md)). | **Leave.** Narrowing to `SW0520` would take the file away from the 04.05 unit of a known contact, and the file is if anything closer to 04.xx. Ask dnai92 for a memory read of the `WH04370` block. | (narrowing would rename the file) |
 | 4 | **Heat-pump room unit 8002** at `35` | `fs1`: 13 registers and the programs agree with the third-party reads. `0x028a` conflicts. The temperatures probably read `0x8000`. Its hardware is not on record: if it answers `00 00`, the prototype gives it the remote-control file (reads only). | **Leave** until telegrams are on record. Then a narrower `35.w.fs1.SW8002`, same circuit, as for the remote control. | none |
 | 5 | **Solar module WCM-SOL** at `15` | `15.w.ka`: hot-water, legionella and buffer registers fit. Cascade registers are not on the SOL form. Two reads differ in sign or meaning (`HeatDemandTemp`, `ConfigStatus`). | **Leave** (decided 2026-12-18, option B). A future `15.w.wcmsol.SW<its software>` wins by length. Needs Tiff1112's raw `07 04` answer or another owner's scan. | none |
 | 6 | **FS 1.x** (96xx) at `35` / `75` / `f5` | `fs1`/`fs2`/`fs3`: every register our files define is on the FS 1.x form with the same type and factor, except `VersionMajor` (409, not shown) | **Leave.** The file fits, by the tool's own table. Ask dnai92 (9634) to confirm a few reads. | none |
@@ -211,7 +211,7 @@ answer built for `35.w.fs1`.
     not offered for writing, logged at debug level with that reason. Tests: 579 passed.
   - ebusd itself refuses a write to a message its loaded file has no write line for, before
     sending (stock and fork, simulated bus:
-    [remote-control-registers.md](../evidence/remote-control-registers.md)).
+    [remote-control-registers.md](../../evidence/remote-control-registers.md)).
   - Bridge (`weishaupt2mqtt`): a read of a message ebusd does not know raises
     `EbusdNotFound`, which `poll_messages` skips without a log line, each cycle. The bridge does
     not run `compare`.
@@ -236,7 +236,7 @@ commit: `wolf: remote controls WCM-FB at 35 and 75 keyed by hardware 0000, read 
   `scripts/scancheck.py` (synthetic answer `ff ff`) and its test, `scripts/fixtures.py` (a
   reading goes to a file of its circuit that has its message), `scripts/metadata.py` (file
   order). Only with the fork commit: `bench/profiles/wtc25a-0216-two-fb-modules.toml` and its
-  row in `docs/bench.md`, which assert the `HW0000` files.
+  row in `docs/reference/bench.md`, which assert the `HW0000` files.
 
 Checked (2026-12-18, fork commit `2aa515b`):
 

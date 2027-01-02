@@ -7,7 +7,7 @@ the carrier by default; a target's own telegram on a cache miss; strict receive 
 generic pull request later with #1825 closed with a pointer, **nothing upstream for now**; the
 full set of `crc` keys. Implemented the same day on local branches, nothing pushed, `weishaupt`
 and `crc` of the fork left as they are (see "Implementation" at the end). It follows
-the decision of 2026-11-20 in [design-register-layer.md](design-register-layer.md) (option 2: a
+the decision of 2026-11-20 in [design-register-layer.md](../design/design-register-layer.md) (option 2: a
 generic extension of ebusd, maintained in the fork `aghulas/ebusd` until the maintainer merges
 it). The facts of the bus are in [ebus-protocol.md](ebus-protocol.md).
 

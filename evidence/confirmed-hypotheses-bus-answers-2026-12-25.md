@@ -4,7 +4,7 @@
 
 The vendor's tool shows and writes values even where a device answered nothing: fields filled with values of its own, and a field that showed
 "Radiator 75 °C" while the register held no value ([large installations](large-installations-simulated-2026-12-25.md), steps 40 and 41). So every confirmed
-hypothesis that rests on its screen was checked again against the rule of [hypotheses.md](../docs/hypotheses.md): the device itself must have answered
+hypothesis that rests on its screen was checked again against the rule of [hypotheses.md](../docs/reference/hypotheses.md): the device itself must have answered
 the register, at the address of the message. This record gives the result, 2026-12-25. Nothing was read from a bus for it.
 
 ## Result

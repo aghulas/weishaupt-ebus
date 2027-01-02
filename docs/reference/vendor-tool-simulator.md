@@ -35,7 +35,7 @@ service, the register or memory address, and the screen it was opened from.
 ## How the tool reaches the simulator
 
 These are facts from the tool's code, read without running it
-([evidence/vendor-software-analysis.md](../evidence/vendor-software-analysis.md), "The connection
+([evidence/vendor-software-analysis.md](../../evidence/vendor-software-analysis.md), "The connection
 types"). The interface dialog of the tool's "CoCo" protocol offers four connection types:
 
 | Type | What the tool does | Simulator |
@@ -90,7 +90,7 @@ project. The owner installs from his own copy.
    | the key library (`HL_DLL.dll`) | the hardware key, for the manufacturer level only |
 
    Do not use the loose copies of the program and of the key library from the vendor software
-   folder: they are damaged ([record](../evidence/vendor-software-analysis.md)).
+   folder: they are damaged ([record](../../evidence/vendor-software-analysis.md)).
 3. Copy the `b` executable from the service PC into the same folder, beside the program. The
    installer does not hold it.
 4. Install nothing else. No USB-to-serial driver, no eBUS driver package, no bus monitor, no
@@ -180,7 +180,7 @@ python3 scripts/toolsim.py <profile> --bind <address> --allow <PC address> [--tr
   a mismatch. Where the state lacks a check byte, the simulator computes it from the block as the
   state holds it (unknown bytes 0), and logs `check byte computed`. Blocks, for automat software
   11.xx: `0x02`–`0x17` checked at `0x18`, `0x1b`–`0x50` at `0x51`, `0x53`–`0x88` at `0x89`
-  ([record](../evidence/vendor-software-analysis.md), "EEPROM check bytes").
+  ([record](../../evidence/vendor-software-analysis.md), "EEPROM check bytes").
 - **Console** (type in the simulator's window):
 
 | Command | Effect |
@@ -195,9 +195,9 @@ python3 scripts/toolsim.py <profile> --bind <address> --allow <PC address> [--tr
 What a batch changed, and whether a restore is exact: `scripts/toolsim_statediff.py <before>
 <after>` lists the registers and bytes that differ (`identical`, exit 0, when none);
 `--restore` prints the console commands that undo them, so a write batch is set back without a
-restart. The write batches and their checks: [vendor-tool-write-tests.md](vendor-tool-write-tests.md).
+restart. The write batches and their checks: [vendor-tool-write-tests.md](../archive/sessions-2026-12/vendor-tool-write-tests.md).
 
-**Method for one screen** (as in `docs/service-tool-protocol.md`, phase 2): type `mark <screen>`,
+**Method for one screen** (as in `docs/archive/service-tool-protocol.md`, phase 2): type `mark <screen>`,
 open the screen, wait until every value is shown, and note what it displays. Then compare with the
 log: each label against its telegram and the value the simulator gave. To see how a value is shown,
 `set` it to a chosen raw value, refresh the screen, and note the display. For example: `0x8000`, a
@@ -294,7 +294,7 @@ above (`tests/test_toolsim.py`, which runs in `python3 -m unittest discover -s t
 *With the tool, 2026-12-18, second Windows PC:* first at the tool's default access level it
 offered only the direct and modem types ("Mobile" needs a level above 3, see above). At the
 owner's level, the session went through:
-[evidence/vendor-tool-simulator-2026-12-18.md](../evidence/vendor-tool-simulator-2026-12-18.md).
+[evidence/vendor-tool-simulator-2026-12-18.md](../../evidence/vendor-tool-simulator-2026-12-18.md).
 The handshake, the switch to transparent mode, the bus scan, the boiler windows' parameters, the
 fault history and the room units' live values worked on the simulated bus. Three gaps came out
 and are fixed since: no cyclic telegrams (now `--tree`), the Manufacturer tab's "CRC-Error!" (the

@@ -1,4 +1,4 @@
-"""The questions of the field checks ([[question]] of the sidecar, docs/design-field-checks.md, tool 2): a message of
+"""The questions of the field checks ([[question]] of the sidecar, docs/archive/design-field-checks.md, tool 2): a message of
 the definitions to compare with a display, and what to ask its owner, in every language of the labels."""
 import datetime
 import re

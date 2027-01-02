@@ -211,7 +211,7 @@ integration 2.0.0 hard-codes the rule for `HcMode` `roomtemp`; the bridge 0.2.0 
 number.
 
 **The change.** A new optional key of the metadata, `absent_below` (contract
-`docs/companion-contract.md`, "Fields"; `scripts/metadata.py`, `schemas/metadata.schema.json`,
+`docs/reference/companion-contract.md`, "Fields"; `scripts/metadata.py`, `schemas/metadata.schema.json`,
 `tests/test_absent_below.py`): a decoded value strictly below it means that no value was sent.
 On the fork, `[fields.hcmode]` `roomtemp` takes `absent_below = -50.0`, so the field of `em1`,
 `em2` and `em3` carries `"absent_below": -50.0` in the metadata file. Metadata only: the CSV is
@@ -269,7 +269,7 @@ asks 27.7 for a flow of 25.8.
 **Source.** The Home Assistant history of the test site from 2026-03-08 to 2026-05-10 (two saved
 databases, recovered after a corruption, installation data, not versioned), read offline. The
 fields were then decoded by the earlier hand-written CSV files
-([old-csv-hypotheses.md](../docs/old-csv-hypotheses.md)), with the same names at the same
+([old-csv-hypotheses.md](../docs/archive/old-csv-hypotheses.md)), with the same names at the same
 positions: bits 1 and 2 of the answer's flag byte. No bus read, no definition changed.
 
 **Method.** Every passage of a bit to On is one movement. The flow temperature (`SupplyHCTemp`)

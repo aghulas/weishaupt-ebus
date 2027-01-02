@@ -1,7 +1,7 @@
 # Design note: a register layer, apart from the telegrams
 
 Status: **decided by the owner on 2026-11-20: option 2** (below), a generic extension of ebusd. Nothing is built yet. Facts are in
-[ebus-protocol.md](ebus-protocol.md).
+[ebus-protocol.md](../reference/ebus-protocol.md).
 
 ## The problem
 

@@ -64,7 +64,7 @@ f1 fe 500a : 01 00 40 00 ff 50 ff 33 00 0b cd 0c 24
 
 ## Phase list: sources (2026-11-27)
 
-Vendor manuals read on the partner portal ([vendor-documentation.md](../docs/vendor-documentation.md),
+Vendor manuals read on the partner portal ([vendor-documentation.md](../docs/reference/vendor-documentation.md),
 sections 2 and 5); meanings in our words.
 
 | value | name | WTC-GB (83251704, 1/2025-01, p. 44) | gateway (83272304, 1/2024-05, p. 45) | WTC 15-A … 32-A (83053005, 07/2005, p. 41) | WTC-OB (83314005, 1/2024-06, p. 45) |
@@ -91,7 +91,7 @@ sections 2 and 5); meanings in our words.
   8 differ as well.
 - **Fault codes in the same byte.** The gateway page gives, after the phases, that fault codes
   start at the value 11 and mean what the boiler's manual says (the W / F codes, 11 to 89,
-  [vendor-documentation.md](../docs/vendor-documentation.md), section 4). Our reading: while
+  [vendor-documentation.md](../docs/reference/vendor-documentation.md), section 4). Our reading: while
   the boiler shows a fault or warning (bit 15, "alarm", of the gateway's status register,
   which corresponds to `Error` in the second bit byte here), this byte carries its number in
   place of the phase. The phase page does not state that condition in so many words; the

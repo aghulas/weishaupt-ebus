@@ -2,7 +2,7 @@
 
 The reports under tests/data/reports/ were made by ha-weishaupt's report_core.py against the bench
 (tests/data/reports/README.md); the release files are those of 3.2.3. That the profiles pass the
-bench as the hand-written ones do is checked with Docker (docs/bench.md, "Installation reports").
+bench as the hand-written ones do is checked with Docker (docs/reference/bench.md, "Installation reports").
 """
 import contextlib
 import copy

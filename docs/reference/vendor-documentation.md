@@ -39,7 +39,7 @@ three manuals already used. Pages are given where the document was opened.
 
 | Number | Edition | What it is | Why it may matter |
 |---|---|---|---|
-| 83279304 | 12/2012 | WCM-COM 1.0 home | *read 2026-12-17*: same eBUS facts as 83270004 ([wcm-com.md](../evidence/wcm-com.md)) |
+| 83279304 | 12/2012 | WCM-COM 1.0 home | *read 2026-12-17*: same eBUS facts as 83270004 ([wcm-com.md](../../evidence/wcm-com.md)) |
 | 83240604 | 03/2006 | WCM-KA for WTC boilers (first generation) | a third system-manager generation; numbering not checked |
 | 83277804 | 03/2012 | WCM-EM 2.1 (module alone) | module menus; 83277504 already covers the module |
 | 83053204 | 11/2001 – 03/2005 | WCM-EM (first generation) | older modules |
@@ -74,7 +74,7 @@ fits: `03` / `13` (slaves `08` / `18`), `30`, `70`, `f0` (slaves `35`, `75`, `f5
 `10` / `f1`; addresses 33 … f3 and 17 … 1f are the ones a third to fifth boiler and room units
 #4 … #8 would take. It also says that `00` is the source to use when a value is sent to a room unit or
 module (p. 8), which agrees with our "the source address decides" findings
-(`docs/ebus-protocol.md`, section 5). For `f1` without a system manager (the second
+(`docs/reference/ebus-protocol.md`, section 5). For `f1` without a system manager (the second
 installation) it says nothing: `f1` is listed for the WCM-KA and the WCM-SOL only.
 
 **Cyclic telegrams** (p. 9, p. 52): identification `07 04` at start-up; a boiler shows W80,
@@ -146,7 +146,7 @@ which i numbers differ by series (i37, i39, i40–i46 have other meanings on a W
   before. The FS 1.x manual 83251205 has the same two sets without the `P` (p. 28). The gateway
   treats the two identities `30` / `70` as two room units #1 and #2 with separate register
   blocks (p. 40, p. 51), which fits our model (one physical unit, two bus identities) but gives
-  no display number. Item 7 of `docs/owner-checklist-room-units.md` stays the way to settle it.
+  no display number. Item 7 of `docs/sessions/owner-checklist-room-units.md` stays the way to settle it.
 - **The 10 `display` candidates: supported in meaning, not in number.** The gateway confirms
   that a room unit publishes a current flow setpoint and a current heat demand (p. 46: two
   distinct values, matching `SupplyHCSetTemp` and `HeatDemandTemp`) and that a module
@@ -161,7 +161,7 @@ which i numbers differ by series (i37, i39, i40–i46 have other meanings on a W
   604). The WCM-FS 1.x numbers differ from the 2.0 ones (83251205 p. 28 against 83277504 p. 32),
   so a `wcm-fs-2` code must not be shown for a 1.x room unit.
 
-## 4. Fault and warning codes (lot 3 of `docs/design-vendor-codes.md`)
+## 4. Fault and warning codes (lot 3 of `docs/design/design-vendor-codes.md`)
 
 There is no third, hidden numbering. Two families of codes, with disjoint ranges:
 
@@ -176,7 +176,7 @@ There is no third, hidden numbering. Two families of codes, with disjoint ranges
    measurement) and 61–67 (combustion control calibration) exist on the WTC-A only; the sensor
    codes even moved between automat generations (addendum 83172004, 1/2006 p. 4, 1/2012 p. 4,
    1/2014-10 p. 7: versions 1.0 to 2.1, then 3.0 to 12.0). All codes:
-   [wtc-a-fault-codes.md](../evidence/wtc-a-fault-codes.md). WTC-OB: its own list (83314005, chapter on fault finding; only W80–W88 on p. 108
+   [wtc-a-fault-codes.md](../../evidence/wtc-a-fault-codes.md). WTC-OB: its own list (83314005, chapter on fault finding; only W80–W88 on p. 108
    read).
 2. **WCM device codes, 130–202**, shared by the system manager and the room units / modules:
    sensors 130–139, actuators 142 / 149, internal 154, eBUS communication 180–199 (180 system
@@ -214,7 +214,7 @@ number means which device) still needs one fault on the bus; only code 0 has bee
 
 Two later manuals of the WTC-A give 7 as the check of the gas valve relays and 8 as the post-purge, with no 9: 83247504 p. 52 (2013, WTC 15-A and
 25-A compact) and 83240704 p. 44 (2020, WTC 45-A and 60-A). Which list holds for which software is open
-([broadcast-kastatus.md](../evidence/broadcast-kastatus.md), "Two lists for the WTC-A").
+([broadcast-kastatus.md](../../evidence/broadcast-kastatus.md), "Two lists for the WTC-A").
 
 What this changes:
 
@@ -246,7 +246,7 @@ third-party data and the vendor table `0003362` (`evidence/automat-firmware-tabl
 
 Assessment: the manual is evidence for the numbers, ranges and factory values of a WTC 15-A …
 32-A; it does not give EEPROM addresses. Together with the third-party block and table
-`0003362` it supports the false-match warning of `docs/design-vendor-codes.md` (P42) with a
+`0003362` it supports the false-match warning of `docs/design/design-vendor-codes.md` (P42) with a
 vendor page, and gives the value ranges a WTC 25-A file would declare. The file itself still
 needs the three blocks and display values listed in the record's recommendation.
 
@@ -269,8 +269,8 @@ needs the three blocks and display values listed in the record's recommendation.
   manual states that WCM-FB and WCM-COM cannot be connected (83272304 p. 8); in context this
   reads as "not together with the gateway", not established.
 - *2026-12-17*: the home manual read in full, the expert one pp. 7–35, for features and bus behaviour:
-  [evidence/wcm-com.md](../evidence/wcm-com.md), [design-wcm-com.md](design-wcm-com.md).
-- **eBUS facts usable in `docs/ebus-protocol.md`**: the address table and cyclic telegrams of
+  [evidence/wcm-com.md](../../evidence/wcm-com.md), [design-wcm-com.md](../design/design-wcm-com.md).
+- **eBUS facts usable in `docs/reference/ebus-protocol.md`**: the address table and cyclic telegrams of
   section 2, and the fact that the vendor's own gateway sends values to room units from source
   `00` (p. 8).
 - **Hot-water push**: section 10.
@@ -279,11 +279,11 @@ needs the three blocks and display values listed in the record's recommendation.
 
 | # | Task | Effort | Closes / advances |
 |---|---|---|---|
-| 1 | *Done 2026-11-27 (prepared locally, not released): `OperatingMode` on `fs1`–`fs3`, `em2`, `em3`, [record](../evidence/operating-mode.md); P111 open as `display`, checklist item 12.* **Program selector `12 01` value list.** Record the operating-mode list (83272304 p. 46: 1, 3, 4, 5, 11, 12, 13) with the survey read 11 = automatic / program 1 (`evidence/register-survey-findings.md`) and define `12 01` read-only on the room units and modules with that list. The address is already from the bus; the list is from the manual; the correspondence of the gateway's mode register with `12 01` rests on the value 11 and the menu meaning: one read on a unit set to standby or reduced confirms it. Candidate vendor code: the room unit's heating-mode setting, 111 (83277504 p. 98), to check on the display with item 7 of the checklist. | small (record + one message per circuit) | discovery 2026-11-17 (program selector, values 12 / 13), plan "Remaining 1.x candidates" first item, roadmap item 5 |
+| 1 | *Done 2026-11-27 (prepared locally, not released): `OperatingMode` on `fs1`–`fs3`, `em2`, `em3`, [record](../../evidence/operating-mode.md); P111 open as `display`, checklist item 12.* **Program selector `12 01` value list.** Record the operating-mode list (83272304 p. 46: 1, 3, 4, 5, 11, 12, 13) with the survey read 11 = automatic / program 1 (`evidence/register-survey-findings.md`) and define `12 01` read-only on the room units and modules with that list. The address is already from the bus; the list is from the manual; the correspondence of the gateway's mode register with `12 01` rests on the value 11 and the menu meaning: one read on a unit set to standby or reduced confirms it. Candidate vendor code: the room unit's heating-mode setting, 111 (83277504 p. 98), to check on the display with item 7 of the checklist. | small (record + one message per circuit) | discovery 2026-11-17 (program selector, values 12 / 13), plan "Remaining 1.x candidates" first item, roadmap item 5 |
 | 2 | **`KaStatus` status bits.** Record the bit list of 83272304 p. 45 against `Status`; rename `BurnerStatus`, `Fan`, `CircPump`, `DHWPump` and name `Ukn3_3`, `Ukn3_5` once one passive capture during a hot-water load (bit 7) confirms the tie to `50 0a`. Read-only. | small; needs the adapter | the three `KaStatus` names questioned in `evidence/second-installation-ebus2mqtt.md`; roadmap item 3 |
-| 3 | *Done 2026-11-27: [record](../evidence/broadcast-kastatus.md), section "Phase list: sources"; comments on `weishaupt`, notice limit reworded.* **Phase list sources.** Update `evidence/broadcast-kastatus.md`: sources for phases 0–8 (WTC-GB, gateway), for 9 (WTC-OB forced ventilation, WTC-A post-purge), the "fault code when alarm" rule; reword the `ForcedVenting` comment to say it is the oil boiler's phase 9. | small | discovery 2026-11-19 (`ForcedVenting`, no source); not-verified list of `broadcast-kastatus.md` |
-| 4 | *Done 2026-11-28 (prepared locally, not released): code lists `wtc-gb-faults` and `wcm-faults` on 17 fields, [design](design-vendor-codes.md) section 8, [record](../evidence/vendor-codes.md) "Codes of lot 3"; labels proposed to the owner; `ErrorDevice` / `ErrorType` meanings left open for a fault on the bus.* **Vendor codes, lot 3 (fault codes).** Design addendum: schemes `wtc-gb` (W / F 11–89) and `wcm` (130–202), value lists for the code fields of `ka` / `em1` fault logs and `ka/ErrorStatus`, a WTC-A note; then the metadata on `weishaupt`. The device-number pairing waits for a fault on the bus. | medium | lot 3 of `docs/design-vendor-codes.md`; `evidence/em1-fault-log.md` (enumerations not decoded) |
-| 5 | *Done 2026-11-27: `docs/ebus-protocol.md`, sections 1 and 7.* **eBUS address table.** Add the vendor's address classes and cyclic telegrams (section 2) to `docs/ebus-protocol.md` sections 1 and 7, with 83272304 pages. | small | wording of `f1` / `f6`; context for question 2 of section 8 |
+| 3 | *Done 2026-11-27: [record](../../evidence/broadcast-kastatus.md), section "Phase list: sources"; comments on `weishaupt`, notice limit reworded.* **Phase list sources.** Update `evidence/broadcast-kastatus.md`: sources for phases 0–8 (WTC-GB, gateway), for 9 (WTC-OB forced ventilation, WTC-A post-purge), the "fault code when alarm" rule; reword the `ForcedVenting` comment to say it is the oil boiler's phase 9. | small | discovery 2026-11-19 (`ForcedVenting`, no source); not-verified list of `broadcast-kastatus.md` |
+| 4 | *Done 2026-11-28 (prepared locally, not released): code lists `wtc-gb-faults` and `wcm-faults` on 17 fields, [design](../design/design-vendor-codes.md) section 8, [record](../../evidence/vendor-codes.md) "Codes of lot 3"; labels proposed to the owner; `ErrorDevice` / `ErrorType` meanings left open for a fault on the bus.* **Vendor codes, lot 3 (fault codes).** Design addendum: schemes `wtc-gb` (W / F 11–89) and `wcm` (130–202), value lists for the code fields of `ka` / `em1` fault logs and `ka/ErrorStatus`, a WTC-A note; then the metadata on `weishaupt`. The device-number pairing waits for a fault on the bus. | medium | lot 3 of `docs/design/design-vendor-codes.md`; `evidence/em1-fault-log.md` (enumerations not decoded) |
+| 5 | *Done 2026-11-27: `docs/reference/ebus-protocol.md`, sections 1 and 7.* **eBUS address table.** Add the vendor's address classes and cyclic telegrams (section 2) to `docs/reference/ebus-protocol.md` sections 1 and 7, with 83272304 pages. | small | wording of `f1` / `f6`; context for question 2 of section 8 |
 | 6 | *Done 2026-11-27: `evidence/automat-firmware-tables.md`, section 5.* **WTC 25-A parameter ranges.** Add the table of section 6 to `evidence/automat-firmware-tables.md` (or the second-installation record) as the range source for a future WTC 25-A file. | small | prerequisite of roadmap item 3, owner decision (c) |
 | 7 | *Done 2026-11-27: `evidence/vendor-codes.md`, "Schemes".* **Scheme notes.** Note in `evidence/vendor-codes.md` that `wcm-ka-3` numbers also hold for a WCM-KA 2.0 (four checked) and that WCM-FS 1.x numbers differ. | small | consistency of lot 1 / 2 for other installations |
 

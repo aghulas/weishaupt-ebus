@@ -11,7 +11,7 @@ needed a login. By rule 3 of `AGENTS.md` it adds no definition. Sources are cite
 authors are not named here.
 
 None of the sources below publishes the identification answer (`07 04`) of its boiler, so none of
-them can be a bench profile yet (`docs/bench.md`).
+them can be a bench profile yet (`docs/reference/bench.md`).
 
 ## 1. WTC-60 with three heating circuits and a WCM-COM
 

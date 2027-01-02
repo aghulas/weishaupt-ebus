@@ -224,7 +224,7 @@ schema 1. Both consumers check only `schema == 1` and read keys by name (`ha-wei
 `weishaupt2mqtt`'s `model.py`), so an unknown key is ignored. It is a release with a new third
 or second number, not a new first number. What changes:
 
-- `docs/companion-contract.md`: `vendor_schemes` in "Structure", a row `vendor_codes` in the
+- `docs/reference/companion-contract.md`: `vendor_schemes` in "Structure", a row `vendor_codes` in the
   tables "Message" and "Fields", `open.vendor_codes` in "Left empty", a paragraph on scheme and
   many-to-one.
 - `schemas/metadata.schema.json`: the top level and the `message` and `field` definitions have
@@ -299,7 +299,7 @@ The questions as they were put:
 
 ## 8. Lot 3: fault codes
 
-Prepared 2026-11-28 (follow-up task 4 of `docs/vendor-documentation.md`, section 9). Record:
+Prepared 2026-11-28 (follow-up task 4 of `docs/reference/vendor-documentation.md`, section 9). Record:
 `evidence/vendor-codes.md`, "Codes of lot 3 (fault codes)". Only what the manuals support; the
 pairing of the device-number field with real devices waits for a fault on the bus.
 
@@ -370,7 +370,7 @@ numbers, and its sensor codes moved between automat generations (addendum 831720
 (Corrected 2026-12-26: the two generations stood the wrong way round here.)
 `wtc-gb-faults` must not be applied to a WTC-A. Lot 3 published nothing for it; from 4.7.1 the
 automats from version 3.0 on have the list `wtc-a-faults`
-([record](../evidence/wtc-a-fault-codes.md)).
+([record](../../evidence/wtc-a-fault-codes.md)).
 
 ### Left open
 

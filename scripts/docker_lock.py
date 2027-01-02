@@ -1,4 +1,4 @@
-"""One lock per machine for the work that runs many ebusd containers (docs/bench.md, "One at a time").
+"""One lock per machine for the work that runs many ebusd containers (docs/reference/bench.md, "One at a time").
 
 The simulated bus of the bench keeps the time of a real one: another bench or a check beside it
 slows ebusd's answers and can fail a run for no fault of the release. So:

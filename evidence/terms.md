@@ -527,7 +527,7 @@ The 126 patterned vendor strings are the heating-program slots ("verwarmingsfase
 hot-water and circulation slots use "tijdvenster", the fault-history slots of the WTC-GB
 "plaats" and the 32 entries of the WTC-OB "vermelding", all provisional. Keys are global and
 upstream has no Dutch file: every key of `nl.yaml` that equals a comment of another file
-translates it in the `-nl` archive (counted in `docs/i18n.md`, section 10).
+translates it in the `-nl` archive (counted in `docs/reference/i18n.md`, section 10).
 
 
 ## Coverage of `src/de.yaml`

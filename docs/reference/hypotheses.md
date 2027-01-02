@@ -199,7 +199,7 @@ or two values for a value list or a scale where one is ambiguous):
 **The vendor's tool as the panel** (owner, 2026-12-31). The window of the vendor's service tool, connected to a real
 boiler, counts as the panel for a measured value when request, answer and shown value are of the same moment. A flag
 also needs to be seen in both states. The record says that the display is the tool's. First use: h586 to h589 and
-h591 to h600 ([record](../evidence/wtc15a-sw0216-tool-screen.md)).
+h591 to h600 ([record](../../evidence/wtc15a-sw0216-tool-screen.md)).
 
 **Coding from the vendor's tool** (owner, 2026-12-23). For a **setting**, a panel reading is not
 needed to confirm the coding (scale, sign, unit, value list) when the vendor's tool, run on the
@@ -218,7 +218,7 @@ read is not needed when both hold: the vendor's tool, run on the simulator, show
 bytes; and a real boiler answered the request, with reads that agree with its panel at another time, worked out over
 a counter already confirmed on the same boiler. The tool alone is not enough. The record says that no panel value
 stands beside a read, and what stays unseen. First use: I41 and I40 of the WTC-A 03.15
-([record](../evidence/wtc25a-sw0315-counters-since-reset.md)).
+([record](../../evidence/wtc25a-sw0315-counters-since-reset.md)).
 
 **Refuted** (the panel shows another value, or the device answers in a way the claim excludes):
 the record gets `status = "refuted"` and an `outcome` that names the evidence record of the
@@ -309,7 +309,7 @@ The first twin that depends on the boiler: the entry names the message the regis
 
 ## Batch 19 (2026-12-27)
 
-One record (h660), read only: `wrsol/YieldTotalLow`, the low word of the WRSol's total yield, in both WRSol files ([record](../evidence/sol-identification.md)).
+One record (h660), read only: `wrsol/YieldTotalLow`, the low word of the WRSol's total yield, in both WRSol files ([record](../../evidence/sol-identification.md)).
 The address in the record is that of software 2522, the unit that answered. Two reads a few kWh apart, beside the partial yield, settle it.
 
 ## Batch 18 (2026-12-26)
@@ -319,54 +319,54 @@ h627 to h635: the screed drying programme of the room units, registers 443, 444 
 
 ## Batch 17 (2026-12-26)
 
-46 records (h579 to h624), all read only. h579 to h619 and h622 to h624: the boiler automat WTC-A 02.16, in the new file `08.w.ga216` ([record](../evidence/wtc15a-sw0216-forum-reads.md)).
+46 records (h579 to h624), all read only. h579 to h619 and h622 to h624: the boiler automat WTC-A 02.16, in the new file `08.w.ga216` ([record](../../evidence/wtc15a-sw0216-forum-reads.md)).
 Live values, fault counters, total counters, fault history and heating-specialist settings, placed by the vendor tool's table 0002360. They lean on the
 public read `UserSettings` of the same file, which a boiler answered. A few bytes are on record from longer reads; none stands beside a panel value.
-The vendor tool asked a simulated 02.16 for all of them and showed the values foreseen; that run also gave h622 to h624, the demand and the state of the heating circuits, read at `f6` ([record](../evidence/wtc-a-user-settings-simulated-2026-12-26.md)).
-h586 to h589 and h591 to h600, the measured live values, are confirmed by a boiler beside the vendor tool ([record](../evidence/wtc15a-sw0216-tool-screen.md)); the flags, the fault code, the counters, the fault history and the settings stay open.
+The vendor tool asked a simulated 02.16 for all of them and showed the values foreseen; that run also gave h622 to h624, the demand and the state of the heating circuits, read at `f6` ([record](../../evidence/wtc-a-user-settings-simulated-2026-12-26.md)).
+h586 to h589 and h591 to h600, the measured live values, are confirmed by a boiler beside the vendor tool ([record](../../evidence/wtc15a-sw0216-tool-screen.md)); the flags, the fault code, the counters, the fault history and the settings stay open.
 h468 and h479, the user settings of the 12.00 and the 03.15 at `08`, are confirmed by it, but for the fields the tool did not send. h620 and h621 are the same block on boilers B to E, where no such automat was read.
 
 ## Batch 16 (2026-12-26)
 
 25 records (h554 to h578), all read only: the other single registers of the form of the remote control WCM-FB, in `35.w.fs1` and `75.w.fs2` behind the same condition as h300 to h419
-([record](../evidence/remote-control-registers.md), "Second list"). Two stay raw numbers, because their coding is open: `FbPumpSpeedVariant` and `FbRoomThermostatFunction`.
+([record](../../evidence/remote-control-registers.md), "Second list"). Two stay raw numbers, because their coding is open: `FbPumpSpeedVariant` and `FbRoomThermostatFunction`.
 Register 15 stays out: the vendor's tool reads it at the module, not at the remote control.
 
 ## Batch 15 (2026-12-26)
 
 One record (h553), read only: register 2585 of the room units, `DHWSetpointEnable`, as a number. It follows h432 (batch 6), refuted because a unit answered 2 where
-0 off and 1 on were claimed ([record](../evidence/ww-push-room-unit.md)). The claim now: 0 behind a system manager, not 0 on a unit that handles the hot water itself.
+0 off and 1 on were claimed ([record](../../evidence/ww-push-room-unit.md)). The claim now: 0 behind a system manager, not 0 on a unit that handles the hot water itself.
 
 ## Batch 14 (2026-12-25)
 
 Twelve records (h541 to h552), all read only.
 
 - **Taken back** (h541 to h546): four settings of the room units at circuits 4 to 8 and the manufacturer settings of boilers C to E. Their coding came from the vendor's tool, and no device has
-  answered them at these addresses ([record](../evidence/confirmed-hypotheses-bus-answers-2026-12-25.md)). They stay confirmed at the other addresses.
+  answered them at these addresses ([record](../../evidence/confirmed-hypotheses-bus-answers-2026-12-25.md)). They stay confirmed at the other addresses.
 - **Boiler sequences, places 3 and 4** of the manager (h547 to h550): the real manager answered C and D there with two boilers fitted. The established messages stop at the second place.
 - **Remote control WCM-FB** (h551, h552): switch-on advance in minutes and correction of the room sensor
-  ([record](../evidence/large-installations-simulated-2026-12-25.md), step 38).
+  ([record](../../evidence/large-installations-simulated-2026-12-25.md), step 38).
 
 ## Batch 13 (2026-12-25)
 
 Eight records (h533 to h540), live values the vendor tool showed on the simulator and the files did not have. WTC-A 12.00: flow sensor B12, gas signal, burner load,
-lowest and highest pump signal ([record](../evidence/wtc-a-1200-windows-simulated-2026-12-25.md)). WTC-A 03.15: burner load, lowest and highest pump signal
-([record](../evidence/wtc-a-0315-windows-simulated-2026-12-25.md)). WTC-OB: water jacket (I29) and outlet sensor B12 (I35)
-([record](../evidence/wtc-ob-0410-windows-simulated-2026-12-25.md)). No real automat has answered these requests; `0xe31a` alone has a byte on record, from a longer read.
+lowest and highest pump signal ([record](../../evidence/wtc-a-1200-windows-simulated-2026-12-25.md)). WTC-A 03.15: burner load, lowest and highest pump signal
+([record](../../evidence/wtc-a-0315-windows-simulated-2026-12-25.md)). WTC-OB: water jacket (I29) and outlet sensor B12 (I35)
+([record](../../evidence/wtc-ob-0410-windows-simulated-2026-12-25.md)). No real automat has answered these requests; `0xe31a` alone has a byte on record, from a longer read.
 
 ## Batch 12 (2026-12-25)
 
 35 records. 33 (h498 to h530) come from a static reading of the boiler windows
-([record](../evidence/boiler-code-reading-2026-12-25.md)): the fault history and the manufacturer settings of the WTC-A, the user
+([record](../../evidence/boiler-code-reading-2026-12-25.md)): the fault history and the manufacturer settings of the WTC-A, the user
 settings, system parameters and status bits of the WTC-OB, the burner cycle lock, and a few live values. None of these
-places had an answer on record then; a WTC 25-A has since answered those of 03.15 ([record](../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)). The fault history is the easiest to settle: the panel shows the same values.
+places had an answer on record then; a WTC 25-A has since answered those of 03.15 ([record](../../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)). The fault history is the easiest to settle: the panel shows the same values.
 Two (h531, h532) are the use of a solar yield for the hot water, shown by the tool on the simulator
-([record](../evidence/legionella-solar-circulation-2026-12-25.md)); the real units on record, without a solar system, answer no value.
+([record](../../evidence/legionella-solar-circulation-2026-12-25.md)); the real units on record, without a solar system, answer no value.
 
 ## Batch 11 (2026-12-24)
 
 h458 to h497: what the vendor tool still reads in the memory of the automats WTC-A 12.00 and 03.15, WTC-OB and WTC-GB, and the two
-check boxes of registers 5105 and 5107 ([record](../evidence/remaining-automat-memory.md)). Most memory records lean on an established
+check boxes of registers 5105 and 5107 ([record](../../evidence/remaining-automat-memory.md)). Most memory records lean on an established
 read of the same automat (`unread`); a `note` says where bytes of the place are known without their request.
 
 ## Batch 9 (2026-12-24)
@@ -396,7 +396,7 @@ no pump; the module holds it.
 
 **Outcome.** The owner of a WTC-OB 18-B (software 05.10) sent the three grouped requests: each
 answered the bytes of the two single reads made just before it
-([record](../evidence/wtc-ob-18b-owner-reads.md)). h436 to h438 are confirmed and the messages are
+([record](../../evidence/wtc-ob-18b-owner-reads.md)). h436 to h438 are confirmed and the messages are
 alternate paths at the level `service`. What follows is the batch as it was written.
 
 The oil automat's counter pairs in one telegram (owner's ruling, 2026-12-22, option a), under the
@@ -418,7 +418,7 @@ its file, this check byte and these register numbers), and the grouped form is t
 with a list of addresses, which the WCM modules and room units answered in the register survey
 (`evidence/register-survey/README.md`). On the room units the running configuration reads three
 or four slot registers per grouped telegram, each answer the bytes of the single read of the same
-register ([room-units-programs.md](../evidence/room-units-programs.md), item 5 of "How it was
+register ([room-units-programs.md](../../evidence/room-units-programs.md), item 5 of "How it was
 established"): support for the grouped form on WCM devices, not on a boiler automat. The service read `09 02` of four bytes
 (`09 02 03 <lo> <hi> 04`) was answered by the WCM devices only; no boiler automat has ever
 answered `09 02`, so it is the less likely form. **Untested**, and not defined: the `09 02` form.

@@ -1,6 +1,6 @@
 # Plan archive (2026-12-01 – 2026-12-21, releases 3.x – 4.0.0)
 
-Historical roadmap and milestone notes archived from [plan.md](plan.md).
+Historical roadmap and milestone notes archived from [plan.md](../plan.md).
 
 ## Roadmap after 3.6.0 (2026-12-18)
 
@@ -8,7 +8,7 @@ Review of what arrived from 2026-12-15 to 2026-12-18 (evidence commits, contact 
 outreach catalogues), and what can be built from it. Read only: nothing here was posted or read on
 a bus. "Def" says whether a finding meets rule 3 for a definition (a read compared with a
 display, a vendor document, or the vendor tool); "Bench" whether it gives a profile
-(`docs/bench.md`: an identification answer, raw or composed from a scan result, plus answer
+(`docs/reference/bench.md`: an identification answer, raw or composed from a scan result, plus answer
 bytes). Checked against fork `weishaupt` `90ab70c` (3.5.0) and `ga315-more` (3.6.0): none of the
 registers called "not defined" below has an `@ext` on either.
 
@@ -16,25 +16,25 @@ registers called "not defined" below has an `@ext` on either.
 
 | # | Finding | Source | Def | Bench | Missing |
 |---|---|---|---|---|---|
-| 1 | WRSol 2.0 (SW 2522) at `15`: seven `09 00` registers, panel-checked; released in 3.4.0; pump speed `0xf53c` panel-checked 2026-12-18 (branch `wrsol-pump-speed`) | ThomasPietrzak, `aghulas/weishaupt-ebus#8` ([record](../evidence/sol-identification.md)) | done | done (`wtc25a-0315-wrsol`) | collector power and average speed with the pump running |
-| 2 | Vendor WRSol RAM map v2.40 (43 addresses, chapter 11 of "Implementierte eBUS-Befehle", 2007): all seven 2522 registers are in it, +0x0c in `0xf5xx`, +6 for the tank pair | Project-Helianthus transcription ([record](../evidence/sol-identification.md), "Vendor RAM map") | built for 3.7.0 (`tem/fc..sol.SW2422`, owner's decision of 2026-12-18); no for the other 2522 addresses (shift +6 not established past `0xf48e`) | identification only (`TEM;WRSol;2422;1112`, two scan results); no answer bytes | one 2422 read beside its panel would make it a read, not a document; the map names the tank pair TSO/TSU (hot-water tank), our 3.4.0 names say buffer |
+| 1 | WRSol 2.0 (SW 2522) at `15`: seven `09 00` registers, panel-checked; released in 3.4.0; pump speed `0xf53c` panel-checked 2026-12-18 (branch `wrsol-pump-speed`) | ThomasPietrzak, `aghulas/weishaupt-ebus#8` ([record](../../evidence/sol-identification.md)) | done | done (`wtc25a-0315-wrsol`) | collector power and average speed with the pump running |
+| 2 | Vendor WRSol RAM map v2.40 (43 addresses, chapter 11 of "Implementierte eBUS-Befehle", 2007): all seven 2522 registers are in it, +0x0c in `0xf5xx`, +6 for the tank pair | Project-Helianthus transcription ([record](../../evidence/sol-identification.md), "Vendor RAM map") | built for 3.7.0 (`tem/fc..sol.SW2422`, owner's decision of 2026-12-18); no for the other 2522 addresses (shift +6 not established past `0xf48e`) | identification only (`TEM;WRSol;2422;1112`, two scan results); no answer bytes | one 2422 read beside its panel would make it a read, not a document; the map names the tank pair TSO/TSU (hot-water tank), our 3.4.0 names say buffer |
 | 3 | WRSol 2422 at `fc` (master `f7`): two scan results and two posted files with the map's addresses | DanielKnoop, kneschi2 (`fc.wrsol.csv`, john30/ebusd-configuration#635); a third unit read at `0xf484` (john30/ebusd#1597) | as row 2 | identification composed from the scan result | answer bytes beside a panel (asked on `aghulas/weishaupt-ebus#13`; #635 comment approved for 2026-12-19) |
 | 4 | WRSol 2.1, software 0201 / 0213 at `15`, and 0201 at `06`: reads go through service `10 06` with three-byte IDs (`10 04`, `10 05` too), not `09 00`; `09 00` answers echo the address | john30/ebusd#1713 (own file, no answer bytes); #9 (0213, a third-party file runs on it); nokia001's log on #9 (`06`) | no: no answer byte with a display value | identification only (scan results at `15` and `06`) | one `10 06` read with its answer and the panel value; the 04-020 setting of the unit at `06` (asked of nokia001) |
-| 5 | WRSol 1.x, software 0100 and 0120 at `15`: addresses `0x0exx`–`0x19xx`, different between the two; one raw answer (`02 97 32` = 12951 pump hours, equal to the owner's figure) | simon42 thread t/60014 ([record](../evidence/sol-identification.md), "Other versions") | one register on 0100 (pump hours) — too little for a file | identification only | one raw read beside the panel per value, per software; contact only through the owner's own forum post |
-| 6 | WCM-COM web protocol: telegram IDs are the device's eBUS registers; module types (3 boiler / WCM-SOL, 6 WCM-FS, 9 WCM-KA, 10 WTC-G / WTC-O, 12 mixer); scan IDs 4983–4986; WTC-G / WTC-O software numbers 61488–61493 | five HTTP-side sources ([record](../evidence/wcm-com.md), sections "Other HTTP-side sources", "Two more HTTP integrations") | no: HTTP only, no eBUS byte; names and value lists are candidates | no: no identification, no capture | an eBUS capture beside a running WCM-COM (asked on four repositories, see (b)) |
-| 7 | Circuit registers not in our files: 297 / 298 (normal / setback flow setpoint), 306 (reduced mode), 2588 (room-thermostat function), 2418 (DHW advance), 2585, 104 bit `0x40`, 1257 | same; 306 also read raw at `35` (= 1, [raw-probe-2026-12-01](../evidence/raw-probe-2026-12-01.md)) and at module `51` | no yet: value lists from the vendor UI and the vendor tool's forms (`register-candidates.csv`), no display comparison | answer bytes for 306 only | one read on our own bus per register beside the display or the vendor tool ((e)) |
-| 8 | Presence `0x006d` (1 = absent): WCM-COM app trace (ID 109), the WTC-60's 9-byte writes with read-back, the heat-pump room unit's read tied to its absence button | [wcm-com.md](../evidence/wcm-com.md), [heatpump-room-unit-8002.md](../evidence/heatpump-room-unit-8002.md) | no: three third-party sources agree; bytes on our units since the register survey (`00 00` at `35`, `75`, `f5`, grouped reads, 2026-11-19), hypothesis h435 (batch 6) | no | one read of `0x006d` at `35`/`75`/`f5` before and after the operator presses the absence key ((e)) |
+| 5 | WRSol 1.x, software 0100 and 0120 at `15`: addresses `0x0exx`–`0x19xx`, different between the two; one raw answer (`02 97 32` = 12951 pump hours, equal to the owner's figure) | simon42 thread t/60014 ([record](../../evidence/sol-identification.md), "Other versions") | one register on 0100 (pump hours) — too little for a file | identification only | one raw read beside the panel per value, per software; contact only through the owner's own forum post |
+| 6 | WCM-COM web protocol: telegram IDs are the device's eBUS registers; module types (3 boiler / WCM-SOL, 6 WCM-FS, 9 WCM-KA, 10 WTC-G / WTC-O, 12 mixer); scan IDs 4983–4986; WTC-G / WTC-O software numbers 61488–61493 | five HTTP-side sources ([record](../../evidence/wcm-com.md), sections "Other HTTP-side sources", "Two more HTTP integrations") | no: HTTP only, no eBUS byte; names and value lists are candidates | no: no identification, no capture | an eBUS capture beside a running WCM-COM (asked on four repositories, see (b)) |
+| 7 | Circuit registers not in our files: 297 / 298 (normal / setback flow setpoint), 306 (reduced mode), 2588 (room-thermostat function), 2418 (DHW advance), 2585, 104 bit `0x40`, 1257 | same; 306 also read raw at `35` (= 1, [raw-probe-2026-12-01](../../evidence/raw-probe-2026-12-01.md)) and at module `51` | no yet: value lists from the vendor UI and the vendor tool's forms (`register-candidates.csv`), no display comparison | answer bytes for 306 only | one read on our own bus per register beside the display or the vendor tool ((e)) |
+| 8 | Presence `0x006d` (1 = absent): WCM-COM app trace (ID 109), the WTC-60's 9-byte writes with read-back, the heat-pump room unit's read tied to its absence button | [wcm-com.md](../../evidence/wcm-com.md), [heatpump-room-unit-8002.md](../../evidence/heatpump-room-unit-8002.md) | no: three third-party sources agree; bytes on our units since the register survey (`00 00` at `35`, `75`, `f5`, grouped reads, 2026-11-19), hypothesis h435 (batch 6) | no | one read of `0x006d` at `35`/`75`/`f5` before and after the operator presses the absence key ((e)) |
 | 9 | Mode 255 "as control station" in `OperatingMode` (`0x0112`) | lairsdragon/nodered-weishaupt README, 4gismo's mode select citing the device XML | vendor UI only, never on a bus — owner's call | no | a bus read of 255 (none known) |
-| 10 | Operating phases above 9: 18 at each burner start and 12, 13, 14, 27 once (WTC-G through a WCM-COM), 19 at burner start (WTC 25-A 03.15), 13 / 14 / 16 in normal running (`0410/5000`) | HTTP integrations; [second-installation](../evidence/second-installation-ebus2mqtt.md); [third-party-forum](../evidence/third-party-forum-and-repositories.md) | no value: the gateway manual says the byte carries fault codes from 11; these values occur without a fault. At most a comment | the phase-19 fixture exists | a vendor list for automats other than WTC-GB / WTC-A |
-| 11 | Room unit `W;8002` with a heat pump at `f6`: 26 reads, 13 registers and program 1 shared with `fs1`; new `0x06a7`, `0x06a8`, `0x06b1`, `0x06bf`, `0x06c1`; `0x028a` read as P573 (ours P133); mode 20 | rouzbeh/ebusd-configuration#1 ([record](../evidence/heatpump-room-unit-8002.md)) | no: author states display equality, no bytes | no | scan lines of `35` and `f6`, raw answers beside the display (asked on the PR) |
-| 12 | Boiler status byte 6: one value (44.0 °C) above the flow with the burner off, WTC 32-A + WCM-EM 2.1 | FHEM 61017 #191 ([record](../evidence/boiler-status-byte6.md)) | no change: one line, no display; fits `storagetemp` | the line is decoded text, not bytes | a raw `50 0a` with I38 / I39 on the display; which sensor is wired |
-| 13 | ga315: P20 / P30 (3.5.0) and P31 / P41 (3.6.0) from EEPROM; P36 = 32 %, P37 = 60 % equal the display but scale ×0.390625 + 0.39 | turbolooser, `aghulas/weishaupt-ebus#1` ([record](../evidence/second-installation-ebus2mqtt.md), section 7) | P36 / P37: no as memory reads (no integer divisor); yes as slot reads if the `50 03` value byte is the display value | his installation is the source of `wtc25a-0315-wrsol`'s automat; a 03.15 profile of its own would add the dump's memory answers | raw `50 03` answers of slots `24` / `25`; status bytes of `23 32 17`, `e3 b2 27`, `f7 b2 33` for fixtures (asked 08:34 UTC) |
-| 14 | `HcMode` byte layout (3.5.0); byte 6 `5a` = hot-water setpoint 45 on one unit | [hcmode-layout.md](../evidence/hcmode-layout.md) | byte 6: no (one value, not compared with a register) | — | a second unit's byte 6 beside its hot-water setpoint |
+| 10 | Operating phases above 9: 18 at each burner start and 12, 13, 14, 27 once (WTC-G through a WCM-COM), 19 at burner start (WTC 25-A 03.15), 13 / 14 / 16 in normal running (`0410/5000`) | HTTP integrations; [second-installation](../../evidence/second-installation-ebus2mqtt.md); [third-party-forum](../../evidence/third-party-forum-and-repositories.md) | no value: the gateway manual says the byte carries fault codes from 11; these values occur without a fault. At most a comment | the phase-19 fixture exists | a vendor list for automats other than WTC-GB / WTC-A |
+| 11 | Room unit `W;8002` with a heat pump at `f6`: 26 reads, 13 registers and program 1 shared with `fs1`; new `0x06a7`, `0x06a8`, `0x06b1`, `0x06bf`, `0x06c1`; `0x028a` read as P573 (ours P133); mode 20 | rouzbeh/ebusd-configuration#1 ([record](../../evidence/heatpump-room-unit-8002.md)) | no: author states display equality, no bytes | no | scan lines of `35` and `f6`, raw answers beside the display (asked on the PR) |
+| 12 | Boiler status byte 6: one value (44.0 °C) above the flow with the burner off, WTC 32-A + WCM-EM 2.1 | FHEM 61017 #191 ([record](../../evidence/boiler-status-byte6.md)) | no change: one line, no display; fits `storagetemp` | the line is decoded text, not bytes | a raw `50 0a` with I38 / I39 on the display; which sensor is wired |
+| 13 | ga315: P20 / P30 (3.5.0) and P31 / P41 (3.6.0) from EEPROM; P36 = 32 %, P37 = 60 % equal the display but scale ×0.390625 + 0.39 | turbolooser, `aghulas/weishaupt-ebus#1` ([record](../../evidence/second-installation-ebus2mqtt.md), section 7) | P36 / P37: no as memory reads (no integer divisor); yes as slot reads if the `50 03` value byte is the display value | his installation is the source of `wtc25a-0315-wrsol`'s automat; a 03.15 profile of its own would add the dump's memory answers | raw `50 03` answers of slots `24` / `25`; status bytes of `23 32 17`, `e3 b2 27`, `f7 b2 33` for fixtures (asked 08:34 UTC) |
+| 14 | `HcMode` byte layout (3.5.0); byte 6 `5a` = hot-water setpoint 45 on one unit | [hcmode-layout.md](../../evidence/hcmode-layout.md) | byte 6: no (one value, not compared with a register) | — | a second unit's byte 6 beside its hot-water setpoint |
 | 15 | Third 03.15 automat (WTC 25-A, scan from an esp-ebus adapter: `08` 0315/0301, `f6` WWST, `35` 9633/ffff) | LeBellier, `aghulas/weishaupt-ebus#12` | — | identification only | raw P30 / P20 / P42–P43 answers beside the panel (asked) |
-| 16 | FHEM 61017 page 13: automat 1200 with WCM-EM `2305` (coisarica), WTC-OB `0510/5101` with `15`/`f6` `W 4241/5100`, `35 W 2730`, `75 W 7203` and a WCM-COM (Tiff1112), `0410/5000` with raw `f6` answer (benoti), `50 14` and `09 02` bytes of a WTC 32-A (baba) | [third-party-forum](../evidence/third-party-forum-and-repositories.md) | no new register | yes, composed: scan results plus status telegrams on record | answers to the owner's own post (FHEM, German; the forum's captcha blocks it so far) |
+| 16 | FHEM 61017 page 13: automat 1200 with WCM-EM `2305` (coisarica), WTC-OB `0510/5101` with `15`/`f6` `W 4241/5100`, `35 W 2730`, `75 W 7203` and a WCM-COM (Tiff1112), `0410/5000` with raw `f6` answer (benoti), `50 14` and `09 02` bytes of a WTC 32-A (baba) | [third-party-forum](../../evidence/third-party-forum-and-repositories.md) | no new register | yes, composed: scan results plus status telegrams on record | answers to the owner's own post (FHEM, German; the forum's captcha blocks it so far) |
 | 17 | WTC-OB 20-A H-PEA-nano with WCM-FS 2726 alone (fourth WTC-OB size); room-unit bytes `35 50 22 03 70 05 00` → `02 e1 00` | Seb1980lux, `aghulas/ha-weishaupt#1` | no new register | partial: no `08` identification | `scan result`, a raw capture of a hot-water push, i30 / i40–i47 (asked 2026-12-18) |
 | 18 | WTC 25 automat 1200 (`08 W 1200/0302`, `35 W 2724`) in john30/ebusd discussion #1683 | discussion #1683 | — | identification only | `ga12/InstallerParameters` beside P31/P32/P41/P42: never seen answered by a 1200 (draft waits for the 2026-12-21 slot) |
-| 19 | Second WTC-OB (18-B H-O, 05.20 / 51.03) with room-unit addresses `35` / `75` (both 27.30), WCM-EM at `51` (72.03), no manager: the first installation report; 409 decoded readings, none empty; fault history with F21 / F23 / F43 / W22; service counter 903 against burner hours 3 661 | EOSSCHFRE, `aghulas/weishaupt-ebus#9`, comment 7841340530 ([record](../evidence/report-issue-9.md)) | comments only (fork branch `ob-18b-report`: service counter told apart, bit 7 = fault on a second automat); oil fault-code list `wtc-ob-faults` from the manual on branch `ob-fault-codes`, labels accepted | done (`report-issue-9`, 46 reads, `ob/Status`) | panel values (i19, i40–i48, fault memory 1 and 2), one unit or two at `35` / `75`, raw reads (add-on has no `--enablehex`) |
+| 19 | Second WTC-OB (18-B H-O, 05.20 / 51.03) with room-unit addresses `35` / `75` (both 27.30), WCM-EM at `51` (72.03), no manager: the first installation report; 409 decoded readings, none empty; fault history with F21 / F23 / F43 / W22; service counter 903 against burner hours 3 661 | EOSSCHFRE, `aghulas/weishaupt-ebus#9`, comment 7841340530 ([record](../../evidence/report-issue-9.md)) | comments only (fork branch `ob-18b-report`: service counter told apart, bit 7 = fault on a second automat); oil fault-code list `wtc-ob-faults` from the manual on branch `ob-fault-codes`, labels accepted | done (`report-issue-9`, 46 reads, `ob/Status`) | panel values (i19, i40–i48, fault memory 1 and 2), one unit or two at `35` / `75`, raw reads (add-on has no `--enablehex`) |
 
 ### 2. Roadmap
 
@@ -52,15 +52,15 @@ registers called "not defined" below has an `@ext` on either.
    `wtc25a-0315-wrsol240-fc` (composed identification, no read answered). **Open:** acceptance of
    the two tank comment strings (fr/de/nl); the clients' installation reports aim WRSol reads at
    `15` only (a `fc` unit sends none); a 2422 read beside its panel would make it a read
-   ([record](../evidence/sol-identification.md), "Software 2422 file").
+   ([record](../../evidence/sol-identification.md), "Software 2422 file").
 3. **Mode 255** "as control station" in `_operatingMode` (read value only, never written): two
    vendor-UI sources, never seen on a bus, and absent from the vendor tool's mode list. Low value
    (ebusd prints the number). **Owner decision**; label to accept. *Mode 20* (standby of the
-   boiler) is in the tool's list ([vendor-tool-against-new-data](../evidence/vendor-tool-against-new-data.md), section 1): a label for
+   boiler) is in the tool's list ([vendor-tool-against-new-data](../../evidence/vendor-tool-against-new-data.md), section 1): a label for
    value 20 now has a vendor-tool source; same owner decision, same release. *Mode 20 decided
    2026-12-18:* added as `BoilerStandby` (fork branch `mode-20`, from `251b01d`), labels
    accepted ("Boiler standby (WTC)", « Veille chaudière (WTC) », "Kessel-Standby (WTC)",
-   "Stand-by ketel (WTC)"), basis in [operating-mode](../evidence/operating-mode.md). Mode 255
+   "Stand-by ketel (WTC)"), basis in [operating-mode](../../evidence/operating-mode.md). Mode 255
    stays open.
 4. **Comment on operating phases above 9** (no new value): "values above 9 also occur without a
    fault (19 at burner start on a 03.15 automat)", beside the existing gateway-manual comment.
@@ -68,7 +68,7 @@ registers called "not defined" below has an `@ext` on either.
 5. **`ga12` P34 and P37** (*done for 3.7.0:* P34, P11, P43 on fork branch `ga12-more`, P36, P37,
    P38 on `ga12-loads`, see "ga12 P36, P37, P38" below) from the vendor table `0012366`: the bytes and
    masks of every parameter that moved in the WTC 45-A dumps match the table, check byte
-   included ([vendor-tool-against-new-data](../evidence/vendor-tool-against-new-data.md), section 7). P34 (low nibble of `0x19`) and
+   included ([vendor-tool-against-new-data](../../evidence/vendor-tool-against-new-data.md), section 7). P34 (low nibble of `0x19`) and
    P37 (`0x1e`, × 0.390625 + 0.39) each have a changed-parameter dump and the table: rule 3 met.
    Fits the 3.7.0 `ga12` work. P34 needs a 4-bit field (ebusd has `BI0:4`; the ebus-typespec
    library stops at `BI0_6` / `BI0_7` and the bits, so a library addition first); P37 has the
@@ -82,7 +82,7 @@ read by ThomasPietrzak while the pump started and twice beside PS on the panel; 
 with the 2422 file at the vendor's `0xf530` (owner's decision, 2026-12-18) and the label ("Solar
 pump speed", « Vitesse pompe solaire », "Drehzahl Solarpumpe", "Toerental zonnepomp") accepted
 by the owner the same day
-([record](../evidence/sol-identification.md), "Pump speed").
+([record](../../evidence/sol-identification.md), "Pump speed").
 
 Not ready, though listed as candidates: WRSol collector power and average pump speed (`0xf542`,
 `0xf53e`: no read beside the panel with the pump running: (b)); presence `0x006d` and the circuit registers
@@ -116,7 +116,7 @@ Not ready, though listed as candidates: WRSol collector power and average pump s
 | WRSol 1.x (0100, 0120) | addresses differ per software; one register on 0100 | (b) simon42; one file per software |
 | WTC-OB automat 5101 (`08 W 0510/5101`) | scan only; `08.w.ob.HW5103` does not load; the vendor tool asks for `WH05370` (not shipped), as for 5103, so it treats both alike | Tiff1112 (FHEM): reads beside the display |
 | Room unit 8002 (heat pump) | 13 shared registers already read by `fs1`; six new names | (b) heat-pump PR: bytes. Then either a separate `35` file keyed on `8002` or `fs1` messages that tolerate `0x8000`; the heat pump at `f6` (manufacturer `0x00`) stays out of scope |
-| WCM-SOL | IDs from HTTP sources (2601 / 2602, 130, 475, 118 / 120) and 20 requests of a reader script at `f6`, no answer; the vendor tool's solar form gives about 70 registers with factors, the HTTP IDs among them ([vendor-tool-against-new-data](../evidence/vendor-tool-against-new-data.md), section 4) | (b) the reader's owner: answers at `f6` and the `07 04` answer |
+| WCM-SOL | IDs from HTTP sources (2601 / 2602, 130, 475, 118 / 120) and 20 requests of a reader script at `f6`, no answer; the vendor tool's solar form gives about 70 registers with factors, the HTTP IDs among them ([vendor-tool-against-new-data](../../evidence/vendor-tool-against-new-data.md), section 4) | (b) the reader's owner: answers at `f6` and the `07 04` answer |
 | WCM-KA software other than 6618 | `15.w.ka` covers the system manager; the WCM-COM reports a KA with "software 266" (format not known) | a scan of such a KA; nothing to do before |
 | WTC-G / WTC-O software numbers 61488–61493 | WCM-COM-internal numbers; no link to `07 04` software | a WCM-COM installation's eBUS scan beside its web page; metadata note at most |
 | Room unit #4 `1c.w.fs4` (carried over) | address from manuals and the WTC-60 | (b) guido4096 |
@@ -124,7 +124,7 @@ Not ready, though listed as candidates: WRSol collector power and average pump s
 #### (d) Bench
 
 Built 2026-12-18 (workbench branch `bench-third-party`, checked on fork `ga315-more`, stock and
-fork ebusd; raw lines in [third-party-forum](../evidence/third-party-forum-and-repositories.md),
+fork ebusd; raw lines in [third-party-forum](../../evidence/third-party-forum-and-repositories.md),
 section 8; identifications composed from scan results where no raw answer is on record):
 1. **`wtc-ob-5101-w4241-fs-em`** (Tiff1112, msg1330261). Masters `03` and `10` send on record, so
    `08` and `15` are scanned with plain `--scanconfig` (no known limit here). Result: upstream's
@@ -157,7 +157,7 @@ bytes (2422, 2.1, 1.x).
 
 #### (e) Reads on our own bus (read only, rule 7; main session or operator)
 
-1. Presence `0x006d` at `35`, `75`, `f5` (`50 22`, check byte by the routine of `docs/ebus-protocol.md`), then again
+1. Presence `0x006d` at `35`, `75`, `f5` (`50 22`, check byte by the routine of `docs/reference/ebus-protocol.md`), then again
    after the operator presses the absence key on one unit and once more after cancelling it;
    `0x06a7` / `0x06a8` / `0x06b1` / `0x06bf` / `0x06c1` once (expect `0x8000` or no answer on
    2726 units). Settles `Presence` for `fs1`–`fs3` (read only).
@@ -167,7 +167,7 @@ bytes (2422, 2.1, 1.x).
    read-only settings item ("`1c 0a` first"). Settles read-only messages on `fs*` / `em*`.
 3. ~~`0x028a` beside P133 and P573 on the room unit display (the 8002 conflict).~~ Closed by the
    vendor tool: P133 on the room-unit forms, P573 on the solar form, one register per device
-   ([vendor-tool-against-new-data](../evidence/vendor-tool-against-new-data.md), section 2).
+   ([vendor-tool-against-new-data](../../evidence/vendor-tool-against-new-data.md), section 2).
 4. `OperatingMode` (`0x0112`) after the operator sets each mode on the unit, to see whether 255
    or 20 ever appears (expected: no).
 5. `HcMode` byte 6 beside each room unit's hot-water setpoint (one more value).
@@ -175,7 +175,7 @@ bytes (2422, 2.1, 1.x).
    minute.
 7. With the vendor tool: the FS form's item lists for 297 / 298 / 306 / 2588 (value lists).
    The `SOL` question is answered statically: the form is the WCM-SOL's (Kromschröder at `15`,
-   second ID byte 4); a WRSol (manufacturer TEM) is unknown to the tool ([vendor-tool-against-new-data](../evidence/vendor-tool-against-new-data.md),
+   second ID byte 4); a WRSol (manufacturer TEM) is unknown to the tool ([vendor-tool-against-new-data](../../evidence/vendor-tool-against-new-data.md),
    section 3).
 
 ### 3. Release sequence
@@ -271,7 +271,7 @@ holiday and hot-water risk classes then disagree with the bridge's):
    run time, ebusd's level cannot follow it without a restart), an opt-in for experimental reads
    (`install;NOT_YET_CONFIRMED`) replacing `definitions_channel`, results reported to GitHub;
    the bridge accepts definitions `<5.0`. Must ship before definitions 4.0.0. It reads
-   `write.level` and the message's `level` as `docs/companion-contract.md` ("Access levels")
+   `write.level` and the message's `level` as `docs/reference/companion-contract.md` ("Access levels")
    and `schemas/metadata.schema.json` give them;
 2. definitions **4.0.0** (fork commits 2349fe6, fb665a1, e63c82e, 913c96d on `b02cfe0`), with the
    notes for stock ebusd users (`--accesslevel=install`, `filter-level`, how to see the
@@ -288,9 +288,9 @@ Latest. rc.3 prepared 2026-12-20 (owner: what contributors sent that day goes in
 locally, not published: fork branch `rc3-contrib` on `weishaupt-4.0` `9cd0184` adds
 `08.w.ga306.SW0306` (WTC 15-A automat 03.06, reads at `f6`: P31, P41, P51, P52, I40 / I41, each beside a
 panel change; DanielKnoop, `aghulas/weishaupt-ebus#5`;
-[record](../evidence/wtc15a-sw0306-third-party-reads.md), bench `wtc15a-0306`); kneschi2's
+[record](../../evidence/wtc15a-sw0306-third-party-reads.md), bench `wtc15a-0306`); kneschi2's
 three WRSol 2422 files (#635, #14) give no display value, so a note in
-[sol-identification](../evidence/sol-identification.md) and no definition change. Open: the
+[sol-identification](../../evidence/sol-identification.md) and no definition change. Open: the
 owner's acceptance of the I40 / I41 labels and of two entry labels (metadata comments); P20,
 P36, P37, P38, P50 on 03.06 (no panel comparison); whether 03.06 answers the same reads at `08` (the file sends them to `f6`);
 a 03.06 status broadcast. `scripts/release.sh` takes `<x.y.z>-rc.<n>` only from a branch other than `weishaupt` and
@@ -308,7 +308,7 @@ rc.3 published 2026-12-21 (`0cd1027`); tested on the test site with add-on 0.6.2
 prepared 2026-12-21 on fork `weishaupt-4.0` `75288ee`: the WCM-FB reads as hardware-conditioned
 lines of `35.w.fs1` / `75.w.fs2` (the two `HW0000` files go), the recorded readings as
 `@Ebus.example` in the source (CSV unchanged), P51 of `ga306` as `BI0:3` with the library
-`v0.31.0-weishaupt.4` ([decorator audit](typespec-decorators.md)).
+`v0.31.0-weishaupt.4` ([decorator audit](../reference/typespec-decorators.md)).
 rc.4 published 2026-12-21 and run on the test site (add-on 0.6.3): 51 hypotheses listed, no
 `Fb` with FS 2.0, 41 installer settings. Final 4.0.0 decided the same day (owner: publish, then
 patch releases on users' reports), with the add-on 0.7.0 and the integration 2.7.0.
@@ -331,7 +331,7 @@ value is text (an enum in Home Assistant), not a number. Rejected: a fork-only f
 clients (ebusd's own outputs would show the raw byte; four repositories). `scripts/metadata.py`
 labels a value named by a number with that number (decimal comma outside English). P37 rests on a
 changed-parameter dump and the vendor table, P36 and P38 on the table only
-([vendor-tool-against-new-data](../evidence/vendor-tool-against-new-data.md), section 7). Field
+([vendor-tool-against-new-data](../../evidence/vendor-tool-against-new-data.md), section 7). Field
 labels: those accepted for `bc*`; the entry label "Boiler ratings" / « Puissances de la
 chaudière » / "Kesselleistungen" / "Ketelvermogens", on both automats, accepted by the owner on
 2026-12-18. Keep the list out
@@ -355,7 +355,7 @@ the same branch.
 ### WCM-KA file at `15` and a WCM-SOL (2026-12-18, decided: option B)
 
 `kromschroeder/15.w.ka` loads for any Kromschröder device at `15`, a WCM-SOL module included
-(vendor tool: second ID byte 4, [record](../evidence/vendor-tool-against-new-data.md) §3).
+(vendor tool: second ID byte 4, [record](../../evidence/vendor-tool-against-new-data.md) §3).
 **The ID part of the file name cannot tell them apart:** ebusd 26.1 (`src/ebusd/scan.cpp`)
 decodes the five ID bytes as a string that ends at the first `00` and shows a byte below `0x20`
 as a space (`StringDataType::readSymbols`), then lowercases it, drops every character that is not
@@ -389,7 +389,7 @@ without a screen reading, where the form and manual 83277504 agree. 13 codes, al
 the manual (meaning, factory value, range where printed): `fs1` P422, P424, P111; `fs2` / `em2`
 P462, P461; `fs3` / `em3` P117, P119; `fs3`, `em3` P111. Built on fork branch `fs-vendor-codes`
 (from `251b01d`) and workbench branch `fs-vendor-codes`, not pushed
-([record](../evidence/vendor-codes.md), "Codes of the service tool form"). Still for a screen on
+([record](../../evidence/vendor-codes.md), "Codes of the service tool form"). Still for a screen on
 site with the owner: `DHWLoadingPriority` of `fs1` / `fs2`, `fs3/HeatingCircuitType`,
 `OperatingMode` of `fs2` / `em2`; `ka/DHWLoadingPriority` stays a mismatch.
 
@@ -434,20 +434,20 @@ hr, es, da, sv; ru, no and sl only on request. Steps:
   term. Cross it with every field of the release, boiler memory fields included. Keys and
   flags only, never text.
 - Decide the metadata format for more than two languages (`metadata/weishaupt.toml`,
-  `docs/companion-contract.md`, the schemas). Check whether the change breaks the integration's
+  `docs/reference/companion-contract.md`, the schemas). Check whether the change breaks the integration's
   contract.
 - Write German and Dutch, then the others in the order above; a contributor reviews each.
 
 ### Definition files by device family (2026-12-18, proposal, fork branch `file-layout`, local)
 
-[file-layout-proposal.md](file-layout-proposal.md): what ebusd can separate (address, `w`, exact
+[file-layout-proposal.md](../design/file-layout-proposal.md): what ebusd can separate (address, `w`, exact
 `SW` / `HW`; the tool's type and configuration bytes never reach it), the file each recorded
 identification loads today (observed offline), and a ranked proposal. By the vendor tool's own
 register tables the FS 1.x, the WCM-SOL and the remote-control modules mostly fit the files they
 load; the case with unestablished writes is the remote control WCM-FB (26xx, hardware `00 00`),
 which loads every write of `fs1` / `fs2`. Prototype: `35.w.fs1.HW0000` and `75.w.fs2.HW0000`,
 same circuits, read only, the 120 messages the remote-control form shows with our type and
-factor ([remote-control-registers.md](../evidence/remote-control-registers.md)). Workbench
+factor ([remote-control-registers.md](../../evidence/remote-control-registers.md)). Workbench
 scripts, neutral without it (checked on `rel-380`): `scancheck.py` answers `ff ff` for an
 unkeyed file, `fixtures.py` routes a reading to a file of its circuit that has its message,
 `metadata.py` keeps the unkeyed file primary (on `main`). The metadata names such a file in a
@@ -467,8 +467,8 @@ Contributor requests at the end of the proposal (J0EK3R / misc2000, dnai92, a WT
 Fork branch `fs-296-306` (from `weishaupt` `8945928`, landed 2026-12-19): read-only `ReducedOperation` (306, P501,
 Antifreeze / Setback) and `BuildingConstruction` (296, P504, Heavy / Light) on `fs1` and `fs3`.
 The split of the pair comes from the service tool's code. Evidence:
-[room-unit-reduced-operation-construction.md](../evidence/room-unit-reduced-operation-construction.md).
-Labels accepted by the owner on 2026-12-18 ([terms.md](../evidence/terms.md); German and
+[room-unit-reduced-operation-construction.md](../../evidence/room-unit-reduced-operation-construction.md).
+Labels accepted by the owner on 2026-12-18 ([terms.md](../../evidence/terms.md); German and
 Dutch provisional). Its two readings moved into `evidence/fixtures.toml` with the landing.
 `ReducedOperation` on `fs2`, `em2` and `em3` came with the tool-register reads (`tool-reads`,
 landed the same day, same label).
@@ -481,18 +481,18 @@ Next:
 ### Second read-only ebusd window: the tool's registers still unread (2026-12-19) — run, in 3.9.0 (prepared)
 
 **Done 2026-12-19:** 59 reads, all answered
-([record](../evidence/ebusd-test-session-2026-12-19.md)). From it, `em2/PumpControl` and
+([record](../../evidence/ebusd-test-session-2026-12-19.md)). From it, `em2/PumpControl` and
 `em2/SolarYieldHC` (fork branch `tool-reads-2`, landed on `weishaupt` 2026-12-19 with
 `tool-reads`, the messages of the window of 2026-12-18). The plan as prepared:
 
 **Why.** The vendor tool's batch 5 on the simulator (`evidence/vendor-tool-simulator-2026-12-18.md`,
 "Asked by the tool and on no record") lists the registers the tool asks for at `15`, `35`, `52`,
-`75` and `f5`. The window of 2026-12-18 ([plan](ebusd-test-session-2026-12-18.md),
-[record](../evidence/ebusd-test-session-2026-12-18.md)) read 79 of them. This window reads the
+`75` and `f5`. The window of 2026-12-18 ([plan](sessions-2026-12/ebusd-test-session-2026-12-18.md),
+[record](../../evidence/ebusd-test-session-2026-12-18.md)) read 79 of them. This window reads the
 rest through ebusd, in the tool's own form, so that every register of that list is on record.
 
 **Read list: 59 reads**, two files of `r1` read messages (`09 02 03 <lo> <hi> 02`, two bytes), in
-[ebusd-test-session-2026-12-19/probe/](ebusd-test-session-2026-12-19/probe/), made by
+[ebusd-test-session-2026-12-19/probe/](sessions-2026-12/ebusd-test-session-2026-12-19/probe/), made by
 `mkprobe.py` beside it. Checked: `--checkconfig` in `john30/ebusd:v26.1` with the window's
 arguments finds 59 messages, 59 poll; every line is `r1` on `09 02`; no ID holds `a9` or `aa`.
 
@@ -514,7 +514,7 @@ the room units' circuits (`35` answers `00 80` for them and keeps them on `51`, 
 
 **Left out.**
 - The hot-water and circulation programmes of `15` (5904–6002, 6672–6770, 42 registers): all
-  slots are on record at `15` in [modules-programs.md](../evidence/modules-programs.md) (equal to
+  slots are on record at `15` in [modules-programs.md](../../evidence/modules-programs.md) (equal to
   `50` and `f6`), and defined at `50`.
 - `15` 320 and 671: defined (`ka/DHWSwitchDiff`, `ka/RegulationP`) and on record.
 - Everything the window of 2026-12-18 read (79 reads), registers 296 and 306 of the room units
@@ -614,14 +614,14 @@ Open decisions (owner):
 ### Second WTC-OB installation report (2026-12-18, local, not pushed)
 
 EOSSCHFRE's installation report on `aghulas/weishaupt-ebus#9` turned into evidence, nothing
-published. Workbench: [report-issue-9.md](../evidence/report-issue-9.md) (raw table from the
+published. Workbench: [report-issue-9.md](../../evidence/report-issue-9.md) (raw table from the
 converter plus the decoded diagnostics: statistics, fault history, room units, heating curve),
 profile `bench/profiles/report-issue-9` (passes on 3.6.0, stock and fork), four reading blocks
 in `fixtures.toml`; `scripts/report_to_profile.py` now expects the release's file where the add-on
 loaded it from `weishaupt2mqtt/`; scan attribution of `75` corrected in
-[third-party-forum-and-repositories.md](../evidence/third-party-forum-and-repositories.md); a
-point at slope 14 noted in [heating-curve.md](../evidence/heating-curve.md), the shared store on
-27.30 in [room-units-shared-store.md](../evidence/room-units-shared-store.md). Fork: branch
+[third-party-forum-and-repositories.md](../../evidence/third-party-forum-and-repositories.md); a
+point at slope 14 noted in [heating-curve.md](../../evidence/heating-curve.md), the shared store on
+27.30 in [room-units-shared-store.md](../../evidence/room-units-shared-store.md). Fork: branch
 `ob-18b-report` (`ef7af66`, one commit on `weishaupt` `90ab70c`, which does not hold the 3.6.0
 ga315 commits `255804f` / `251b01d` yet: comments of `ServiceCounter` and
 `_oilFaultKind`, metadata evidence; `INTEGRATION=ob-18b-report BENCH=1 scripts/integrate.sh`
@@ -633,11 +633,11 @@ panel questions of the record; add-on and report proposals in the shared notes (
 
 ### WTC 15-A findings (2026-12-18) — released as 3.7.0
 
-From [wtc15a-sw0315-third-party-data.md](../evidence/wtc15a-sw0315-third-party-data.md),
+From [wtc15a-sw0315-third-party-data.md](../../evidence/wtc15a-sw0315-third-party-data.md),
 sections 1 to 3. Fork branch `hcmode-notes` (from `251b01d`): `HcMode` comments (RoomTemp
 truncated, byte 6 hot-water setpoint in force, byte 0 bit 4 comfort candidate), no field change.
 Workbench: 7 `ga315/Status` fixtures, bench profile `wtc15a-0315-fs`, the open rounding point of
-[hcmode-layout.md](../evidence/hcmode-layout.md) closed.
+[hcmode-layout.md](../../evidence/hcmode-layout.md) closed.
 
 ### ga12: P34, P11 and P43 from memory (2026-12-18) — released as 3.7.0
 
@@ -645,7 +645,7 @@ Owner's decision: P34 and P37, and also P11, P36, P38 and P43, in the WTC 45-A f
 `ga12-more` (from `251b01d`): library pin `v0.31.0-weishaupt.3`, `ga12/InstallerParameters2`
 (`dd b2 19`: P34, P11, P43), metadata. Library: `ebus-typespec` fork branch `bit-fields` (from
 `v0.31.0-weishaupt.2`), `BI0_4` and `BI4_2` with a test, version commit `0.31.0-weishaupt.3`.
-Record: [wtc45a-third-party-data.md](../evidence/wtc45a-third-party-data.md), last section.
+Record: [wtc45a-third-party-data.md](../../evidence/wtc45a-third-party-data.md), last section.
 Done: library `v0.31.0-weishaupt.3` published (pre-release, tag on the `bit-fields` version
 commit, asset `ebusd-ebus-typespec-0.31.0-weishaupt.3.tgz`); labels of P11, its list and the entry
 accepted by the owner (2026-12-18). Open:
@@ -658,7 +658,7 @@ accepted by the owner (2026-12-18). Open:
 
 What the numbers of the WTC-OB fault history mean, from manual 83314005 (1/2024-06, chapters
 10.3 and 10.4, pp. 106–113; the 04/2022 edition prints the same list; Dutch and German editions not
-on the portal): record [wtc-ob-fault-codes.md](../evidence/wtc-ob-fault-codes.md). Metadata only,
+on the portal): record [wtc-ob-fault-codes.md](../../evidence/wtc-ob-fault-codes.md). Metadata only,
 the CSV does not change: scheme `wtc-ob`, list `wtc-ob-faults` (55 numbers, 27 W and 37 F codes,
 9 numbers with both letters), on `number` of `ob/FaultHistoryEntry1`–`16`; not on
 `ob/ErrorStatus` (coding unknown); `nocon` left out (not a number). `wtc-gb-faults` stays off the
@@ -677,7 +677,7 @@ mislabelled (needs a relayed oil fault on the bus, or a list chosen per installa
 Owner's request through turbolooser's contact session, aimed at an announcement as 3.5.1. Fork
 branch `ga315-more` (from `weishaupt` `90ab70c`), workbench branch `ga315-more` (from
 `main` `ede8d36`). His EEPROM dump `0x00`–`0xdf` and four display values (P31, P36, P37, P41) went
-into [second-installation-ebus2mqtt.md](../evidence/second-installation-ebus2mqtt.md) section 7.
+into [second-installation-ebus2mqtt.md](../../evidence/second-installation-ebus2mqtt.md) section 7.
 `InstallerParameters0` (P31, request `23 32 17`) and `InstallerParameters4` (P41, `a7 02 1f`),
 both requests never seen answered. P41 was first a field of `InstallerParameters`; on the owner's
 word (2026-12-18) it moved to a message of its own, since all three clients read that message's
@@ -706,12 +706,12 @@ turbolooser told. Clients not yet rebuilt on 3.5.0.
   (W 0315/0301) give `0x2e` = `ff` (P20 −1 K) and `0x37` = `29` (P30 41 °C), equal to his display
   and to the predictions of table `0003362`. Check byte `e3` at `0x43` over `0x3d`–`0x42`
   follows the WTC-GB rule. The blocks go into
-  [the 03.15 record](../evidence/wtc25a-sw0315-third-party-reads.md), with his installation as
+  [the 03.15 record](../../evidence/wtc25a-sw0315-third-party-reads.md), with his installation as
   the source. Tell his contact session when it ships.
   **Prepared 2026-12-18, not pushed or released:** fork branch `ga315-memory` (from `weishaupt`,
   merged with HcMode by the main session), `InstallerParameters2` (P20) and `InstallerParameters3` (P30), labels
   proposed; the blocks went into
-  [second-installation-ebus2mqtt.md](../evidence/second-installation-ebus2mqtt.md) section 7 (his
+  [second-installation-ebus2mqtt.md](../../evidence/second-installation-ebus2mqtt.md) section 7 (his
   own record) rather than the 03.15 record, which cross-references them. No fixture: his post
   gives the twelve bytes after the status byte, not the status byte. Version proposed: 3.5.0
   (`CHANGELOG.md`, Unreleased).
@@ -722,7 +722,7 @@ turbolooser told. Clients not yet rebuilt on 3.5.0.
 ### Larger installations (2026-12-17, fork branch `larger-cascades`, not released)
 
 Owner's request: cascades with more boilers and more mixing circuits. From the manuals
-([record](../evidence/larger-cascades.md)): the system manager drives four boilers, A–D (slaves
+([record](../../evidence/larger-cascades.md)): the system manager drives four boilers, A–D (slaves
 `08`, `18`, `38`, `78`), and modules EM#2–#8 sit at `51`–`57`. On fork branch `larger-cascades`
 (two commits on `weishaupt`, local): `38.w.bc3.SW1104`, `78.w.bc4.SW1104` (copies of `bc2`,
 `PowerDemand` to `33` / `73`) and `53.w.em4` … `57.w.em8` (copies of `em3`, settings read only,
@@ -746,7 +746,7 @@ cascade, room units #4–#8, writes on `em4`–`em8` (discoveries, 2026-12-17).
 
 ### Test bench (2026-12-17, first version, local branch)
 
-Whole installations we do not have, run end to end before each release (`docs/bench.md`): a
+Whole installations we do not have, run end to end before each release (`docs/reference/bench.md`): a
 simulated adapter in ebusd's enhanced protocol (`scripts/busim.py`), three profiles
 (`bench/profiles/`: the test installation; a lone WTC-OB 35-B; a WTC 25-A 03.15 with a WRSol),
 the runner (`scripts/bench.py`, `scripts/bench.sh`: stock and fork ebusd in Docker), the bridge
@@ -768,7 +768,7 @@ file only with `--scanconfig=08`, asserted as a known limit. Next:
   the bench, give the same bench results, stock and fork; the WTC 25-A one fails on 3.2.1 with the
   WRSol file and the P30/P20 request. A report v1 has no traffic: the converter refuses or takes a
   supplement / `--assume scan-cycle`. Report v2 (listen, ebusd's load result and errors, schema
-  version): designed in `docs/bench.md`, for the integration, the bridge and `report_core.py`;
+  version): designed in `docs/reference/bench.md`, for the integration, the bridge and `report_core.py`;
 - a Home Assistant stage (the integration's `pytest-homeassistant` tests fed with the bench's
   ebusd or MQTT output);
 - the bridge stage in the bridge's and the add-on's CI, against the latest release;
@@ -789,12 +789,12 @@ file only with `--scanconfig=08`, asserted as a known limit. Next:
 *Two third-party profiles added (2026-12-17, local branch):* `wtc45a-1200-fs` (a WTC 45-A, automat
 12.00, with a room unit) and `wtc32-0424-two-fs-em` (a WTC 32, automat 04.24, two room units, a
 WCM-EM), built from records already in `evidence/`
-([record](../evidence/bench-third-party-installations.md)). Both pass on 3.2.3, stock and fork.
+([record](../../evidence/bench-third-party-installations.md)). Both pass on 3.2.3, stock and fork.
 Seen on the way, not definition defects: the bench asks for the status holder once, so a profile
 must broadcast every 20 s (30 s made a false "held by nothing"); a boiler is scanned only when
 something addresses `08` (the room units of the WTC 32 do, every 10 min); `75.w.fs2` loads from
 `70`'s `07 04` broadcast without a device answering at `75`. A search of the web for more
-installations the same day ([record](../evidence/third-party-search-2026-12-17.md)) found no new
+installations the same day ([record](../../evidence/third-party-search-2026-12-17.md)) found no new
 identification answer of a boiler, so no further profile; it found a WTC-60 with a fourth room-unit
 pair `17` / `1c` and modules `51`–`53`, which no file covers (for the cascade work). Outreach list
 for the owner in `out/outreach/` (not versioned).
@@ -803,7 +803,7 @@ for the owner in `out/outreach/` (not versioned).
 ### Needs the owner
 
 - **`HcMode` (`50 14`) master part read one byte off: corrected on a local fork branch, not
-  released** (2026-12-18, [record](../evidence/hcmode-layout.md)). Fork branch `hcmode-layout`
+  released** (2026-12-18, [record](../../evidence/hcmode-layout.md)). Fork branch `hcmode-layout`
   on `weishaupt` `620132f` (3.4.0), one commit `5f91c28`: byte 1 ignored, `SupplyHCSetTemp`
   bytes 2–3 whole degrees then 1/256 (`SIR` divisor 256), `RoomTemp` byte 4 signed whole degrees
   (`SCH`), byte 6 ignored. Proof: the setpoints in our own telegrams equal the room units'
@@ -820,7 +820,7 @@ for the owner in `out/outreach/` (not versioned).
   `wrsol-20` on `weishaupt` `aba714e` (3.3.0), two commits: `tem/15..sol.SW2522` again, without
   `Id`, with seven `09 00` reads (buffer tank top / bottom, collector, collector maximum, partial
   and total yield, solar pump hours), each compared with the display of ThomasPietrzak's WRSol
-  2.0 (#8, 2026-12-17; [record](../evidence/sol-identification.md), "Registers"); then the
+  2.0 (#8, 2026-12-17; [record](../../evidence/sol-identification.md), "Registers"); then the
   metadata: device `solar` (circuit `sol`), one menu, seven entries, labels proposed, accepted on
   release. Workbench: `OWN_FILES` defaults back to `tem/15..sol.*` (check, release),
   and `metadata.py`, `i18n-keys.py`, `fixtures.py` now count the own files as the lot's; 7
@@ -835,7 +835,7 @@ for the owner in `out/outreach/` (not versioned).
   `@ext(0x14)`), the comment of `slotr` says so. Up to 3.2.2 they sent `01` and the slot, the
   `01` being the length byte of the source telegram; a second WTC 25-A answered that request
   with `06 30 ff 49 0b 00 00` (`-` / −1) and the slot alone with 8 and 0, its panel values
-  (aghulas/weishaupt-ebus#8, [record](../evidence/wtc25a-sw0315-third-party-reads.md), section 8).
+  (aghulas/weishaupt-ebus#8, [record](../../evidence/wtc25a-sw0315-third-party-reads.md), section 8).
   Confirmed on that boiler with the published 3.2.3 the same day: ebusd reads P30 8 and P20 0,
   its panel values (record, section 9).
   Fixtures corrected (`1e` / `14`) and two added from that boiler; `scripts/fixtures.py check`
@@ -853,7 +853,7 @@ for the owner in `out/outreach/` (not versioned).
   file held only the identification read (`07 04`), which ebusd adds itself for every scanned
   address, so ebusd refused it after every scan ("duplicate ID", third-party log on
   aghulas/weishaupt-ebus#8 with 3.1.0, reproduced with stock ebusd 26.1 on 3.2.1,
-  [record](../evidence/sol-identification.md)); `--checkconfig` and the scan check did not load
+  [record](../../evidence/sol-identification.md)); `--checkconfig` and the scan check did not load
   `tem/` in scan mode. `scripts/scancheck.py` now loads every own file with its own scan answer
   and refuses a `07 04` read in a per-address file; `OWN_FILES` defaults to none; no `tem/` in
   the archives. 1211 messages, as in 3.2.1 (`--checkconfig` read the file but its `Id` never
@@ -869,13 +869,13 @@ for the owner in `out/outreach/` (not versioned).
   `a44f7db` `DeCoupleMinTemp` 8.0 to 78.0 (from `defs-decouplemin` `53ed144`: range from the
   manual, 83258404 p. 91, factory 8.0; the old 0 to 50 was an operator's table enforced by the
   definition only; the operator's `50 23` write of 50.5 from `ff` was taken, held 30 s, read back
-  and restored to 8.0 on 2026-12-16, [record](../evidence/decouple-min-range.md)), then `5d8fbfd`
+  and restored to 8.0 on 2026-12-16, [record](../../evidence/decouple-min-range.md)), then `5d8fbfd`
   WTC-GB `Inputs` / `Outputs` on `bc1` and `bc2` (from `defs-gb-io-bits` `e941095`: one-item reads
   `7b 01 27`, RAM `0x27`, and `77 01 2b`, RAM `0x2b`, kind diagnostic, not polled by default;
   named: air pressure switch, flame, gas valves bits 0 / 2 / 3, ignition, MFA1; the rest `ukn…`,
   not shown, the "heat request" pair `0x27` bits 4 / 5 too, since bit 4 follows MFA1;
-  [record](../evidence/automat-statistics-inventory.md), section 6; labels accepted 2026-12-17,
-  « Oui, accepte les libellés », [terms](../evidence/terms.md)). No other fork branch had a topic
+  [record](../../evidence/automat-statistics-inventory.md), section 6; labels accepted 2026-12-17,
+  « Oui, accepte les libellés », [terms](../../evidence/terms.md)). No other fork branch had a topic
   ready. Fixtures of the bits compose the status byte with the tool's data bytes (labelled in the
   record); a first read through ebusd after deployment would give captured one-item answers.
   Open: `0x2b` bits 5–7, `0x27` bits 0, 2, 3, 4, 5, 7, which valve bit is which; `0x5e` (i30)
@@ -891,12 +891,12 @@ for the owner in `out/outreach/` (not versioned).
   `89e528d`: `ob/SensorValues` field `systempressure` → `waterpressure`, `ob/SystemPressureMin` →
   `ob/WaterPressureMin`, `renamed_from` on both, labels and comments unchanged, so that ebusd's stock
   Home Assistant discovery stops announcing them as temperatures in bar; report on
-  `aghulas/weishaupt-ebus#2`, [record](../evidence/ha-discovery-pressure-names.md)), then proposal B
+  `aghulas/weishaupt-ebus#2`, [record](../../evidence/ha-discovery-pressure-names.md)), then proposal B
   of the status broadcast (from `defs-propb-status` `7b7e115`, below). Workbench: new check
   `scripts/hassio-classes.py` in step 5 of `scripts/check.sh` (stock rules of ebusd 26.1),
   `scripts/scancheck.py` with and without a manager, one changelog entry with the migration table,
-  notice. Names accepted by the owner ([terms](../evidence/terms.md), "WTC-OB pressures renamed").
-  **Version:** a renamed name is breaking (`docs/companion-contract.md`) and would ask for 4.0.0;
+  notice. Names accepted by the owner ([terms](../../evidence/terms.md), "WTC-OB pressures renamed").
+  **Version:** a renamed name is breaking (`docs/reference/companion-contract.md`) and would ask for 4.0.0;
   the owner chose a minor version, 3.2.0, because only third-party users of stock ebusd MQTT or
   TCP are affected (the stock discovery refused both values, so no stock Home Assistant entity
   exists to migrate; the integration moves its entities by `renamed_from`). The bridge reads
@@ -927,23 +927,23 @@ for the owner in `out/outreach/` (not versioned).
   then `defs31-decouple` after the owner's write test passed (2026-12-16), plus `GasAStatus` byte 6 as
   `StorageTemp` and the corrected comment of `PowerRequestTaken`. Workbench branch
   `integrate-310`: the five workbench topics merged, one record for the second WTC 25-A
-  ([wtc25a-sw0315-third-party-reads.md](../evidence/wtc25a-sw0315-third-party-reads.md)), the
+  ([wtc25a-sw0315-third-party-reads.md](../../evidence/wtc25a-sw0315-third-party-reads.md)), the
   WTC-A status fixtures decoded only under `ga12` / `ga315`, notice and changelog for the clients
   (ha-weishaupt 2.1.0, bridge / add-on 0.2.1). The WTC-A labels and the 3.1 comment
-  strings were accepted by the owner on 2026-12-16 ([terms](../evidence/terms.md), "Gas boilers of
+  strings were accepted by the owner on 2026-12-16 ([terms](../../evidence/terms.md), "Gas boilers of
   the WTC-A series and other 3.1.0 strings"; German and Dutch without a native reader).
 - **Status broadcast from `f1` under a system manager: option A done in the 3.1.0 candidate,
-  owner's word 2026-12-16** ([record](../evidence/status-broadcast-owner.md)). After a scan,
+  owner's word 2026-12-16** ([record](../../evidence/status-broadcast-owner.md)). After a scan,
   ebusd refused `ka/Status` (same key as `ob/Status`, `ga12/Status`, `ga315/Status`) and stopped
   reading `15.w.ka` at line 9 when a WTC-OB or a WTC-A 12.00 / 03.15 sits at `08` under a manager:
   4 of 51 messages, a defect present for the WTC-OB since 2.4.0. Fork commit on `next-310`:
   `ka/Status` moved last in `15.w.ka`, unchanged; only it is left out there. New check:
   `scripts/scancheck.py`, run by `scripts/check.sh` (local mode), loads every combination of lot
   files as after a scan. Contract: "Whether a device is there" and "Who decodes the status
-  broadcast from `f1`" in `docs/companion-contract.md`.
+  broadcast from `f1`" in `docs/reference/companion-contract.md`.
 - **Status broadcast from `f1`, proposal B: done on fork branch `defs-propb-status` (`7b7e115`
   on `weishaupt` `bb6ddee`), integrated in the 3.2.0 candidate `next-320`**
-  ([record](../evidence/status-broadcast-owner.md), section "Proposal B"). An ebusd condition
+  ([record](../../evidence/status-broadcast-owner.md), section "Proposal B"). An ebusd condition
   cannot test an absent scan answer (no negation; a condition on an address that never answered
   is false), so the boilers' `Status` cannot be switched off under a manager. Instead
   `ka/Status` moves from `15.w.ka` to `broadcast.csv` (read before any scan file) with
@@ -957,7 +957,7 @@ for the owner in `out/outreach/` (not versioned).
   condition prefixes and the `ka` row of the broadcast file). To do on the owner's word: land
   `next-320` on `weishaupt`, release 3.2.0.
 - **Boiler status byte 6: `storagetemp`, half degrees, for 3.1.0 (owner's choice 2026-12-16;
-  in the 3.1.0 candidate `next-310`, with `GasAStatus` of the WTC-A files too)** ([record](../evidence/boiler-status-byte6.md)).
+  in the 3.1.0 candidate `next-310`, with `GasAStatus` of the WTC-A files too)** ([record](../../evidence/boiler-status-byte6.md)).
   Boilers with a working flue gas sensor send `ff` there on five series, firing included; the one
   display match is "Calorifer 48.0" for `60`. `fluegastemp` removed from `KaStatus`,
   `ka/Boiler1Status`, `ka/Boiler2Status`, `ka/Status`, `ob/Status`, no `renamed_from`. Bridge and
@@ -967,7 +967,7 @@ for the owner in `out/outreach/` (not versioned).
 - **Raw read probe of 2026-12-16: done, proposals for the owner.** Through the VPN tunnel the
   stock ebusd failed to send (7 of 8 requests); on site, a stock eBUSd add-on polling 34 read
   definitions read them all with 1 error in 74 (bridge stopped about six minutes; the add-on
-  uninstalled after) ([record](../evidence/raw-probe-2026-12-16.md)). `SystemWeekday` (`21 01`)
+  uninstalled after) ([record](../../evidence/raw-probe-2026-12-16.md)). `SystemWeekday` (`21 01`)
   on `fs1`, read only, owner's word: fork branch `defs31-weekday` (`11e3e21`, on `next-300`
   `e3ee4bb`, local, not pushed), with fixtures on workbench branch `defs31-weekday`;
   `integrate.sh` passes. In the 3.1.0 candidate `next-310`. Proposals left:
@@ -980,7 +980,7 @@ for the owner in `out/outreach/` (not versioned).
 - **Second WTC-OB, public repository (compared 2026-12-15, read only; owner's word needed to ask
   its author anything).** `B-o-r-i-s-M/Weishaupt-WTC-OB-ebusd-Home-Assistant` (MIT, commit
   `8285317`) describes a WTC-OB 18-B with a WCM-FS 327.30 and a WCM-COM
-  ([record](../evidence/wtc-ob-18b-public-repository.md), third-party data). Its six WCM-COM
+  ([record](../../evidence/wtc-ob-18b-public-repository.md), third-party data). Its six WCM-COM
   IDs reproduce the check byte (writes with the `5d 01 00 00` tail, to master `30`); 9 of its 26
   boiler IDs are messages of `08.w.ob.HW5103` and all 9 room-unit IDs of `35.w.fs1`, none with an
   answer; its one answer (`94 1d 0c` → `f0 00`, 24.0 °C, register `0x0c1d`) is unknown to stock
@@ -992,7 +992,7 @@ for the owner in `out/outreach/` (not versioned).
   proposals).** `jdanion/Weishaupt-WTC-ebusd-Home-Assistant`, branch `variante-gaz` (MIT, commit
   `31315c8`): three hours of passive capture and three `50 00` dumps of a WTC 45-A, automat
   software 12.00, single boiler with a WCM-FS
-  ([record](../evidence/wtc45a-third-party-data.md), third-party data). With 2.5.1 and stock
+  ([record](../../evidence/wtc45a-third-party-data.md), third-party data). With 2.5.1 and stock
   ebusd 26.1, `KaStatus`, `Datetime` and `PowerDemand` decode to values the source confirms
   (fixtures added); `HcMode` is refused (room temperature about −100, below the field's range;
   `50` never answers); a scan loads upstream's `08..hc.csv` for this boiler, no file of ours.
@@ -1005,7 +1005,7 @@ for the owner in `out/outreach/` (not versioned).
 - **Heating curve: the jump between slopes 9.5 and 10 (optional, owner).** The curve is in
   3.0.1 (see the 3.0.0 item). To settle `jump_slope_9_5_to_10`, the owner may set unit 1's
   slope (Radiator60, the only one whose range reaches 9.5) to 9.5 then 10 and leave each an
-  hour; compare with the jump of about 7 K that the chart shows ([`heating-curve.md`](../evidence/heating-curve.md)).
+  hour; compare with the jump of about 7 K that the chart shows ([`heating-curve.md`](../../evidence/heating-curve.md)).
 
 - **Definitions 3.0.2 prepared (2026-12-16, owner's request; local, not pushed, nothing
   published).** Two compatible topics on the fork's `next-300` above `3a560bf` (tag
@@ -1026,7 +1026,7 @@ for the owner in `out/outreach/` (not versioned).
   `tem/15..sol.SW2522` with the identification read only; `tem/` in the archives
   (`scripts/release.sh`) and in the checks (`OWN_FILES` of `scripts/check.sh`: format,
   `--checkconfig`); scan selection checked by injecting both known answers on stock ebusd 26.1
-  ([record](../evidence/sol-identification.md)). *Open:* the registers (two third-party lists,
+  ([record](../../evidence/sol-identification.md)). *Open:* the registers (two third-party lists,
   addresses shifted by 6 / 12, none read against a display: one read of the buffer top both
   ways settles it, the commands are in the record); translations (`i18n-keys.py` and
   `metadata.py` look at the lot folder only, so the file's comment stays English in the fr / de /
@@ -1036,9 +1036,9 @@ for the owner in `out/outreach/` (not versioned).
   `defs31-automats`, local, not pushed; in the 3.1.0 candidate `next-310`).** Two read-only files,
   one device of a new type `gas_boiler_a` (schema copy and contract updated):
   `08.w.ga12.SW1200` (WTC 15-A to 45-A, software 12.00; proposal 1 of
-  [wtc45a-third-party-data.md](../evidence/wtc45a-third-party-data.md)): `Status` and
+  [wtc45a-third-party-data.md](../../evidence/wtc45a-third-party-data.md)): `Status` and
   `InstallerParameters` (`ef 92 17`: P31, P32, P41, P42); `08.w.ga315.SW0315` (WTC 15-A / 25-A,
-  software 03.15, [wtc25a-sw0315-third-party-reads.md](../evidence/wtc25a-sw0315-third-party-reads.md)):
+  software 03.15, [wtc25a-sw0315-third-party-reads.md](../../evidence/wtc25a-sw0315-third-party-reads.md)):
   `Status`, `InstallerParameters` (`df b2 1b`: P42, P43), `SupplyMinTemp` (P30) and
   `OutsideTempCorrection` (P20) through the display slots `50 03`. Both `Status` share
   `GasAStatus` (phase names of 83053005 p. 41, `BurnerRunning` = bit `40` of byte 3). Scan
@@ -1141,7 +1141,7 @@ for the owner in `out/outreach/` (not versioned).
     `0c23e51` (Dutch), above `1544db1`; the tag `weishaupt-3.0.0` stays on `1544db1`. The
     sidecar declares its label languages (`languages`) and gives each further language its own
     status, `[status.languages]`, published as `status.languages` (workbench `68ace4e`:
-    `metadata.py`, schema, tests; contract in `docs/companion-contract.md`). Terms from the
+    `metadata.py`, schema, tests; contract in `docs/reference/companion-contract.md`). Terms from the
     German and Dutch manuals (OB-de 83314001 read for the first time), recorded in
     `evidence/terms.md`, "German and Dutch labels of the metadata": German 352 vendor / 121
     provisional, Dutch 345 / 128. Both `proposed`: the owner reads neither. Proposed version of
@@ -1152,7 +1152,7 @@ for the owner in `out/outreach/` (not versioned).
     against an old copy of the schema rejects `status.languages` (note left for the companion
     and bridge sessions).
   - **Heating curve of the room units for the final (owner's decision of 2026-12-15; local, not
-    pushed).** Record [`heating-curve.md`](../evidence/heating-curve.md): flow = room + c0 +
+    pushed).** Record [`heating-curve.md`](../../evidence/heating-curve.md): flow = room + c0 +
     slope·(a·x + b·x² + c·x³), x = room − `OutsideMixedTemp`, empirical, fitted to 87 bus pairs
     of the three room units (residual within 0.17 K) and to the vendor chart. Proposed for a
     3.1; the owner moved it into 3.0.1, since 3.0.1 already needs a new schema copy, so that
@@ -1165,7 +1165,7 @@ for the owner in `out/outreach/` (not versioned).
     local, not pushed).** A room unit that sends no room temperature puts about −100
     (`b3 9c` … `4d 9c`) into `roomtemp`, and ebusd refused the whole exchange: the WTC 45-A log
     (1 080 telegrams) and one forum exchange of a WTC-32A. `RoomTemp` takes the type `otemp2` of
-    `OutsideTemp`, as in 0.5.0 ([record](../evidence/em-hcmode.md), addition of 2026-12-16); no
+    `OutsideTemp`, as in 0.5.0 ([record](../../evidence/em-hcmode.md), addition of 2026-12-16); no
     name, type or ID change. `next-300` `3a560bf` (above `a24c7bf`). Third-party evidence only,
     accepted by the owner on it; the case was not seen on the test site (ebusd log checked
     read-only on 2026-12-16: no `HcMode` refused for range, room temperatures 24.0, 24.6 and
@@ -1173,11 +1173,11 @@ for the owner in `out/outreach/` (not versioned).
     `absent` cannot say it (one exact value, these vary), so the metadata is unchanged for now.
   - Left with the former names on purpose (dated records and design notes of their day):
     `on-site-displays-2026-11-29.md`, `composite-reads.md`, `register-candidates.csv`,
-    `docs/ebusd-extension-spec.md`, `docs/design-register-layer.md`,
-    `docs/next-service-tool-session.md`; `holiday-dates.md` and `terms.md` carry a rename note.
+    `docs/reference/ebusd-extension-spec.md`, `docs/design/design-register-layer.md`,
+    `docs/sessions/next-service-tool-session.md`; `holiday-dates.md` and `terms.md` carry a rename note.
 
 - **WTC-OB additions asked on `aghulas/weishaupt-ebus#2` (2026-12-15, decided by the owner the
-  same day; local, not pushed).** Labels all accepted ([terms.md](../evidence/terms.md), section
+  same day; local, not pushed).** Labels all accepted ([terms.md](../../evidence/terms.md), section
   of 2026-12-15). **In 2.5.0** (`weishaupt`, `d39922e` and `d4b0089` above `62494b2`): nine
   `50 22` registers of the oil boiler, read only (i11, i12, i13, i31, i33, i34, register 466,
   register 1, P31; decoded values from the reporter, no raw answer, no fixture), and two labels
@@ -1211,7 +1211,7 @@ for the owner in `out/outreach/` (not versioned).
   earlier system-manager `15` result, **all non-boiler controllers** (`ka`, `em1`–`em3`,
   `fs1`–`fs3`) can be written end to end by a stock `ebusd 26.1` without `john30/ebusd#1825`; the
   fork build is needed only for `@fills` composite-read distribution. The decision in
-  `docs/test-stock-ebusd-writes.md` is carried out: notice wording updated
+  `docs/archive/test-stock-ebusd-writes.md` is carried out: notice wording updated
   (`docs/release-readme.md`, `README.md`); the `ha-weishaupt` write guard relaxed as an opt-in
   **Allow writes on a stock ebusd** (PR #4, released `v1.3.0` on the owner's word, 2026-11-23); the
   upstream write topics prepared to cut without `#1825`/`#8` (`docs/upstream-topics.md`), held until
@@ -1220,8 +1220,8 @@ for the owner in `out/outreach/` (not versioned).
   every 30 min, no HA start trigger; preserves outside temperature from `f1fe070009`).
 - **GitHub support request**: text ready in `out/github-support-request.md` to purge pre-rewrite
   commits on the four repositories.
-- **ebusd extensions (option 2 of `docs/design-register-layer.md`): unified 3-register carriers landed.**
-  `docs/ebusd-extension-spec.md`, approved 2026-11-20: computed checksum bytes (attribute `crc`,
+- **ebusd extensions (option 2 of `docs/design/design-register-layer.md`): unified 3-register carriers landed.**
+  `docs/reference/ebusd-extension-spec.md`, approved 2026-11-20: computed checksum bytes (attribute `crc`,
   `[WCRC]` kept as alias), message IDs longer than 7 bytes (feature C), composite reads (field
   attribute `fills`, feature B). *Published (2026-11-21, owner's word):* ebusd
   `v26.1-weishaupt.2`, the prod add-on bumped, and the TypeSpec library `v0.31.0-weishaupt.2`
@@ -1243,7 +1243,7 @@ for the owner in `out/outreach/` (not versioned).
   `out/branch-backup-2026-11-20/` (not versioned). Kept: `weishaupt-pr`, `maint-0.1`.
 
 
-### Deferred to 1.x (next vendor service tool pass — checklist in `docs/next-service-tool-session.md`)
+### Deferred to 1.x (next vendor service tool pass — checklist in `docs/sessions/next-service-tool-session.md`)
 
 - *Done 2026-11-22 (see "Deferred", item D):* boiler heating-specialist parameters landed
   (`4dac6af`); the remaining single-source survey candidates closed for a display-only pass;
@@ -1261,21 +1261,21 @@ for the owner in `out/outreach/` (not versioned).
 Release candidate `weishaupt-5.0.0-rc.1` the same day. Full bench 84 of 84, both clients tested against the final. Carried by the bridge and the add-on
 2027.1.1 and the integration 2027.1.3, released the same day.
 
-Changed since the candidate, for the final: four bits of the WTC-GB named, `inputh1`, `inputh2`, `mfa2` and `pump` ([record](../evidence/automat-statistics-inventory.md), two starts of 2027-01-02).
+Changed since the candidate, for the final: four bits of the WTC-GB named, `inputh1`, `inputh2`, `mfa2` and `pump` ([record](../../evidence/automat-statistics-inventory.md), two starts of 2027-01-02).
 
 Content decided on 2027-01-01: [major-5.0.0.md](major-5.0.0.md); old and new names in the notice. Branch `suite/5.0` in the fork and here, so that a 4.x stays possible. Pre-release first, run with both clients; then the final, then the
 integration and the add-on that carry it. Still wanted, blocks nothing: a second fault of a WTC-A with the raw status, and the panel's I10 beside a phase 8.
 
 ### Definitions 4.13.1: released 2027-01-01
 
-[Changelog](../CHANGELOG.md), "4.13.1". Compatible with 4.13.0: the CSV files change in two comments of `ka`, the metadata in those descriptions and their evidence. The record of the trial of 2026-12-28 on the boiler sequences is in ([record](../evidence/sequence-change-hidden-settings-2026-12-28.md)), and the seconds of the clock on two WCM-FS
-([record](../evidence/wtc-ob-20a-25a-owner-report.md)). The notice no longer repeats the changes before 4.8.0, except the access levels of 4.0.0: GitHub takes 125 000 characters, and 4.13.0 had 120 832.
+[Changelog](../../CHANGELOG.md), "4.13.1". Compatible with 4.13.0: the CSV files change in two comments of `ka`, the metadata in those descriptions and their evidence. The record of the trial of 2026-12-28 on the boiler sequences is in ([record](../../evidence/sequence-change-hidden-settings-2026-12-28.md)), and the seconds of the clock on two WCM-FS
+([record](../../evidence/wtc-ob-20a-25a-owner-report.md)). The notice no longer repeats the changes before 4.8.0, except the access levels of 4.0.0: GitHub takes 125 000 characters, and 4.13.0 had 120 832.
 
 - The exchange of two boilers needs another method: the first place of sequence 2 cannot be read back while 531 is on `Sequence1`.
 
 ### Definitions 4.13.0: released 2027-01-01
 
-[Changelog](../CHANGELOG.md), "4.13.0". From the comment of 2026-12-31 on `aghulas/weishaupt-ebus#17` ([record](../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)): h048 and h053 public on `ga12` to `ga12_5`, the seven requests for stored settings answered with the values of the panel. Compatible with 4.12.1. Carries the key `trial` of the field checks, tool 4 ([design](design-field-checks.md)), for the integration 2027.1.2, released the same day, which brings the tools 3 and 4.
+[Changelog](../../CHANGELOG.md), "4.13.0". From the comment of 2026-12-31 on `aghulas/weishaupt-ebus#17` ([record](../../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)): h048 and h053 public on `ga12` to `ga12_5`, the seven requests for stored settings answered with the values of the panel. Compatible with 4.12.1. Carries the key `trial` of the field checks, tool 4 ([design](design-field-checks.md)), for the integration 2027.1.2, released the same day, which brings the tools 3 and 4.
 
 - Tool 4 has run on a simulated bus only. The first real trial is the owner's, in January, on `RoomNormalTemp` of `fs3`.
 
@@ -1283,13 +1283,13 @@ integration and the add-on that carry it. Still wanted, blocks nothing: a second
 
 ### Definitions 4.12.1: released 2026-12-31
 
-[Changelog](../CHANGELOG.md), "4.12.1". From the two comments of 2026-12-31 on `aghulas/weishaupt-ebus#21` ([record](../evidence/wtc25a-sw0315-panel-2026-12-31.md)). The CSV differs from 4.11.0 in one comment. The integration 2027.1.1 still carries the questions of 4.12.0: its page changes with the next version of the integration.
+[Changelog](../../CHANGELOG.md), "4.12.1". From the two comments of 2026-12-31 on `aghulas/weishaupt-ebus#21` ([record](../../evidence/wtc25a-sw0315-panel-2026-12-31.md)). The CSV differs from 4.11.0 in one comment. The integration 2027.1.1 still carries the questions of 4.12.0: its page changes with the next version of the integration.
 
 - Not known: I40 past 1020, on the panel and in the byte. `q002` and `q003` ask for the same counters on the 12.00 and the 02.16: an answer far above the value read may be a byte that went round.
 
 ### Definitions 4.12.0: released 2026-12-31
 
-[Changelog](../CHANGELOG.md), "4.12.0". Metadata only: the questions of the field checks ([design](design-field-checks.md), tool 2). An owner sees them with the integration 2027.1.1, released the same day; eleven of the fifteen are on hypotheses and need `experimental_reads` of the add-on. The bridge and the add-on stay at 2027.1.0.
+[Changelog](../../CHANGELOG.md), "4.12.0". Metadata only: the questions of the field checks ([design](design-field-checks.md), tool 2). An owner sees them with the integration 2027.1.1, released the same day; eleven of the fifteen are on hypotheses and need `experimental_reads` of the add-on. The bridge and the add-on stay at 2027.1.0.
 
 - The owner decided on 2026-12-31 not to wait for the trial of tool 1 before a display; the page was tried on the test installation with known values.
 
@@ -1297,26 +1297,26 @@ integration and the add-on that carry it. Still wanted, blocks nothing: a second
 
 [Changelog](changelog-2026.md), "4.11.0". Compatible with 4.10.1, except that a WCM-SOL 42.41 loses the entries of the system manager.
 
-- The owner decided on 2026-12-31 to make I40 and I41 of the WTC-A 03.15 public without waiting for the panel beside a read, asked on `aghulas/weishaupt-ebus#21`. The answer came the same day and agrees ([wtc25a-sw0315-counters-since-reset.md](../evidence/wtc25a-sw0315-counters-since-reset.md)).
+- The owner decided on 2026-12-31 to make I40 and I41 of the WTC-A 03.15 public without waiting for the panel beside a read, asked on `aghulas/weishaupt-ebus#21`. The answer came the same day and agrees ([wtc25a-sw0315-counters-since-reset.md](../../evidence/wtc25a-sw0315-counters-since-reset.md)).
 - Carried by the bridge, the integration and the add-on 2027.1.0, all released 2026-12-31. They add tool 1 of the field checks, the page *Checks*.
 
 ### Weighted outside temperature of the room units: -100.0 is no value (2026-12-31, in 4.11.0)
 
-`absent = -100.0` on `OutsideWeightedTemp` of `fs1` to `fs8`, metadata only ([record](../evidence/room-units-reads.md), addition of 2026-12-31). The bridge does the same by its own code since 2027.1.0, which also carries this metadata.
+`absent = -100.0` on `OutsideWeightedTemp` of `fs1` to `fs8`, metadata only ([record](../../evidence/room-units-reads.md), addition of 2026-12-31). The bridge does the same by its own code since 2027.1.0, which also carries this metadata.
 
 - Open: `ka/OutsideWeightedTemp`, never seen at -100.0, so not marked. Needs a read of `7e 0c 0a` at `15` while the manager has no outside temperature.
 - Open: the raw bytes, and whether the unit had just started. In the same moment `OutsideMixedTemp` reads 0 and `HeatDemandTemp` 45 or 0; none of these can be marked.
 
 ### Definitions 4.10.1: released 2026-12-30
 
-[Changelog](changelog-2026.md), "4.10.1". Compatible with 4.10.0, metadata only. One topic: what a missing sensor reads ([record](../evidence/wtc-ob-20a-25a-owner-report.md)).
+[Changelog](changelog-2026.md), "4.10.1". Compatible with 4.10.0, metadata only. One topic: what a missing sensor reads ([record](../../evidence/wtc-ob-20a-25a-owner-report.md)).
 
 - Open: the raw bytes and the scan of the WTC-OB 25-A H-O, `VersionMajor` of a WCM-FS 96.34, P12 (asked on `aghulas/weishaupt-ebus#23`, 2026-12-30). With the bytes, a profile of the bench.
 - Carried by the bridge 0.8.2 (add-on 0.17.2) and the integration 2.22.2, both released 2026-12-30.
 
 ### Definitions 4.10.0: released 2026-12-28
 
-[Changelog](changelog-2026.md), "4.10.0". Compatible with 4.9.3. One topic: the write of P42 on a WTC-A 03.15 ([record](../evidence/wtc-a-slot-writes.md)).
+[Changelog](changelog-2026.md), "4.10.0". Compatible with 4.9.3. One topic: the write of P42 on a WTC-A 03.15 ([record](../../evidence/wtc-a-slot-writes.md)).
 
 - **It rests on an owner's report, not on a write observed by this project** (`proof` = `reported`, `open` = `check-byte`). The owner of this repository decided on 2026-12-28 to go on without waiting for the trial on a real boiler. The write has a level of its own, `boiler`, that nothing grants by default.
 - Open: raw answers of a write of P42 on a WTC 25-A, the block `0x17` to `0x3c` before, right after and two minutes after, and the status meanwhile. They settle whether the automat renews the check byte. If it does not, the write has to be decided again.
@@ -1324,7 +1324,7 @@ integration and the add-on that carry it. Still wanted, blocks nothing: a second
 
 ### Definitions 4.9.3: released 2026-12-28
 
-[Changelog](changelog-2026.md), "4.9.3". Compatible with 4.9.2. One topic: the fourth write session on the room units ([record](../evidence/write-tests-4-2026-12-28.md)).
+[Changelog](changelog-2026.md), "4.9.3". Compatible with 4.9.2. One topic: the fourth write session on the room units ([record](../../evidence/write-tests-4-2026-12-28.md)).
 
 - `DHWSwitchDiff` written on `fs1` and `fs3`; five settings of `fs2` are those of `fs1` (`shared_with`).
 - No new label or description. Prepared for that session and not tried: the order of the boilers of the manager (533, 534) and the operating mode of `fs2`.
@@ -1334,24 +1334,24 @@ integration and the add-on that carry it. Still wanted, blocks nothing: a second
 
 [Changelog](changelog-2026.md), "4.9.2". Compatible with 4.9.1. It did not wait for the write test of P42 on a WTC 25-A, whose result goes into a later version.
 
-- **Room units** `fs1` to `fs3`: `BoilerSupplyTemp`, register 13, at the level `service` ([record](../evidence/room-unit-boiler-flow-register.md)); the first alternate path whose twin depends on the boiler (`ga315/Status`). Open: a value at `f5`, another boiler,
+- **Room units** `fs1` to `fs3`: `BoilerSupplyTemp`, register 13, at the level `service` ([record](../../evidence/room-unit-boiler-flow-register.md)); the first alternate path whose twin depends on the boiler (`ga315/Status`). Open: a value at `f5`, another boiler,
   a unit 27.xx without a manager.
-- **`fs2/LegionellaStartTime`** is that of `fs1` (`shared_with`, [record](../evidence/client-writes-2026-12-28.md)).
+- **`fs2/LegionellaStartTime`** is that of `fs1` (`shared_with`, [record](../../evidence/client-writes-2026-12-28.md)).
 - **Evidence only**, same record: the way from Home Assistant to the bus for a setting without a level and one at `install`; the weekly legionella charge of the manager runs while the room units are on holiday.
-- **Label and description**: accepted ([terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.2"). Full bench passed: 82 runs. Not in the bridge, the add-on or the integration, which need no update for it.
+- **Label and description**: accepted ([terms.md](../../evidence/terms.md), "Labels and descriptions of 4.9.2"). Full bench passed: 82 runs. Not in the bridge, the add-on or the integration, which need no update for it.
 - **Terms that differ between labels**, none changed, for the owner: the list is in the same section.
 
 ### Definitions 4.9.1: released 2026-12-28
 
 [Changelog](changelog-2026.md), "4.9.1". Compatible with 4.9.0, read only. From the readings of one owner of a WTC 25-A (03.15) with a WCM-FS 96.22:
 
-- **WTC-A 03.15** ([record](../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)): `AutomatCycleLock` (h525), `AutomatChangeoverValve` (h035) and the hot-water bit of `AutomatDemandBits` (h032) public. The same names on
+- **WTC-A 03.15** ([record](../../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)): `AutomatCycleLock` (h525), `AutomatChangeoverValve` (h035) and the hot-water bit of `AutomatDemandBits` (h032) public. The same names on
   12.00, 02.16 and the WTC-GB stay hypotheses. Open: h036 (valve 1 against valve 2, VA), h033 (the release goes off with input H1 in two reads, P15 being 0), winter and chimney sweep in `21`.
-- **Room units** `fs1` to `fs3`: `SystemTime`, register 9, at the level `service` ([record](../evidence/room-unit-time-register.md)); the first alternate path with two twins (`also`).
+- **Room units** `fs1` to `fs3`: `SystemTime`, register 9, at the level `service` ([record](../../evidence/room-unit-time-register.md)); the first alternate path with two twins (`also`).
 - **Register 13 of a WCM-FS without a manager** is the boiler's flow as broadcast, says the same owner; not in 4.9.1. The raw bytes came the same day: 4.9.2, above.
 - **The log answers the 28 other hidden reads of 03.15** that had no answer on record: bytes in the record and in `hypotheses/records.toml`, all still hypotheses. Every request of `ga315` has now been answered by a
   boiler. Closest to a confirmation: `AutomatSetpoints` (h449), `AutomatInputs` (h034), the fault history (h499, h506 to h511), each needs a value beside the bytes.
-- **Labels and descriptions**: all listed in [terms.md](../evidence/terms.md), "Labels and descriptions of 4.9.1". Not yet in the bridge, the add-on or the integration: they carry 4.9.0.
+- **Labels and descriptions**: all listed in [terms.md](../../evidence/terms.md), "Labels and descriptions of 4.9.1". Not yet in the bridge, the add-on or the integration: they carry 4.9.0.
 
 ### Definitions 4.9.0: released 2026-12-27
 
@@ -1359,32 +1359,32 @@ integration and the add-on that carry it. Still wanted, blocks nothing: a second
 batch of what contributors prove, compatible with 4.9.0; what renames or retypes waits for 5.0.0, which has no date ([major-5.0.0.md](major-5.0.0.md)).
 
 - **Hypotheses**: 392 records, 340 open, 49 confirmed, 3 refuted (with 4.9.1; 343 open and 46 confirmed in 4.9.0). h526 (`AutomatDHWSetpoint` of the WTC-GB) confirmed from reads already on record: second path to `PowerDemand` at the level
-  `service` on `bc1` to `bc4` ([record](../evidence/heat-demand.md)). Removed from `bc5`, hidden there until now: no system manager drives that boiler and none was read. No fixture: the request of this
+  `service` on `bc1` to `bc4` ([record](../../evidence/heat-demand.md)). Removed from `bc5`, hidden there until now: no system manager drives that boiler and none was read. No fixture: the request of this
   one byte has not been sent. Of the open ones, eight can be settled on an installation with a system manager
   (h010, h012, h021, h026, h027, h028, h435, h494), two wait for a decision (h422, h429), the others need another owner or other equipment. The WCM-FB 26.xx alone holds 147. h523 needs a WTC-GB with P34 set.
-- **Next read-only session**: [prepared](ebusd-test-session-next/README.md), not dated, about 35 minutes without the bridge with the operator on site. It takes over the hot-water push of the session of 2026-12-26.
+- **Next read-only session**: [prepared](../sessions/ebusd-test-session-next/README.md), not dated, about 35 minutes without the bridge with the operator on site. It takes over the hot-water push of the session of 2026-12-26.
 - **WRSol**: `YieldTotalLow` (h660) is hidden in both WRSol files; two reads a few kWh apart, beside the partial yield, settle it. `ErrorBits` (h443) needs one read beside a listed fault number: an old
   fault 1 stays stored until reset, so no fault has to be provoked. On software 2522 the error word is not placed (`0xf436` answered `06 01`, `0xf43c` not read). File selection checked with the scan answers on
-  record: 2522 at `15` and 2422 at `fc` load their file, the 2.1 and 1.x none. WCM-SOL: a file for software 4241, one received message and no read, takes the place of `15.w.ka` there, prepared 2026-12-31; missing: the raw `07 04` answer and any read ([record](../evidence/wcm-sol-identification.md)). The solar window of the vendor's tool is read and decoded on the simulator: values, states, settings, daily and monthly yield ([record](../evidence/wcm-sol-window-simulated-2026-12-31.md)).
+  record: 2522 at `15` and 2422 at `fc` load their file, the 2.1 and 1.x none. WCM-SOL: a file for software 4241, one received message and no read, takes the place of `15.w.ka` there, prepared 2026-12-31; missing: the raw `07 04` answer and any read ([record](../../evidence/wcm-sol-identification.md)). The solar window of the vendor's tool is read and decoded on the simulator: values, states, settings, daily and monthly yield ([record](../../evidence/wcm-sol-window-simulated-2026-12-31.md)).
 - **Outside owners' data** recorded, six new fixtures, no definition changed. To ask for: register 2585 on a WCM-FS 27.26 without a manager (h553), the WRSol clock and fault page beside their bytes, I38 and I39
   beside byte 6 of the status.
 - **French name of the circulation request**: "Demande de bouclage" everywhere, accepted by the owner on 2026-12-27.
 - **`Broadcast/Error`** loads and decodes; no metadata entry, because it is one message for all senders and only `E000` is on record from these devices. Open: the text during a real fault.
-- **"Compatibility"** in `docs/companion-contract.md` now matches "Versions" below.
+- **"Compatibility"** in `docs/reference/companion-contract.md` now matches "Versions" below.
 - **Audit of the evidence on 4.8.0, by script**: every public message cites an existing record. 43 groups cite none that quotes their exact request; the 13 whose records did not name the message were read and are
-  supported, and 12 of them are now named in [the record of the settings' coding](../evidence/vendor-tool-settings-coding-2026-12-23.md). The other 30 were not read again one by one.
+  supported, and 12 of them are now named in [the record of the settings' coding](../../evidence/vendor-tool-settings-coding-2026-12-23.md). The other 30 were not read again one by one.
 
 ### Write lines of 97 settings: tested 2026-12-27, in the next release
 
-Three sessions. The second one ([record](../evidence/write-tests-2-2026-12-27.md)) tried 65 lines, 61 taken: 48 more settings can be written, `fs1` 9, `fs2` 1, `fs3` 17, `em2` 4, `em3` 17. Ten settings of `fs2` turned out to be
+Three sessions. The second one ([record](../../evidence/write-tests-2-2026-12-27.md)) tried 65 lines, 61 taken: 48 more settings can be written, `fs1` 9, `fs2` 1, `fs3` 17, `em2` 4, `em3` 17. Ten settings of `fs2` turned out to be
 those of `fs1` (`shared_with`), `DHWLoadingPriority` not. Standby and back clears the years of the holiday dates of a room unit; a month does not take 0. 17 lines gave no new write line, each with its reason in the record.
 
-The third session ([record](../evidence/write-tests-3-2026-12-27.md)) tried 15 installer settings, all taken and restored. Opened by the owner the same day, all at the level `install`: 12, `ka` 7, `HeatingCircuitType` of `fs1`, `fs2` and
+The third session ([record](../../evidence/write-tests-3-2026-12-27.md)) tried 15 installer settings, all taken and restored. Opened by the owner the same day, all at the level `install`: 12, `ka` 7, `HeatingCircuitType` of `fs1`, `fs2` and
 `fs3`, `InputH1Function` of `fs1` and `fs3`. `fs2/InputH1Function` is that of `fs1` (`shared_with`). Not opened: `InputH1Function` of `em2` and `em3`, whose effect on such a module is not known.
 
 The first session:
 
-System manager 14, room unit 1 10, heating module 2 13 ([record](../evidence/write-tests-2026-12-27.md)). All 38 settings of the test were back at their first value at the end. `Adaptation` of `em2` acknowledged
+System manager 14, room unit 1 10, heating module 2 13 ([record](../../evidence/write-tests-2026-12-27.md)). All 38 settings of the test were back at their first value at the end. `Adaptation` of `em2` acknowledged
 the write and did not take it: read only. The owner's decisions of the same day: the ranges of the vendor service tool's form, not the narrower printed ones; write lists with the choices of the panel only; the other
 room units and modules stay read only until they are tested themselves (the second session did it for `fs3` and `em3`).
 
@@ -1400,15 +1400,15 @@ Open:
   `write.values`. Behind the bridge the integration 2.16.0 builds its choices from the metadata alone: it would offer all of them but `LegionellaStartTime` with every entry of the read list, and the bridge would refuse
   the write. So the new versions come before, or with, the integration that brings this metadata. Both published versions also drop `below` / `above` when ebusd does not grant the level of
   the sibling's own write. So `NormalSupplyTemp` and `SetbackSupplyTemp` of `em2` are written at `install`, as the flow limits that bound them: without that level they are refused, with it the bounds hold.
-- **Standby and the holiday dates, clients**: before the bridge and the integration offer `OperatingMode` of a room unit, they should warn that Standby and back clears the years, or keep the years, write them again once the unit has left Standby and read them back ([contract](companion-contract.md)). On the bus: read the
+- **Standby and the holiday dates, clients**: before the bridge and the integration offer `OperatingMode` of a room unit, they should warn that Standby and back clears the years, or keep the years, write them again once the unit has left Standby and read them back ([contract](../reference/companion-contract.md)). On the bus: read the
   years while a unit stands in Standby, to tell whether entering or leaving it clears them.
 - For the owner: "daily" for `DHWLegionellaDay` (on the panel, its number not seen on a device); day 0 of the holiday dates (taken, not written); the level of the summer-time dates of the room units (user level on the panel, `install` here);
   the lower end 30 s of `LegionellaCirculationTime` (`ka` starts at 180); `DHWLoadingPriority` of `fs1`, which the panel hides for a direct circuit.
-- `Adaptation`: possible only where the room sensor takes part in the regulation (the owner, heating engineer, 2027-01-02), which the circuit of `em2` did not have in the test: probably why it refused. The vendor tool writes the unit, then its module, with the telegram known ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)). Whether a module takes it after its unit is not tried.
+- `Adaptation`: possible only where the room sensor takes part in the regulation (the owner, heating engineer, 2027-01-02), which the circuit of `em2` did not have in the test: probably why it refused. The vendor tool writes the unit, then its module, with the telegram known ([record](../../evidence/vendor-tool-simulated-settings-2026-12-27.md)). Whether a module takes it after its unit is not tried.
 - **`HeatingCircuitType`, clients**: the change and the way back reset `GradientCurve` to a factory value on three circuits, and lowered `SupplyMaxTemp` from 75.0 to 65.0 on one. Before the bridge and the integration offer it, they should read both before, write them again and read them back when the type goes back, and ask for values that fit the new type when it stays, or warn. The vendor tool
-  lowers `SupplyMaxTemp` to 50.0 for a floor type and does not raise it again ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)); what a unit does by itself then is not known.
+  lowers `SupplyMaxTemp` to 50.0 for a floor type and does not raise it again ([record](../../evidence/vendor-tool-simulated-settings-2026-12-27.md)); what a unit does by itself then is not known.
 - Not tried on a device in the third session: 1 (standby) for the mode of the manager, whether it clears holiday dates as on a room unit; `BoilerLock` (5) for the input H1 of the manager; a floor type; an effect of the output functions on a pump.
-- Boiler sequences, before they get a write line: the two positions are written one after the other, so both hold the same boiler for a moment ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)).
+- Boiler sequences, before they get a write line: the two positions are written one after the other, so both hold the same boiler for a moment ([record](../../evidence/vendor-tool-simulated-settings-2026-12-27.md)).
 - The ends of the ranges were not tried on a device: one neighbouring value per setting was written.
 
 ### Definitions 4.8.0: released 2026-12-26
@@ -1417,34 +1417,34 @@ Open:
 
 - **`0x8000` is no value for a setting with a range too**: `UIN` to `SIN` on 199 lines of 12 files (32 messages of the manager, the modules, the room
   units and their hypotheses), in the type alone. A room unit WCM-FS 96.22 answered `00 80` to `SupplyMinTemp`: ebusd gave a range error, and shows `-` now
-  ([record](../evidence/no-value-registers.md)). The integration connected directly to ebusd needs 2.14.0 or later, as for 4.7.1.
-- Comments of the WTC-A status: the fault number in the phase ([record](../evidence/broadcast-kastatus.md)).
+  ([record](../../evidence/no-value-registers.md)). The integration connected directly to ebusd needs 2.14.0 or later, as for 4.7.1.
+- Comments of the WTC-A status: the fault number in the phase ([record](../../evidence/broadcast-kastatus.md)).
 - **WTC-A 03.15: actual fan speed** (`AutomatFanSpeed`, h450): public, 1440 and 0 beside I23 144 and 0. The set speed, RAM `0x70`, is not on the panel and stays out
-  ([record](../evidence/wtc25a-sw0315-live-values.md)).
-- **WTC-A 03.15: pump signal, its range, burner load** (h530, h538, h537): P42 changed at the panel. Public; the load at `08` as a second path to `Status` ([record](../evidence/wtc25a-sw0315-pump-and-load.md)).
-- **Room units, registers 3 and 2575**: `DHWSetValue`, `CirculationRequest`, level `service`, twins in `PowerDemand` ([record](../evidence/ww-push-room-unit.md)). Open: 2574, constant so far; another unit.
-- **Remote control WCM-FB**: 25 more hidden, read-only hypotheses per unit, h554 to h578 ([record](../evidence/remote-control-registers.md), "Second list").
-- **WTC-A 02.16: 14 measured values out of hiding** (h586 to h589, h591 to h600): ten public, four at the level `service`, twins in `KaStatus` ([record](../evidence/wtc15a-sw0216-tool-screen.md)): a boiler of 2013 beside the vendor tool.
+  ([record](../../evidence/wtc25a-sw0315-live-values.md)).
+- **WTC-A 03.15: pump signal, its range, burner load** (h530, h538, h537): P42 changed at the panel. Public; the load at `08` as a second path to `Status` ([record](../../evidence/wtc25a-sw0315-pump-and-load.md)).
+- **Room units, registers 3 and 2575**: `DHWSetValue`, `CirculationRequest`, level `service`, twins in `PowerDemand` ([record](../../evidence/ww-push-room-unit.md)). Open: 2574, constant so far; another unit.
+- **Remote control WCM-FB**: 25 more hidden, read-only hypotheses per unit, h554 to h578 ([record](../../evidence/remote-control-registers.md), "Second list").
+- **WTC-A 02.16: 14 measured values out of hiding** (h586 to h589, h591 to h600): ten public, four at the level `service`, twins in `KaStatus` ([record](../../evidence/wtc15a-sw0216-tool-screen.md)): a boiler of 2013 beside the vendor tool.
   To decide: flame and gas valves, proven in both states, in messages with flags that are not. Open: flags, fault code, counters, fault history, settings, heating circuits.
 - **WTC-A 02.16: new file `08.w.ga216.SW0216`**, in place of upstream's `08..hc`: `UserSettings` public, 44 hidden hypotheses h579 to h619 and h622 to h624
-  ([record](../evidence/wtc15a-sw0216-forum-reads.md)). Device type of its own, `gas_boiler_a_early`: no fault label. Open: a list of its fault codes. Before one of its hidden messages becomes public, the owner has to accept the new labels:
+  ([record](../../evidence/wtc15a-sw0216-forum-reads.md)). Device type of its own, `gas_boiler_a_early`: no fault label. Open: a list of its fault codes. Before one of its hidden messages becomes public, the owner has to accept the new labels:
   `InstallerParameters17` and `18`, the heating circuits, P16, P60, P61, P62 and the two flags of combi boilers.
 - **`UserSettings` of the WTC-A 03.15 and 12.00 public at `08`** (h479, h468), without the fields the vendor tool did not send: the flow setpoints of the 03.15, the hot-water setpoint
-  of the 12.00, the summer/winter flag of both ([record](../evidence/wtc-a-user-settings-simulated-2026-12-26.md)). Boilers B to E: hidden, h620 and h621.
-- **WTC-A 03.15, layout seen on a WTC 32 with software 3.1** ([record](../evidence/wtc32-sw31-third-party-reads.md)): third-party data. EEPROM `0xe0` and `0xe1` hold I41 and I40, not
-  counters of the day: public as `Counters` on 03.15 (h477, [record](../evidence/wtc25a-sw0315-counters-since-reset.md)), hidden under the same name on 12.00 and 02.16 (h466, h608).
+  of the 12.00, the summer/winter flag of both ([record](../../evidence/wtc-a-user-settings-simulated-2026-12-26.md)). Boilers B to E: hidden, h620 and h621.
+- **WTC-A 03.15, layout seen on a WTC 32 with software 3.1** ([record](../../evidence/wtc32-sw31-third-party-reads.md)): third-party data. EEPROM `0xe0` and `0xe1` hold I41 and I40, not
+  counters of the day: public as `Counters` on 03.15 (h477, [record](../../evidence/wtc25a-sw0315-counters-since-reset.md)), hidden under the same name on 12.00 and 02.16 (h466, h608).
   Wanted for all three: the two panel values beside a read; asked of the owner of a WTC 25-A. To decide: the summer/winter flag of `UserSettings`, now read in both states.
 - **`AutomatFaultCode` of `bc1` to `bc5`** (h028, hidden) has the code list `wtc-gb-faults`.
-- **Holiday dates: 0 is no date** on the read lines of day and month ([record](../evidence/holiday-dates-zero.md)). Settled on 2026-12-27: a unit takes 0 for the day and the year, not the month ([record](../evidence/write-tests-2-2026-12-27.md)).
+- **Holiday dates: 0 is no date** on the read lines of day and month ([record](../../evidence/holiday-dates-zero.md)). Settled on 2026-12-27: a unit takes 0 for the day and the year, not the month ([record](../../evidence/write-tests-2-2026-12-27.md)).
 - **Batch 18**: `BoilerSequence1Fifth`, `BoilerSequence2Fifth` (`ka`) and the screed drying programme (`fs1` to `fs8`), h625 to h635. Left out: 65006 of the manager (refuted there), 2417 of
   the room units (no value, no caption on an FS 2.0), and the WCM-SOL (no answer of one on record).
 
 ### Definitions 4.7.1: released 2026-12-26
 
 [Changelog](changelog-2026.md). Four topics: `0x8000` is no value in the registers of manager, modules and
-room units ([record](../evidence/no-value-registers.md)); live values and counters of a WTC-A 03.15 confirmed
-([record](../evidence/wtc25a-sw0315-live-values.md)); fault codes of the WTC-A ([record](../evidence/wtc-a-fault-codes.md)); a hot-water push on a room unit without a
-system manager, descriptions only ([record](../evidence/ww-push-room-unit.md)). The Home Assistant integration 2.14.0, released the same
+room units ([record](../../evidence/no-value-registers.md)); live values and counters of a WTC-A 03.15 confirmed
+([record](../../evidence/wtc25a-sw0315-live-values.md)); fault codes of the WTC-A ([record](../../evidence/wtc-a-fault-codes.md)); a hot-water push on a room unit without a
+system manager, descriptions only ([record](../../evidence/ww-push-room-unit.md)). The Home Assistant integration 2.14.0, released the same
 day, takes `UIN` and `SIN` as equal, asks again after a refused answer and reads `boiler_code_lists`. `wtc-gb-faults` stays in `code_lists` of the WCM fields for the clients that do not
 know the key.
 
@@ -1456,15 +1456,15 @@ Open from the fourth topic:
 - `ukn2` and `dhwsettemp` are skipped in the metadata of the room units. Without a system manager they are the two fields that show a push. Publishing them gives an entity
   that stays empty behind a manager: the owner's choice;
 - registers 3 and 2575 at such a unit, before, during and after a push: read on 2026-12-26, in 4.8.0. A push with a cold tank followed on 2026-12-27
-  ([record](../evidence/ww-push-room-unit.md)); registers 3 and 2575 were not read through it.
+  ([record](../../evidence/ww-push-room-unit.md)); registers 3 and 2575 were not read through it.
 
 
 ### Three messages by DanielKnoop: WCM-FB room sensor correction, WRSol 2.40 power and error words (2026-12-24, in 4.4.0)
 
 `fs1/RoomSensorCorrection` is public; its scale rests on the vendor tool's list
-([wcm-fb-sw9634-2026-12-23.md](../evidence/wcm-fb-sw9634-2026-12-23.md)). Open: whether a WCM-FS uses the
+([wcm-fb-sw9634-2026-12-23.md](../../evidence/wcm-fb-sw9634-2026-12-23.md)). Open: whether a WCM-FS uses the
 register (one step on its display, one read). `wrsol/ErrorBits` (h443) is a
-hypothesis on software 2422 ([sol-identification.md](../evidence/sol-identification.md)); open: an error word
+hypothesis on software 2422 ([sol-identification.md](../../evidence/sol-identification.md)); open: an error word
 beside a fault shown. The collector power (h442) was confirmed the same day from its owner's yield counters:
 `CollectorPowerRaw` is `CollectorPower` from 4.5.0 (with 4.5.0, the integration's tests that
 name it change).
@@ -1472,15 +1472,15 @@ name it change).
 at `1c` gets its eleven messages only in both clients; the metadata does not state the condition of
 `1c.w.fs4`. The installation report does not probe `1c` yet. Open there: a few raw values above 65500, and a display reading. Owner's
 ruling, same day: a contributor's reported answer counts as the answer on record when it gives the
-bytes ([hypotheses.md](hypotheses.md)).
+bytes ([hypotheses.md](../reference/hypotheses.md)).
 
 ### WTC-GB: thirteen installer settings that share a byte (2026-12-24, in 4.3.0)
 
 P14, P15, P23, P40, P49 and P51, read only, in two new messages, record
-[bc-packed-parameters.md](../evidence/bc-packed-parameters.md). They need `BI0_5` and `BI4_4`: library
+[bc-packed-parameters.md](../../evidence/bc-packed-parameters.md). They need `BI0_5` and `BI4_4`: library
 `v0.31.0-weishaupt.5`, published and pinned. The new labels were accepted by the owner on 2026-12-24. At the next release: the library version in `README.md`.
 P17 was removed before any release: the tool shows a fixed 4 with a flue gas damper, whatever is stored.
-From the same [run on the simulated bus](../evidence/bc-packed-parameters-simulator-2026-12-24.md), read only:
+From the same [run on the simulated bus](../../evidence/bc-packed-parameters-simulator-2026-12-24.md), read only:
 `InstallerParameters8` (P11, P20, P43, P71) and `InstallerParameters9` (P13, P16, P17), the second under a
 condition on the flue gas damper read by the first. P47 is left out (manual range wider than the bits found).
 
@@ -1496,7 +1496,7 @@ condition on the flue gas damper read by the first. P47 is left out (manual rang
 
 [Pull request 4](https://github.com/aghulas/ebusd-configuration/pull/4) of DanielKnoop, his three commits
 landed under his name with the messages translated (`docs/outside-commits.txt`), record
-[wtc15a-sw0306-third-party-reads.md](../evidence/wtc15a-sw0306-third-party-reads.md), section 3b. The
+[wtc15a-sw0306-third-party-reads.md](../../evidence/wtc15a-sw0306-third-party-reads.md), section 3b. The
 places of P41, P51 and P52 in the two messages move (names do not): accepted by the owner on
 2026-12-24 as an exception to the frozen structure, with the label "Hot water and outside sensor".
 To ask the reporter: the bytes behind P32.
@@ -1504,9 +1504,9 @@ To ask the reporter: the bytes behind P32.
 ### WTC 15-A with automat 12.00: first reads of the `ga12` hypotheses (2026-12-23, in 4.3.0)
 
 [weishaupt-ebus#17](https://github.com/aghulas/weishaupt-ebus/issues/17), record
-[wtc15a-sw1200-third-party-reads.md](../evidence/wtc15a-sw1200-third-party-reads.md). RobinSkoge agreed
+[wtc15a-sw1200-third-party-reads.md](../../evidence/wtc15a-sw1200-third-party-reads.md). RobinSkoge agreed
 on 2026-12-23 to the reads being added and credited. The comment and label of `BurnerRunning` now say
-"for heating". The raw bytes came on 2026-12-31 ([record](../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)); what they settle is under 4.13.0 above.
+"for heating". The raw bytes came on 2026-12-31 ([record](../../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)); what they settle is under 4.13.0 above.
 
 ### Batch 6 of hypotheses: the register survey versioned and the cases it unblocks (2026-12-22, released in 4.1.0)
 
@@ -1522,17 +1522,17 @@ messages, plus five circuits added to h021, h022, h023 and h025; all read only a
 | h420 | `FlowDifferential` (P32) | 34 | bc1, bc2 | 4.0 K, single request |
 | h421 | `ShortCycleLock` (P34) | 323 | bc1, bc2 | 0 min, single |
 | h422 | `MaxDHWLoad` (P38) | 345 | bc1, bc2 | 100.0 %, single |
-| h423 | `DHWSwitchDiff` (P602) | 320 | fs1–fs3, em2, em3 | -3.0 K, grouped; **confirmed 2026-12-24** ([record](../evidence/module-hot-water-settings.md)) |
+| h423 | `DHWSwitchDiff` (P602) | 320 | fs1–fs3, em2, em3 | -3.0 K, grouped; **confirmed 2026-12-24** ([record](../../evidence/module-hot-water-settings.md)) |
 | h424 | `FrostProtectionTemp` | 2560 | em2, em3 | 5.0 °C, grouped |
 | h425 / h426 | `PumpSpeedMax` / `PumpSpeedMin` | 303 / 304 | em2, em3 | 100 % / 50 %, grouped |
-| h427 | `MaxDHWChargingTime` (P604) | 384 | em2, em3 | 0, grouped; **confirmed 2026-12-24** ([record](../evidence/module-hot-water-settings.md)) |
+| h427 | `MaxDHWChargingTime` (P604) | 384 | em2, em3 | 0, grouped; **confirmed 2026-12-24** ([record](../../evidence/module-hot-water-settings.md)) |
 | h428 | `CirculationTemp` | 1257 | em2, em3 | -100.0 (no sensor), grouped |
 | h429 | `DHWTemp` | 14 | em2, em3 | -100.0 (no sensor), grouped |
-| h430 | `InputH1Function` (module, P402) | 2661 | em2, em3 | 0, grouped; **confirmed 2026-12-24** ([record](../evidence/module-hot-water-settings.md)) |
+| h430 | `InputH1Function` (module, P402) | 2661 | em2, em3 | 0, grouped; **confirmed 2026-12-24** ([record](../../evidence/module-hot-water-settings.md)) |
 | h431 | `ScreedDryingDay` | 2578 | em2, em3 | 0, grouped |
-| h432 | `DHWSetpointEnable` | 2585 | fs1–fs3 | 0, grouped; **refuted 2026-12-26**: 2 on a unit without a manager, so no off / on ([record](../evidence/ww-push-room-unit.md)); claimed anew as a number, h553 |
+| h432 | `DHWSetpointEnable` | 2585 | fs1–fs3 | 0, grouped; **refuted 2026-12-26**: 2 on a unit without a manager, so no off / on ([record](../../evidence/ww-push-room-unit.md)); claimed anew as a number, h553 |
 | h433 | `DHWCircuit` (bit `0x40` of 104 only) | 104 | fs1–fs3 | bit clear, grouped |
-| h434 | `LegionellaStartTime` (P607) | 65012 | fs1–fs3 | 88 = 22:00, single at `75`/`f5`, grouped at `35`; **confirmed 2026-12-24** ([record](../evidence/legionella-start-time-room-units.md)) |
+| h434 | `LegionellaStartTime` (P607) | 65012 | fs1–fs3 | 88 = 22:00, single at `75`/`f5`, grouped at `35`; **confirmed 2026-12-24** ([record](../../evidence/legionella-start-time-room-units.md)) |
 | h435 | `Presence` | 109 | fs1–fs3 | 0, grouped |
 
 Owner, 2026-12-22: h435 kept (third-party trace of the vendor app as its only meaning source). Batch 6 waits for the vendor code pass, to ship with it as 4.1.0.
@@ -1541,7 +1541,7 @@ Owner, 2026-12-22: h435 kept (third-party trace of the vendor app as its only me
 
 Owner's decision 2026-12-22: keep both paths to the oil automat's counters, the EEPROM reads
 `OperatingStatistics1` / `2` (public, unchanged) and the counter registers, the latter hidden
-behind a level. New rule ([hypotheses.md](hypotheses.md), "Alternate paths"; AGENTS.md rule
+behind a level. New rule ([hypotheses.md](../reference/hypotheses.md), "Alternate paths"; AGENTS.md rule
 3): a proven, read-only second path to a public value carries the ebusd level `service` on every
 line and names its twin in the sidecar (`alternate = { message, field, part }`). `service` is an
 upstream name (Vaillant: service-technician reads and writes); here it has the narrower meaning.
@@ -1565,10 +1565,10 @@ automat answers, with the address list the WCM devices answered in the register 
 `09 02` form of four bytes is untested and not defined. Rule change: a record with `registers`
 may lean on proven single reads of each register (`unread` with a list) instead of an answer on
 record, and then needs no primary source; the oil pair cites the WCM-COM list, starts and hours
-state they have none ([hypotheses.md](hypotheses.md), batch 7). Settled by one raw read of a
+state they have none ([hypotheses.md](../reference/hypotheses.md), batch 7). Settled by one raw read of a
 grouped request on a WTC-OB. Support for the form on WCM devices (not a boiler automat): the
 room units answer grouped reads of three or four slot registers with the bytes of the single
-reads ([room-units-programs.md](../evidence/room-units-programs.md), item 5), cited in the records.
+reads ([room-units-programs.md](../../evidence/room-units-programs.md), item 5), cited in the records.
 **Confirmed on 2026-12-23** by such reads on a WTC-OB 18-B: alternate paths at the level `service`.
 
 Owner's go 2026-12-22, second use (4.1.0): `ob/OperatingPhaseRegister` (`85 75 01`, register
@@ -1584,55 +1584,55 @@ Owner's decision 2026-12-22, third use (4.1.0): the rule takes a twin in another
 pattern's groups, field optional for a whole message). Added: the system manager's hot-water and
 circulation programs at `15`, `ka/DHWProgram…` and `ka/CircProgram…`, 42 read-only slots at
 `service` (static check bytes, stock ebusd reads them), twins `em1/DHWProgram…` /
-`em1/CircProgram…`, 42 fixtures from [modules-programs.md](../evidence/modules-programs.md).
+`em1/CircProgram…`, 42 fixtures from [modules-programs.md](../../evidence/modules-programs.md).
 Release notes of 4.1.0: name the level and `alternates` (consumers: nothing to do).
 
 ### Vendor-tool code pass (2026-12-22)
 
-Catalogue re-marked against 4.0.0 ([vendor-tool-window-catalogue-2026-12-22.md](../evidence/vendor-tool-window-catalogue-2026-12-22.md)):
+Catalogue re-marked against 4.0.0 ([vendor-tool-window-catalogue-2026-12-22.md](../../evidence/vendor-tool-window-catalogue-2026-12-22.md)):
 at this installation's addresses 1 048 fields, 743 defined (721 in 3.8.0), 38 hypotheses in 4.0.0, 9 more
 in batch 6, 25 with a value on record but not defined, 142 with no answer (84 of them the system
 manager's DHW and circulation programmes, 34 the boiler's Manufacturer tab). Write paths of every
-window ([vendor-tool-write-paths.md](../evidence/vendor-tool-write-paths.md)): boiler writes are `50 01`
-to the automat's master address. The tool's code knows no WCM-COM ([wcm-com.md](../evidence/wcm-com.md),
+window ([vendor-tool-write-paths.md](../../evidence/vendor-tool-write-paths.md)): boiler writes are `50 01`
+to the automat's master address. The tool's code knows no WCM-COM ([wcm-com.md](../../evidence/wcm-com.md),
 section "from the tool's code"). Next: the simulator campaign
-[vendor-tool-simulator-campaign-2026-12.md](vendor-tool-simulator-campaign-2026-12.md) (about 70 min of
+[vendor-tool-simulator-campaign-2026-12.md](sessions-2026-12/vendor-tool-simulator-campaign-2026-12.md) (about 70 min of
 owner time, on the desktop simulator session), then a batch from the next candidates (done:
 batch 8, below).
 
 **Simulator session on the settings' coding, ran 2026-12-23**
-([record](../evidence/vendor-tool-settings-coding-2026-12-23.md)): the tool showed and wrote 13 settings
+([record](../../evidence/vendor-tool-settings-coding-2026-12-23.md)): the tool showed and wrote 13 settings
 as predicted (h002 to h005, h014 to h018, h424 to h426, h431; h002's list corrected: raw 10 is 1 K) and
 showed ten display values as predicted. Not reached: h006, h007, h024, h428, h429, h440, h441, and h423, h427,
-h430, h434 (confirmed since, 2026-12-24). Owner's decision, in [hypotheses.md](hypotheses.md): the tool is sufficient evidence for
+h430, h434 (confirmed since, 2026-12-24). Owner's decision, in [hypotheses.md](../reference/hypotheses.md): the tool is sufficient evidence for
 the coding of a setting; real states stay to be read on an installation. Promotion batch: below.
 
-**Simulator campaign, ran 2026-12-22** ([record](../evidence/vendor-tool-simulator-2026-12-22.md)): the
+**Simulator campaign, ran 2026-12-22** ([record](../../evidence/vendor-tool-simulator-2026-12-22.md)): the
 R5 Heating engineer tab builds on build `b`, but its Write is refused by the tool's P36 guard, which
 reads two installer bytes (EEPROM `0x44`, `0x37`) as the manufacturer's fan speeds: our automats'
 bytes are refused on a real bus too. Follow-ups C2b–C2d (P36 raised, then the A rows typed by
 hand) were refused on A14 and then on A33, a row the tab does not show: C2 is closed, the Write
 never sent a frame. Both R5 Clears are XRAM commands, sent four times, no
 confirmation, no read. The three open write paths are closed (none writes). C9 skipped.
-**Read-only window, ran 2026-12-23** ([record](../evidence/ebusd-test-session-2026-12-23.md)): 16 reads,
+**Read-only window, ran 2026-12-23** ([record](../../evidence/ebusd-test-session-2026-12-23.md)): 16 reads,
 all answered. Checked against the record, none of the 94 registers the tool read was left, and of the
 142 catalogue fields 10 registers and six memory items (the `15` programmes were already on record).
 The room units hold none of the ten; the boilers' values are second paths or zero: no new definition.
-**Batch 8** (2026-12-23, h439 to h441, [hypotheses.md](hypotheses.md)): 645, 83 and 100 at the modules `51` and
+**Batch 8** (2026-12-23, h439 to h441, [hypotheses.md](../reference/hypotheses.md)): 645, 83 and 100 at the modules `51` and
 `52`. Register 14 at the room units reads 0.0 °C, not a tank temperature, and is left out.
 
 **Confirmed 2026-12-23** from the displays of 2026-11-29: h025 (`CurrentStartOptimisation`) and h420
-(`FlowDifferential`, P32), record [start-optimisation-and-p32.md](../evidence/start-optimisation-and-p32.md).
+(`FlowDifferential`, P32), record [start-optimisation-and-p32.md](../../evidence/start-optimisation-and-p32.md).
 Still useful: P32 at a value other than 4, and 503 "Réel" beside a bus read (00:14 h seen 2026-12-23, not read).
 
 **Promotion batch, 2026-12-23**: the 13 settings of the simulator session and `SwitchOnAdvance`
 (2418) are public, read only. 12 hypotheses confirmed; h002 and h024 closed as refuted, their value list
 or scale being wrong, the messages published with the corrected coding. Site record
-[boiler-room-readings-2026-12-23.md](../evidence/boiler-room-readings-2026-12-23.md) (displays, output tests,
+[boiler-room-readings-2026-12-23.md](../../evidence/boiler-room-readings-2026-12-23.md) (displays, output tests,
 heating run). To read when heating resumes: 2702, 2600, 86 / 87 beside `HcMode`, 83, 100, 65008,
 `20 0a` in normal running (`00 00` during this run), 1556 at a value other than 0.
 
-**From recorded histories, 2026-12-24** ([record](../evidence/h1-demand-relays-and-outputs-history.md)):
+**From recorded histories, 2026-12-24** ([record](../../evidence/h1-demand-relays-and-outputs-history.md)):
 H1 of `51` and `52` follows the demand relay of its circuit, nothing left to read there. MFA 2 has no
 pump connected (no circulation loop), so h012 needs the relay (output test) or a `04` window beside 2702. MFA 1
 drives the pump of the sludge separator (owner, 2026-12-24); optional on site: see it follow the output test.
@@ -1641,19 +1641,19 @@ drives the pump of the sludge separator (owner, 2026-12-24); optional on site: s
 **Confirmed 2026-12-23** from the recorded history of spring 2026: h011 (`OutputMFA1State`), h013
 (`OutputVAState`) and h023 (`ErrorStatus` of the room units); byte 2 of `05 07` and the phase of `50 0a`
 during a fault documented in their comments. Record
-[outputs-and-faults-history.md](../evidence/outputs-and-faults-history.md). Left open there: h012 (2702,
+[outputs-and-faults-history.md](../../evidence/outputs-and-faults-history.md). Left open there: h012 (2702,
 to read during a `04` window), h010 (2600) and `20 0a` of the modules.
 
 **Mixer direction from the bus** (owner's idea, 2026-12-23). Settled the same day for the bits
 `ValveOpening` / `ValveClosing` of `HcMode`, from about 3 800 recorded movements
-([em-hcmode.md](../evidence/em-hcmode.md), addition of 2026-12-23). Left: h019 and h020 (registers
+([em-hcmode.md](../../evidence/em-hcmode.md), addition of 2026-12-23). Left: h019 and h020 (registers
 86 opening, 87 closing, modules `51` and `52`), whose reads on record all found 0. Once heating is
 back, read 86 and 87 while `HcMode` of the same module shows an opening, then a closing (a movement
 lasts about 60 to 80 s): 86 = 1 and 87 = 0 while opening, the reverse while closing, confirm both;
 anything else refutes them. No temperature to follow. Movements are most likely at the start and
 the end of heating; input H1 of `51` gives both for circuit 2, circuit 3 follows its program. Read
 only, on the owner's word; the same window reads 83 and 100 (h440, h441). **Done 2026-12-25**, both
-confirmed, h421 with them ([record](../evidence/heating-run-readings-2026-12-25.md)).
+confirmed, h421 with them ([record](../../evidence/heating-run-readings-2026-12-25.md)).
 
 Extended: h021 (65019) and h022 (12) to em2; h023 (register 1) to fs2; h025 (315) to fs1 and fs2.
 
@@ -1669,7 +1669,7 @@ table (p. 39) prints 20:00, a misprint (checked 2026-12-22, record h434).
 
 ### Unused ebus-typespec decorators (2026-12-21, released in 4.0.0 with library `v0.31.0-weishaupt.4`)
 
-Audit in [typespec-decorators.md](typespec-decorators.md). `@poll` set aside for now (owner,
+Audit in [typespec-decorators.md](../reference/typespec-decorators.md). `@poll` set aside for now (owner,
 2026-12-21); `@constValue`, `@chain`, `@readonly`, `@prefixName`, `@attr` not useful; no `@unit`
 missing. Owner, 2026-12-21: « on finit les décorateurs ». Done, local:
 - **`@Ebus.example`:** 454 examples from fixture readings only, on every Weishaupt file (fork
@@ -1689,8 +1689,8 @@ Found by the deployment session while writing a holiday period: `fs1` (`35`) and
 keep **one** holiday period (the unit for circuits 1 and 2), `fs3` (`f5`) its own. A device
 fact, not an addressing artefact: the add-on's ebusd log shows two writes `ff 35 50 23 …` read
 at `75` 13 s later with no write to `75`, and a write to `75` moved `35`
-([holiday-dates.md](../evidence/holiday-dates.md), "Correction (2026-12-19)";
-[room-units-shared-store.md](../evidence/room-units-shared-store.md), section 7). Batch D of
+([holiday-dates.md](../../evidence/holiday-dates.md), "Correction (2026-12-19)";
+[room-units-shared-store.md](../../evidence/room-units-shared-store.md), section 7). Batch D of
 2026-11-19 wrote unit by unit and could not see it.
 
 - Fork (`dc8625c`): the six date
@@ -1698,12 +1698,12 @@ at `75` 13 s later with no write to `75`, and a write to `75` moved `35`
   write lines stay (a write at `75` is kept, in the same store), so the compiled CSV is unchanged
   (a source comment only).
 - Workbench, branch `holiday-shared`: evidence corrected, the `shared_with` row of
-  `docs/companion-contract.md` reworded (a write at the other address may land in the same store),
+  `docs/reference/companion-contract.md` reworded (a write at the other address may land in the same store),
   and a `[[shared_store]]` table in the test installation's bench profile that
   `scripts/metadata.py check` enforces (fails on 3.9.0 with the six holiday dates, passes on the
   branch).
 - Clients: the bridge must treat the six `fs2` holiday dates as read only (`read_only` /
-  `shared_with` in `docs/mqtt-contract.md`: no new notion, the same path as the setpoints and programs);
+  `shared_with` in `docs/reference/mqtt-contract.md`: no new notion, the same path as the setpoints and programs);
   the integration (2.6.0 creates a number only for a message with write conditions, as for
   `fs2/RoomSetbackTemp`) drops the six `number.room_unit_2_holiday_*` entities, which become
   orphans to remove, and keeps the `fs2` dates as setting sensors, created disabled. Its
@@ -1715,8 +1715,8 @@ at `75` 13 s later with no write to `75`, and a write to `75` moved `35`
 
 ### Vendor tool: per-window catalogue from its code (2026-12-18)
 
-[Catalogue](../evidence/vendor-tool-window-catalogue.toml) and
-[report](../evidence/vendor-tool-window-catalogue.md): 16 windows, 3 153 fields, each with its
+[Catalogue](../../evidence/vendor-tool-window-catalogue.toml) and
+[report](../../evidence/vendor-tool-window-catalogue.md): 16 windows, 3 153 fields, each with its
 target, service, type, factor, limits and value list, marked against release 3.8.0, the records
 and the simulator logs of 2026-12-18. Every register the tool asked on the simulator is an item
 of the catalogue, except three routines (History selector and entries, boiler Statistic `50 22`,
@@ -1730,11 +1730,11 @@ The simulator and bus-scan records it cites by name landed on `main` with it (20
 - Simulator batches 2–4: use the `expected` lists so each window needs one tab opened.
 
 *2026-12-19:* the tool's "asked, on no record" lists of the simulator record crossed with the
-catalogue and the code: [hypotheses](../evidence/vendor-tool-hypotheses-2026-12-19.toml) (267
-records for the test channel) and [report](../evidence/vendor-tool-hypotheses-2026-12-19.md).
+catalogue and the code: [hypotheses](../../evidence/vendor-tool-hypotheses-2026-12-19.toml) (267
+records for the test channel) and [report](../../evidence/vendor-tool-hypotheses-2026-12-19.md).
 177 items from the catalogue, 46 filled by code reading (older automats' boiler RAM, `f6` XRAM,
 R5 `F_CODE` and its constants block); five open questions. The format of the records waits for
-`docs/hypotheses.md`.
+`docs/reference/hypotheses.md`.
 
 
 ### Third WTC-OB owner: scan, i30 reads and register offer (2026-12-22)
@@ -1743,24 +1743,24 @@ B-o-r-i-s-M (WTC-OB 18-B, automat 05.10 / hardware 5103) answered issue 2 of his
 scan answers of `08`, `f6`, `35`, `0c`, a table of `28 0d 00` and `94 1d 0c` against i30 (both
 follow it, no lag), a comparison of 4.0.0 with his CSV (nine boiler and nine room-unit registers
 agree), and an offer of 17 more boiler registers under MIT. Workbench:
-[wtc-ob-18b-owner-reads.md](../evidence/wtc-ob-18b-owner-reads.md), two `SupplyTemp` fixtures in
+[wtc-ob-18b-owner-reads.md](../../evidence/wtc-ob-18b-owner-reads.md), two `SupplyTemp` fixtures in
 `fixtures.toml`. **No definition added** (rule 3: no answers or panel values for the offered
 registers; flame, valves and phase duplicate bits of `Status`, the counters would be a second path to
 `OperatingStatistics`, `94 1d 0c` duplicates `SupplyTemp`). Reply posted 2026-12-22 (comment 7945681484, owner's yes). Contributors entry added 2026-12-22 (`README.md`, `docs/release-readme.md`; ships with the next
 release). Open:
 his answers to the five panel-paired reads (answered 2026-12-22; the counter registers are
 alternate paths at the level `service` since, see "Alternate paths" above);
-owner's ruling 2026-12-22: the WCM-COM register list is a vendor source for a hypothesis, of kind `vendor-memory-map` (`docs/hypotheses.md`; no new kind, the metadata contract unchanged; an answer is still required); a bench profile for his installation only if he sends a full report (the scan lines are in the
+owner's ruling 2026-12-22: the WCM-COM register list is a vendor source for a hypothesis, of kind `vendor-memory-map` (`docs/reference/hypotheses.md`; no new kind, the metadata contract unchanged; an answer is still required); a bench profile for his installation only if he sends a full report (the scan lines are in the
 record).
 
 
 ### Simulator for the vendor service tool (2026-12-18, first session done; on `main` since 2026-12-19)
 
-`scripts/toolsim.py` ([doc](vendor-tool-simulator.md)): a closed eBUS loop the vendor tool
+`scripts/toolsim.py` ([doc](../reference/vendor-tool-simulator.md)): a closed eBUS loop the vendor tool
 connects to, with the devices of a bench profile. Each device has a register and memory state,
 seeded from `evidence/fixtures.toml`; writes change it. The log gives every telegram with the
 screen marker the operator types. No serial capture was needed: the tool's TCP connection type,
-"Mobile", connects to `cocopc:63154` ([record](../evidence/vendor-software-analysis.md), "The
+"Mobile", connects to `cocopc:63154` ([record](../../evidence/vendor-software-analysis.md), "The
 connection types"). The simulator is a TCP server only: it opens no serial port, binds one
 address of the Mac and accepts the tool's PC only. Tested with a scripted client only
 (`tests/test_toolsim.py`). Next, on a second Windows PC without an eBUS adapter (the owner installs
@@ -1769,7 +1769,7 @@ Mac, reached over Tailscale): the first session. It should check the
 handshake and the simulator's reply as the adapter (`--trace`), then run the bus scan, one window
 per device, and one history tab. Its log becomes a record under `evidence/`. The tool
 offers "Mobile" only at an access level above 3 (the owner's). First session, 2026-12-18
-([record](../evidence/vendor-tool-simulator-2026-12-18.md)): handshake, scan, boiler parameters,
+([record](../../evidence/vendor-tool-simulator-2026-12-18.md)): handshake, scan, boiler parameters,
 fault history and room units worked. Fixed since: cyclic telegrams (`--tree`) for the windows the
 tool fills without asking, and the EEPROM check byte behind the Manufacturer tab's "CRC-Error!".
 Re-tested the same day: both work (the cyclic telegrams yield to the tool; KA-WST fills from
@@ -1777,7 +1777,7 @@ them). Answers the tool asks for that no message defines come from `bench/toolsi
 each from a record. The Statistic counters stay empty on the real bus too: the tool's code has
 no gate there; the fields are lost inside it. Owner's decision (2026-12-18): a behaviour of
 this build of the tool, like the boiler process values; the tab is closed. Write buttons of a room-unit
-window, on the simulator only ([record](../evidence/vendor-tool-writes-room-unit.md)): `09 03`
+window, on the simulator only ([record](../../evidence/vendor-tool-writes-room-unit.md)): `09 03`
 plain register writes, same registers and bytes as ebusd's `50 23`; three behaviours of the
 tool that no writer of ours may copy (it writes fields it could not read, resets a date shown as
 "--", refuses a whole tab for one field out of range). Batches of steps now run without a round
@@ -1795,11 +1795,11 @@ open the WRSol (manufacturer byte `10`); for the WTC automats it only polls 12 R
 (`50 00`), and for the room units it asks registers no record holds. Those reads are the ones to ask
 contributors for, listed per device type in the evidence. Batch 5's steps 45 and 46 (manager
 Error history, first room unit History) were not run. Write tests prepared 2026-12-19, none run
-([vendor-tool-write-tests.md](vendor-tool-write-tests.md)): a connection proof at the start of
+([vendor-tool-write-tests.md](sessions-2026-12/vendor-tool-write-tests.md)): a connection proof at the start of
 every batch, then W1–W5 (room unit, manager, module, selectors), each approved on its own; W6
 (boiler, `50 01` memory writes) waits for a recorded read of the generation-5 end-user block.
 Findings of the comparison with our writes:
-[vendor-tool-write-comparison.md](../evidence/vendor-tool-write-comparison.md). Simulator work otherwise stopped 2026-12-18 on the owner's word; the simulator stays up with its
+[vendor-tool-write-comparison.md](../../evidence/vendor-tool-write-comparison.md). Simulator work otherwise stopped 2026-12-18 on the owner's word; the simulator stays up with its
 state saved. Open: the value 14 ("as the remote station") of the type of operation, seen in the
 tool's list only. Next: compare, in the tool's Terminal, an opening
 boiler window on the simulator and on the real interface (the owner's side, read only).

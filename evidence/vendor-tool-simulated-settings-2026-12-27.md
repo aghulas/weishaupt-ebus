@@ -117,7 +117,7 @@ eight sets of bytes. P11, P40, P71, P19 and P13 to P17 are the bytes `0x45` to `
 | P19, P21, P38, P40, P71 | the stored number | texts for P19, P21, P38 and P40 |
 
 No definition changes: the published fields are numbers, and a list would change what they decode to. The proposed lists are
-in [major-5.0.0.md](../docs/major-5.0.0.md).
+in [major-5.0.0.md](../docs/archive/major-5.0.0.md).
 
 ## Not verified
 

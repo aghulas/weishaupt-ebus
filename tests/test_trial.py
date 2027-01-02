@@ -1,4 +1,4 @@
-"""Unit tests for `write.trial` (scripts/metadata.py, schemas/metadata.schema.json, docs/design-field-checks.md, tool 4):
+"""Unit tests for `write.trial` (scripts/metadata.py, schemas/metadata.schema.json, docs/archive/design-field-checks.md, tool 4):
 the closed list of the settings a write trial may be made on."""
 import copy
 import json

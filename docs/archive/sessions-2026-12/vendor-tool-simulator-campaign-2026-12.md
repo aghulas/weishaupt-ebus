@@ -1,13 +1,13 @@
 # Vendor service tool on the simulator: campaign of late December 2026
 
 Prepared 2026-12-22 from the code pass of that day. **Ran the same day, 12:34–13:38: C0–C8, C9
-skipped; record: [vendor-tool-simulator-2026-12-22.md](../evidence/vendor-tool-simulator-2026-12-22.md).** For the session that
+skipped; record: [vendor-tool-simulator-2026-12-22.md](../../../evidence/vendor-tool-simulator-2026-12-22.md).** For the session that
 drives the tool on the desktop PC (no eBUS adapter) against `scripts/toolsim.py`. What each step
 checks comes from three records:
-[vendor-tool-write-paths.md](../evidence/vendor-tool-write-paths.md) (every write path, read in the
-code), [vendor-tool-window-catalogue-2026-12-22.md](../evidence/vendor-tool-window-catalogue-2026-12-22.md)
-(coverage against release 4.0.0) and section 6 of [wcm-com.md](../evidence/wcm-com.md).
-How the simulator runs: [vendor-tool-simulator.md](vendor-tool-simulator.md). The rules of
+[vendor-tool-write-paths.md](../../../evidence/vendor-tool-write-paths.md) (every write path, read in the
+code), [vendor-tool-window-catalogue-2026-12-22.md](../../../evidence/vendor-tool-window-catalogue-2026-12-22.md)
+(coverage against release 4.0.0) and section 6 of [wcm-com.md](../../../evidence/wcm-com.md).
+How the simulator runs: [vendor-tool-simulator.md](../../reference/vendor-tool-simulator.md). The rules of
 [vendor-tool-write-tests.md](vendor-tool-write-tests.md) ("Rules for every batch": connection
 proof, never while the real bus is in use, state saved before and restored after, no owner approval for
 simulator-only write steps since 2026-12-22, the simulator side's "go" instead) apply to every step here unchanged.

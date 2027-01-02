@@ -928,7 +928,7 @@ The history of every release is in
   **Clients:** no update is needed to go on as before; the bridge and the integration name the new readings once they carry the metadata of 4.9.1. A client that validates against a copy of the JSON Schema needs the new one,
   for the key `also` of `alternate`.
   **4.9.0 is not the last version before 5.0.0.** Its notice said so, and its entry below still does. Short versions 4.9.x come first, each with what owners of installations have just proved. 5.0.0 has no date;
-  what it will change is still the list given for 4.9.0, and [what waits for 5.0.0](https://github.com/aghulas/weishaupt-ebus/blob/main/docs/major-5.0.0.md) keeps it up to date.
+  what it will change is still the list given for 4.9.0, and [what waits for 5.0.0](https://github.com/aghulas/weishaupt-ebus/blob/main/docs/archive/major-5.0.0.md) keeps it up to date.
 - **New in 4.9.0, compatible with 4.8.0:** nothing public is renamed, retyped or removed. **97 settings that were read only can be written**: of the system manager (`ka`), the room units (`fs1`, `fs2`, `fs3`) and the
   heating modules (`em2`, `em3`). Each was changed on one installation, read back changed and set back on 2026-12-27; the list is under "What can be written". As before, a write needs ebusd with the run-time checksum and the
   source address `ff`; most of the 97 also need the level `install`. ebusd refuses a value outside the range, which is that of the vendor service tool.
@@ -943,7 +943,7 @@ The history of every release is in
   the settings P11, P13 to P17 and P46 of the oil boiler WTC-OB show a name instead of a number; `BurnerRunning` of the WTC-A status gets a name that fits what it shows (it is off while the burner heats hot water); in
   hidden or unnamed fields, `Ukn2` of `PowerDemand` becomes `Action`, `Ukn2_8` of the WTC-A status `Error`, and `HcMode` gives the hot-water setpoint in force, which moves its later fields by one place; the metadata drops
   `wtc-gb-faults` from the lists of the system manager's fault fields.
-  **Before installing 5.0.0, update the bridge and the integration**: Weishaupt2MQTT with bridge 0.7.0 and ha-weishaupt 2.17.0, or later, accept it; older ones do not. ebusd and the metadata must then be of the same release. Nothing has to be done for 4.9.0. The list: [what waits for 5.0.0](https://github.com/aghulas/weishaupt-ebus/blob/main/docs/major-5.0.0.md).
+  **Before installing 5.0.0, update the bridge and the integration**: Weishaupt2MQTT with bridge 0.7.0 and ha-weishaupt 2.17.0, or later, accept it; older ones do not. ebusd and the metadata must then be of the same release. Nothing has to be done for 4.9.0. The list: [what waits for 5.0.0](https://github.com/aghulas/weishaupt-ebus/blob/main/docs/archive/major-5.0.0.md).
 - **New in 4.8.0, compatible with 4.7.1 except for a WTC-A 02.16:** nothing public of the Weishaupt files is renamed or removed, and no write is added. `UserSettings` (03.15, 12.00) and
   `AutomatFanSpeed` (03.15), hidden until now, become public with fewer fields: see below. The Home Assistant
   integration connected directly to ebusd must be 2.14.0 or later, as for 4.7.1. The MQTT bridge with the ebusd it brings along is not concerned; one connected to another
@@ -980,7 +980,7 @@ The history of every release is in
   A new read-only file for the gas automat with software 03.06, `08.w.ga306.SW0306` (from
   4.0.0-rc.3; see "Known limits").
 - **Older versions.** Not repeated here; the full text of every version up to 4.11.0 is in
-  [`docs/changelog-2026.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/docs/changelog-2026.md). Names, types or units a client uses changed in 2.0.0, 3.0.0, 3.1.0, 3.2.0, 3.7.0, 3.9.0, 4.0.0 and 4.7.0: coming
+  [`docs/archive/changelog-2026.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/docs/archive/changelog-2026.md). Names, types or units a client uses changed in 2.0.0, 3.0.0, 3.1.0, 3.2.0, 3.7.0, 3.9.0, 4.0.0 and 4.7.0: coming
   from an older version, read those entries first.
 
 Source: branch `weishaupt` of https://github.com/aghulas/ebusd-configuration at @COMMIT@

@@ -435,7 +435,7 @@ From section 5, the two bytes are defined for `bc1` and `bc2` (fork branch `defs
 read only, one message per byte, every bit a single-bit field.
 
 **Request.** The tool's grouped request (`33 01 27 01 2b 01 5e 01 65 01 77`) has an 11-byte ID;
-a stock ebusd refuses IDs longer than 7 bytes ([ebus-protocol.md](../docs/ebus-protocol.md)), so
+a stock ebusd refuses IDs longer than 7 bytes ([ebus-protocol.md](../docs/reference/ebus-protocol.md)), so
 it cannot be copied. Each message uses instead a one-item request already sent on the bus:
 
 | Message | ID | Sent before |

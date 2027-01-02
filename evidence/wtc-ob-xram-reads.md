@@ -6,7 +6,7 @@ The oil form of the vendor diagnosis program reads its info values i19 (system p
 i30, i31, i36, i37, i11, i21 and i22 as XRAM bytes (`50 00`, area 3), not as `50 22` registers
 ([wtc-ob-history-statistics.md](wtc-ob-history-statistics.md), section 5). On the gas automats
 every XRAM item sits in page `0xf0` and the request carries the low address byte only
-([service-tool-log.md](service-tool-log.md), [docs/ebus-protocol.md](../docs/ebus-protocol.md)).
+([service-tool-log.md](service-tool-log.md), [../docs/reference/ebus-protocol.md](../docs/reference/ebus-protocol.md)).
 The oil table `WH04370` spreads its XRAM list over `0xe0xx` … `0xffxx`, so that record left open
 how the tool addresses an XRAM byte such as i19 at `0xe31b`. This record answers it from the
 code of the tool, and proposes one read-only request to the owner of a WTC-OB to confirm it.
@@ -22,7 +22,7 @@ before that answer; byte 4 (`0xe31a`) stays open. *Optional reads (16:11 UTC):* 
 **Vendor files only, nothing read on a bus, no definition changed.** Method and tools:
 [vendor-software-analysis.md](vendor-software-analysis.md) (the intact executable of the
 installer, version 5.5.19; code named by its address in that executable). Request grammar:
-[docs/ebus-protocol.md](../docs/ebus-protocol.md), section on `50 00`.
+[../docs/reference/ebus-protocol.md](../docs/reference/ebus-protocol.md), section on `50 00`.
 
 Short answer:
 

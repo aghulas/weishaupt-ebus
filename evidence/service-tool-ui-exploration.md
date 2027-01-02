@@ -7,7 +7,7 @@ What: the screens of WCM-Diagnose 5.5.19a that `evidence/service-tool-log.md` ha
 (room units, heating modules, parameter tabs of the cascade manager, the developer window of the
 second build), read from the screen and matched with the telegrams the tool sent.
 
-Method: `docs/service-tool-protocol.md`, phase 2. The tool was driven through a remote-desktop
+Method: `docs/archive/service-tool-protocol.md`, phase 2. The tool was driven through a remote-desktop
 window on the service PC. After each screen, a snapshot of the telegrams grabbed by ebusd was
 taken; the new telegrams with source `ff` are what the screen read. Labels are given in my own
 words with the parameter number the tool prints. No vendor file, screenshot or text was copied.
@@ -800,7 +800,7 @@ but not to one field.
 | manager | 425, 426, 2600, 2624, 2702, 65008, 65010 | | as in the log of 2026-11-16 | |
 
 A value seen only on the screen and in the tool's own request is a hint. Before a definition, each
-register is to be read from ebusd with the same result (`docs/service-tool-protocol.md`).
+register is to be read from ebusd with the same result (`docs/archive/service-tool-protocol.md`).
 
 ## Not opened, not verified
 

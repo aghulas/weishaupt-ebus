@@ -161,7 +161,7 @@ The vendor tool names these registers, read at `15`, buffer temperature top and 
 - On the test site all three are without a value together: byte 6 `ff`, registers 118 and 120 `18 fc` (−100.0).
 
 This is one moment of one installation and no display was noted, so the two broadcasts get no definition. A hypothesis
-cannot take them either: it is a read, and these telegrams are only received ([docs/hypotheses.md](../docs/hypotheses.md)).
+cannot take them either: it is a read, and these telegrams are only received ([../docs/reference/hypotheses.md](../docs/reference/hypotheses.md)).
 
 ### 8. Beside i39: the separator sensor on a WTC-60 (2026-12-27)
 

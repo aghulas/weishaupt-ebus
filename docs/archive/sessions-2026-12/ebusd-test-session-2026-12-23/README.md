@@ -1,10 +1,10 @@
 # Read-only ebusd window of 2026-12-23: 16 reads
 
 Run on 2026-12-23: results in
-[ebusd-test-session-2026-12-23.md](../../evidence/ebusd-test-session-2026-12-23.md). Plan item: the 94 registers of
-[vendor-tool-simulator-2026-12-22.md](../../evidence/vendor-tool-simulator-2026-12-22.md) and the 142
+[ebusd-test-session-2026-12-23.md](../../../../evidence/ebusd-test-session-2026-12-23.md). Plan item: the 94 registers of
+[vendor-tool-simulator-2026-12-22.md](../../../../evidence/vendor-tool-simulator-2026-12-22.md) and the 142
 fields without an answer of
-[vendor-tool-window-catalogue-2026-12-22.md](../../evidence/vendor-tool-window-catalogue-2026-12-22.md).
+[vendor-tool-window-catalogue-2026-12-22.md](../../../../evidence/vendor-tool-window-catalogue-2026-12-22.md).
 
 ## What is left to read
 
@@ -12,13 +12,13 @@ Checked against every read on record, both lists are nearly empty:
 
 - **The 94 registers.** They are what the *simulator* did not hold. 42 are the hot-water and
   circulation programmes of `15`, read on all slots
-  ([modules-programs.md](../../evidence/modules-programs.md)); 320 at `15` is defined
+  ([modules-programs.md](../../../../evidence/modules-programs.md)); 320 at `15` is defined
   (`ka/DHWSwitchDiff`); the other 51 were read by the survey or the windows of 2026-12-18 and
   2026-12-19. None is left.
 - **The 142 fields.** 84 are the same programmes of `15`. 11 at the room units: 3 at `35` was read on
   2026-12-19, so 10 registers are left, 1193 and 1257 at `35` and 3, 45, 303, 304, 443, 444, 2560,
   2578 at `f5`. 47 at `08`: the End user block was read on 2026-12-19, and RAM `0x5e`, `0x6e` and XRAM
-  `0x7c` are on record ([automat-statistics-inventory.md](../../evidence/automat-statistics-inventory.md));
+  `0x7c` are on record ([automat-statistics-inventory.md](../../../../evidence/automat-statistics-inventory.md));
   six items are left, read at `08` and `18`.
 
 | File | Reads | Content |
@@ -28,7 +28,7 @@ Checked against every read on record, both lists are nearly empty:
 
 **Left out:** the RAM block `0x2f`–`0x45` (34 fields, Manufacturer tab). It is likely the image of the
 EEPROM block already read, and a raw read of page 0 restarted a contributor's boiler
-([third-party-forum-and-repositories.md](../../evidence/third-party-forum-and-repositories.md)): not
+([third-party-forum-and-repositories.md](../../../../evidence/third-party-forum-and-repositories.md)): not
 worth the risk. Never: register 2970 and any read that needs a write first.
 
 ## Checks made

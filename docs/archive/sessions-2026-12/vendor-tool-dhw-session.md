@@ -1,6 +1,6 @@
 # Vendor service tool on the simulator: the hot-water settings of a room unit
 
-**Prepared and run 2026-12-24** ([record](../evidence/vendor-tool-dhw-settings-coding-2026-12-24.md)): h434, h423, h427
+**Prepared and run 2026-12-24** ([record](../../../evidence/vendor-tool-dhw-settings-coding-2026-12-24.md)): h434, h423, h427
 and h430 shown and written as predicted; the Manufacturer tab stayed empty. The text below is the plan as it was written;
 the run corrected it on these points:
 
@@ -28,13 +28,13 @@ simulator side after every step, stop on any write not listed here. As in
 
 It proves the **coding** in the vendor's software (scale, sign, unit, list). It never proves that a real device takes a write.
 **h030** claims raw bytes and their order only, which the tool's developer window already showed for the real boiler `08` on 2026-11-19
-([record](../evidence/service-tool-ui-exploration.md), "FS-Paras"). Part 2 is a short, read-only try at what is left: the scales of the S
+([record](../../../evidence/service-tool-ui-exploration.md), "FS-Paras"). Part 2 is a short, read-only try at what is left: the scales of the S
 codes. On the real bus the Manufacturer tab stayed empty at this access level, and its Write needs the hardware key.
 
 ## Why the tab was missing on 2026-12-23, and what opens it
 
 - The tool chooses the tabs from the configuration byte of the room unit's identification: `08` = with a heating module, `48` = with
-  a hot-water module ([vendor-tool-bus-scan.md](../evidence/vendor-tool-bus-scan.md)). Our `f5` answers `08`, hence no hot-water tab.
+  a hot-water module ([vendor-tool-bus-scan.md](../../../evidence/vendor-tool-bus-scan.md)). Our `f5` answers `08`, hence no hot-water tab.
 - Here the simulated `f5` answers `48`. This identification is **composed**; no device on record gave it.
 - Read in the code of build 5.5.19 (`0x57d063` to `0x57d123`), not seen running: the module address follows from the room unit's
   master address (`f0` gives `4d`, so slave `52`), whatever the module's type. The `05` seen on 2026-12-18 came from a "Sim FS" entry, whose

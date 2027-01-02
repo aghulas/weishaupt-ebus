@@ -9,7 +9,7 @@
 # exists, the bytes and the day are in the record, the request is the one of the definition,
 # and ebusd itself, loaded with the compiled lot files and fed with the telegram, takes it for
 # this message and decodes it to `expect`. scripts/fixtures.py build writes the fixtures file
-# of a release (format: docs/companion-contract.md, "Fixtures").
+# of a release (format: docs/reference/companion-contract.md, "Fixtures").
 #
 # A block gives what its readings share:
 #   evidence  record under evidence/, without .md

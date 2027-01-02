@@ -58,7 +58,7 @@ snapshots before and after each step.
 
 ### 3A. Remaining boiler heating-specialist parameters (`bc1` / `bc2`)
 
-Reference: [evidence/bc-installer-parameters.md](../evidence/bc-installer-parameters.md).
+Reference: [evidence/bc-installer-parameters.md](../../evidence/bc-installer-parameters.md).
 
 Remaining unmapped parameters (identical on both boilers in display-only mode):
 - **Numeric / packed pairs (10):** `P20`, `P23` (frost protection), `P32` (switch diff, `HZ_HYS`
@@ -75,7 +75,7 @@ Remaining unmapped parameters (identical on both boilers in display-only mode):
 
 ### 3B. Burner firing status bits (`bc1` / `bc2` while firing)
 
-Reference: [evidence/boiler-firing-values.md](../evidence/boiler-firing-values.md).
+Reference: [evidence/boiler-firing-values.md](../../evidence/boiler-firing-values.md).
 
 While a boiler runs a natural heating cycle with WCM-Diagnose open on its status / outputs tab:
 - Compare WCM-Diagnose indicators against:
@@ -85,7 +85,7 @@ While a boiler runs a natural heating cycle with WCM-Diagnose open on its status
 
 ### 3C. Remaining single-source register-survey candidates
 
-Reference: [evidence/register-survey-findings.md](../evidence/register-survey-findings.md).
+Reference: [evidence/register-survey-findings.md](../../evidence/register-survey-findings.md).
 
 1. **Heating modules (`51` / `52`) — pump / mixer tab:** open the module view in WCM-Diagnose
    (skipped on 2026-11-22) to confirm `56 00`, `57 00`, `85 02` (mixer pump PWM).

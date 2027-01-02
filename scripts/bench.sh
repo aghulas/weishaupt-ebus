@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Test bench: the installations of bench/profiles/ run end to end against a release, on each ebusd
-# build a release must work with (scripts/bench.py; docs/bench.md). The builds run in one pool of
+# build a release must work with (scripts/bench.py; docs/reference/bench.md). The builds run in one pool of
 # parallel runs; a run whose key passed before is reported as cached.
 #
 #   scripts/bench.sh <release archive or CSV tree> [bench.py options]

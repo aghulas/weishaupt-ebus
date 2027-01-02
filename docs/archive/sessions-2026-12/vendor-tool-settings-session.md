@@ -1,7 +1,7 @@
 # Vendor service tool on the simulator: session on the settings' coding
 
 **Ran 2026-12-23**, S3 excepted (the window has no such tab) and with six Write presses instead of
-nine; record: [vendor-tool-settings-coding-2026-12-23.md](../evidence/vendor-tool-settings-coding-2026-12-23.md).
+nine; record: [vendor-tool-settings-coding-2026-12-23.md](../../../evidence/vendor-tool-settings-coding-2026-12-23.md).
 For the session that drives the tool on the PC
 without eBUS adapter, against `scripts/toolsim.py`. The rules of
 [vendor-tool-write-tests.md](vendor-tool-write-tests.md) ("Rules for every batch") apply:
@@ -35,7 +35,7 @@ sends for a value chosen on its screen.
 Profile `two-wtc-gb-manager-two-em`, `--unknown nan`, state of the last campaign. `save`, copy the
 state to `state-before-S.json`, **then** type the seeds. They are test values, not readings, and
 fill every field of the tabs used: the tool writes values of its own into fields it could not read
-(1711, 315 and 2417 were seen; [record](../evidence/vendor-tool-writes-room-unit.md)). The holiday
+(1711, 315 and 2417 were seen; [record](../../../evidence/vendor-tool-writes-room-unit.md)). The holiday
 days and months are set to 0 because the User tab resets a date without a year.
 
 ```
@@ -170,5 +170,5 @@ session; send the commands of `--restore`, `save`, and the diff must print `iden
 ## After the session
 
 One record under `evidence/` (telegrams, screens, build of the tool). Before any promotion, the
-owner's decision above goes into [hypotheses.md](hypotheses.md) ("Promotion and refutation"), with
+owner's decision above goes into [hypotheses.md](../../reference/hypotheses.md) ("Promotion and refutation"), with
 its limit: coding only, never a state of a real device.

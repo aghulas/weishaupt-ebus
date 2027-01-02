@@ -8,7 +8,7 @@
 - `PowerDemand` (`05 07`), byte 2 (`Ukn2`), as the cascade manager sends it to the boilers.
 - `OperatingPhase` of the boiler status `50 0a` while the error bit is set.
 
-The first three were hypotheses (h011, h013, h023, [hypotheses.md](../docs/hypotheses.md)), confirmed
+The first three were hypotheses (h011, h013, h023, [hypotheses.md](../docs/reference/hypotheses.md)), confirmed
 on the owner's word on 2026-12-23.
 
 ## Source and its limits
@@ -18,7 +18,7 @@ The Home Assistant history of the test site: three saved databases, recovered af
 offline on 2026-12-23. No bus read was made for this record.
 
 - The values were decoded by the earlier hand-written CSV files
-  ([old-csv-hypotheses.md](../docs/old-csv-hypotheses.md)), which used the same register numbers and
+  ([old-csv-hypotheses.md](../docs/archive/old-csv-hypotheses.md)), which used the same register numbers and
   byte positions. The history keeps decoded values, not telegrams: there is no raw telegram to cite.
 - A state is stored when it changes (or after a restart), so the counts below are recorded states,
   not reads. A register was read about every three hours, the broadcasts every 10 s.
@@ -107,7 +107,7 @@ of `HcMode` on circuit 1 (`30` → `50`; `50` is the manager's own circuit):
 
 The same flag of circuit 2 agrees in 93 to 98 % of the telegrams of the heating season and at 252 of
 the 669 switches (first boiler), that of circuit 3 in 80 to 95 % and at 17: circuits 1 and 2 often heat together, which is why
-[old-csv-hypotheses.md](../docs/old-csv-hypotheses.md) had tied the pair to both.
+[old-csv-hypotheses.md](../docs/archive/old-csv-hypotheses.md) had tied the pair to both.
 
 **`03` / `04`: circulation of the legionella protection, off / on.** `04` came in 13 windows, each of ten minutes: 11 on a
 Monday between 09:04 and 09:31, one on Sunday 05-03 at 03:35, one on Thursday 06-25 at 22:38. In the

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/aghulas/weishaupt-ebus/schemas/metadata.schema.json",
   "title": "Weishaupt ebusd definitions metadata (schema 1)",
-  "description": "Metadata sidecar released beside the compiled ebusd CSV archives. Contract: docs/companion-contract.md.",
+  "description": "Metadata sidecar released beside the compiled ebusd CSV archives. Contract: docs/reference/companion-contract.md.",
   "type": "object",
   "required": [
     "schema",
@@ -32,7 +32,7 @@
         "loaded_by_ebusd": { "type": ["integer", "null"], "minimum": 1 },
         "sidecar_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "channel": {
-          "description": "Retired with 4.0.0: \"test\" on a pre-release of the branch weishaupt-test, a test channel for hypotheses that published none (docs/hypotheses.md). Absent from every release.",
+          "description": "Retired with 4.0.0: \"test\" on a pre-release of the branch weishaupt-test, a test channel for hypotheses that published none (docs/reference/hypotheses.md). Absent from every release.",
           "const": "test"
         }
       }
@@ -574,7 +574,7 @@
       ]
     },
     "hypothesis": {
-      "description": "On a hypothesis message (ebusd level NOT_YET_CONFIRMED, from 4.0.0): the record of hypotheses/records.toml of the workbench, as a release publishes it (docs/hypotheses.md).",
+      "description": "On a hypothesis message (ebusd level NOT_YET_CONFIRMED, from 4.0.0): the record of hypotheses/records.toml of the workbench, as a release publishes it (docs/reference/hypotheses.md).",
       "type": "object",
       "required": ["id", "claim", "expect", "compare", "targets", "sources"],
       "oneOf": [{ "required": ["register"] }, { "required": ["memory"] }],

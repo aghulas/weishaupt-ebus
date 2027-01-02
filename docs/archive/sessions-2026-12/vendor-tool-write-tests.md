@@ -2,8 +2,8 @@
 
 Prepared 2026-12-19; **nothing here has run.** Each batch runs only after the owner approves it in
 the chat of the session that drives the tool, batch by batch. What each write is compared with:
-[evidence/vendor-tool-write-comparison.md](../evidence/vendor-tool-write-comparison.md). How the
-simulator runs: [vendor-tool-simulator.md](vendor-tool-simulator.md).
+[evidence/vendor-tool-write-comparison.md](../../../evidence/vendor-tool-write-comparison.md). How the
+simulator runs: [vendor-tool-simulator.md](../../reference/vendor-tool-simulator.md).
 
 ## Rules for every batch
 
@@ -53,10 +53,10 @@ simulator runs: [vendor-tool-simulator.md](vendor-tool-simulator.md).
   the batch goes on; before, the batch waited for the owner). Any `WRITE` or `MEM WRITE` line in the step's log
   that the step's table does not list (as planned or as expected) is a "stop": recorded, and the
   batch waits for the owner. The tool is known to write other fields of a tab
-  ([vendor-tool-writes-room-unit.md](../evidence/vendor-tool-writes-room-unit.md), behaviour 1);
+  ([vendor-tool-writes-room-unit.md](../../../evidence/vendor-tool-writes-room-unit.md), behaviour 1);
   the writes already seen are listed in the tables as expected, the others stop the batch.
 - **One Write can change or erase other settings, without a message** (steps 38 and 40,
-  [large installations](../evidence/large-installations-simulated-2026-12-25.md)). The tool sends every field of the tab it could not read, or whose value is not in
+  [large installations](../../../evidence/large-installations-simulated-2026-12-25.md)). The tool sends every field of the tab it could not read, or whose value is not in
   its list. Seen: 14 registers more than the one changed, among them the type of heating circuit set to "no value"; a sensor correction and the
   switch-on advance rounded to the tool's lists, on the remote control and on its module. **On a real installation, note
   every value before a Write with this tool and read them all again after it.** ebusd writes the one register asked for, nothing else.
@@ -217,7 +217,7 @@ bench, the WRSol, is not opened by the tool.
 
 ## W7: room unit, the holiday period (5 writes out, 5 back, 2 seeds)
 
-**Passed on 2026-12-19** as predicted ([record](../evidence/vendor-tool-write-tests-2026-12-19.md)).
+**Passed on 2026-12-19** as predicted ([record](../../../evidence/vendor-tool-write-tests-2026-12-19.md)).
 
 Prepared 2026-12-19, ahead of a real holiday period programmed through the bridge. FS#1+2
 (`35`), User tab, field 141 (holiday start and end); 142 (holiday temperature level, register
@@ -301,7 +301,7 @@ first-generation boiler window):
   read: the EEPROM byte and its RAM mirror, in `50 01` frames to the automat's master address
   (`03`). No byte changed: a confirmation offers the whole block (answer No).
 - **Seeds** (state saved before): EEPROM `0x10`–`0x47` from the third-party dump "vorher"
-  ([wtc45a-third-party-data.md](../evidence/wtc45a-third-party-data.md)), so the block is
+  ([wtc45a-third-party-data.md](../../../evidence/wtc45a-third-party-data.md)), so the block is
   `3c 1e 14 32 13 0f 18` (check valid); RAM `0xcf`–`0xd5` the same bytes; RAM `0xa9` = `4e` (78) and
   `0xaa` = `03` (3), copies of P31 and P32 in EEPROM: **the RAM is not on record**, an assumption of
   the simulator only. Bytes the record lacks stay unanswered (the profile runs with
@@ -372,7 +372,7 @@ never builds. The tool's End user write path for our automats is known only from
 it was never sent. What stays useful from 1a is the real block `0x300`–`0x304` itself, for the
 fork: a read-only `50 00` read, `QQ 08 50 00 05 68 06 03 42 00`, checked with `eeprom_check`.
 Read on 2026-12-19 with ebusd: `3d 40 32 00 73`, check byte valid
-([record](../evidence/vendor-tool-write-tests-2026-12-19.md), last section).
+([record](../../../evidence/vendor-tool-write-tests-2026-12-19.md), last section).
 
 With them, W6 is one step and its restore: End user, DHW setpoint day (`2:0302`) +1 °C, Write,
 Read; then back. Expected: two written bytes, `0x302` (the new value) and `0x304` (its check byte,

@@ -1,6 +1,6 @@
 # What waits for 5.0.0
 
-Names, types and the order of fields are frozen until the first number changes ([plan.md](plan.md), "Versions"). This page
+Names, types and the order of fields are frozen until the first number changes ([plan.md](../plan.md), "Versions"). This page
 lists what waits for that, what the data prove, and the order of work. State of 2026-12-31: definitions 4.11.0, bridge and
 integration 2027.1.0.
 
@@ -9,7 +9,7 @@ WTC-OB, and its parameters A17 to A43 with names and their real scale. What the 
 
 - `BurnerRunning` → `BurnerHeating`, the name both released clients already know. The bit comes before the flame, so the label says "Burner requested for heating".
 - `Error`: public, on one fault seen; a second is still wanted.
-- Phases 7 to 9: the later list, after a count of the sequences in two logs ([record](../evidence/broadcast-kastatus.md)).
+- Phases 7 to 9: the later list, after a count of the sequences in two logs ([record](../../evidence/broadcast-kastatus.md)).
 - P17 = 3: `BurnerLock`, the manual's text.
 - `wtc-gb-faults` leaves `code_lists` of the manager's fault fields, as announced with 4.9.0.
 
@@ -19,11 +19,11 @@ What follows is the state before that decision.
 
 | Today | Proposed | Proven | Missing | State |
 |---|---|---|---|---|
-| `Ukn2` of `PowerDemand` (`05 07`), number, hidden | `Action`, values 3 `CirculationOff`, 4 `CirculationOn`, 5 `HeatingOff`, 6 `HeatingOn`; `renamed_from = "ukn2"` | 3 to 6, or `ff` for none, in every telegram on record: more than 600 000 of one site and of several other installations ([record](../evidence/ww-push-room-unit.md)) | 0, 1 and 2 of the generic list of ebusd-configuration, never seen here; ebusd prints an unlisted value as its number, so this does not block | **ready** |
-| Byte 6 of the answer of `HcMode` (`50 14`), `IGN` | `DHWSetTemp`, half degrees, as in `PowerDemand`; nothing to put in `renamed_from` | hot-water setpoint in force: `5a`, `3c`, `64` and `40` on four boiler types, equal to the setpoint of the `05 07` where both are on record; `ff` elsewhere ([record](../evidence/hcmode-layout.md)) | nothing | **ready**; moves every later field by one place, see "Clients" |
-| `Ukn2_8` of the WTC-A status (`GasAStatus`), hidden | `Error`, off / on, as on the WTC-GB; `renamed_from = "ukn2_8"` | set with 33 in the phase on one 03.15, clear without; never set in a raw telegram of a WTC-A ([record](../evidence/broadcast-kastatus.md)) | a second number, best a fault that locks the boiler; the raw bytes; 03.06 or 12.00 | **likely**, one more case wanted |
-| `BurnerRunning` of the WTC-A status, public | `BurnerHeating`, off / on; `renamed_from = "burnerrunning"` | the name is wrong: off for 27 min of hot-water burn on a 12.00, off with the flame on on a 03.15. The bit is on from the start of a heating run, once seen before the flame; one telegram of phase 19 at a burner start has it off ([record](../evidence/wtc15a-sw1200-third-party-reads.md)). Raw bytes of a 12.00, 2026-12-27: on from the start of a heating run, then off with the flame on as the setpoint goes from 62 to 90 ([record](../evidence/wtc60-sw1200-third-party-log.md), third log). **Raw telegrams of a 03.15, 2026-12-27**: off in all 48 telegrams with the flame on during a hot-water charge, on from the start of each heating run ([record](../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)). **Raw bytes of a second 12.00, 2026-12-29**: on in heating, off in the pause, off with the flame on for hot water; by its owner's count, on in two starts before the flame ([record](../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)) | the bytes of a start, before the flame: "burner" in the new name may be wrong too, the bit may be the heating demand of the automat | **old name proven wrong on both**; the new one open |
-| `StorageTemp` of the boiler status (byte 6 of `50 0a`), public | keep the name | half degrees, a store or hydraulic separator sensor ([record](../evidence/boiler-status-byte6.md)) | which sensor: I39 (B11, hydraulic separator) on a WTC-60, by its panel (2026-12-27); open on a boiler that has I38 (B10) too | **no rename**; a comment or a label settles it, and needs no 5.0.0 |
+| `Ukn2` of `PowerDemand` (`05 07`), number, hidden | `Action`, values 3 `CirculationOff`, 4 `CirculationOn`, 5 `HeatingOff`, 6 `HeatingOn`; `renamed_from = "ukn2"` | 3 to 6, or `ff` for none, in every telegram on record: more than 600 000 of one site and of several other installations ([record](../../evidence/ww-push-room-unit.md)) | 0, 1 and 2 of the generic list of ebusd-configuration, never seen here; ebusd prints an unlisted value as its number, so this does not block | **ready** |
+| Byte 6 of the answer of `HcMode` (`50 14`), `IGN` | `DHWSetTemp`, half degrees, as in `PowerDemand`; nothing to put in `renamed_from` | hot-water setpoint in force: `5a`, `3c`, `64` and `40` on four boiler types, equal to the setpoint of the `05 07` where both are on record; `ff` elsewhere ([record](../../evidence/hcmode-layout.md)) | nothing | **ready**; moves every later field by one place, see "Clients" |
+| `Ukn2_8` of the WTC-A status (`GasAStatus`), hidden | `Error`, off / on, as on the WTC-GB; `renamed_from = "ukn2_8"` | set with 33 in the phase on one 03.15, clear without; never set in a raw telegram of a WTC-A ([record](../../evidence/broadcast-kastatus.md)) | a second number, best a fault that locks the boiler; the raw bytes; 03.06 or 12.00 | **likely**, one more case wanted |
+| `BurnerRunning` of the WTC-A status, public | `BurnerHeating`, off / on; `renamed_from = "burnerrunning"` | the name is wrong: off for 27 min of hot-water burn on a 12.00, off with the flame on on a 03.15. The bit is on from the start of a heating run, once seen before the flame; one telegram of phase 19 at a burner start has it off ([record](../../evidence/wtc15a-sw1200-third-party-reads.md)). Raw bytes of a 12.00, 2026-12-27: on from the start of a heating run, then off with the flame on as the setpoint goes from 62 to 90 ([record](../../evidence/wtc60-sw1200-third-party-log.md), third log). **Raw telegrams of a 03.15, 2026-12-27**: off in all 48 telegrams with the flame on during a hot-water charge, on from the start of each heating run ([record](../../evidence/wtc25a-sw0315-hot-water-cycle-2026-12-27.md)). **Raw bytes of a second 12.00, 2026-12-29**: on in heating, off in the pause, off with the flame on for hot water; by its owner's count, on in two starts before the flame ([record](../../evidence/wtc15a-sw1200-raw-states-2026-12-29.md)) | the bytes of a start, before the flame: "burner" in the new name may be wrong too, the bit may be the heating demand of the automat | **old name proven wrong on both**; the new one open |
+| `StorageTemp` of the boiler status (byte 6 of `50 0a`), public | keep the name | half degrees, a store or hydraulic separator sensor ([record](../../evidence/boiler-status-byte6.md)) | which sensor: I39 (B11, hydraulic separator) on a WTC-60, by its panel (2026-12-27); open on a boiler that has I38 (B10) too | **no rename**; a comment or a label settles it, and needs no 5.0.0 |
 | Phases 7, 8, 9 of the WTC-A: `GasValve1Check`, `GasValve2Check`, `PostPurge` | 7 `GasValveCheck`, 8 `PostPurge`, 9 not used, as in the WTC-GB list | the manuals disagree; the two phases 8 on record fit the later ones | the panel's I10 during one shutdown, per software | **waits**; value names have no `renamed_from` |
 
 Compatibility that can go at the same time: `wtc-gb-faults` in `code_lists` of the WCM fault fields. It stays only for clients
@@ -42,7 +42,7 @@ Looked at, no change proposed:
 ### Value lists of the oil boiler WTC-OB, proposed
 
 Published as numbers today (`InstallerParameters1` to `3` of `ob` to `ob_5`); a list changes what they decode to, hence 5.0.0. Codes shown by
-the vendor tool on a simulated bus and compared with the manual ([record](../evidence/vendor-tool-simulated-settings-2026-12-27.md)).
+the vendor tool on a simulated bus and compared with the manual ([record](../../evidence/vendor-tool-simulated-settings-2026-12-27.md)).
 **All names exist already, with accepted labels**, for the same functions of the WTC-GB (`bc`) and the WTC-A (`ga`): no new text.
 
 | Field | Code | Proposed | Same function elsewhere |
@@ -108,7 +108,7 @@ The bridge from 0.7.0 and the integration from 2.17.0 accept 5.x; the table is t
    A test that the entity id and the history stay.
 4. **Definitions 5.0.0**, all changes in one release: TypeSpec and the five translation files, `renamed_from`, the two
    `alternate` entries that name `ukn2`, the comment of `CirculationRequest` that names it, `evidence/fixtures.toml`, bench
-   profiles, `docs/companion-contract.md`, `docs/mqtt-contract.md`, and a table of old and new names in the notice.
+   profiles, `docs/reference/companion-contract.md`, `docs/reference/mqtt-contract.md`, and a table of old and new names in the notice.
    A pre-release first, run with both clients.
 5. **Add-on**, with ebusd, definitions and bridge of that state.
 6. **Installations**: clients first, then the definitions, ebusd and metadata of the same release together.

@@ -39,7 +39,7 @@ after, and had gone up by one between two reads ([grouped-reads.md](grouped-read
 
 ## Definitions
 
-- `SystemTime` of `fs1` to `fs3` at the level `service`: a proven second path that names two public messages, one for each field (`alternate` with `also`, [hypotheses.md](../docs/hypotheses.md), "Alternate paths").
+- `SystemTime` of `fs1` to `fs3` at the level `service`: a proven second path that names two public messages, one for each field (`alternate` with `also`, [hypotheses.md](../docs/reference/hypotheses.md), "Alternate paths").
 - The ranges 0 to 23 and 0 to 59 refuse `00 80`, no value, which would read 0:128. Tried without a bus on 2026-12-28: ebusd 26.1.weishaupt.3 with the compiled file refuses the
   answer `00 80` to this request with "argument value out of valid range" and decodes `16 18` as 22 and 24. No room unit has given `00 80` here, so there is no fixture of it.
 - Not in `fs4` to `fs8`: no room unit was read there.

@@ -1,6 +1,6 @@
 # Vendor tool write tests on the simulator, 2026-12-19
 
-The batches of [vendor-tool-write-tests.md](../docs/vendor-tool-write-tests.md), run one at a time
+The batches of [vendor-tool-write-tests.md](../docs/archive/sessions-2026-12/vendor-tool-write-tests.md), run one at a time
 on the owner's go. The vendor service tool (version 5.5.19) ran on a PC with no eBUS adapter,
 connected over TCP ("Mobile") to the simulator on our installation's profile
 (`two-wtc-gb-manager-two-em`). No real bus took part. Times are the simulator's.
@@ -272,7 +272,7 @@ stays untested (W8).
 ## The boiler's End user block on the real bus (1a), read with ebusd
 
 Read on 2026-12-19 by a stock ebusd with the read-only probe
-`docs/ebusd-test-session-2026-12-19/probe-08-eeprom/` (one `r1` message, no `--enablehex`): ebusd
+`docs/archive/sessions-2026-12/ebusd-test-session-2026-12-19/probe-08-eeprom/` (one `r1` message, no `--enablehex`): ebusd
 sent `31 08 50 00 05 68 06 03 42 00` and boiler `08` answered `00 3d 40 32 00 73` on every clean
 read of the window (15 and more, identical). EEPROM `0x300`–`0x304` = `3d 40 32 00 73`; the
 check byte computed over `0x300`–`0x303` (`eeprom_check`) is `0x73`, the stored `0x304`: the

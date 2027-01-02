@@ -5,7 +5,7 @@ read-only. A carrier is an ordinary read message whose answer fields each fill a
 single-register message, so every value keeps its own name and MQTT topic; the carrier itself is
 not published. The extension is in `aghulas/ebusd` (`v26.1-weishaupt.2-rc1`); the decorator
 `@fills(Target)` is in `aghulas/ebus-typespec` `typespec-ext`. See
-[../docs/ebusd-extension-spec.md](../docs/ebusd-extension-spec.md) section 4.
+[../docs/reference/ebusd-extension-spec.md](../docs/reference/ebusd-extension-spec.md) section 4.
 
 ## The carriers: three-register `50 22` composite reads (7-byte IDs)
 

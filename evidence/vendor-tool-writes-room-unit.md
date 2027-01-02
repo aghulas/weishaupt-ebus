@@ -4,7 +4,7 @@
 
 The Write buttons of the vendor's service tool (WCM-Diagnose 5.5.19, the build with the
 Development menu) on the window of room unit `35` (`FS#1+2`), pressed against the simulator
-`scripts/toolsim.py` ([doc](../docs/vendor-tool-simulator.md)) and never against a device.
+`scripts/toolsim.py` ([doc](../docs/reference/vendor-tool-simulator.md)) and never against a device.
 Purpose: the write formats of the tool, to compare with what ebusd and the bridge write
 ([choice-date-program-writes.md](choice-date-program-writes.md),
 [settings-writes.md](settings-writes.md), [register-write-crc.md](register-write-crc.md)).
@@ -48,7 +48,7 @@ room unit, acknowledged with an empty answer; no `50 23`, no checksum byte.
 
 **Second run, the same day (batch of 19 steps, field 381 loaded with the real unit's value).**
 The steps were driven by Windows messages to the tool's controls (no clicks), one step marker
-before and after each (`docs/vendor-tool-simulator.md`, "Batches of steps"); the table is the
+before and after each (`docs/reference/vendor-tool-simulator.md`, "Batches of steps"); the table is the
 output of `scripts/toolsim_report.py` on the simulator's log. Steps 3–7 were skipped because step
 2 stopped at a dialog. Every change was set back in the next step.
 

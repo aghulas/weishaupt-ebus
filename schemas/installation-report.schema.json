@@ -68,7 +68,7 @@
       "additionalProperties": false
     },
     "hypotheses": {
-      "description": "The bridge's section on the hypotheses (docs/hypotheses.md), messages at the ebusd level NOT_YET_CONFIRMED (bridge 0.5.0 and later, hypotheses.py). With the add-on option experimental_reads on, each hypothesis of a device on the bus read once through its definition (read -f, never hex) after the list; off, only the hypotheses the definitions carry for this bus.",
+      "description": "The bridge's section on the hypotheses (docs/reference/hypotheses.md), messages at the ebusd level NOT_YET_CONFIRMED (bridge 0.5.0 and later, hypotheses.py). With the add-on option experimental_reads on, each hypothesis of a device on the bus read once through its definition (read -f, never hex) after the list; off, only the hypotheses the definitions carry for this bus.",
       "oneOf": [
         {
           "type": "object",

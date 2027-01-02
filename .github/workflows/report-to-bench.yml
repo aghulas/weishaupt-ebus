@@ -6,7 +6,7 @@
 # owner) attached. The file is untrusted: it is downloaded from GitHub's attachment store only,
 # size-capped, and read as JSON by scripts/report_to_profile.py; nothing in it is run. The
 # workflow posts no comment; its only write is the branch report/issue-<n> and the draft pull
-# request (docs/bench.md, "Installation reports").
+# request (docs/reference/bench.md, "Installation reports").
 name: report-to-bench
 run-name: report-to-bench issue ${{ inputs.issue }}
 

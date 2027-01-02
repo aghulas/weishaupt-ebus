@@ -207,7 +207,7 @@ block now agree with an independent reading.
 Installation manual of the WTC 15-A … 32-A, 83053005, edition 07/2005, pp. 42–44 (automat
 generation 3.x; the addenda 83172004 describe it; software `0315` is likely in it, not
 established). Read on the vendor's partner portal on 2026-11-27
-([vendor-documentation.md](../docs/vendor-documentation.md), sections 1 and 6). The manual gives
+([vendor-documentation.md](../docs/reference/vendor-documentation.md), sections 1 and 6). The manual gives
 numbers, ranges and factory values, no EEPROM address. Against the form ranges and the decoded
 third-party block of section 4, and against the WTC-GB numbering of our files:
 
@@ -240,7 +240,7 @@ P60–P62, P70–P72 (pp. 42–44).
   the form. A file for that boiler declares the manual's ranges, not the
   form's.
 - **The false match**: P42 is the minimum pump speed here and the hot-water pump run-on on a
-  WTC-GB (the false match of `docs/design-vendor-codes.md`), P44 / P45 are other settings again. This
+  WTC-GB (the false match of `docs/design/design-vendor-codes.md`), P44 / P45 are other settings again. This
   page is the vendor source for that warning.
 - This is the range source a future WTC 25-A file (`08.w.<circuit>.SW0315`) would cite. It does
   not replace the evidence that file still needs (Recommendation).

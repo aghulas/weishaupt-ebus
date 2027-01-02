@@ -4,7 +4,7 @@
 
 `bc1` to `bc4` `ManufacturerSettings1` (EEPROM `0x02` to `0x0d`) and `ManufacturerSettings2` (`0x0e` to `0x17`), read
 only, automat software 11.04. Together they replace the hypothesis h030 (`ManufacturerSettings`,
-[hypotheses.md](../docs/hypotheses.md)), confirmed on the owner's word on 2026-12-24 from readings already on record.
+[hypotheses.md](../docs/reference/hypotheses.md)), confirmed on the owner's word on 2026-12-24 from readings already on record.
 
 Established: the place, the order and the raw value of each byte. **Not established: units and scales.** The fields are
 published raw.

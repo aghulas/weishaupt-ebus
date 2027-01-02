@@ -1,8 +1,8 @@
 # Register candidates from the vendor software
 
 The catalogue of every value the vendor's diagnosis program knows how to read, recovered from
-its files without running it ([evidence/vendor-software-analysis.md](../evidence/vendor-software-analysis.md)).
-Data: [evidence/register-candidates.csv](../evidence/register-candidates.csv), 2 023 rows.
+its files without running it ([evidence/vendor-software-analysis.md](../../evidence/vendor-software-analysis.md)).
+Data: [evidence/register-candidates.csv](../../evidence/register-candidates.csv), 2 023 rows.
 
 **These are candidates, not definitions.** A row says what the program would read and how it
 would show it. It enters a lot only with a record of its own (rule 3): a bus read that agrees
@@ -71,9 +71,9 @@ two parameter numbers for two circuits, has several rows).
 ## Boiler parameters: three sources that agree
 
 The tool reads the installer parameters of an automat from EEPROM. The block captured from
-boiler A on 2026-11-16 ([service-tool-log.md](../evidence/service-tool-log.md)), decoded with
+boiler A on 2026-11-16 ([service-tool-log.md](../../evidence/service-tool-log.md)), decoded with
 the types, masks and factors of the catalogue, gives the value of each parameter on that
-boiler. The read-only survey ([register-survey-findings.md](../evidence/register-survey-findings.md),
+boiler. The read-only survey ([register-survey-findings.md](../../evidence/register-survey-findings.md),
 boiler `08`) gives the registers that answer. The file shipped upstream for another make of
 the same controller family at address `08` (`08..hc` of the release, not part of our
 definitions and not evidence for Weishaupt) names some of these registers.
@@ -143,7 +143,7 @@ limit), and, not defined yet:
 
 ## Worth doing at the tool, after this
 
-Read-only steps at the PC, each with ebusd grabbing as in `docs/service-tool-protocol.md`:
+Read-only steps at the PC, each with ebusd grabbing as in `docs/archive/service-tool-protocol.md`:
 
 1. **Check the program file first.** The loose copy of the executable in the vendor folder is
    damaged in three places; compare the SHA-256 of the installed executable with the intact one

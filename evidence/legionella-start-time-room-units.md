@@ -3,7 +3,7 @@
 ## What
 
 `fs1` to `fs4` `LegionellaStartTime`, register 65012 (`f4 fd`), read only: quarter hours since midnight, low byte first. It was
-the hypothesis h434 ([hypotheses.md](../docs/hypotheses.md)), confirmed on the owner's word on 2026-12-24 by the rule "coding from the
+the hypothesis h434 ([hypotheses.md](../docs/reference/hypotheses.md)), confirmed on the owner's word on 2026-12-24 by the rule "coding from the
 vendor's tool": the coding from the tool on the simulator, the register from real units.
 
 ## Real units answer the register

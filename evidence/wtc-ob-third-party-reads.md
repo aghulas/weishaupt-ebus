@@ -116,7 +116,7 @@ The same four reads that hold parameters, as `InstallerParameters1` to `4` of
 `08.w.ob.HW5103` send them and with the answers as reported (status byte `00` first). The
 request is not quoted by the reporter: it is the one the definition sends for 12 bytes of
 EEPROM (`b2`) from the address, its first byte the check byte computed with the routine of
-`docs/ebus-protocol.md` (`scripts/register-survey.py`, `crc`), which gives `fe b2 3a` and
+`docs/reference/ebus-protocol.md` (`scripts/register-survey.py`, `crc`), which gives `fe b2 3a` and
 `87 b2 43` as proposed in the vendor record. Decoded as the definition reads them:
 
 | Read | Request (`50 00` to `08`) | Answer | Decoded |

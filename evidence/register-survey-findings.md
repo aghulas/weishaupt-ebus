@@ -83,7 +83,7 @@ twin `Counters` field `burnerhours`; owner's go of 2026-12-22): the raw survey r
 | `18` (21:03:15, pass 2) | `de 2a 02` | `63 4e` | 20 067 h | no EEPROM read the same day; consistent with `Counters` 20 054 h on 2026-11-18 ([bc-counters.md](bc-counters.md)), not equal to a read of the same moment |
 
 **The boiler automat in the catalogue.** The vendor-software catalogue
-([register-candidates.csv](register-candidates.csv), [docs/register-candidates.md](../docs/register-candidates.md))
+([register-candidates.csv](register-candidates.csv), [../docs/archive/register-candidates.md](../docs/archive/register-candidates.md))
 lists the boiler automat of this generation by memory address only (`50 00` reads, 137 rows on
 the installation and not defined), not by register. So none of the 45 boiler registers that
 answer has a catalogue row; their matches above rest on the boiler manual and the service tool's

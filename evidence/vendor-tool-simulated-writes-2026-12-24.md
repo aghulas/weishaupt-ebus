@@ -4,7 +4,7 @@
 
 The telegrams the vendor's service tool sends when one value is changed, seen by `scripts/toolsim.py`. No real device was on the
 bus: this shows what the **vendor's software** sends, not that a device accepts it. Steps: W4 of
-[the session plan](../docs/vendor-tool-wtc-a-fb-session.md).
+[the session plan](../docs/archive/sessions-2026-12/vendor-tool-wtc-a-fb-session.md).
 
 ## Remote control WCM-FB 26.34 (`35`)
 

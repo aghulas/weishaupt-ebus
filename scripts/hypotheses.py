@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hypotheses (docs/hypotheses.md): their records, and the gate that keeps them at the ebusd
+"""Hypotheses (docs/reference/hypotheses.md): their records, and the gate that keeps them at the ebusd
 user level NOT_YET_CONFIRMED.
 
   scripts/hypotheses.py check [<hypotheses.toml>]     the records alone (structure, sources)
@@ -31,7 +31,7 @@ uses this module:
     hypothesis message must carry NOT_YET_CONFIRMED, so that only a client granted that level
     sees it (AGENTS.md rule 3);
   - the level install sits only on the write line of a setting of risk class regulation;
-  - the level service marks an alternate path (docs/hypotheses.md,
+  - the level service marks an alternate path (docs/reference/hypotheses.md,
     "Alternate paths"): a proven read-only message that reads, by another request, a value a
     public message already reads. It sits on every line of a message whose sidecar entry names
     that public message and its field (`alternate`), and only there.
@@ -164,7 +164,7 @@ def record_problems(h):
     pair = "registers" in h and unread is not None
     if sources and not kinds & set(PRIMARY) and not pair:
         bad.append(f"sources: none of {', '.join(PRIMARY)}")
-    # decodes: an answer to the request on record (docs/hypotheses.md); for a memory item of an
+    # decodes: an answer to the request on record (docs/reference/hypotheses.md); for a memory item of an
     # automat no one has read, the established 50 00 read of its file stands in (owner, 2026-12-20);
     # for a grouped register read, the proven single reads of each of its registers (2026-12-22)
     if unread is not None:
@@ -341,7 +341,7 @@ def check_entries(side, msgs, resolved):
                 bad.append(f"{key}: a hypothesis is a read the bus answers, not a passive message")
             if any(lv != UNCONFIRMED for lv in m.get("levels", {}).values()):
                 bad.append(f"{key}: a hypothesis needs the level {UNCONFIRMED} on every line, "
-                           "so that only a client granted it sees the message (docs/hypotheses.md)")
+                           "so that only a client granted it sees the message (docs/reference/hypotheses.md)")
             if "unread" in h and isinstance(h["unread"], dict) and "registers" in h:
                 bad += [f"{key}: {b}" for b in unread_register_problems(side, msgs, c, h, hid)]
             elif "unread" in h and isinstance(h["unread"], dict):
@@ -566,7 +566,7 @@ def alternate_problems(msgs, resolved):
 
 
 def published(h):
-    """The part of a record a release carries on its message (docs/companion-contract.md)."""
+    """The part of a record a release carries on its message (docs/reference/companion-contract.md)."""
     out = {"id": h["id"], "claim": h["claim"], "expect": h["expect"],
            "compare": h["compare"], "targets": h["targets"],
            "sources": [{"kind": s["kind"], "note": s["note"]} for s in h["sources"]]}

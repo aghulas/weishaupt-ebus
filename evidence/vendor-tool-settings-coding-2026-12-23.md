@@ -2,7 +2,7 @@
 
 ## What
 
-The session of [docs/vendor-tool-settings-session.md](../docs/vendor-tool-settings-session.md), run
+The session of [../docs/archive/sessions-2026-12/vendor-tool-settings-session.md](../docs/archive/sessions-2026-12/vendor-tool-settings-session.md), run
 on 2026-12-23 from 14:45 to 16:45: what the vendor's service tool (WCM-Diagnose 5.5.19, build `b`) shows for
 known register bytes, and which bytes it sends for a value chosen on its screen. Profile
 `two-wtc-gb-manager-two-em` of `scripts/toolsim.py`, windows of the third room unit (`f5`, module

@@ -137,7 +137,7 @@ Data bytes of the broadcast, counted from 0. Flame is bit `08` of byte 2, `Burne
 | 15:32:48 | `01 06 7f 82 3b 8e ff 50 00 08 05 08 32` | the same, load 59 |
 
 - In all 48 telegrams with the flame on during the charge the bit is off; in heating runs it is on from the start, up to 30 s before the flame. The one telegram with the flame on and neither bit set is the end of a heating run (14:13:38).
-- This is the raw recording that the rename to `BurnerHeating` waited for on 03.15 ([major-5.0.0.md](../docs/major-5.0.0.md)). The panel (I10) was not read beside it. Nothing is renamed in 4.9.1.
+- This is the raw recording that the rename to `BurnerHeating` waited for on 03.15 ([major-5.0.0.md](../docs/archive/major-5.0.0.md)). The panel (I10) was not read beside it. Nothing is renamed in 4.9.1.
 
 ## Definitions
 

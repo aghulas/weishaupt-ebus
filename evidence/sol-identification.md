@@ -158,7 +158,7 @@ Modbus gateway manual 83272304, 1/2024-05, p. 40, read 2026-12-17) and ebusd's o
 - 10 clashes with the manager's second participant `f1` / `f6`;
 - 11 … 15 clash with boilers A … E (`08`, `18`, `38`, `78`, `f8`);
 - 6, 7, 9 and 16 (`06`, `16`, `76`, `0c`) meet none of these. The bench profile
-  `two-wtc-gb-manager-two-em-wrsol-16` uses 7 ([docs/bench.md](../docs/bench.md)).
+  `two-wtc-gb-manager-two-em-wrsol-16` uses 7 ([../docs/reference/bench.md](../docs/reference/bench.md)).
 
 **A second address for a WRSol 2.1, observed.** The log of john30/ebusd-configuration#9 (row
 `06` of the table above) shows a WRSol 2.1, with the same identification as the one at `15`,

@@ -4,7 +4,7 @@
 
 A study, made on 2026-12-17, of the vendor's communication module **WCM-COM** for boilers with
 WCM controllers (WTC boilers, WCM-KA, WCM-FS, WCM-EM, WCM-SOL): which models exist, what each
-does, and what it does on the eBUS. It serves `docs/design-wcm-com.md` (replacing it with the
+does, and what it does on the eBUS. It serves `docs/design/design-wcm-com.md` (replacing it with the
 Home Assistant stack, and running both on one bus). **No definition follows from it** (rule 3):
 nothing here is a message, and the WCM-COM itself has no file.
 
@@ -51,7 +51,7 @@ gateway for WCM systems except the eBUS / Modbus gateway (Unigate) already on re
 Ruled out as WCM-COM variants:
 
 - **Modbus**: the vendor's Modbus path for WCM systems is the separate eBUS / Modbus gateway
-  (Unigate, 83272304), already on record (`docs/vendor-documentation.md`). The W-FM COM 2.0
+  (Unigate, 83272304), already on record (`docs/reference/vendor-documentation.md`). The W-FM COM 2.0
   (83297005 p. 7) is a gateway for burner managers W-FM over Modbus, not an eBUS device.
 - **KNX**: the WEM-KNX gateway (83320604 p. 8) talks to WEM devices over IP; WEM is the later
   controller generation, not WCM / eBUS.
@@ -385,7 +385,7 @@ nothing run. Method: [vendor-software-analysis.md](vendor-software-analysis.md);
   WCM-COM also sends as `ff` (section 4): both on one bus collide in arbitration, as with ebusd's
   default address.
 
-**Verdict (from the code; step C9 of [the simulator campaign](../docs/vendor-tool-simulator-campaign-2026-12.md) would confirm it).** A simulated WCM-COM would change nothing the tool shows: no window, no entry in the
+**Verdict (from the code; step C9 of [the simulator campaign](../docs/archive/sessions-2026-12/vendor-tool-simulator-campaign-2026-12.md) would confirm it).** A simulated WCM-COM would change nothing the tool shows: no window, no entry in the
 scan list, no decoded value. Its only effects are on the bus: the master-address clash at `ff` and
 the extra load. For the simulator this means:
 - nothing to emulate at slave `04` (the tool never asks it);

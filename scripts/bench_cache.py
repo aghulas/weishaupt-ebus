@@ -1,4 +1,4 @@
-"""Result cache and selection of the test bench (scripts/bench.py, docs/bench.md).
+"""Result cache and selection of the test bench (scripts/bench.py, docs/reference/bench.md).
 
 A run of a profile is identified by what decides its outcome:
 - the CSV tree under test: relative path and content of every `*.csv` of the tree as the bench

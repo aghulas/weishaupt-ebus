@@ -38,7 +38,7 @@ On the 12.00 the hot-water setpoint was greyed each time.
 
 ### What follows
 
-A setting is public when the tool showed and sent it and the automat answered its address ([hypotheses.md](../docs/hypotheses.md)).
+A setting is public when the tool showed and sent it and the automat answered its address ([hypotheses.md](../docs/reference/hypotheses.md)).
 
 - **02.16**: all fields public. One boiler answered this very request ([record](wtc15a-sw0216-forum-reads.md)).
 - **03.15**, at `08`: all but the flow setpoints and the summer/winter flag. Two WTC 25-A gave these bytes in longer reads, `f7 b2 33` and `fb b2 3f`: `29 29 14 32 16 0f e3`

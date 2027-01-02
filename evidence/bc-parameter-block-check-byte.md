@@ -23,7 +23,7 @@ def check_byte(block):        # block = the 54 bytes at EEPROM 0x1b … 0x50, in
 ```
 
 One shift per byte, not eight: this is not the usual CRC-8, and not the Weishaupt checksum of
-the telegrams (polynomial `0x5c`, `docs/ebus-protocol.md`, section 3).
+the telegrams (polynomial `0x5c`, `docs/reference/ebus-protocol.md`, section 3).
 
 ## Equipment
 
@@ -37,7 +37,7 @@ record and nothing was written.
 
 **Where the idea came from.** The configuration files the installation used before this project
 include a catalogue that states this rule and the range `0x1b`–`0x50` for the byte at `0x51`
-(`docs/old-csv-hypotheses.md`, hypothesis 1). That catalogue is a hypothesis, not evidence: the
+(`docs/archive/old-csv-hypotheses.md`, hypothesis 1). That catalogue is a hypothesis, not evidence: the
 rule is accepted here only because it reproduces the bytes below.
 
 **The blocks.** Thirteen reads of the whole block exist, each made of the five memory reads

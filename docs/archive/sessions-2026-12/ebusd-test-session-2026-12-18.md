@@ -42,7 +42,7 @@ owner's word (rule 7: read only; rule 8: anything on the installation goes throu
 - `scripts/toolsim_report.py --coverage` on that log. "On no record" there means *the simulator
   had nothing to answer from*, not that no evidence exists: most of those registers were read
   with `50 22` in the register survey of 2026-11-19 (`out/register-survey-pass{1,2}-results.csv`),
-  and the programme registers are in [modules-programs.md](../evidence/modules-programs.md).
+  and the programme registers are in [modules-programs.md](../../../evidence/modules-programs.md).
 - Meanings: `evidence/register-candidates.csv` (the item lists of the tool's forms: type,
   factor, unit, range, value list, level) and `evidence/vendor-software-analysis.md` (on the
   same branch).
@@ -56,7 +56,7 @@ the owner's choice of 2026-12-17). Its definitions are baked into the image (3.7
 
 | Route | What it takes | Verdict |
 |---|---|---|
-| **1. Stock eBUSd add-on with a read-only probe folder, bridge stopped for the window** (method A of [raw-probe-2026-12-16.md](../evidence/raw-probe-2026-12-16.md)) | install the store's eBUSd add-on, one folder of `r1` read messages, polling; the bridge add-on stopped while it holds the adapter | **Proposed.** Proven on this bus on 2026-12-16 (74 polls, 1 send error retried). Cannot write: read messages only, no `--enablehex`, no command port. |
+| **1. Stock eBUSd add-on with a read-only probe folder, bridge stopped for the window** (method A of [raw-probe-2026-12-16.md](../../../evidence/raw-probe-2026-12-16.md)) | install the store's eBUSd add-on, one folder of `r1` read messages, polling; the bridge add-on stopped while it holds the adapter | **Proposed.** Proven on this bus on 2026-12-16 (74 polls, 1 send error retried). Cannot write: read messages only, no `--enablehex`, no command port. |
 | 2. The integration's installation report | its request list ships in the integration (`report_core.py`); a new list is a release; raw reads need `report_raw_reads` (= `--enablehex` on the bridge's ebusd) | Not proposed: a release and a hex option for a one-off read. Its read check also refuses telegrams holding `a9`/`aa`, so registers 425 and 426 (`a9 01`, `aa 01`) could never go that way. |
 | 3. Bridge pointed at an external stock ebusd (`ebusd_external`) | changes the bridge's configuration; stock ebusd lacks the fork's runtime check bytes the bridge's definitions need | Not proposed. |
 | 4. `ebusctl hex` from the workbench through the tunnel | — | Never: the tunnel caused 7 send errors in 8 on 2026-12-16. |
@@ -151,7 +151,7 @@ simulator log; that is the ID used (`<lo><hi>02`). Answers are two data bytes, l
 The tool sent the four RAM bytes in one request with XRAM `0xb2` (`0b 1a 03 b2 01 21 01 25 01 65
 01 6a`). ebusd refuses an ID that long ("max message ID length exceeded"), so it is split in two;
 the check bytes `35` and `9e` were computed with the CRC of
-[register-crc.md](../evidence/register-crc.md) and pass the installation report's read check.
+[register-crc.md](../../../evidence/register-crc.md) and pass the installation report's read check.
 The answer length (status byte, then the bytes) is the one of the recorded EEPROM read `df b2 1b`
 in `evidence/fixtures.toml`. All boiler reads settle from the bytes: the constant block is
 checked by its own check byte (algorithm in `vendor-software-analysis.md`, "EEPROM check bytes").
@@ -188,9 +188,9 @@ one.
 ### Left out, with the reason
 
 - **`15` 320 and 671** (`ka/DHWSwitchDiff`, `ka/RegulationP`): defined and on record
-  (`evidence/fixtures.toml`, the writes of [settings-writes.md](../evidence/settings-writes.md)).
+  (`evidence/fixtures.toml`, the writes of [settings-writes.md](../../../evidence/settings-writes.md)).
 - **Hot-water and circulation programmes of `15`** (5904–6002, 6672–6770, 42 registers): all
-  42 slots are on record ([modules-programs.md](../evidence/modules-programs.md)), the
+  42 slots are on record ([modules-programs.md](../../../evidence/modules-programs.md)), the
   programmes are defined at `50` (`em1`), and that record decided against defining them again
   at `15`.
 - **Registers that answered `00 80` (no value) in the survey** at `15` (309, 65006), `35` (3, 13,

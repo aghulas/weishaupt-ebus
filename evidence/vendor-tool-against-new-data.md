@@ -161,7 +161,7 @@ P36 (`0x1c`) and P38 (`0x24`) have the table and one unchanged value each. Taken
 
 P36, P37 and P38 (3.7.0, `ga12/InstallerParameters3`, fork branch `ga12-loads`, read only): one
 read of the nine bytes `0x1c`–`0x24` (request `54 82 1c`: code `82`, nine bytes of area 2; check
-byte `54` by [ebus-protocol.md](../docs/ebus-protocol.md), section 3, which gives `ef` and `dd` for
+byte `54` by [ebus-protocol.md](../docs/reference/ebus-protocol.md), section 3, which gives `ef` and `dd` for
 the two other `ga12` requests). The scale of the table, raw × 0.390625 + 0.39 %, has no integer
 divisor in ebusd, which also has no offset; each field therefore takes a value list naming all
 256 raw values, since ebusd shows the raw number for a value missing from a list. Type `U1L`,

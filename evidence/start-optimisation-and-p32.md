@@ -5,7 +5,7 @@
 - `fs1`, `fs2`, `fs3` `CurrentStartOptimisation`, register 315 (`3b 01`), UIN, minutes, `ff ff` = none.
 - `bc1`, `bc2` `FlowDifferential`, register 34 (`22 00`), SIN, tenths of a kelvin (parameter P32).
 
-Both were hypotheses (h025, h420, [hypotheses.md](../docs/hypotheses.md)). Confirmed on the owner's
+Both were hypotheses (h025, h420, [hypotheses.md](../docs/reference/hypotheses.md)). Confirmed on the owner's
 word on 2026-12-23, from readings already on record; nothing was read for this record.
 
 ## How it was established

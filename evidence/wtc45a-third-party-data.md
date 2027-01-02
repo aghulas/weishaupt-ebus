@@ -183,11 +183,11 @@ The source states 176 `50 22` requests to `08` without an acknowledgement, while
 no `50 22` telegram at all**, from any master: it neither confirms nor refutes the claim. What it
 shows: `08` acknowledges and answers the eighteen `07 04` requests from `30`. The source's
 `50 22` requests were sent from `ff`, with the check byte of the routine of
-`docs/ebus-protocol.md` (all IDs in its files are correct, below). Not tried here (rule 7).
+`docs/reference/ebus-protocol.md` (all IDs in its files are correct, below). Not tried here (rule 7).
 
 ## Check bytes of the request IDs
 
-Recomputed here with the routine of `docs/ebus-protocol.md` (`scripts/register-survey.py`,
+Recomputed here with the routine of `docs/reference/ebus-protocol.md` (`scripts/register-survey.py`,
 `crc`) over the bytes that follow the check byte:
 
 | IDs | Where in the source | Correct |
@@ -365,7 +365,7 @@ offline: [wtc25a-sw0315-third-party-reads.md](wtc25a-sw0315-third-party-reads.md
 
 The read ID `ef 92 17` is the one of proposal 1 above, the ID the owner of the 45-A was asked
 to read with its panel values (2026-12-16); its check byte is correct by the routine of
-`docs/ebus-protocol.md`, and the same shape (code `b2`, twelve bytes from `0x17`) is answered by
+`docs/reference/ebus-protocol.md`, and the same shape (code `b2`, twelve bytes from `0x17`) is answered by
 a WTC 15-A with software 03.06
 ([third-party-forum-and-repositories.md](third-party-forum-and-repositories.md), section 5).
 **No request of that ID, nor of any ten-byte read, to a 12.00 automat has been seen**: the dumps were read eight bytes
@@ -392,7 +392,7 @@ byte at `0x3c`. On the owner's request (2026-12-18) a second read-only message o
 
 | Message | Request | Field | EEPROM | Dump | Backed by |
 |---|---|---|---|---|---|
-| `InstallerParameters2` | `50 00`, `dd b2 19` (twelve bytes `0x19`–`0x24`; check byte by `docs/ebus-protocol.md`, section 3) | `BurnerBlockingTime` (P34, minutes) | `0x19` & `0f` | `e5` → 5; `ef` → 15 after the change | the panel change 5 → 15 (section "Memory dumps"), and the table |
+| `InstallerParameters2` | `50 00`, `dd b2 19` (twelve bytes `0x19`–`0x24`; check byte by `docs/reference/ebus-protocol.md`, section 3) | `BurnerBlockingTime` (P34, minutes) | `0x19` & `0f` | `e5` → 5; `ef` → 15 after the change | the panel change 5 → 15 (section "Memory dumps"), and the table |
 | | | `GasType` (P11; list index = raw − 1: liquefied gas, natural gas, natural gas with flue-gas damper) | `0x19` & `30` | `e5` → 2, natural gas | **the vendor table only**: one unchanged value, not compared with the panel |
 | | | `PumpLoadMax` (P43, %) | `0x21` | `5a` → 90 % | **the vendor table only**: one unchanged value, not compared with the panel |
 

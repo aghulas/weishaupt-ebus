@@ -35,14 +35,14 @@ check fails (exit 1) when a reading
   - carries `error` (ebusd refuses the telegram with the definitions as they are: a known
     defect, or a wrong answer the definition refuses on purpose) and ebusd decodes it, or
     refuses it for another reason;
-  - names a message whose sidecar entry is a hypothesis (docs/hypotheses.md);
+  - names a message whose sidecar entry is a hypothesis (docs/reference/hypotheses.md);
   - carries `without` (circuits of lot files the installation of the capture does not have,
     such as ["ka"] for a boiler without a system manager) naming a circuit no lot file has, or
     its own circuit. Those files are left out when ebusd decodes the reading;
   - (with --examples, the lot folder of the TypeSpec source) an `@example` of a message is not
     one of its readings here: its query must be PB SB and the master bytes, its answer the slave
     bytes, both without the length byte. An example is thus a copy of a recorded telegram, which
-    ebusd decodes as the reading (docs/typespec-decorators.md); the library and ebusd ignore it.
+    ebusd decodes as the reading (docs/reference/typespec-decorators.md); the library and ebusd ignore it.
 
 Decoding is done by ebusd itself, not by this script: the binary given with --ebusd (the
 release scripts/check.sh uses) is started without a bus, loaded with the lot files of the tree
@@ -54,7 +54,7 @@ field reads; both are compared. Without --ebusd only the structure is checked an
 missing binary a failure. On Linux the binary is run directly, elsewhere in Docker
 (debian:trixie-slim), as scripts/check.sh does.
 
-build runs the same check and writes the fixtures file; format in docs/companion-contract.md.
+build runs the same check and writes the fixtures file; format in docs/reference/companion-contract.md.
 
 The ebusd runs (one per set of files, and one per 100 readings within a set) go at most
 CHECK_JOBS at a time (default the processors, at most 8), each with a configuration folder of its
@@ -790,7 +790,7 @@ def main():
         if sbad:
             sys.exit(f"{opt['sidecar'][0]}: {len(sbad)} problems, run scripts/metadata.py check")
         # A fixture is an established reading: none on a message whose meaning is a hypothesis
-        # (level NOT_YET_CONFIRMED, docs/hypotheses.md). Promotion adds the reading with its record.
+        # (level NOT_YET_CONFIRMED, docs/reference/hypotheses.md). Promotion adds the reading with its record.
         hyp = sorted({it["key"] for it in items if resolved.get(it["key"], {}).get("e", {}).get("status") == "hypothesis"})
         if hyp:
             print(f"{name}: FAIL, readings of hypotheses (promote them first): {', '.join(hyp)}")

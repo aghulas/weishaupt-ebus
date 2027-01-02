@@ -370,6 +370,6 @@ changes reach the validators together, and the companion 2.0 draws the curve.
 - **Inputs:** `slope`, `outside`, `room` and `computed` required; the three room setpoints, the
   flow limits, the changeover and (on `fs2` and `fs3`, the mixed circuits) the boost optional.
   No curve for `em1`–`em3` or `ka`.
-- **Format and consumer rules:** "Curves" in `docs/companion-contract.md`; schema in
+- **Format and consumer rules:** "Curves" in `docs/reference/companion-contract.md`; schema in
   `schemas/metadata.schema.json`; checked by `scripts/metadata.py check`.
 - **Test:** `tests/test_curves.py` recomputes the 87 pairs of this record within 0.2 K.

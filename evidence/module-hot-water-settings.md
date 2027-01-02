@@ -9,7 +9,7 @@
 | `InputH1Function` (P402) | 2661 (`65 0a`) | 0 standby with frost protection, 1 heat source lock, 2 circulation request | `em2`, `em3` | h430 |
 
 Read only that day. Confirmed on the owner's word on 2026-12-24 by the rule "coding from the vendor's tool"
-([hypotheses.md](../docs/hypotheses.md)): the coding from the tool on the simulator, the registers from real devices.
+([hypotheses.md](../docs/reference/hypotheses.md)): the coding from the tool on the simulator, the registers from real devices.
 
 ## Real devices answer the registers
 

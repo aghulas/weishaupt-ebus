@@ -115,7 +115,7 @@ one number, `50` for the manager's own circuit, no EM #1, room unit `#1+2` at `3
 | D6 *corrected for software 42.41* | A WCM-SOL gets the manager's file, 17 write lines included, and `ka/Status`. ebusd does not see the type byte that tells them apart | `15.w.ka`, `broadcast` | 14, 15. **2026-12-31**: a file of its own for 42.41, without a write; `ka/Status` and any other software unchanged ([record](wcm-sol-identification.md)) |
 | D7 | `fs2` is built for the unit at `#1+2`: a unit at #2 alone has settings and programs nobody can write, and the metadata points to `fs1`, not loaded | `75.w.fs2`, `shared_with` | 4 |
 
-D6 was accepted on 2026-12-18 ([file-layout-proposal.md](../docs/file-layout-proposal.md)); the manuals add that a
+D6 was accepted on 2026-12-18 ([file-layout-proposal.md](../docs/design/file-layout-proposal.md)); the manuals add that a
 WCM-SOL never stands beside a WCM-KA. D7 is a stated limit of the release readme.
 
 **No file yet**: WCM-SOL of another software than 42.41; WRSol 1.1 and 2.1; hot-water modules as such: a module's number does not tell heating from hot

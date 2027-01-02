@@ -15,7 +15,7 @@ The sidecar (metadata/weishaupt.toml on the branch on top of the stack) holds on
 does not say: devices, menus, short labels, labels of the value-list entries, kind, polling
 class, write conditions, evidence. An entry names a message of one or more circuits, or a
 pattern with the number of messages it must match in each circuit. The format is described in
-docs/companion-contract.md.
+docs/reference/companion-contract.md.
 The fixtures file of a release is made by scripts/fixtures.py, which uses read_tree and resolve.
 
 check fails (exit 1) when
@@ -83,14 +83,14 @@ check fails (exit 1) when
     its message is no hypothesis, or a level other than install, boiler, NOT_YET_CONFIRMED and
     service, or install or boiler on a read or passive line, or install on the write line of a
     setting whose risk class is not regulation, or the level boiler without the risk class boiler
-    and the reverse (scripts/hypotheses.py, docs/hypotheses.md). Only a hypothesis entry may have
+    and the reverse (scripts/hypotheses.py, docs/reference/hypotheses.md). Only a hypothesis entry may have
     no evidence;
   - the level service sits on a message whose entry has no `alternate`, or an entry with
     `alternate` is not read only, is a hypothesis, lacks the level on a line, or names a twin that
     is no established public read of the same circuit with evidence, or a field the twin does not
-    have (docs/hypotheses.md, "Alternate paths"). The build publishes such messages under the
+    have (docs/reference/hypotheses.md, "Alternate paths"). The build publishes such messages under the
     top-level key `alternates`, never under `messages`;
-  - a question of the field checks ([[question]], from 4.12.0, docs/design-field-checks.md) lacks a text in
+  - a question of the field checks ([[question]], from 4.12.0, docs/archive/design-field-checks.md) lacks a text in
     every language of the labels, asks at another level than display, user or installer or at a lower one than its
     hypothesis is compared at, is of a kind no tool reads yet (only compare), names a message that does not exist,
     is not read on request or is an alternate path, a field it does not have, no field of a message of several, or
@@ -134,7 +134,7 @@ LOT_BROADCAST = set(os.environ.get("LOT_BROADCAST", "KaStatus Datetime").split()
 # messages count as the lot's. OWN_FILES= for none.
 OWN = os.environ.get("OWN_FILES", "tem/15..wrsol.* tem/fc..wrsol.*").split()
 EVIDENCE = os.environ.get("EVIDENCE_DIR", os.path.join(ROOT, "evidence"))
-# Bench profiles (docs/bench.md): their [[shared_store]] tables say which registers a device
+# Bench profiles (docs/reference/bench.md): their [[shared_store]] tables say which registers a device
 # answers from the store of another; the metadata must mark those messages shared_with.
 PROFILES = os.environ.get("BENCH_PROFILES", os.path.join(ROOT, "bench", "profiles"))
 MARKER = "[WCRC] "
@@ -153,7 +153,7 @@ PROOFS = ("captured", "change-observed", "family", "reported")
 WRITABLE_KINDS = ("setting", "program_slot")
 # Range of a write the definitions cannot carry (a fractional bound on an integer register).
 WRITE_RANGE = ("min", "max", "step")
-# The settings a write trial may be made on (docs/design-field-checks.md, tool 4), decided by the owner: message ->
+# The settings a write trial may be made on (docs/archive/design-field-checks.md, tool 4), decided by the owner: message ->
 # lowered only. On the room units and the heating modules, never on a boiler or the system manager, whose own circuit em1
 # is. One more needs a decision, and its way back on record.
 TRIALS = {"RoomNormalTemp": False, "RoomSetbackTemp": False, "DHWSetpoint": True}

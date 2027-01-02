@@ -283,7 +283,7 @@ Published at startup and whenever any field changes (looked at after each readin
 
 ### `weishaupt/bridge/metadata` (retained)
 
-Publishes the `weishaupt-metadata-<version>.json` document (see `docs/companion-contract.md`,
+Publishes the `weishaupt-metadata-<version>.json` document (see `docs/reference/companion-contract.md`,
 schema 1), filtered to the devices present on the bus (or the full document plus `present_circuits`
 in `bridge/info`). Clients such as `ha-weishaupt` use it to build entities, labels (EN/FR), menus,
 linked bounds, `shared_with`, `stored_only` and risk classes without bundling a separate copy.
@@ -333,8 +333,8 @@ loop: setpoint, measured value, actuator) and gives, for each of its parameters,
 read and where it is written. A client can draw the view of a regulation and write a setting from
 this document alone, without a table of topics of its own.
 
-The format is specified in [`regulation-descriptor.md`](regulation-descriptor.md), with its JSON
-Schema [`regulation-descriptor.schema.json`](regulation-descriptor.schema.json) and a trimmed
+The format is specified in [`regulation-descriptor.md`](https://github.com/aghulas/weishaupt2mqtt/blob/main/docs/regulation-descriptor.md), with its JSON
+Schema [`regulation-descriptor.schema.json`](https://github.com/aghulas/weishaupt2mqtt/blob/main/docs/regulation-descriptor.schema.json) and a trimmed
 example of what this bridge builds. This section says what this bridge puts in it.
 
 **Status: first version, published from 0.1.9 on.** The descriptor covers every device whose circuit

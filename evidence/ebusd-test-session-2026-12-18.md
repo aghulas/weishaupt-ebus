@@ -2,7 +2,7 @@
 
 ## What
 
-The session planned in [docs/ebusd-test-session-2026-12-18.md](../docs/ebusd-test-session-2026-12-18.md),
+The session planned in [../docs/archive/sessions-2026-12/ebusd-test-session-2026-12-18.md](../docs/archive/sessions-2026-12/ebusd-test-session-2026-12-18.md),
 run on the owner's word the same evening: 79 read messages, polled by a stock ebusd on the
 installation's adapter while the bridge add-on was stopped. They cover the registers and memory
 bytes the vendor service tool asks for (simulator record of 2026-12-18, batch 5) that no record

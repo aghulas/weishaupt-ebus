@@ -1,6 +1,6 @@
 # Changelog
 
-What each version of the definitions changes for you, in a line or two. In full: the notice of each [release](https://github.com/aghulas/ebusd-configuration/releases) and, up to 4.11.0, [docs/changelog-2026.md](docs/changelog-2026.md).
+What each version of the definitions changes for you, in a line or two. In full: the notice of each [release](https://github.com/aghulas/ebusd-configuration/releases) and, up to 4.11.0, [docs/archive/changelog-2026.md](docs/archive/changelog-2026.md).
 
 A new first number means that names or types change. Every 4.x can replace the 4.x before it, except where a line says **check**.
 

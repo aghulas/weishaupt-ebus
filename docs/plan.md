@@ -1,6 +1,6 @@
 # Plan
 
-State verified on 2027-01-02 (release `weishaupt-5.0.0`). When this file and a repository disagree, the repository is right: correct this file. Release history is in `CHANGELOG.md`; earlier milestones are in [docs/archive/](archive/).
+State verified on 2027-01-02 (release `weishaupt-5.0.0`). When this file and a repository disagree, the repository is right: correct this file. Release history is in `CHANGELOG.md`; earlier milestones are in [archive/](archive/).
 
 ## Current state
 

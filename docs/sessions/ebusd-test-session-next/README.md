@@ -2,8 +2,8 @@
 
 Prepared on 2026-12-27, not run. For an installation with a system manager WCM-KA, two boilers WTC-GB (software 1104), three room
 units WCM-FS and two mixing modules WCM-EM. It replaces the "second reading" (hot-water push) of the session of
-[2026-12-26](../ebusd-test-session-2026-12-26/README.md); its first reading, the burner run, was done on 2026-12-27
-([record](../../evidence/hot-water-start-2026-12-27.md)); left of it: `6f 01` beside `FanOperation`, and `76 01` beside `75 01` and the status, not in the files below.
+[2026-12-26](../../archive/sessions-2026-12/ebusd-test-session-2026-12-26/README.md); its first reading, the burner run, was done on 2026-12-27
+([record](../../../evidence/hot-water-start-2026-12-27.md)); left of it: `6f 01` beside `FanOperation`, and `76 01` beside `75 01` and the status, not in the files below.
 
 Of the 343 hypotheses open on 2026-12-27, eight can be settled there, three of them only if a contact, a fault or a counter happens to help (h010, h028, h494). No reading asks for a write: the operator acts on a panel, ebusd
 only reads.
@@ -54,7 +54,7 @@ Heard, no request: the heat demand `05 07` (`10` to `03`, `10` to `13`) and the 
 ## Session with the operator, about 35 minutes without the bridge
 
 Preparation, options of the stock add-on, stop rule and end as on 2026-12-23
-([README](../ebusd-test-session-2026-12-23/README.md), "Steps" and "Stop rule"): on the owner's word, files compared with `SHA256SUMS`,
+([README](../../archive/sessions-2026-12/ebusd-test-session-2026-12-23/README.md), "Steps" and "Stop rule"): on the owner's word, files compared with `SHA256SUMS`,
 one file at a time, `--configpath=/config/<folder> --pollinterval=1 --mqtthost=localhost --device=<the bridge's>`, never `--enablehex`, `--scanconfig`
 or a port. Not during another test, and with the hot water at its reduced setpoint.
 

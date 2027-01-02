@@ -1,5 +1,5 @@
 """Simulator for the vendor service tool (scripts/toolsim.py), driven by a scripted client that
-sends what the tool sends, as read from its code (docs/vendor-tool-simulator.md)."""
+sends what the tool sends, as read from its code (docs/reference/vendor-tool-simulator.md)."""
 import io
 import os
 import re
@@ -27,7 +27,7 @@ def with_wcrc(body):
 
 class Checksums(unittest.TestCase):
     def test_weishaupt_checksum_examples(self):
-        # docs/ebus-protocol.md, section 3
+        # docs/reference/ebus-protocol.md, section 3
         self.assertEqual(toolsim.wcrc([0x25, 0x00]), 0x4C)
         self.assertEqual(toolsim.wcrc([0x25, 0x00, 0x02, 0x00]), 0xCC)
         self.assertEqual(toolsim.wcrc([0x0C, 0x00, 0x0D, 0x00]), 0x48)

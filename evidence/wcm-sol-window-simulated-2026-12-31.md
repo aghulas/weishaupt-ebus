@@ -4,7 +4,7 @@
 
 The solar window of the vendor's tool, opened for the first time. It checks the code reading of [vendor-tool-window-catalogue.toml](vendor-tool-window-catalogue.toml) (window
 `solar-module`): what the tool sends, where, and how it shows each value. **No real WCM-SOL answered.** That a module has these registers is not shown here, so nothing here is
-established; by [docs/hypotheses.md](../docs/hypotheses.md) a value found this way can only enter hidden: h661 to h711, from 5.0.0. The bench profile
+established; by [../docs/reference/hypotheses.md](../docs/reference/hypotheses.md) a value found this way can only enter hidden: h661 to h711, from 5.0.0. The bench profile
 `wtc-ob-5101-w4241-fs-em` reads five of them with made-up answers, to check that ebusd decodes the bits as the window shows them.
 
 ## Conditions

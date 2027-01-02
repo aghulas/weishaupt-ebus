@@ -10,7 +10,7 @@ software**. It does not show that a real unit answers. Subject: the hypotheses h
 
 - Simulated installation: a WTC-A 03.06 and the units of the profile `wtc25a-0216-two-fb-modules`; the unit at `35` read, tabs
   process values, user, expert and the five programmes. Registers without a value answered `00 80`.
-- Test values: the console lines of [the session plan](../docs/vendor-tool-wtc-a-fb-session.md), W3.2 and W3.3. The tool wrote nothing.
+- Test values: the console lines of [the session plan](../docs/archive/sessions-2026-12/vendor-tool-wtc-a-fb-session.md), W3.2 and W3.3. The tool wrote nothing.
 
 ## Result
 

@@ -9,7 +9,7 @@
 # INTEGRATION  branch to check (default: weishaupt)
 # LIB_PACKAGE  default: use the @ebusd/ebus-typespec pinned in package.json of the branch.
 #              LIB_PACKAGE=none: override with the local checkout TYPESPEC (default: repos/ebus-typespec).
-# BENCH=1      then run the test bench (scripts/bench.sh, docs/bench.md) on the checked CSV tree,
+# BENCH=1      then run the test bench (scripts/bench.sh, docs/reference/bench.md) on the checked CSV tree,
 #              the runs the change can reach: a run is skipped when the CSV files changed since the
 #              last tree it passed on cannot reach it (--select affected); runs that passed on this
 #              very tree are cached.

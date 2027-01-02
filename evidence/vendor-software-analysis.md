@@ -5,7 +5,7 @@
 A read of the vendor's PC software as files: what each program is, where it keeps the parameter
 lists of the devices, and how the PC talks to the vendor's eBUS adapter. The registers found are
 in [register-candidates.csv](register-candidates.csv), read with
-[docs/register-candidates.md](../docs/register-candidates.md). **Nothing here is a definition**
+[../docs/archive/register-candidates.md](../docs/archive/register-candidates.md). **Nothing here is a definition**
 (rule 3): a row of the catalogue becomes one only with a bus read or a manual page of its own.
 
 No vendor program or installer was run. Nothing was sent to a bus. No vendor file, and no
@@ -122,7 +122,7 @@ block, with its checksum at `0x51`). Checked on four values captured from boiler
 ([service-tool-log.md](service-tool-log.md)): P31 at `0x1b`, P30 at `0x1c`, P70 at `0x24`,
 boiler address at `0x4c`. Decoding the whole captured block with the types, masks and factors
 of the form gives a plausible value for every installer parameter (table in
-[docs/register-candidates.md](../docs/register-candidates.md)).
+[../docs/archive/register-candidates.md](../docs/archive/register-candidates.md)).
 
 ### How the program picks the form and the symbol file
 
@@ -171,7 +171,7 @@ requests.
 ### The connection types (2026-12-18)
 
 Read from the protocol unit of the diagnosis program (the build inside the installer; the `b`
-build was not disassembled), for the simulator of `docs/vendor-tool-simulator.md`:
+build was not disassembled), for the simulator of `docs/reference/vendor-tool-simulator.md`:
 
 - **Port access** is through the plain Windows serial calls (open by name `COMn`, port state,
   timeouts, wait for events, modem lines). The program does not use the USB chip maker's own
@@ -237,7 +237,7 @@ in transparent mode handles arbitration and acknowledgements on the TCP route.
   `EEAEPIANF` and `EEAEPICRC` are not in the table. *Inferred, not checked:* the second check then
   compares `0xff` with the program's copy of EEPROM `0x00`, which the Manufacturer tab does not
   read; whether the tab passes on a real boiler was not seen.
-- **Used by** the simulator for the vendor tool ([docs](../docs/vendor-tool-simulator.md)): it
+- **Used by** the simulator for the vendor tool ([docs](../docs/reference/vendor-tool-simulator.md)): it
   computes a check byte the state lacks.
 
 ### The boiler window's Statistic tab (R5 form, 2026-12-18)

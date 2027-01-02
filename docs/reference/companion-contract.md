@@ -172,7 +172,7 @@ underscore is that of the boiler. The names at `08` and at every address release
 - Conditional on another device's scan answer, so not to be counted as missing: `PowerDemand` of `ob`, `ga12`, `ga315` (a manager at `15`),
   `ka/Boiler3Status`, `ka/Boiler3Power` (a boiler at `38`), `ka/Boiler4Status`, `ka/Boiler4Power` (a boiler at `78`).
 - `fs4` to `fs8` list only the messages of a module where the scan finds one at their address. `fs2` and `fs3` do not: a module there gets every
-  message and every write of a room unit ([why](../evidence/room-unit-or-module.md)). A client offers no write on `fs2` or `fs3` where
+  message and every write of a room unit ([why](../../evidence/room-unit-or-module.md)). A client offers no write on `fs2` or `fs3` where
   `VersionMajor` of the circuit, read from the device, is 323 or 372 (modules 23.05 and 72.03; up to 4.7.0 only 372 was named here). 196 (96.22 and 96.33) and 327
   (27.26) are room units; other software is not on record. The software of the scan answer is no proof: ebusd may show that of the module at the address of a real room unit.
 - The reads of `ga306` go to `f6`: with a device other than the boiler there (`ka`, or a Kromschröder at `15`), not to be read.
@@ -267,7 +267,7 @@ messages of a module for software 23.xx and 67.xx at `1c`). A client that made a
   bit without a known meaning or a field the devices of the entry never fill (they always
   send the replacement value; from 0.5.10, `modulation` and `dhwsettemp` of the room units'
   `PowerDemand`; without a system manager, a unit that handles the hot water does fill `dhwsettemp` and
-  `action` (`ukn2` before 5.0.0), the others send `ff` there too; both stay skipped: [record](../evidence/ww-push-room-unit.md)). `compose: true` on the message means a field label needs the
+  `action` (`ukn2` before 5.0.0), the others send `ff` there too; both stay skipped: [record](../../evidence/ww-push-room-unit.md)). `compose: true` on the message means a field label needs the
   message label in front to be unique on the device ("Boiler 1 status" + "Flame");
   `compose: false` means the field label stands alone.
 - `guard: true` (the field `firstbyte` of the memory reads): the reading is valid only when
@@ -397,7 +397,7 @@ a message of kind `setting` or `program_slot`; the keys are the same.
 | `range_source` | with `min` / `max` / `step`: the document and page the range comes from |
 | `values` | (from 4.9.0) the entries that may be written, raw value to ebusd name, when they are fewer than the field's `values`: the choices of the device's panel. The field keeps every entry a read may show. Absent: every entry of the field may be written. Cases: `OperatingMode` of `fs1`, `fs3`, `em2` and `em3` (without `BoilerStandby`), `DHWLoadingPriority` of `ka` (without `Sliding`; the room units write all three entries), `OperatingMode` of `ka` (`Standby`, `HolidaySummer`, `HeatingProgram1`), `OutputMFA1Function` and `OutputVAFunction` of `ka` (without the neutralisation pump) |
 | `below`, `above` | (from 0.8.0) name of a sibling message on the same circuit whose current value dynamically bounds this setting (`below`: this setting must stay at or below the sibling's value; `above`: at or above). Pairs: `ModulationMax` / `ModulationMin` on `ka`; `RoomNormalTemp` / `RoomSetbackTemp` and `SupplyMaxTemp` / `SupplyMinTemp` on `em1`, `em2`, `em3`, `fs1`, `fs3` (and `RoomNormalTemp` `above: "RoomSetbackTemp"`, `SupplyMaxTemp` / `SupplyMinTemp` on `fs2`). From 4.9.0: `DHWSetbackTemp` below and `DHWMaxTemp` above `DHWSetpoint` on `ka`; `DHWSetbackTemp` below `DHWSetpoint`, `DHWMaxTemp` and `LegionellaSetpoint` above `DHWSetbackTemp` on `fs1` and `fs3`; on `em2` and `em3` `PumpSpeedMax` / `PumpSpeedMin`, `NormalSupplyTemp` above `SetbackSupplyTemp` and below `SupplyMaxTemp`, `SetbackSupplyTemp` above `SupplyMinTemp` and below `NormalSupplyTemp` |
-| `trial` | (from 4.13.0) the setting may be used for a write trial (`docs/design-field-checks.md`, tool 4): moved by one `step`, read back, then put back. `down`: `true` when it is only lowered. Only on `RoomNormalTemp`, `RoomSetbackTemp` and `DHWSetpoint` of the room units and heating modules (not `em1`, the system manager's own circuit), `risk` `comfort`. Absent: no trial is offered. It opens no write: the client applies every condition of a write, and keeps its own list of the three names |
+| `trial` | (from 4.13.0) the setting may be used for a write trial (`docs/archive/design-field-checks.md`, tool 4): moved by one `step`, read back, then put back. `down`: `true` when it is only lowered. Only on `RoomNormalTemp`, `RoomSetbackTemp` and `DHWSetpoint` of the room units and heating modules (not `em1`, the system manager's own circuit), `risk` `comfort`. Absent: no trial is offered. It opens no write: the client applies every condition of a write, and keeps its own list of the three names |
 
 Range and step are those of the field (`min`, `max`, `step`), or of the write conditions when
 the field has none. They bound a write, not a reading. For the settings that became writable in 4.9.0
@@ -580,7 +580,7 @@ prints for it and a label; the field names the lists its value is read in.
   the gas automats WTC-A from version 3.0) on `faultcode` of `AutomatFaultCode` and `number` of
   `FaultHistoryEntry1`–`6` on `ga315`, `ga12` and the same automats as boilers B to E. These messages are
   hypotheses: only a client granted `NOT_YET_CONFIRMED` sees them. No letter is known, so 15 is
-  `["W15", "F15"]`. Record: [wtc-a-fault-codes.md](../evidence/wtc-a-fault-codes.md).
+  `["W15", "F15"]`. Record: [wtc-a-fault-codes.md](../../evidence/wtc-a-fault-codes.md).
 - In the sidecar: `[vendor_code_lists.<id>]` (`scheme`, `label`, `source`, `evidence`,
   `status`, `entries`) and `[[vendor_code_list_use]]` (`circuits`, `messages`, `field`,
   `lists`, `by_boiler` (from 4.7.1, published as `boiler_code_lists`), `evidence`); the record is added to the message's `evidence`. The CSV is not
@@ -609,7 +609,7 @@ showed the label of the WTC-GB on every site. From 5.0.0 such a consumer shows t
 
 `scripts/metadata.py check` fails when a key is no device type, a value no list, one of them shares
 a number with a list that is no boiler's, or the record does not name them all. That a WTC-A or a WTC-OB number is passed on
-unchanged is inferred from the WTC-GB ([record](../evidence/vendor-codes.md), "The list by type of boiler").
+unchanged is inferred from the WTC-GB ([record](../../evidence/vendor-codes.md), "The list by type of boiler").
 
 ### Curves
 
@@ -617,7 +617,7 @@ From 3.0.1. A room unit computes the flow setpoint of its circuit from its heati
 settings. `curves` names, for each circuit whose computation is established, the formula it
 follows and the messages that hold its inputs. With it an interface can draw the curve, place
 the operating point on it and preview a change of slope or room setpoint. The record is
-[`evidence/heating-curve.md`](../evidence/heating-curve.md).
+[`evidence/heating-curve.md`](../../evidence/heating-curve.md).
 
 **`curve_formulas.<id>`**
 
@@ -817,7 +817,7 @@ rejects a file that has them.
 ## Questions
 
 `questions` (optional, from 4.12.0) is a short list of what an owner can settle by comparing a value with a
-display ([design](design-field-checks.md), tool 2). It is sorted by `priority` (1 first), then `id`, and absent when there is none.
+display ([design](../archive/design-field-checks.md), tool 2). It is sorted by `priority` (1 first), then `id`, and absent when there is none.
 
 | Key | |
 |---|---|
@@ -958,7 +958,7 @@ it backs a definition only through an evidence record that quotes it.
 
 ## Field check (issue form)
 
-The page *Checks* of the companion's panel compares one value at a time with the display ([design](design-field-checks.md),
+The page *Checks* of the companion's panel compares one value at a time with the display ([design](../archive/design-field-checks.md),
 tool 1) and links to `issues/new?template=field-check.yml&title=…&results=…&devices=…` on this repository.
 `.github/ISSUE_TEMPLATE/field-check.yml` is that form: its file name and the field ids `results` and `devices` are part of the
 link and stay (tests/test_issue_forms.py). The page takes what to compare from `hypothesis.compare` of the metadata, `level`

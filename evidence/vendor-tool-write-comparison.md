@@ -5,7 +5,7 @@
 What each Write-type button of the vendor's service tool (WCM-Diagnose 5.5.19) sends, read in its
 code, set against the write messages of release 3.8.0 and the bounds the bridge enforces
 (metadata asset 3.8.0, bridge 0.4.6 in add-on 0.5.1). Nothing was run: this is the input of the
-write batches of [docs/vendor-tool-write-tests.md](../docs/vendor-tool-write-tests.md), which
+write batches of [../docs/archive/sessions-2026-12/vendor-tool-write-tests.md](../docs/archive/sessions-2026-12/vendor-tool-write-tests.md), which
 check it on the simulator. Earlier simulator results:
 [vendor-tool-writes-room-unit.md](vendor-tool-writes-room-unit.md).
 

@@ -48,8 +48,8 @@ the gain for one exchange: what a panel shows at the same moment comes first.
 | 11 | room unit beside a solar controller | `SolarYieldDHW`, `SolarYieldDHWCondition` | parameter 611 | h531, h532 |
 
 The manufacturer settings of the WTC-A (h512 to h515) have no panel value: one read whose check byte fits settles the place, not the scales.
-Settled later the same day: h019, h020 and h421 ([record](../evidence/heating-run-readings-2026-12-25.md)).
+Settled later the same day: h019, h020 and h421 ([record](../../evidence/heating-run-readings-2026-12-25.md)).
 On the test installation: h010, h012, h021 and h026 to h028 wait for a state, h494 for a counter that is not 0.
 Corrected on 2026-12-27: h526 was already answered on this installation, 50 and 8 °C beside the manager's telegram, and is confirmed
-([record](../evidence/heat-demand.md)). h523 cannot be settled there: P34 is off on both boilers, so it needs a WTC-GB with P34 set (class X).
+([record](../../evidence/heat-demand.md)). h523 cannot be settled there: P34 is off on both boilers, so it needs a WTC-GB with P34 set (class X).
 

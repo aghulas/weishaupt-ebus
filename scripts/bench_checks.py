@@ -107,7 +107,7 @@ HIDDEN_ANSWER = "ERR: element not found"
 
 
 def hidden(m):
-    """The read line of message m is at the level no client is granted (docs/hypotheses.md)."""
+    """The read line of message m is at the level no client is granted (docs/reference/hypotheses.md)."""
     return m.get("levels", {}).get("r") == "NOT_YET_CONFIRMED"
 
 

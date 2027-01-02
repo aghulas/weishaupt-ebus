@@ -15,7 +15,7 @@ BENCH=1 scripts/integrate.sh                                          # the runs
 BENCH=full scripts/integrate.sh                                       # every run, on out/cfg
 ```
 
-The checks of `scripts/check.sh` have a result cache of their own, on the same rule (`docs/check.md`).
+The checks of `scripts/check.sh` have a result cache of their own, on the same rule (`docs/reference/check.md`).
 
 `scripts/release.sh` runs `scripts/bench.sh` on the English archive last, always the full bench;
 a failure there means the archives are not to be published (`BENCH=0` skips it, for a trial
@@ -322,7 +322,7 @@ Minimal changes per repository (for the main session to plan; nothing is changed
 
 - **Bridge upgrade.** Both upgrade scenarios fail on bridge 0.3.0 (main `44b73b8`): the state file
   an older version left beats the add-on option, and a retained `bridge/config/set` with writes on
-  is applied at the start (`docs/mqtt-contract.md` says clients publish it unretained; the bridge
+  is applied at the start (`docs/reference/mqtt-contract.md` says clients publish it unretained; the bridge
   does not refuse a retained one). They turn green with the bridge's write-guard fix, if it covers
   both paths.
 - **Home Assistant integration stage.** `pytest-homeassistant` in `~/dev/ha-weishaupt` already

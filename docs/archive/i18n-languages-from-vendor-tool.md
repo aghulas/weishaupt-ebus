@@ -2,12 +2,12 @@
 
 Read on 2026-12-19 from the code and form resources of the installer build 5.5.19 of the vendor
 diagnosis program (the build catalogued in
-[vendor-tool-window-catalogue.md](../evidence/vendor-tool-window-catalogue.md)). Purpose: choose
+[vendor-tool-window-catalogue.md](../../evidence/vendor-tool-window-catalogue.md)). Purpose: choose
 which languages to add to our metadata labels in v4.0.0, and know where the tool can serve as an
 index and a terminology check. We write our own labels; none of the tool's translated text is
 copied here or anywhere in the repository, and this note gives codes, structure and counts only.
 Each statement is marked **read** (code or resource read) or **inferred**, as in
-[i18n.md](i18n.md).
+[i18n.md](../reference/i18n.md).
 
 ## 1. Languages and how one is chosen
 
@@ -144,7 +144,7 @@ covers. No usage figures were measured.
 
 1. **de, German.**
    - It is the source language of the tool and of most vendor manuals.
-   - Stock ebusd serves only German or English from its default path ([i18n.md](i18n.md)).
+   - Stock ebusd serves only German or English from its default path ([i18n.md](../reference/i18n.md)).
    - Contributors write in it.
    - Check our terms first against upstream `src/de.yaml` of `ebusd-configuration` (3 006 keys):
      that file is the ebusd vocabulary and fits rule 2. Use the tool's German as a second check

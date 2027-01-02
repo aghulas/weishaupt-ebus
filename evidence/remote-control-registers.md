@@ -7,7 +7,7 @@ Which messages of the room-unit files `35.w.fs1` and `75.w.fs2` also fit a remot
 control's hypotheses in `35.w.fs1` and `75.w.fs2` of the configuration fork (from 4.0.0 on the
 condition that the scan answer gives hardware `0000`; up to 4.0.0-rc.3 in files of their own,
 keyed `HW0000`), and of the comparisons in
-[file-layout-proposal.md](../docs/file-layout-proposal.md). **Nothing was read on a remote
+[file-layout-proposal.md](../docs/design/file-layout-proposal.md). **Nothing was read on a remote
 control.** The register list is the vendor service tool's, not a bus read.
 
 ## How it was established

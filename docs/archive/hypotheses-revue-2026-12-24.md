@@ -11,15 +11,15 @@ collectées. Analyse seule : rien n'a été lu sur un bus, aucune définition ni
 | D | pas de donnée utile | 10 |
 
 **Mise à jour après la séance au simulateur du même jour**
-([relevé](../evidence/vendor-tool-dhw-settings-coding-2026-12-24.md)) : h423, h427, h430 et h434 passent de B à A. L'outil
+([relevé](../../evidence/vendor-tool-dhw-settings-coding-2026-12-24.md)) : h423, h427, h430 et h434 passent de B à A. L'outil
 a montré et envoyé les octets prévus pour les quatre réglages, et de vrais appareils avaient déjà répondu à ces registres. Le
 compte devient A 5, B 161. Réserves : aucune lecture réelle pour `fs4` (h423, h434) ; pour h423, l'outil n'a lu le
 registre 320 qu'au module, jamais à la télécommande. Les tableaux ci-dessous restent dans l'état d'avant la séance.
 
 **Depuis, le même jour :** h030, h423, h427, h430 et h434 sont confirmées
-([réglages du module](../evidence/module-hot-water-settings.md),
-[heure anti-légionelles](../evidence/legionella-start-time-room-units.md),
-[réglages constructeur](../evidence/boiler-manufacturer-settings.md)).
+([réglages du module](../../evidence/module-hot-water-settings.md),
+[heure anti-légionelles](../../evidence/legionella-start-time-room-units.md),
+[réglages constructeur](../../evidence/boiler-manufacturer-settings.md)).
 
 ## A. Confirmables maintenant
 
@@ -57,7 +57,7 @@ Ce sont des réglages. L'appareil réel a déjà répondu ; il manque la preuve 
 | h434 | `LegionellaStartTime` (P607) | `58 00` = 22:00 à `35`, `75`, `f5` | affichage et écriture d'une autre heure |
 
 Il faut une configuration simulée qui ouvre l'onglet eau chaude : celle du 23 décembre ne l'avait pas
-(`evidence/vendor-tool-settings-coding-2026-12-23.md`, « Not reached »). Séance préparée : `docs/vendor-tool-dhw-session.md`. Les réponses à `51`, `52` et `35`, et celles de
+(`evidence/vendor-tool-settings-coding-2026-12-23.md`, « Not reached »). Séance préparée : `docs/archive/sessions-2026-12/vendor-tool-dhw-session.md`. Les réponses à `51`, `52` et `35`, et celles de
 h423 partout, viennent de lectures groupées par quatre registres, forme déjà acceptée pour h424 à h426 et h431.
 
 ### Le propriétaire, sur sa propre installation (10)

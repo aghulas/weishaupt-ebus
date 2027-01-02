@@ -3,7 +3,7 @@
 ## What
 
 The vendor's service tool (WCM-Diagnose 5.5.19, the build with the Development menu) connected
-to `scripts/toolsim.py` ([doc](../docs/vendor-tool-simulator.md)) and was used on the simulated
+to `scripts/toolsim.py` ([doc](../docs/reference/vendor-tool-simulator.md)) and was used on the simulated
 installation of the profile `two-wtc-gb-manager-two-em`. Nothing in this session touched a real
 bus: the tool ran on a second Windows PC without an eBUS adapter, and the simulator opens no
 serial port. Nothing was written to a device. The operator's report and the simulator's log are

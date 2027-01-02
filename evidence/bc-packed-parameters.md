@@ -106,7 +106,7 @@ hot water release. The field is removed.
 ## The four requests on both boilers, 2026-12-24
 
 Read-only window through a stock ebusd 26.1 in place of the bridge
-([plan](../docs/ebusd-test-session-2026-12-24/README.md)): 8 messages, no write line, no `--enablehex`, no scan.
+([plan](../docs/archive/sessions-2026-12/ebusd-test-session-2026-12-24/README.md)): 8 messages, no write line, no `--enablehex`, no scan.
 Four rounds, 06:42:03 to 06:43:03, the same bytes in each. One read (`4f 12 47` at `18`, third round) got a NAK and
 was answered in the three others. No restart or fault of a boiler; bridge back with its ten circuits. The bytes
 are from the round-by-round record of the window; ebusd's own log lines of the answers were not kept.

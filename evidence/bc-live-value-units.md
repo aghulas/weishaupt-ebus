@@ -70,7 +70,7 @@ There is no display or manual figure for the set speed. Its unit rests on the ac
 
 `1/s`, as the comments of the field and the records already write it, and as the manual writes
 its speeds (`1/min`). The Weishaupt files use only symbols (`°C`, `K`, `%`, `h`, `min`, `s`),
-which `docs/i18n.md` leaves untranslated; `rps` (English) and `U/sec` (German, the unit of the
+which `docs/reference/i18n.md` leaves untranslated; `rps` (English) and `U/sec` (German, the unit of the
 older `speed` template of `src/wolf/_templates.tsp`) are words of one language and were not
 taken. `µA` is written with the micro sign (U+00B5), as in the records.
 

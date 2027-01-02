@@ -202,14 +202,14 @@ recorded the same day.
    5); the valves are not.
 4. Done (owner's decision of 2026-12-22, 4.1.0): the seven counter registers of "Panel-paired
    answers" are defined as alternate paths at the ebusd user level `service`
-   ([hypotheses.md](../docs/hypotheses.md), "Alternate paths"): `ob/BurnerStartsRemainder`
+   ([hypotheses.md](../docs/reference/hypotheses.md), "Alternate paths"): `ob/BurnerStartsRemainder`
    (`8c 7c 0c`), `BurnerStartsThousands` (`d0 7d 0c`), `BurnerHoursRemainder` (`34 7e 0c`),
    `BurnerHoursThousands` (`68 7f 0c`), `OilConsumptionThousands` (`36 d0 0e`),
    `OilConsumptionRemainder` (`6a d1 0e`), `BurnerServiceHours` (`0a bc 02`), one register
    each, with the fixtures of the table. `OperatingStatistics1` and `2` stay the public path.
    The read of both registers of a pair in one telegram (the grouped `50 22` read), which no
    boiler automat was ever asked, is a hypothesis (owner, 2026-12-22): h436 to h438, batch 7 of
-   [hypotheses.md](../docs/hypotheses.md), leaning on these single reads. **Confirmed on
+   [hypotheses.md](../docs/reference/hypotheses.md), leaning on these single reads. **Confirmed on
    2026-12-23** by the reads above: `ob/BurnerStartsPair`, `BurnerHoursPair` and
    `OilConsumptionPair` are alternate paths at the level `service`, each reading the whole
    counter of its twin as the sum of two fields.

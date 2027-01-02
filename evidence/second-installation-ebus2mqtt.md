@@ -177,13 +177,13 @@ outside temperatures. Three things differ or stay open:
 
 **Who sends it.** There `f1` broadcasts without a system manager on the bus; their catalogue
 calls `f1` the burner control. Here the slave side of `f1`, `f6`, identifies with the software of
-the system manager (`docs/ebus-protocol.md`, section 1), and `broadcast-kastatus.md` calls `f1`
+the system manager (`docs/reference/ebus-protocol.md`, section 1), and `broadcast-kastatus.md` calls `f1`
 "the master address of the system manager's cascade function". Both fit one reading: `f1` / `f6`
 is the address of the heat generation manager, held by the boiler itself when it is alone and by
 the system manager when there is one. That is an inference; their repository has no
 identification answer of `f6`. For the naming: the message name `KaStatus` and its comment
 ("boiler status broadcast by the WTC") stand for both installations; the sentence of
-`broadcast-kastatus.md` and the row of `docs/ebus-protocol.md` that tie `f1` to the system
+`broadcast-kastatus.md` and the row of `docs/reference/ebus-protocol.md` that tie `f1` to the system
 manager describe this installation only.
 
 ## 4. Heat demand `05 07` from `30` to `f1`
@@ -207,7 +207,7 @@ No value could be compared.
 | the five `50 00` IDs of `wtca-eeprom.csv` (`df b2 1b` … `ab 62 4b 02 44 02 37`) | script | equal; they are the IDs of our `InstallerParameters1`–`5` |
 
 The write of 17:40 was acknowledged by their room unit and not taken from `31`; they write the
-room unit only as `ff`. Same rule as here (`docs/ebus-protocol.md`, "The source address
+room unit only as `ff`. Same rule as here (`docs/reference/ebus-protocol.md`, "The source address
 decides"). They tested one register (the normal room temperature); that the program windows need
 `ff` there is their extension, not a test. Here the program windows are taken from `31`.
 
@@ -311,7 +311,7 @@ values a room unit sends here (`bb`, `ff` in the second and eighth bytes).
 **Memory read.** Request `31 08 50 00 03 df b2 1b`, answer `0d 00 82 51 51 99 83 3c 46 60 14 ff
 04 00`: first byte `00`, then 12 bytes of EEPROM from `0x1b`. The requests `e3 b2 27`, `f7 b2 33`
 and `fb b2 3f` were answered too. The four check bytes are those of the routine of
-`docs/ebus-protocol.md` (section 3) over the two bytes that follow.
+`docs/reference/ebus-protocol.md` (section 3) over the two bytes that follow.
 
 | Address | WTC 25-A | Reading there | WTC-GB here (`bc-installer-parameters.md`) |
 |---|---|---|---|
@@ -327,7 +327,7 @@ CRC-8 that folds the byte in before shifting gives) and got no answer (read time
 isolated the cause. If it is the check byte, the automat of a WTC 25-A checks it on a `50 00`
 read, where the system manager, room units and heating modules here take a `50 23` with a wrong
 one (`write-methods.md`). One attempt, not repeated: an indication for open question 2 of
-`docs/ebus-protocol.md`, not an answer.
+`docs/reference/ebus-protocol.md`, not an answer.
 
 ### The three other memory blocks (given 2026-12-18)
 
@@ -417,7 +417,7 @@ times a day, so a later read of `0x17` may show another value.
 Definitions from these values (3.6.0): P41 gets `InstallerParameters4`, request `a7 02 1f` (one
 byte, `BI0_6`; bits 6 and 7, P40 and P21, unnamed), so that `InstallerParameters` keeps its fields;
 P31 gets `InstallerParameters0`, request `23 32 17` (four bytes from `0x17`). Both check bytes by
-`docs/ebus-protocol.md`, section 3, which gives `df`, `e3`, `f7`, `fb` for the four requests
+`docs/reference/ebus-protocol.md`, section 3, which gives `df`, `e3`, `f7`, `fb` for the four requests
 above. Neither request was among his, so neither has been seen answered. P36 and P37 were left
 out of 3.6.0: their scale (0.390625 per step, plus 0.39) cannot be written with ebusd's integer
 divisors (read from 3.7.0, below).
@@ -429,7 +429,7 @@ exists.
 display values stay those above.
 
 **P36 and P37 (3.7.0).** Read by `InstallerParameters5`, request `98 22 1c` (three bytes from
-`0x1c`, check byte by [ebus-protocol.md](../docs/ebus-protocol.md), section 3), a message of its
+`0x1c`, check byte by [ebus-protocol.md](../docs/reference/ebus-protocol.md), section 3), a message of its
 own so that `InstallerParameters` keeps its fields; `0x1d` (A11 by the vendor table) is left
 out. They take the value list of `ga12` ([vendor-tool-against-new-data.md](vendor-tool-against-new-data.md),
 section 7), which names each raw value by its whole percent where the panel sets it. A third
@@ -458,7 +458,7 @@ is not taken" for a `50 23` from `31`.
   `circpump` (a burner demand for them); `fluegastemp` shows `ff` on both installations and has
   no reading behind it; the phase list lacks 19.
 - `PowerDemand` of `35.w.fs1`, `75.w.fs2`, `f5.w.fs3`: the comment names the cascade manager as
-  receiver; `f1` exists without one. The same for the row of `f1` in `docs/ebus-protocol.md`
+  receiver; `f1` exists without one. The same for the row of `f1` in `docs/reference/ebus-protocol.md`
   and the paragraph on the source address in `broadcast-kastatus.md`.
 - `InstallerParameters1`–`5` of `08.w.bc1` / `18.w.bc2`: the request is accepted by a WTC 25-A
   but the bytes mean something else there (`0x20` / `0x21` pump rating). The notice should say
@@ -476,7 +476,7 @@ device but not defined in `35.w.fs1`.
 
 **For a read-only probe here, once the adapter is back** (nothing is written; one request, then
 compare, stop at the first refusal or odd answer, as for the memory areas in
-`docs/ebus-protocol.md`, section 6):
+`docs/reference/ebus-protocol.md`, section 6):
 
 1. `50 03` on both automats. There is no Weishaupt check byte in this service; the last byte
    below is the eBUS telegram CRC for source `31`, which ebusd adds itself
@@ -504,7 +504,7 @@ compare, stop at the first refusal or odd answer, as for the memory areas in
 4. `KaStatus` over a burner start: byte 1 (a phase above 9) and bit `02` of byte 3 against the
    burner state.
 5. With the same visit, the display looks for the vendor codes still open, items 7 to 11 of
-   `docs/owner-checklist-room-units.md` (items 8 to 11 with a bus read at the same minute).
+   `docs/sessions/owner-checklist-room-units.md` (items 8 to 11 with a bus read at the same minute).
 
 ## Date
 

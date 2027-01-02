@@ -131,7 +131,7 @@ Read only, after 4.5.0. A setting a message of the same file already reads is no
 On the profile `wtc25a-0315-wrsol`, with the whole EEPROM `0x00` to `0xdf` of the WTC 25-A of
 [second-installation-ebus2mqtt.md](second-installation-ebus2mqtt.md) (section 7): the first set is that boiler's own block, check byte `dd` as
 recorded; sets B and C are those above. The values for the real block were written down before the run
-([W5](../docs/vendor-tool-wtc-a-fb-session.md)). **All were shown as predicted**, and B and C as in the table above:
+([W5](../docs/archive/sessions-2026-12/vendor-tool-wtc-a-fb-session.md)). **All were shown as predicted**, and B and C as in the table above:
 
 | Setting | Shown | Setting | Shown | Setting | Shown | Setting | Shown |
 |---|---|---|---|---|---|---|---|

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/aghulas/weishaupt-ebus/schemas/fixtures.schema.json",
   "title": "Weishaupt ebusd definitions fixtures (schema 2)",
-  "description": "Captured bus telegrams and ebusd-verified decoded values released beside the CSV archives. Contract: docs/companion-contract.md.",
+  "description": "Captured bus telegrams and ebusd-verified decoded values released beside the CSV archives. Contract: docs/reference/companion-contract.md.",
   "type": "object",
   "required": ["schema", "definitions", "verified", "coverage", "readings"],
   "additionalProperties": false,

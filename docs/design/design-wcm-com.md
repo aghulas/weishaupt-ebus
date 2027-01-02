@@ -1,6 +1,6 @@
 # Design: the WCM-COM gateway, replaced or alongside
 
-Facts and their classes are in [evidence/wcm-com.md](../evidence/wcm-com.md); this file draws
+Facts and their classes are in [evidence/wcm-com.md](../../evidence/wcm-com.md); this file draws
 the consequences for the Home Assistant stack: the bridge Weishaupt2MQTT, the add-on that bundles
 ebusd, the definitions and the bridge, and the integration `aghulas/ha-weishaupt`. Nothing here
 is implemented. Each proposal names its repository; none changes a definition.
@@ -58,11 +58,11 @@ Replacement gaps, ranked:
    WCM-COM writes `0x0112` to the room unit's master address in the 9-byte form, and each of the
    seven values was read back at the slave (evidence, section 3). *Since 2026-12-27:* two
    room units and two heating modules took the write from ebusd in our 4-byte form to the slave,
-   from `ff` ([first](../evidence/write-tests-2026-12-27.md) and
-   [second session](../evidence/write-tests-2-2026-12-27.md)), and the definitions write it. From
+   from `ff` ([first](../../evidence/write-tests-2026-12-27.md) and
+   [second session](../../evidence/write-tests-2-2026-12-27.md)), and the definitions write it. From
    `31` it was not tried. What is missing is in the bridge and the integration. Standby and back
    clears the years of the unit's holiday dates
-   ([contract](companion-contract.md)).
+   ([contract](../reference/companion-contract.md)).
    A select would also need the mode a third-party HTTP integration of the WCM-COM offers as
    "as the system manager" (follow the central unit), which has no value in our list (1, 3, 4, 5,
    11–13): its value needs a read on a unit set that way.
@@ -92,7 +92,7 @@ master (the WCM-COM is not one, 83279304 p. 24).
 What helps, observed offline: **its reads feed ebusd for free.** A WCM-COM read at a room unit's
 slave address is decoded by ebusd as our message (`received read fs2 RoomNormalTemp QQ=ff`), the
 cache is updated, and ebusd's poller skips a message updated within the poll interval
-(`docs/ebusd-extension-spec.md`). So the WCM-COM does not double the read load for what both
+(`docs/reference/ebusd-extension-spec.md`). So the WCM-COM does not double the read load for what both
 read, and its page reads after its own writes shorten risk 2.
 
 ### Detecting a WCM-COM
@@ -112,7 +112,7 @@ read, and its page reads after its own writes shorten risk 2.
    classify the telegrams not sent by ebusd: the 9-byte room-unit write (WCM-COM), other traffic
    from `ff` (vendor device), other masters. Publish in `bridge/info`:
    `foreign_masters: [{"address": "ff", "kind": "wcm-com" | "vendor-tool-or-gateway" | "unknown", "last_seen": …}]`
-   (an addition to `weishaupt/bridge/info` in `docs/mqtt-contract.md`).
+   (an addition to `weishaupt/bridge/info` in `docs/reference/mqtt-contract.md`).
 2. *Refresh after a foreign write.* When a WCM-COM write to master `70` of register `0x0005` is
    seen, map the target master to the room unit's slave (`70` → `75`, + 5) and the register to our
    message (`fs2` `RoomNormalTemp`), and read it at once (`read -f`). HA shows the WCM-COM's
@@ -158,7 +158,7 @@ for it would need the master-address target (`70`), which is not a slave our fil
 ### Bench
 
 No WCM-COM profile: neither its identification answer nor the identification of the WTC-60 or the
-WTC-OB 18-B behind it is on record, and a profile needs both (`docs/bench.md`). The
+WTC-OB 18-B behind it is on record, and a profile needs both (`docs/reference/bench.md`). The
 captures that would allow one, from an installation with a WCM-COM, read only:
 
 1. the scan answers (`07 04`) of the boiler, the room units and the WCM-COM's slave address;

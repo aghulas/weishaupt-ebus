@@ -4,7 +4,7 @@
 
 The third read-only register window through a stock ebusd on the installation's bus: **16 reads, all
 answered**. The choice of the reads, and what was left out, is in
-[the session's plan](../docs/ebusd-test-session-2026-12-23/README.md). With it, every register the
+[the session's plan](../docs/archive/sessions-2026-12/ebusd-test-session-2026-12-23/README.md). With it, every register the
 vendor tool's windows ask at this installation's addresses has an answer on record; the only memory
 fields left are those of the boiler's Manufacturer tab (RAM `0x2f`–`0x45`), left out on purpose.
 
@@ -19,7 +19,7 @@ eBUSd add-on, stock image).
 
 ## How it was established
 
-- **Files.** `docs/ebusd-test-session-2026-12-23/probe/`, SHA-256 compared after the copy; ebusd's log:
+- **Files.** `docs/archive/sessions-2026-12/ebusd-test-session-2026-12-23/probe/`, SHA-256 compared after the copy; ebusd's log:
   16 messages, 16 poll, 0 update. No write line, no `--enablehex`, no `--scanconfig`.
 - **Window.** 11:18:12 to 11:22:13, five full rounds and part of a sixth. The bridge was stopped for
   4 min 26 s.

@@ -28,7 +28,7 @@ For every profile under bench/profiles/ (or the ones given) and every run of it,
 The runs of every build given go to one pool of worker processes (--jobs, BENCH_JOBS). A run whose
 key (CSV tree, profile, fixtures, ebusd build, bench code) passed before is reported as cached and
 not run again (scripts/bench_cache.py; --no-cache, BENCH_CACHE=0); with --select affected, a run
-that no CSV file changed since its last pass can reach is skipped. docs/bench.md, "Speed".
+that no CSV file changed since its last pass can reach is skipped. docs/reference/bench.md, "Speed".
 
 Exit 1 when a check fails. Nothing is sent to a real bus: the adapter is simulated, on the
 loopback interface; ebusd runs in a container that sees only it.
@@ -366,7 +366,7 @@ def scan_miss_retryable(bad):
 
 
 # The ebusd user levels the check runs grant (--accesslevel): service, the level of the alternate
-# paths (docs/hypotheses.md), whose fixtures the reads cover. Not NOT_YET_CONFIRMED (no fixture)
+# paths (docs/reference/hypotheses.md), whose fixtures the reads cover. Not NOT_YET_CONFIRMED (no fixture)
 # nor install (write lines, not read here); `find -l *` sees every level anyway.
 READ_LEVELS = "service"
 

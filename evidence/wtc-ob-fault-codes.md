@@ -14,7 +14,7 @@ number means on the oil automat, from the vendor's installation manual. It is us
 `FaultHistoryEntry13`, `FaultHistoryEntry14`, `FaultHistoryEntry15`, `FaultHistoryEntry16`.
 The CSV does not change: `number` stays a number in ebusd and MQTT, as `number` of the gas
 boilers' `FaultHistorySlot1` … `6` with `wtc-gb-faults` ([vendor-codes.md](vendor-codes.md),
-lot 3; format: `docs/companion-contract.md`, "Code lists").
+lot 3; format: `docs/reference/companion-contract.md`, "Code lists").
 
 No bus was read for this record and nothing was written to a boiler.
 

@@ -10,7 +10,7 @@ The two logs of the first comment have not been opened: what is said of the firs
 ## What
 
 WW-Push is the key of the room unit that heats the hot water once outside its programme. The manuals, as read in
-[vendor-documentation.md](../docs/vendor-documentation.md), section 10: offered while the hot water runs in reduced mode, it starts one load up to the normal setpoint and runs the
+[vendor-documentation.md](../docs/reference/vendor-documentation.md), section 10: offered while the hot water runs in reduced mode, it starts one load up to the normal setpoint and runs the
 circulation pump (user manual 83277704, p. 10); the run time of the pump is P609, 30 s to 20 min, factory 3 min (83277504, p. 94).
 
 | Message | Request or telegram | What this record shows |

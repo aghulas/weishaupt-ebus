@@ -49,7 +49,7 @@ and p. 40, register list per device). No other vendor document read gives addres
 - `f1` is given for the system manager and the solar controller only. A master `f1` without
   either (the second installation of section 1) is not explained by the manual.
 - The gateway's `00` is the address of our participant `00` / `05`
-  ([master-00-slave-05.md](../evidence/master-00-slave-05.md)). On the same page the manual
+  ([master-00-slave-05.md](../../evidence/master-00-slave-05.md)). On the same page the manual
   asks for a free bus address when the vendor's service tool is connected, and says that the
   older remote control WCM-FB and the network gateway WCM-COM cannot be connected (in context,
   together with the gateway; p. 8).
@@ -370,7 +370,7 @@ here except where noted.
   Not seen in the captures of this installation, where no gateway is fitted.
 - **`50 0a`** (boiler status, block 1): sent by the boiler every 30 s, a fixed cycle (p. 52).
   Here the broadcast form comes from `f1` and the boilers send theirs to `10`
-  ([broadcast-kastatus.md](../evidence/broadcast-kastatus.md)).
+  ([broadcast-kastatus.md](../../evidence/broadcast-kastatus.md)).
 
 Bus load measured on 2026-11-20: about 13 % of the bus time; ebusd takes 2 to 3 %
 (`out/bus-load-2026-11-20.md`, not versioned).

@@ -237,7 +237,7 @@ Not reachable through the bridge, because each needs a telegram that no definiti
 - **Fault-log entries 1 to 9** are not a raw-read matter: they need the selector write.
 
 Why the bridge cannot: its ebusd is started bound to the loopback of the add-on, without
-`--enablehex`, and the bridge exposes decoded messages only (`docs/mqtt-contract.md`,
+`--enablehex`, and the bridge exposes decoded messages only (`docs/reference/mqtt-contract.md`,
 principle 2). The stock ebusd add-on that served such reads until 2026-11-25 is no longer
 installed.
 

@@ -1,6 +1,6 @@
 # Plan archive (2026-11 – 2026-12-01)
 
-Historical roadmap and milestone notes archived from [plan.md](plan.md).
+Historical roadmap and milestone notes archived from [plan.md](../plan.md).
 
 ## Roadmap (2026-11-27)
 
@@ -24,14 +24,14 @@ comment; not pushed, not released). What is open is listed under
    cold read as for 0.6.x. In progress; publishing on the owner's word.
 3. **Beyond one installation.** Work the captures of `ha-weishaupt#1` when they come; compare with
    what `ebus2mqtt` established on a WTC 15-A/25-A. *Compared offline 2026-11-27
-   ([record](../evidence/second-installation-ebus2mqtt.md)): its published room-unit registers,
+   ([record](../../evidence/second-installation-ebus2mqtt.md)): its published room-unit registers,
    63 program windows, status broadcast and check bytes decode with our definitions to its own
    values, one register differs in meaning, and it questions three names of `KaStatus` and the
    "cascade manager" wording around `f1`. Third-party data: no definition added or changed.
    Open: the read-only probe listed at the end of the record (`50 03` on both automats, the
    operating mode `12 01` and the clock registers on `35`), once the adapter is back.*
    *Wording corrected the same day on the owner's word, nothing else: `f1` / `f6` described as
-   held by the system manager here and seen without one elsewhere (`docs/ebus-protocol.md`,
+   held by the system manager here and seen without one elsewhere (`docs/reference/ebus-protocol.md`,
    `evidence/broadcast-kastatus.md`); two known limits in the notice (`InstallerParameters1`–`5`
    established on a WTC-GB, room-unit registers and programs compared on a second
    installation); the comment of `PowerDemand` of the three room units and its French key on
@@ -45,7 +45,7 @@ comment; not pushed, not released). What is open is listed under
    `weishaupt` (`c47596b`), so `--scanconfig` loads them only for automats scanned with software
    `1104`; another software gets `08..hc` at `08`, no file at `18`. Same 1 099 messages and CSV
    contents, circuits `bc1` / `bc2`; the metadata changes only in `circuits[].file`
-   ([record](../evidence/bc-automat-software.md)). `scripts/integrate.sh` green. Draft in
+   ([record](../../evidence/bc-automat-software.md)). `scripts/integrate.sh` green. Draft in
    `CHANGELOG.md` and the notice. Waits for the owner: version (1.4.0 proposed, 1.3.3 possible)
    and release; then the bridge rebuild (`DEFS_VERSION`) and the metadata copies of the
    companion and the bridge follow by their own sessions, no code change needed there. A scan
@@ -53,7 +53,7 @@ comment; not pushed, not released). What is open is listed under
    resolve `fills` to unavailable messages (`--checkconfig` error), a candidate fix for
    `aghulas/ebusd` (`MessageMap::resolveFills`).*
    *Which automat software shares that layout (2026-11-27, vendor tables, static analysis,
-   [record](../evidence/automat-firmware-tables.md)):* the tool picks `WH<major software>928` for
+   [record](../../evidence/automat-firmware-tables.md)):* the tool picks `WH<major software>928` for
    every hardware-5 automat, so all 11.xx use `WH11928`; `WH10928` differs only in three live
    bytes of `Operation` / `FanOperation`; 00–02.xx and 9x.xx also in `FaultCounters1`–`2` and
    two temperatures. The WTC 25-A gets `0003362`; its third-party block decodes in range there
@@ -86,14 +86,14 @@ comment; not pushed, not released). What is open is listed under
    the proposal branches of the ebusd fork.
 
 7. **Vendor codes in the metadata (study, 2026-11-27).** Proposal in
-   [design-vendor-codes.md](design-vendor-codes.md): an optional `vendor_codes` list (code, numbering
+   [design-vendor-codes.md](../design/design-vendor-codes.md): an optional `vendor_codes` list (code, numbering
    scheme, source) on messages and fields under schema 1; lot 1 covers 136 messages from existing
    records, lot 2 needs a manual pass and one look at a room-unit display. *Lot 1 approved by the
    owner on 2026-11-27 with the six choices of section 7, and prepared locally the same day, not
    released:* contract section "Vendor codes", `vendor_schemes` / `vendor_codes` /
    `open.vendor_codes` in `schemas/metadata.schema.json` (schema 1), the checks and the output in
    `scripts/metadata.py` with `tests/test_vendor_codes.py`, the record
-   [vendor-codes.md](../evidence/vendor-codes.md) (manual pages re-read: 83258404 pp. 65–67,
+   [vendor-codes.md](../../evidence/vendor-codes.md) (manual pages re-read: 83258404 pp. 65–67,
    83277504 pp. 31–39, 83251704 pp. 46–51), and the data on `weishaupt` (`metadata: vendor codes,
    lot 1`): 164 codes on 136 messages (44 fields), 141 messages open (34 circuit pairs, 107 of
    lot 2). `scripts/integrate.sh` green, `scripts/release.sh 1.4.0` built locally, nothing
@@ -107,31 +107,31 @@ comment; not pushed, not released). What is open is listed under
    circuit pairs, 10 `display`, 1 `mismatch`: `ka/DHWLoadingPriority`, where the manual's 571 is
    another register), 16 messages with no number in any menu no longer listed open; two new
    sidecar reasons in `scripts/metadata.py`. Record: "Codes of lot 2" of
-   [vendor-codes.md](../evidence/vendor-codes.md). `scripts/integrate.sh` green (1 099 / 687,
+   [vendor-codes.md](../../evidence/vendor-codes.md). `scripts/integrate.sh` green (1 099 / 687,
    vendor codes on 213 messages, 48 open), `scripts/release.sh 1.4.1` built locally, nothing
    published; draft "Unreleased (1.4.1 proposed)" in `CHANGELOG.md`. Release on the owner's
    word. What remains needs the displays, with the adapter up: items 7 to 11 of
-   [owner-checklist-room-units.md](owner-checklist-room-units.md).
+   [owner-checklist-room-units.md](../sessions/owner-checklist-room-units.md).
 8. **Vendor documentation survey (2026-11-27).** Inventory of the partner portal and what each
    document unlocks, with seven follow-up tasks in order (program selector value list,
    `KaStatus` bits, phase sources, fault codes for lot 3, address table, WTC 25-A ranges,
-   scheme notes): [vendor-documentation.md](vendor-documentation.md). No definition changed.
+   scheme notes): [vendor-documentation.md](../reference/vendor-documentation.md). No definition changed.
    *Tasks 1, 3, 5, 6, 7 done on 2026-11-27, prepared locally, nothing pushed:* on `weishaupt`
    `OperatingMode` (`12 01`, read only) on `fs1`–`fs3`, `em2`, `em3` with the gateway's value
    list, five messages open for P111 (`display`), and the source of phase 9 in the comments
-   (WTC-OB only); records [operating-mode.md](../evidence/operating-mode.md),
-   [broadcast-kastatus.md](../evidence/broadcast-kastatus.md), address classes and cyclic
-   telegrams in [ebus-protocol.md](ebus-protocol.md), WTC 15-A … 32-A ranges in
-   [automat-firmware-tables.md](../evidence/automat-firmware-tables.md) (section 5), scheme
-   notes in [vendor-codes.md](../evidence/vendor-codes.md). `scripts/integrate.sh` green
+   (WTC-OB only); records [operating-mode.md](../../evidence/operating-mode.md),
+   [broadcast-kastatus.md](../../evidence/broadcast-kastatus.md), address classes and cyclic
+   telegrams in [ebus-protocol.md](../reference/ebus-protocol.md), WTC 15-A … 32-A ranges in
+   [automat-firmware-tables.md](../../evidence/automat-firmware-tables.md) (section 5), scheme
+   notes in [vendor-codes.md](../../evidence/vendor-codes.md). `scripts/integrate.sh` green
    (1 104 messages, 692 in metadata, 53 open vendor codes). Labels accepted by the owner
    (2026-11-28); notice and `CHANGELOG.md` written for 1.5.0, `scripts/release.sh 1.5.0` built
    locally; *released in `weishaupt-1.5.0` (2026-11-28).* On site, with the adapter: item 12 of
-   [owner-checklist-room-units.md](owner-checklist-room-units.md) (a unit in standby or setback
+   [owner-checklist-room-units.md](../sessions/owner-checklist-room-units.md) (a unit in standby or setback
    reads 1 or 4) confirms the value list's tie to `12 01`. Left: tasks 2 and 4.
    *Task 4 (vendor codes, lot 3: fault codes) prepared locally on 2026-11-28, nothing pushed:*
-   design in section 8 of [design-vendor-codes.md](design-vendor-codes.md), record "Codes of
-   lot 3" of [vendor-codes.md](../evidence/vendor-codes.md) (83251704 1/2025-01 pp. 84–87,
+   design in section 8 of [design-vendor-codes.md](../design/design-vendor-codes.md), record "Codes of
+   lot 3" of [vendor-codes.md](../../evidence/vendor-codes.md) (83251704 1/2025-01 pp. 84–87,
    83258404 pp. 110, 119, 83277504 pp. 53, 106–108, addenda 83172004 p. 4). Metadata only: two
    code lists, `wtc-gb-faults` (44 numbers, W / F 11–89) and `wcm-faults` (36, 130–202), on 17
    fields (`number` of the boilers' six history slots, `ErrorCode` of `em1` and `fs1`–`fs3`,
@@ -139,7 +139,7 @@ comment; not pushed, not released). What is open is listed under
    `vendor_code_lists` and `code_lists` (schema 1, compatible), checks and
    `tests/test_code_lists.py`. CSV unchanged. `scripts/integrate.sh` green (1 104 / 692, code
    lists on 17 fields). 80 labels accepted by the owner (2026-11-28,
-   [terms.md](../evidence/terms.md), "Labels of the fault codes"). *Released in `weishaupt-1.6.0`
+   [terms.md](../../evidence/terms.md), "Labels of the fault codes"). *Released in `weishaupt-1.6.0`
    (2026-11-28).* Left open: what `ErrorDevice` and `ErrorType` mean (one fault on
    the bus), the phase byte of the status broadcast. Left: task 2.
 
@@ -148,7 +148,7 @@ comment; not pushed, not released). What is open is listed under
 The adapter was back at 17:06 after a power cycle by the owner (off the network since
 2026-11-27 04:20 while powered: lost the wireless link and did not rejoin; its watchdog,
 action 0, does not cover that). Display readings against the bus, nothing written:
-[record](../evidence/on-site-displays-2026-11-29.md).
+[record](../../evidence/on-site-displays-2026-11-29.md).
 
 - *Closed:* checklist items 7 (circuit pairs: 42x–430 own circuit, 46x–470 second circuit),
   10 (i 23 = actual fan speed, bus value in 1/s), 11 (`ConfigStatus` 76), 8 for circuits 1 and 2
@@ -159,7 +159,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
 - *Landed on `weishaupt`, local, not pushed (2026-11-29; release on the owner's word):* three
   commits, `scripts/integrate.sh` green (1 104 messages, 692 in metadata, 1 034 fixture
   readings). (1) Metadata: 27 vendor codes read on the displays, `open.vendor_codes` 53 → 24
-  ([record](../evidence/vendor-codes.md), "Codes of the display pass"). (2) `FanOperation`:
+  ([record](../../evidence/vendor-codes.md), "Codes of the display pass"). (2) `FanOperation`:
   the actual speed is in 1/s, i23 shows six times it (comments, `src/fr.yaml`). (3) `H1Status`
   on while the contact is closed, and room-unit `PowerDemand` status `0x55` = standby
   (comments). Draft entry in `CHANGELOG.md` ("Unreleased").
@@ -181,13 +181,13 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   hot-water load started on the manager's display: a local function, no telegram to imitate;
   the hot-water setpoint of its `05 07` goes from the reduced to the normal value, and the
   last status bit of `KaStatus` is the hot-water load (task 2 of
-  `docs/vendor-documentation.md`). Room-unit `PowerDemand` status: the vendor tool shows it
+  `docs/reference/vendor-documentation.md`). Room-unit `PowerDemand` status: the vendor tool shows it
   as "Release HC" / "Release DHW" (85: heating not released; 187: both). Reset key of a
   boiler in standby: nothing on the bus. Boiler 2 off for 2.5 min: no fault raised by the
   manager, back in 2 s. Whole installation off for 50 s: every device back within 20 s of
   the signal, clock kept.
 - *Vendor tool pass (18:27–18:50, display only):* about 150 registers paired with its tabs,
-  [record](../evidence/service-tool-pass-2026-11-29.md); candidates and what stays ambiguous
+  [record](../../evidence/service-tool-pass-2026-11-29.md); candidates and what stays ambiguous
   are in its "Result". Its remark on the boiler parameters is superseded by section 13 of the
   on-site record.
 - *Landed on `weishaupt`, local, not pushed (2026-11-29, own session; release on the owner's
@@ -293,7 +293,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
 - *Prepared 2026-12-02, by pull request, not released (owner's decision of the day):* units on
   six boiler fields, `µA` on `Operation.ionisation`, `1/s` on `FanOperation.fanspeedset` and
   `fanspeedactual`, `bc1` and `bc2` (branch `boiler-units` of the configuration fork, one
-  commit on `weishaupt`; [record](../evidence/bc-live-value-units.md)). Unit column only: no
+  commit on `weishaupt`; [record](../../evidence/bc-live-value-units.md)). Unit column only: no
   divisor, type or value changes. `scripts/integrate.sh` green. Draft under "Unreleased
   (2.2.0 proposed)" in `CHANGELOG.md`. Then, by their own sessions: the bridge add-on
   (`DEFS_VERSION`) and the companion's metadata file move together with the CSV (a unit
@@ -308,7 +308,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   vendor tool read raw 6 and 16, so the factor 15 holds at three more points; raw 0 chosen in the
   tool is taken and returned by the single-circuit unit, then restored to 45. The manual gives
   "Arrêt" below 00:15 (83277504 p. 80, P503) and the owner states that 0 and "Arrêt" are the same
-  setting. [Record](../evidence/switchonruntime-quarter-hours.md). No definition changed by the
+  setting. [Record](../../evidence/switchonruntime-quarter-hours.md). No definition changed by the
   session itself.
 - *Done locally (2026-12-01), not pushed, not released:* the comment of `SwitchOnRuntime` on
   `fs1`, `fs2`, `fs3` and its French translation end with "0 = off" / "0 = arrêt" (`bf8da53` on
@@ -324,7 +324,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   (a write, owner's test; *done the same day, see below*);
   `ErrorDevice` / `ErrorType` (need a fault on the bus); the `KaStatus` names and its phase byte.
 - *Reads through the bridge (2026-12-01, 09:39 to 10:35 and 11:11 to 12:30, no write, no raw read;
-  [record](../evidence/bridge-reads-2026-12-01.md)):* `OperatingMode` reads 11 on `fs1`–`fs3`
+  [record](../../evidence/bridge-reads-2026-12-01.md)):* `OperatingMode` reads 11 on `fs1`–`fs3`
   and 12 on `em2`, `em3` (10:00), as recorded, and `em3` is refreshed again; no other value, so
   the tie to the gateway's mode register still rests on 11. `KaStatus` from `f1` is the
   manager's status here, not a boiler's: phase 0 and load not available with boiler 1 firing,
@@ -333,17 +333,17 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   `burnerstatus` is off on the idle boiler and on on the firing one (the doubt of the second
   installation is not reproduced); `burnerstatus` / `fan` / `circpump` are not separated by
   these reads (no burner start or stop in either window; collection stopped on the owner's
-  word): settled by [boiler-status-demand-bits.md](../evidence/boiler-status-demand-bits.md).
+  word): settled by [boiler-status-demand-bits.md](../../evidence/boiler-status-demand-bits.md).
   Fault logs: the bridge gives entry 0 only (code 0 everywhere, nothing new since 2026-11-20);
   191 and 181 sit behind the selector write, so `ErrorDevice` / `ErrorType` stay open, with a
   candidate reading by origin (type 3 room unit, 9 manager, 10 boiler; device 0 manager, 1
   boiler). Raw read: not possible through the bridge; the smallest way (bridge stopped ten minutes,
   stock ebusd with `--enablehex` from the workbench) is described in the record and was used
-  the same morning ([raw-probe-2026-12-01.md](../evidence/raw-probe-2026-12-01.md)). No
+  the same morning ([raw-probe-2026-12-01.md](../../evidence/raw-probe-2026-12-01.md)). No
   definition changed. Seen in passing: `counters[].count` is `null` in `bc1/faults` and
   `bc2/faults` while `FaultCounters1`–`7` hold the counts (for the bridge's session).
 - *Service-tool tests on site (2026-12-01, 11:26 to 11:37;
-  [record](../evidence/service-tool-control-variation-decouple-max.md)):* `ControlVariation` on
+  [record](../../evidence/service-tool-control-variation-decouple-max.md)):* `ControlVariation` on
   `f5`: 2 is "outside and room", 3 is "room" (the tool's list is in the order of the values;
   each set in the tool, returned by the unit, then 1 restored and read). `DeCoupleMaxTemp`: 77.5
   taken and returned, 78.0 restored and read, so 78.0 is the upper bound. No definition changed.
@@ -383,7 +383,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   fault number, `50 09` from the room units, register `09 01`. Next: records for the check byte
   and for the two status bits, then the owner decides what enters `weishaupt`.
 - *Record for the check byte of the boilers' parameter block (2026-12-01, offline, no definition
-  changed; [record](../evidence/bc-parameter-block-check-byte.md)):* EEPROM `0x51` follows from
+  changed; [record](../../evidence/bc-parameter-block-check-byte.md)):* EEPROM `0x51` follows from
   `0x1b`–`0x50` by the rule written in the record, in all 13 recorded reads of the block (5
   different contents); only the start `0x1b` and the constant `0x21` fit. Not verified: other
   software, what the automat does with a wrong byte, any write. Waits for the owner: a comment
@@ -397,10 +397,10 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   recomputes the byte from the five recorded answers of each boiler and fails on a mismatch
   (2 blocks checked today), with unit tests for a good, a corrupted and an incomplete block.
   `scripts/integrate.sh` green, 64 unit tests pass. Draft under "Unreleased" in `CHANGELOG.md`.
-  Wording accepted by the owner on 2026-12-01 ([terms](../evidence/terms.md), last section).
+  Wording accepted by the owner on 2026-12-01 ([terms](../../evidence/terms.md), last section).
   Waits for the owner: push, version and release from the main session.
 - *Record for the two status bits of the boilers (2026-12-01, offline, no definition changed;
-  [record](../evidence/boiler-status-demand-bits.md)):* bits `02` (`burnerstatus`) and `20`
+  [record](../../evidence/boiler-status-demand-bits.md)):* bits `02` (`burnerstatus`) and `20`
   (`fan`) of the third status byte of `Boiler1Status` / `Boiler2Status` equal the manager's
   demand in 57 095 and 57 109 of 57 119 telegrams of ten days; the 24 exceptions are 22 sent
   within a second of a change and 2 after a gap in the log. Both are on with the burner off
@@ -415,7 +415,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   CSV lines; the three metadata entries name the record) and a known limit in
   `docs/release-readme.md`. `scripts/integrate.sh` green on `18d9250`. Draft under "Unreleased"
   in `CHANGELOG.md`. Comments and labels accepted by the owner on 2026-12-01
-  ([terms](../evidence/terms.md), last section); the labels "Power request taken" / "Power
+  ([terms](../../evidence/terms.md), last section); the labels "Power request taken" / "Power
   requested" replace "Burner" / "Fan" in the metadata (`f8d9a57`, `scripts/integrate.sh` green).
   Waits for the owner: push, version and release from the main session; whether `18d9250` is
   folded into `bdec4cd` before the push. Open, read only:
@@ -432,7 +432,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
 
 - *Raw read probe done (2026-12-01, 10:35, owner's word):* the bridge add-on stopped for 44 s, a
   stock ebusd with `hex` from the workbench host, reads only
-  ([record](../evidence/raw-probe-2026-12-01.md)). `50 03` is refused (NAK) by both automats:
+  ([record](../../evidence/raw-probe-2026-12-01.md)). `50 03` is refused (NAK) by both automats:
   closed, not a service of the WTC-GB. The room unit holds its own date and time in registers
   290 to 294; 306 (`32 01`) reads 1; 81, 373, 466, 1497 hold no value here. No definition
   changed. Candidates for a compatible release, on the owner's word: the five clock registers
@@ -523,14 +523,14 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   diverter bits fit the request reading of `boiler-status-demand-bits.md`), and four read-only
   checks proposed. What comes back goes into a record of its own, marked as third-party data.
   *2026-12-14:* the owner asks where P12, P33, P35, P36, P42–P45 live.
-  [oil-series-vendor-table.md](../evidence/oil-series-vendor-table.md) (vendor files only): the
+  [oil-series-vendor-table.md](../../evidence/oil-series-vendor-table.md) (vendor files only): the
   oil form of the tool serves P33, P36, P37, P39, P62, P63, P77, P78 as `50 22` registers
   (`0x1003`, `0x1033`, `0x1034`, …); P12, P42–P45 and the rest are an EEPROM block whose address
   for software 05.xx cannot be told (no `WH05370` table). Three register reads (P33, P36, P37) with
   their expected factory answers posted on the issue the same day; what comes back goes into a
   record of its own, marked as third-party data.
   *2026-12-14, later:* the answers of 09:23 / 09:25 UTC are in
-  [wtc-ob-third-party-reads.md](../evidence/wtc-ob-third-party-reads.md) (third-party data):
+  [wtc-ob-third-party-reads.md](../../evidence/wtc-ob-third-party-reads.md) (third-party data):
   `0x000d` = flow (i30, a week, median difference 0.0), `0x0016` = return (59.0 against 58.1 °C
   on the pipe), `0x0199` / `0x019a` / `0x0286` answer `32 f0` / `00 80` / `70 fe`; in `50 0a`
   byte 3, bit `02` = H1 release only, `40` / `80` = diverter, `20` never set. No raw answer of the
@@ -565,14 +565,14 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   symbols, addresses, entry format and the i19 / i22 / i48 registers not worked out yet, to be
   posted there. The 11:18 offer to write an `08.w.bc1.SW0520` themself got no explicit answer on
   naming (circuit `bc1` cannot be used, see above; the file is `08.w.ob.HW5103`) or metadata.
-  *Static answer (2026-12-14, vendor files only):* [wtc-ob-history-statistics.md](../evidence/wtc-ob-history-statistics.md):
+  *Static answer (2026-12-14, vendor files only):* [wtc-ob-history-statistics.md](../../evidence/wtc-ob-history-statistics.md):
   history 16 × 16 bytes at EEPROM `0x1bc`, pointer (entry number) at `0x2bc`, code bit 7 = F on
   the oil form (opposite to the gas automat); one counter per W and per F, W12 at `0x356`;
   statistics `0x336`–`0x351` (i48 likely `0x340`, from meaning); the oil form reads i19 / i22 from
   XRAM, so no `50 22` number for them comes from the tool. Read-only `50 00` reads proposed for
   the owner (statistics first, as a check of the layout on 05.20); reply drafted, not posted.
   The static answer was posted on the issue the same day.
-  *XRAM addressing traced (2026-12-16, vendor files only):* [wtc-ob-xram-reads.md](../evidence/wtc-ob-xram-reads.md):
+  *XRAM addressing traced (2026-12-16, vendor files only):* [wtc-ob-xram-reads.md](../../evidence/wtc-ob-xram-reads.md):
   the tool sends an oil XRAM byte outside page `0xe0` (`XRAM_PAGE_DEFAULT` of `WH04370`) with a
   `06 <high>` page item, area 3; one read-only request proposed for the owner,
   `50 00` `4e 06 e3 63 16` (flow, flue gas, return, combustion air, water pocket, i19, i16),
@@ -597,13 +597,13 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   locally, publishing by the main session). Name `PumpLoad` and label "Heating pump rating
   (i22)" accepted by the owner the same day (« Oui, accepte-les »).
   *Raw answers (reporter, 2026-12-14 13:39 UTC), recorded and defined:* transcribed into
-  [wtc-ob-third-party-reads.md](../evidence/wtc-ob-third-party-reads.md), section "Raw answers"
+  [wtc-ob-third-party-reads.md](../../evidence/wtc-ob-third-party-reads.md), section "Raw answers"
   (third-party data): flow / return raw (`0x0016` = i36 exactly), the eight oil-form registers
   raw (burner off, same values), two raw `50 0a` (decoded by `KaStatus`; the "running" one has
   phase 3, load 99 and no flame bit, time not given), P12 = 1 on the panel (single boiler; still
   one value, stays undefined), and the `50 00` reads of the statistics, F12 / W12 counters,
   pointer and history entry 5: all match the panel, entry 5 byte for byte, W12 reads `0c`
-  (bit 7 clear = W). [wtc-ob-history-statistics.md](../evidence/wtc-ob-history-statistics.md)
+  (bit 7 clear = W). [wtc-ob-history-statistics.md](../../evidence/wtc-ob-history-statistics.md)
   notes the layout as confirmed on 05.20 by that read. Fixtures: the two `KaStatus` telegrams in
   `fixtures.toml` (1054 readings); 16 `ob` readings added to `fixtures-pending.toml` (20 with
   the four parameter reads), checked against the branch with ebusd (all decode as recorded).
@@ -616,7 +616,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   by `scripts/i18n-patterns.py`) and metadata (pointer `base = 1, step = 1`). `scripts/integrate.sh`
   passes on `wtc-ob-first-file` (1184 messages, de / fr 606 / 606), on each of its three
   commits, and on `weishaupt`. The 16 `FaultHistoryEntryNValues` are in no family (16 loose
-  entries beside the grouped history), and `docs/companion-contract.md` describes `pointer` for
+  entries beside the grouped history), and `docs/reference/companion-contract.md` describes `pointer` for
   `bc1` / `bc2` only: both to settle before the branch lands. Two more reads proposed in the
   history record (F22 / W22 counters, a timed `50 0a` series through one burner run).
   *Done (2026-12-14, owner's word):* labels of the statistics and history accepted as proposed
@@ -827,7 +827,7 @@ action 0, does not cover that). Display readings against the bus, nothing writte
   (read-only checks here, questions to their authors, a WRSol file under `tem/`, a file for the
   WTC 25-A automat 3.15) wait for the owner.
 - *Third-party reads of a WTC 25-A with automat 3.15 (2026-12-16):* scan, `50 22` reads and a boiler
-  status from `aghulas/weishaupt-ebus#8`, in [wtc25a-sw0315-third-party-reads.md](../evidence/wtc25a-sw0315-third-party-reads.md).
+  status from `aghulas/weishaupt-ebus#8`, in [wtc25a-sw0315-third-party-reads.md](../../evidence/wtc25a-sw0315-third-party-reads.md).
   Third-party data: confirms existing definitions, adds none. The failed boiler reads came from
   `ebusctl hex -n` and prove nothing about the automat.
 

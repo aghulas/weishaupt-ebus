@@ -10,11 +10,11 @@
 #
 # Beside the archives: weishaupt-metadata-<version>.json, generated from metadata/weishaupt.toml
 # of the integration branch and the compiled CSV of every language (scripts/metadata.py, format
-# in docs/companion-contract.md); weishaupt-fixtures-<version>.json, the readings of
+# in docs/reference/companion-contract.md); weishaupt-fixtures-<version>.json, the readings of
 # evidence/fixtures.toml, each decoded by ebusd on the same CSV (scripts/fixtures.py);
 # sha256sums-<version>.txt, the checksums of all of them.
 #
-# Last, the test bench (scripts/bench.sh, docs/bench.md) runs the installations of bench/profiles/
+# Last, the test bench (scripts/bench.sh, docs/reference/bench.md) runs the installations of bench/profiles/
 # end to end on the English archive, with stock ebusd and the fork's build: a failure means the
 # archives are not to be published. Always the full bench; a run that passed on the same CSV tree
 # (BENCH=full scripts/integrate.sh before) is reported as cached, BENCH_CACHE=0 runs it again.

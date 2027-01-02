@@ -13,7 +13,7 @@ answer a precise question in a few minutes, and the answer arrives in a form an 
 | Exists | Where |
 |---|---|
 | A fixed list of reads, sent once, with raw bytes and a prefilled GitHub form; nothing is sent by the integration | `report.py`, `report_core.py`, `installation-report.yml` |
-| Every hypothesis in the metadata, with what to compare, at which level of the panel, and for which devices | `hypothesis` in the metadata ([contract](companion-contract.md), "Hypotheses") |
+| Every hypothesis in the metadata, with what to compare, at which level of the panel, and for which devices | `hypothesis` in the metadata ([contract](../reference/companion-contract.md), "Hypotheses") |
 | Each hypothesis read once with its bytes, when the option for experimental reads is on | `hypotheses.collect` of the bridge |
 | Settings snapshots and their comparison | `panel_snapshots.py`, `snapshots.ts` |
 | Guarded writes with read-back and journal; values put back after a side effect; a repair that names the value to set by hand | `writer.py`, `guard.py`, `put_back.py` |
@@ -55,7 +55,7 @@ Verdict: same means less than one unit of the last digit typed away (typed `41` 
 result is then *to be compared by hand*, `not comparable` in the text, with what was typed and what was read. It is no proof, and it does not close a question.
 
 **A match can prove little.** The page marks as weak, and the report says why: a value of 0, "no value", and a value list seen in one state only
-(a second state is needed, [hypotheses.md](hypotheses.md)). It then offers to come back once the value has changed.
+(a second state is needed, [hypotheses.md](../reference/hypotheses.md)). It then offers to come back once the value has changed.
 
 What the bridge needs: the key `check` of `bridge/config/set`, with the names of at most ten messages of the loaded definitions. It answers, per message, with an entry of the form of `hypotheses.entries`
 (telegram, answer, decoded, time). `refresh` does not do: it returns no bytes. Without a bridge, the integration reads through its own connection to ebusd as the report does. Hypotheses need the experimental reads, as today; when they are

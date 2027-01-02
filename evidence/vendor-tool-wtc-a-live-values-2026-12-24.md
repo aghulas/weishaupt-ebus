@@ -9,7 +9,7 @@ moment its name suggests.
 ## How
 
 - A simulated 03.15 at `08` and a 12.00 at `18`, scanned together (a pair never seen). The process values refresh by themselves.
-- Steps and expected values: W7 of [the session plan](../docs/vendor-tool-wtc-a-fb-session.md), written before the run. 17 bits, each with its
+- Steps and expected values: W7 of [the session plan](../docs/archive/sessions-2026-12/vendor-tool-wtc-a-fb-session.md), written before the run. 17 bits, each with its
   own on/off pattern over five steps, so an indicator names its bit. Two values for each temperature, one negative outside. Then
   16 steps with the seven state bits one at a time.
 - The tool read all these bytes in all 14 steps of the first part and wrote nothing.

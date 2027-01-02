@@ -162,7 +162,7 @@ def assemble(side, msgs, resolved, langs):
         if key in vmsg:
             o["vendor_codes"] = vmsg[key]
         o["fields"] = fields
-        if "alternate" in e:  # level service: kept out of `messages` (docs/companion-contract.md)
+        if "alternate" in e:  # level service: kept out of `messages` (docs/reference/companion-contract.md)
             a = e["alternate"]
             o["level"] = hy.SERVICE
             o["alternate"] = {"message": hy.twin_of(m, r), "part": a["part"]}

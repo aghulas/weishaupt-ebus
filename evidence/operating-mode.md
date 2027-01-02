@@ -69,7 +69,7 @@ for its mode register. That `12 01` is that register is inferred: the meaning of
 while its gateway showed "Programm-3", which fits the list; it is third-party data and is not
 the evidence of this definition. **One read on site confirms the tie**: a unit set to standby
 or reduced by its operator should read 1 or 4 (item 12 of
-[owner-checklist-room-units.md](../docs/owner-checklist-room-units.md)).
+[owner-checklist-room-units.md](../docs/sessions/owner-checklist-room-units.md)).
 
 **Vendor code.** The room unit's user level has P111 "Mode Fct Chauf" in menu "Réglage#1"
 (83277504, edition 3/2012-10, p. 32); the screen of the second circuit's heating function also

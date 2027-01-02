@@ -2,7 +2,7 @@
 
 `scripts/check.sh` checks the definitions (7 steps); `scripts/integrate.sh` runs it on a clean
 worktree of the integration branch (`out/integration`, `METADATA=required`) and optionally the
-test bench (`docs/bench.md`); `scripts/release.sh` runs `integrate.sh` before it builds anything.
+test bench (`docs/reference/bench.md`); `scripts/release.sh` runs `integrate.sh` before it builds anything.
 What each step checks is in the header of `check.sh`. This page is about how they run.
 
 ```sh

@@ -47,7 +47,7 @@
 # NOT_YET_CONFIRMED, and a line with that level only on such an entry; the level install only on
 # a write line of a setting of risk class regulation; the level service only on every line of an
 # alternate path, a read-only message whose entry names its public twin (`alternate`)
-# (scripts/hypotheses.py, docs/hypotheses.md). The records are always checked.
+# (scripts/hypotheses.py, docs/reference/hypotheses.md). The records are always checked.
 #
 # Plain load (step 5, local only): every set of lot files a scan loads together is loaded without
 # --checkconfig, which skips ebusd's duplicate check (scripts/fixtures.py load).
@@ -59,7 +59,7 @@
 # CHECKCONFIG=actions there is no local ebusd: the structure is checked, single registers are
 # decoded by the script, and the output says the readings were not decoded by ebusd. Every
 # `@example` of the lot folder must be one of the readings (--examples): the decorator is not
-# emitted, so this is what keeps it a copy of recorded bytes (docs/typespec-decorators.md).
+# emitted, so this is what keeps it a copy of recorded bytes (docs/reference/typespec-decorators.md).
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

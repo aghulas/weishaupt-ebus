@@ -1,5 +1,5 @@
 """Unit tests for the questions of the field checks (scripts/meta/questions.py, schemas/metadata.schema.json,
-docs/design-field-checks.md, tool 2)."""
+docs/archive/design-field-checks.md, tool 2)."""
 import json
 import os
 import subprocess

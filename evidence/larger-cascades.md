@@ -47,7 +47,7 @@ from three agreeing sources:
   [vendor-software-analysis.md](vendor-software-analysis.md), "How the program picks the form");
 - every master of the test site answers as a slave at its master address plus 5: `03` / `08`,
   `13` / `18`, `10` / `15`, `f1` / `f6`, `30` / `35`, `70` / `75`, `f0` / `f5`
-  ([docs/ebus-protocol.md](../docs/ebus-protocol.md), section 1);
+  ([../docs/reference/ebus-protocol.md](../docs/reference/ebus-protocol.md), section 1);
 - ebusd pairs them the same way (`getSlaveAddress` in `src/lib/ebus/symbol.cpp`: a master's slave
   address is the master plus 5), which is how it sends a read to a boiler at `38`.
 
@@ -71,7 +71,7 @@ from `70` and `f0` ([em-hcmode.md](em-hcmode.md), [heating-modules-reads.md](hea
 a second installation (third-party scan posted on `aghulas/weishaupt-ebus#8`, 2026-12-16) has a
 WCM-EM answering at `53` (`MF=Kromschroeder;ID=W ;SW=2305`), next to one at `51`
 ([discoveries](../docs/discoveries.md), 2026-12-16). Circuit 1 is the system manager's own
-direct circuit (`50`, [docs/ebus-protocol.md](../docs/ebus-protocol.md), section 1).
+direct circuit (`50`, [../docs/reference/ebus-protocol.md](../docs/reference/ebus-protocol.md), section 1).
 
 A third installation is described in a public firmware repository: a WTC-60 with three heating
 circuits, each with a WCM-FS and a WCM-EM 2.1, and a WCM-COM, the modules at `51`, `52`, `53`, and

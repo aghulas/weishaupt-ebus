@@ -2,7 +2,7 @@
 
 ## What
 
-The campaign of [docs/vendor-tool-simulator-campaign-2026-12.md](../docs/vendor-tool-simulator-campaign-2026-12.md),
+The campaign of [../docs/archive/sessions-2026-12/vendor-tool-simulator-campaign-2026-12.md](../docs/archive/sessions-2026-12/vendor-tool-simulator-campaign-2026-12.md),
 run on 2026-12-22 from 12:34 to 13:38: the vendor's service tool (WCM-Diagnose 5.5.19, build `b`)
 against `scripts/toolsim.py` on the profile `two-wtc-gb-manager-two-em` (the installation). Steps
 C0–C8 ran; C9 (a foreign master `ff`) was skipped. It checks, on the tool itself, the write paths

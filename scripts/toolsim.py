@@ -8,7 +8,7 @@ to as if to its own adapter.
                        [--tree <release CSV tree>] [--no-cyclic]
                        [--step-port 63155]
 
-The tool (docs/vendor-tool-simulator.md) reaches the simulator by TCP, its connection type
+The tool (docs/reference/vendor-tool-simulator.md) reaches the simulator by TCP, its connection type
 "Mobile": it connects to the host name `cocopc`, port 63154, and runs its adapter handshake.
 The simulator stays silent until the request that switches the adapter to transparent mode,
 answers it, then starts the bus and plays the adapter for the tool's send frames.
@@ -122,7 +122,7 @@ def eeprom_check(data):
 
 
 def wcrc(data):
-    """Weishaupt checksum (docs/ebus-protocol.md, section 3) of the bytes that follow it."""
+    """Weishaupt checksum (docs/reference/ebus-protocol.md, section 3) of the bytes that follow it."""
     if not data:
         return 0
     c = data[0]

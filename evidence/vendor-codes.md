@@ -7,8 +7,8 @@ label. The vendor manuals and the controller displays name the same value by a n
 parameter 535 on the system manager, P112 on a room unit, P31 or i35 on a boiler. This record
 is the source (rule 3) of the vendor codes of the metadata sidecar (`metadata/weishaupt.toml`,
 tables `[vendor_schemes]`, `[[vendor_code]]` and `[[vendor_open]]` on the `weishaupt` branch of
-the configuration fork), lots 1 and 2 of the study `docs/design-vendor-codes.md`, decided by
-the owner on 2026-11-27. Format in `docs/companion-contract.md`, "Vendor codes".
+the configuration fork), lots 1 and 2 of the study `docs/design/design-vendor-codes.md`, decided by
+the owner on 2026-11-27. Format in `docs/reference/companion-contract.md`, "Vendor codes".
 
 Lot 1: **136 messages**, 44 of their fields among them, **164 codes**:
 
@@ -64,7 +64,7 @@ case and spaces (owner's decision 4). A module has no display: its values are se
 on the room unit, so modules and room units share one scheme.
 
 **Other editions (survey of the vendor's portal, 2026-11-27,
-[vendor-documentation.md](../docs/vendor-documentation.md), sections 1 and 3).**
+[vendor-documentation.md](../docs/reference/vendor-documentation.md), sections 1 and 3).**
 
 - `wcm-ka-3` also holds for a **WCM-KA 2.0**: in its manual (83258405, 03/2009) the four numbers
   checked have the same meaning as in the 3.0 manual: 513 *Conf WCM-KA* (p. 63), 535 *Modul Min*
@@ -395,7 +395,7 @@ The study listed these as covered by a manual menu. The full menu tables of the 
 ## Codes of lot 3 (fault codes)
 
 Prepared 2026-11-28 from the manuals, through the vendor's partner portal (read only), French
-editions; no bus was read for it. Design: `docs/design-vendor-codes.md`, "Lot 3". Two code
+editions; no bus was read for it. Design: `docs/design/design-vendor-codes.md`, "Lot 3". Two code
 lists in the metadata, `wtc-gb-faults` (scheme `wtc-gb`, whose spelling widens to the letters
 W and F) and `wcm-faults` (new scheme `wcm`), and the fields that carry a fault number. Labels
 are our own words, accepted by the owner on 2026-11-28 (`terms.md`, "Labels of the fault codes");
@@ -559,7 +559,7 @@ The two WCM fields, `ErrorCode` and `ErrorStatus` (`value`), hold the number of 
 ### WTC-A: codes that moved between automat generations
 
 The WTC 15-A … 32-A (83053005 pp. 55–58) uses the same W / F 11–89 space with partly other
-meanings (section 4 of `docs/vendor-documentation.md`), and its sensor codes moved between automat
+meanings (section 4 of `docs/reference/vendor-documentation.md`), and its sensor codes moved between automat
 generations. Three editions of the addendum 83172004 give the old and the new table (1/2006 p. 4,
 1/2012 p. 4, 1/2014-10 p. 7; the last one prints the versions):
 

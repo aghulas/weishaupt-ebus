@@ -1,24 +1,25 @@
 # Documentation index
 
-- **Pilotage (racine de `docs/`)**
-  - [plan.md](plan.md) — état courant des dépôts, chantiers ouverts, conventions
-  - [discoveries.md](discoveries.md) — découvertes terrain non encore intégrées
-  - [upstream-checklist.md](upstream-checklist.md) — critères d'entrée dans le fork et en PR amont
-  - [upstream-topics.md](upstream-topics.md) — branches PR prêtes pour l'amont
-  - [release-readme.md](release-readme.md) — modèle de notice de release (lu par `scripts/release.sh` et `scripts/settings-table.py`)
-  - [outside-commits.txt](outside-commits.txt) — commits tiers acceptés sous leur auteur (lu par `scripts/check.sh`)
-- **Spécifications & références (`reference/`)**
-  - [ebus-protocol.md](reference/ebus-protocol.md) — protocole Weishaupt / Kromschröder sur eBUS
-  - [companion-contract.md](reference/companion-contract.md) — contrat JSON des métadonnées et fixtures
-  - [mqtt-contract.md](reference/mqtt-contract.md) — contrat MQTT de `weishaupt2mqtt`
-  - [ebusd-extension-spec.md](reference/ebusd-extension-spec.md) — spécification des extensions ebusd (`[WCRC]`, lectures composées)
-  - [typespec-decorators.md](reference/typespec-decorators.md) — décorateurs `ebus-typespec`
-  - [hypotheses.md](reference/hypotheses.md) — gestion des hypothèses (`NOT_YET_CONFIRMED`) et chemins alternatifs (`service`)
-  - [i18n.md](reference/i18n.md) — traductions hors anglais
-  - [bench.md](reference/bench.md) — banc de test multi-installations
-  - [check.md](reference/check.md) — fonctionnement de `check.sh` et `integrate.sh`
-  - [vendor-documentation.md](reference/vendor-documentation.md) — inventaire des notices constructeur
-  - [vendor-tool-simulator.md](reference/vendor-tool-simulator.md) — simulateur pour l'outil service constructeur
-- **Notes de conception actives (`design/`)** : `design-register-layer.md`, `design-vendor-codes.md`, `design-wcm-com.md`, `file-layout-proposal.md`.
-- **Prochaines sessions (`sessions/`)** : `next-service-tool-session.md`, `owner-checklist-room-units.md`, `ebusd-test-session-next/`.
-- **Archives (`archive/`)** : historiques (`changelog-2026.md`, `plan-archive-*.md`), notes terminées (`major-5.0.0.md`, `design-field-checks.md`) et sessions passées (`sessions-2026-12/`).
+- **Steering (root of `docs/`)**
+  - [plan.md](plan.md) — current state of the repositories, open items, conventions
+  - [discoveries.md](discoveries.md) — findings from the field not yet in the definitions
+  - [upstream-checklist.md](upstream-checklist.md) — what a change must satisfy before it enters the fork or is proposed upstream
+  - [upstream-topics.md](upstream-topics.md) — pull request branches ready for upstream
+  - [release-readme.md](release-readme.md) — template of the release notice (read by `scripts/release.sh` and `scripts/settings-table.py`)
+  - [outside-commits.txt](outside-commits.txt) — outside commits accepted under their author (read by `scripts/check.sh`)
+- **Specifications and references (`reference/`)**
+  - [ebus-protocol.md](reference/ebus-protocol.md) — the Weishaupt / Kromschröder protocol on eBUS
+  - [companion-contract.md](reference/companion-contract.md) — JSON contract of the metadata and the fixtures
+  - [mqtt-contract.md](reference/mqtt-contract.md) — MQTT contract of `weishaupt2mqtt`
+  - [ebusd-extension-spec.md](reference/ebusd-extension-spec.md) — specification of the ebusd extensions (`[WCRC]`, composite reads)
+  - [typespec-decorators.md](reference/typespec-decorators.md) — `ebus-typespec` decorators
+  - [hypotheses.md](reference/hypotheses.md) — hypotheses (`NOT_YET_CONFIRMED`) and alternate paths (`service`)
+  - [i18n.md](reference/i18n.md) — translations
+  - [bench.md](reference/bench.md) — test bench on several installations
+  - [check.md](reference/check.md) — how `check.sh` and `integrate.sh` work
+  - [vendor-documentation.md](reference/vendor-documentation.md) — inventory of the vendor's manuals
+  - [vendor-tool-simulator.md](reference/vendor-tool-simulator.md) — simulator for the vendor's service tool
+- **Active design notes (`design/`)**: `design-register-layer.md`, `design-vendor-codes.md`, `design-wcm-com.md`, `file-layout-proposal.md`.
+- **Next sessions (`sessions/`)**: `next-service-tool-session.md`, `owner-checklist-room-units.md`, `ebusd-test-session-next/`.
+- **Archives (`archive/`)**: histories (`changelog-2026.md`, `plan-archive-*.md`), finished notes (`major-5.0.0.md`, `design-field-checks.md`) and past sessions (`sessions-2026-12/`).
+- **Moved pages**: `changelog-2026.md`, `major-5.0.0.md` and `ebusd-extension-spec.md` at the root only point to their new place, for the release notes that link to them.
