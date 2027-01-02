@@ -1,0 +1,52 @@
+# bc1, bc2 — sixteen settings of a WTC-GB written in its memory, on a simulated bus, 2027-01-02
+
+## What
+
+`SupplyMaxTemp` (P31), `SupplyMinTemp` (P30), `SpecialLevelTemp` (P18), `OutsideTempCorrection` (P20), `ServiceInterval` (P70), `PumpLoadMin` (P44), `PumpLoadMax` (P45), `PumpControlInterval` (P49), `FlowReturnDiffTemp` (P48), `PumpContinuous` (P40), `PumpRunOnHeating` (P41), `DHWSwitchDiff` (P51), `DHWBoostTemp` (P50), `PumpLoadDHW` (P46), `PumpRunOnDHW` (P42) and `PumpControlMode` (P43) get the telegram a real boiler took for P32 ([record](bc-p32-memory-write-2027-01-01.md)): one byte of the block and the check byte of the block, `50 01`, area 2.
+
+**No real boiler was written with any of them.** The metadata says so: `proof` `family` (that of `SupplySwitchDiff`), `open` `not-tried`.
+
+## What each part rests on
+
+| Part | Source |
+|---|---|
+| Telegram, area, check byte in the same telegram, answer `50 02` | P32 on a real WTC-GB 11.04 |
+| Byte and coding of each setting | [bc-installer-parameters.md](bc-installer-parameters.md), [bc-packed-parameters.md](bc-packed-parameters.md), [bc-packed-parameters-simulator-2026-12-24.md](bc-packed-parameters-simulator-2026-12-24.md) (P20 negative, P43) |
+| Check byte after a change of another setting | P41 = 2 gives `51` and P49 = 6 gives `c7`: computed here, and read on 2026-11-29 after the same changes at the panel of the boiler ([record](bc-parameter-block-check-byte.md)) |
+| Limits | manual 83251704, pp. 46 to 49, and the checks of the vendor tool before a write ([record](vendor-tool-simulator-2026-12-22.md)) |
+
+## The telegrams
+
+To `13`, source `ff`, on the block of the boiler at `18`. The simulated automat checks the CRC, stores the bytes and answers `50 02`.
+
+| Setting | Byte | From, to | There | Back |
+|---|---|---|---|---|
+| P18 | `22` | 60, 59 | `13 50 01 07 b7 02 22 3b 02 51 f3` | `13 50 01 07 b4 02 22 3c 02 51 c8` |
+| P20 | `23` | 0, -1 | `13 50 01 07 39 02 23 ff 02 51 91` | `13 50 01 07 50 02 23 00 02 51 c8` |
+| P30 | `1c` | 8, 9 | `13 50 01 07 37 02 1c 09 02 51 07` | `13 50 01 07 f0 02 1c 08 02 51 c8` |
+| P31 | `1b` | 80, 79 | `13 50 01 07 1d 02 1b 4f 02 51 71` | `13 50 01 07 5c 02 1b 50 02 51 c8` |
+| P40 | `38` | off, on | `13 50 01 07 28 02 38 81 02 51 f4` | `13 50 01 07 38 02 38 01 02 51 c8` |
+| P41 | `38` | 1, 2 | `13 50 01 07 b9 02 38 02 02 51 51` | `13 50 01 07 38 02 38 01 02 51 c8` |
+| P42 | `41` | 3, 4 | `13 50 01 07 24 02 41 04 02 51 b4` | `13 50 01 07 60 02 41 03 02 51 c8` |
+| P43 | `4b` | PlateHeatExchanger, BurnerRating | `13 50 01 07 db 02 4b 02 02 51 b3` | `13 50 01 07 34 02 4b c2 02 51 c8` |
+| P44 | `31` | 50, 49 | `13 50 01 07 80 02 31 31 02 51 8c` | `13 50 01 07 dc 02 31 32 02 51 c8` |
+| P45 | `32` | 100, 99 | `13 50 01 07 5e 02 32 63 02 51 92` | `13 50 01 07 3c 02 32 64 02 51 c8` |
+| P46 | `40` | 100, 99 | `13 50 01 07 24 02 40 63 02 51 30` | `13 50 01 07 e4 02 40 64 02 51 c8` |
+| P48 | `35` | 20, 19 | `13 50 01 07 f7 02 35 13 02 51 8b` | `13 50 01 07 8c 02 35 14 02 51 c8` |
+| P49 | `33` | 4, 6 | `13 50 01 07 53 02 33 63 02 51 c7` | `13 50 01 07 54 02 33 62 02 51 c8` |
+| P50 | `3c` | 10, 11 | `13 50 01 07 2d 02 3c 0b 02 51 b1` | `13 50 01 07 5c 02 3c 0a 02 51 c8` |
+| P51 | `3b` | -5, -4 | `13 50 01 07 8e 02 3b 40 02 51 26` | `13 50 01 07 e0 02 3b 50 02 51 c8` |
+| P70 | `24` | 4000, 4100 | `13 50 01 07 ba 02 24 29 02 51 e2` | `13 50 01 07 98 02 24 28 02 51 c8` |
+
+Each was written and put back by the code of the bridge through ebusd of the fork: confirmed both ways, one byte and the check byte moved and nothing else, the block at the end as at the start.
+
+## P40 and P41 share a byte
+
+ebusd loads one message for one request. `PumpContinuous` (bit 7) asks for the check byte besides, which gives it a request of its own, and has no write line: it goes by that of `PumpRunOnHeating` (bits 0 to 6). `PumpRunOnHeating` of `InstallerParameters3` read the whole byte: with P40 on it would have shown 128 min too much. It reads seven bits now; P40 was off in every read on record.
+
+## Not verified
+
+- Any of the sixteen on a real boiler: whether it takes them, and whether it works with the new value.
+- The stored value of "off" (`---`) of P42 and P70: not offered.
+- P40 on at a real boiler: bit 7 is that of the vendor tool's symbol table.
+- P47 stays out: the tool reads three bits, the manual gives up to 12 K.

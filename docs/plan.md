@@ -306,7 +306,8 @@ Not breaking, but labels to accept: "(P32)" and "(P34)" on `FlowDifferential` an
   error in ebusd (`TTQ` has no code for it): choose another type if a real unit answers so.
 - **Writes of the WTC-A** ([record](../evidence/vendor-tool-simulated-writes-2026-12-24.md)): with `50 02` from the simulated automat the tool
   writes, in the order read in its code. Open: a `50 02` of a real automat; no definition writes these settings.
-- **Memory write of P32 on a real WTC-GB 11.04** ([record](../evidence/bc-p32-memory-write-2027-01-01.md), 2027-01-01): taken in the EEPROM, answered `50 02` `00`, copied to the RAM by the boiler, put back. Opens nothing yet: next, the settings one by one, and a write path in the bridge (read the block, compute the check byte, one telegram, read back).
+- **Memory write of P32 on a real WTC-GB 11.04** ([record](../evidence/bc-p32-memory-write-2027-01-01.md), 2027-01-01): taken in the EEPROM, answered `50 02` `00`, copied to the RAM by the boiler, put back. The bridge writes it by a guarded sequence (`SupplySwitchDiff`).
+- **Sixteen more settings of the WTC-GB** ([record](../evidence/bc-settings-memory-write-simulated-2027-01-02.md), 2027-01-02): written and put back on a simulated bus by the code of the bridge. Next: each on a real boiler; then `proof` becomes `change-observed` and `not-tried` goes.
 - **Register write of P32 on a real WTC-GB 11.04** ([record](../evidence/bc-p32-register-write-2026-12-28.md), 2026-12-28): acknowledged, not taken; `FlowDifferential` stays read only.
   The settings stand a second time in RAM (`0xab` to `0xe1`). Not tried: another register.
 - **Boiler settings written, refused and left half done, on the simulator** ([record](../evidence/vendor-tool-boiler-writes-simulated-2026-12-28.md), 2026-12-28): WTC-A 02.16, 03.15 and

@@ -355,11 +355,17 @@ evidence = ["ebusd-test-session-2026-12-18"]
         msgs = {"ka/BlockingTime": {"levels": {"r": "", "w": "boiler"}, "fields": []}}
         self.assertProblem(hypotheses.level_problems({}, msgs, {}), "level boiler on a write line without write conditions")
 
+    def test_the_line_of_another_setting_writes_this_byte(self):
+        def patch(t):
+            return self.risk_boiler('stored = { address = 32, line = "BlockingTime" }')(t).replace('source = "31"', 'source = "ff"')
+        self.assertProblem(self.problems_tree(self.boiler(), side_patch=patch), "write.stored.line must name the message of circuit ka")
+
     def test_the_place_of_a_boiler_setting(self):
         for stored, problem in (("", "write.stored and the risk class boiler go together"),
                                 ("stored = { address = 256 }", "write.stored must be one byte"),
                                 ("stored = { address = 32, shift = 4, bits = 5 }", "write.stored must be one byte"),
                                 ("stored = { address = 32, copy = \"X\" }", "copy and copy_field go together"),
+                                ("stored = { address = 32, line = \"X\" }", "write.stored.line must name the message of circuit ka"),
                                 ("stored = { address = 32, copy = \"X\", copy_field = \"y\" }", "names no field of circuit ka")):
             with self.subTest(stored):
                 self.assertProblem(self.problems_tree(self.boiler(), side_patch=self.risk_boiler(stored)), problem)

@@ -185,19 +185,21 @@ STATUS = ("proposed", "accepted")
 
 def stored_problems(w):
     """What is wrong with `stored` of a write: the place of a setting of risk class boiler in the parameter block of
-    its automat, {address, shift, bits} (shift 0 and bits 8 when absent), and the message and field that read the
-    working copy, when one is known."""
+    its automat, {address, shift, bits} (shift 0 and bits 8 when absent), the message and field that read the
+    working copy, when one is known, and the message whose write line writes the byte, when two settings share it."""
     st = w.get("stored")
     if (w.get("risk") == "boiler") != (st is not None):
         return ["write.stored and the risk class boiler go together"]
     if st is None:
         return []
-    if not isinstance(st, dict) or set(st) - {"address", "shift", "bits", "copy", "copy_field"}:
-        return ["write.stored is {address, shift, bits, copy, copy_field}"]
+    if not isinstance(st, dict) or set(st) - {"address", "shift", "bits", "copy", "copy_field", "line"}:
+        return ["write.stored is {address, shift, bits, copy, copy_field, line}"]
     place = [st.get("address"), st.get("shift", 0), st.get("bits", 8)]
     if any(isinstance(x, bool) or not isinstance(x, int) for x in place) or not (
             0 <= place[0] <= 0xff and 0 <= place[1] and 1 <= place[2] and place[1] + place[2] <= 8):
         return ["write.stored must be one byte or a part of one"]
+    if "line" in st and (not isinstance(st["line"], str) or w.get("source") != "ff"):
+        return ["write.stored: line names a message, for a setting written in the memory (source ff)"]
     if ("copy" in st) != ("copy_field" in st):
         return ["write.stored: copy and copy_field go together"]
     return []
@@ -456,8 +458,9 @@ def _check_entry_head(e, where, target_langs, fieldsets):
     if w is not None:
         if e.get("kind") not in WRITABLE_KINDS:
             bad.append(f"{where}: written but kind is not one of {', '.join(WRITABLE_KINDS)}")
-        if w.get("proof") == "family" and e.get("kind") != "program_slot":
-            bad.append(f"{where}: proof family is for program slots only")
+        if w.get("proof") == "family" and e.get("kind") != "program_slot" and not (
+                w.get("risk") == "boiler" and w.get("source") == "ff" and "stored" in w and "not-tried" in w.get("open", ())):
+            bad.append(f"{where}: proof family is for program slots and the stored settings of a WTC-GB (open not-tried) only")
         if w.get("proof") == "family" and not w.get("proof_slot"):
             bad.append(f"{where}: proof family without write.proof_slot (the captured slot)")
         if not re.fullmatch(r"[0-9a-f]{2}", str(w.get("source", ""))):
@@ -519,12 +522,21 @@ def _check_entry_message(key, m, n, e, where, c, dev, groups, days, fs, fieldset
 
     w = e.get("write")
     ev = e.get("evidence", [])
+    carrier = (w.get("stored") if isinstance(w, dict) and isinstance(w.get("stored"), dict) else {}).get("line")
+    if carrier is not None:  # two settings in one byte: ebusd loads one write line for it, that of the other setting
+        other = msgs.get(f"{c}/{carrier}", {})
+        if m["write"] or not other.get("ids", {}).get("w", "").endswith(f"02{w['stored'].get('address', 0):02x}"):
+            bad.append(f"{key}: write.stored.line must name the message of circuit {c} that writes this byte")
+        else:
+            m["write"] = True
+            m.setdefault("levels", {})["w"] = other["levels"]["w"]
     # write conditions follow the CSV, both ways
     if m["write"] and w is None and "shared_with" not in e:
         bad.append(f"{key}: written in the lot, no write conditions in the metadata")
     if w is not None and not m["write"]:
         bad.append(f"{key}: write conditions, but the lot does not write it")
     if w is not None and w.get("proof") == "family" and (
+            not msgs.get(f"{c}/{w.get('proof_slot')}", {}).get("write") if "stored" in w else
             f"{c}/{w.get('proof_slot')}" not in msgs or rx is None or not rx.fullmatch(w.get("proof_slot", ""))):
         bad.append(f"{key}: write.proof_slot must name a slot of the same entry and circuit")
     if w is not None:
