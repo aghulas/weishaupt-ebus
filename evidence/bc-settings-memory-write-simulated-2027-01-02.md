@@ -40,6 +40,20 @@ To `13`, source `ff`, on the block of the boiler at `18`. The simulated automat 
 
 Each was written and put back by the code of the bridge through ebusd of the fork: confirmed both ways, one byte and the check byte moved and nothing else, the block at the end as at the start.
 
+## Seven more, the same day
+
+`BurnerBlockingTime` (P34), `FunctionMFA2` (P14), `FunctionVA1` (P15), `PumpControlDiff` (P47), and on a boiler without a flue gas damper `FunctionH1` (P16), `FunctionH2` (P17) and `FunctionMFA1` (P13). No real boiler took any of the seven.
+
+| Setting | Byte, bits | Coding, limits |
+|---|---|---|
+| P34 | `1e` | minutes, 0 to 15; 0 is the `---` of the panel, seen on both boilers with the byte at 0 ([record](heating-run-readings-2026-12-25.md)). The address is that of the symbol table of the vendor tool ([record](service-tool-pass-2026-11-29.md)); a value other than 0 was never read |
+| P14, P13 | `48`, 4 to 7 and 0 to 3 | the list of the manual, pp. 46 and 58, as the tool shows it |
+| P15 | `49`, 0 to 3 | the same without the continuous voltage |
+| P16, P17 | `47`, 0 to 3 and 4 to 7 | the lists the tool shows; "condensate neutraliser" of the manual (P17) has no known code |
+| P47 | `4b`, 0 to 2 | 1 to 7 K. The manual goes up to 12 K and the tool reads three bits: a value above 7 set at the panel may read wrong |
+
+With a flue gas damper (P11) the boiler imposes P13, P16 and P17 whatever is stored: ebusd does not offer them, and the bridge refuses them when the bit of the damper is set in the block it reads.
+
 ## From Home Assistant
 
 On 2027-01-02 the seventeen settings (P32 among them) were also changed and put back from the panel of the integration in a Home Assistant 2026.12.4, through the bridge and ebusd of the fork, on the same kind of simulated bus (the waits of the bridge shortened). Every value was read back, nothing but the byte and the check byte moved, and the block was the same at the end. Refused without a telegram: a value outside the range left by the other settings, off its step or not in the list, a burner on, a value changed at the panel since the confirmation. After a write made doubtful on purpose the bridge blocked every other one until the repair was confirmed.
@@ -52,4 +66,5 @@ ebusd loads one message for one request. `PumpContinuous` (bit 7) asks for the c
 
 - Here, any of the sixteen on a real boiler. That one takes them is in [the later record](bc-settings-memory-write-2027-01-02.md); whether it works with the new values is still open.
 - The stored value of "off" (`---`) of P42 and P70: not offered.
-- P47 stays out: the tool reads three bits, the manual gives up to 12 K.
+- P47 above 7 K.
+- Any of the seven on a real boiler, and P13, P16 and P17 on one without a flue gas damper: the two boilers here have one.

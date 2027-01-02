@@ -127,8 +127,10 @@ They are the bytes read at these addresses on 2026-11-22. P49 of boiler 2 is bac
 - **P40 = 1** would make `InstallerParameters3` show P41 128 too high, since it reads the whole byte `0x38`.
 - **`InstallerParameters9` in effect on a boiler**: both boilers here have a damper. Its request is answered (above),
   its values have been compared with a display on none.
-- **Left out:** P34, seen only as off. P10: bits not found. P47: the tool reads three bits (`0x4b`, 0 to 2, at
-  most 7), while the manual (83251704, page 48) gives 1 to 12 K; the coding above 7 K is not known.
+- **P34**, seen only as off, and **P47**: the tool reads three bits (`0x4b`, 0 to 2, at most 7), while the manual
+  (83251704, page 48) gives 1 to 12 K; the coding above 7 K is not known. Settings of their own since 2027-01-02
+  ([record](bc-settings-memory-write-simulated-2027-01-02.md)).
+- **Left out:** P10, bits not found.
 
 ## Equipment
 
