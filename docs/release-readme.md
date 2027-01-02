@@ -59,7 +59,7 @@ your heating installer.
 This is a release candidate, @VERSION@: a GitHub pre-release, not the Latest release. The Latest
 release stays the previous stable one until the final release of the same number, which follows
 when the candidates bring no report that needs a change (a second candidate otherwise). Nothing
-updates to a candidate by itself; each of the three ways below is a choice, and undone the same way.
+updates to a candidate by itself: installing it is a choice, and can be undone.
 
 - **Stock ebusd** (or the Home Assistant ebusd add-on): download the archive of this pre-release
   from its release page,
@@ -67,14 +67,9 @@ updates to a candidate by itself; each of the three ways below is a choice, and 
   `--configpath` at the unpacked folder, as described in "Read with a plain ebusd" and "Read with
   the Home Assistant ebusd add-on" below. Back: point `--configpath` at the folder of the Latest
   release again.
-- **Add-on Weishaupt2MQTT 0.6.1 or later** (0.6.0 carries no candidate): switch its option
-  `definitions_preview` on (off by default) and restart the add-on: it then runs the release
-  candidate it bundles instead of the stable definitions; the log's first lines say which set runs.
-  Each add-on release bundles one candidate and its release notes name it: take the one that
-  names @VERSION@. Back: switch the option off and restart.
-- **Home Assistant integration**: the candidate's metadata comes with a beta of the integration
-  (2.7.0b1 and later; each beta's release notes name the candidate it carries): show the beta
-  versions of the integration in the Marketplace and install the one that names @VERSION@.
+- **Add-on Weishaupt2MQTT and the Home Assistant integration:** no version of them carries this candidate. Theirs,
+  2027.1.1 and 2027.1.3, come out with the final 5.0.0. Until then the boiler settings of a WTC-GB cannot be
+  written: do not send these writes with ebusd alone.
 
 Reports on a candidate, good or bad, are what decide the final release: see "Report a problem"
 (the add-on's GitHub report gathers everything a report needs).
