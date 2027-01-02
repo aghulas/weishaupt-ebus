@@ -7246,3 +7246,874 @@ expect = { range = [3, 30], unit = "", read_here = "no value (0x8000)" }
 compare = { what = "parameter 451 (circuit 1) or 491 (circuit 2) on the display, with the screed function on", level = "installer", code = "451" }
 targets = { devices = ["WCM-FS 2.0 room unit with a screed drying in progress"], software = ["any"], note = "one read of this message beside the display settles it" }
 note = "No real value on record. The tool shows and writes numbers of its own where the unit answers no value (evidence/large-installations-simulated-2026-12-25.md): they are not a reading."
+
+[[hypothesis]]
+id = "h661"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "CollectorTemp"
+register = 2601
+claim = "Register 2601 of a solar controller WCM-SOL, read at f6, holds: collector temperature T1."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 2601 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 2601" },
+]
+expect = { range = [-50, 200], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h662"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "ReferenceTemp"
+register = 2602
+claim = "Register 2602 of a solar controller WCM-SOL, read at f6, holds: reference temperature T2."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 2602 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 2602" },
+]
+expect = { range = [0, 100], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h663"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SolarFlowTemp"
+register = 2603
+claim = "Register 2603 of a solar controller WCM-SOL, read at f6, holds: solar flow temperature T3."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 2603 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 2603" },
+]
+expect = { range = [-30, 150], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h664"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SolarReturnTemp"
+register = 2604
+claim = "Register 2604 of a solar controller WCM-SOL, read at f6, holds: solar return temperature T4."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 2604 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 2604" },
+]
+expect = { range = [-30, 150], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h665"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "BufferTopTemp"
+register = 118
+claim = "Register 118 of a solar controller WCM-SOL, read at f6, holds: buffer temperature top B10."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 118 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 118" },
+  { kind = "report", ref = "evidence/wcm-sol-identification.md", note = "a real device 42.41 broadcasts this register from f1 with 09 03, bytes 90 01; no display beside it, and no answer to a read" },
+]
+expect = { range = [0, 100], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h666"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "BufferBottomTemp"
+register = 120
+claim = "Register 120 of a solar controller WCM-SOL, read at f6, holds: buffer temperature bottom B11."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 120 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 120" },
+  { kind = "report", ref = "evidence/wcm-sol-identification.md", note = "a real device 42.41 broadcasts this register from f1 with 09 03, bytes 91 01; no display beside it, and no answer to a read" },
+]
+expect = { range = [0, 100], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h667"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SolarFlowRate"
+register = 130
+claim = "Register 130 of a solar controller WCM-SOL, read at f6, holds: solar flow rate."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 130 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 130" },
+]
+expect = { range = [0, 30], unit = "l/min", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h668"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SolarPower"
+register = 475
+claim = "Register 475 of a solar controller WCM-SOL, read at f6, holds: solar power."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 475 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 475" },
+]
+expect = { range = [0, 65], unit = "kW", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h669"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SolarPowerDamped"
+register = 1706
+claim = "Register 1706 of a solar controller WCM-SOL, read at f6, holds: solar power, damped."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1706 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1706" },
+]
+expect = { range = [0, 65], unit = "kW", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h670"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SolarPumpPower"
+register = 725
+claim = "Register 725 of a solar controller WCM-SOL, read at f6, holds: solar pump power."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 725 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 725" },
+]
+expect = { range = [0, 100], unit = "%", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h671"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SystemSetpoint"
+register = 2
+claim = "Register 2 of a solar controller WCM-SOL, read at f6, holds: system setpoint."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 2 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 2" },
+]
+expect = { range = [0, 100], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h672"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "FaultNumber"
+register = 1
+claim = "Register 1 of a solar controller WCM-SOL, read at f6, holds: fault number."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1" },
+]
+expect = { range = [0, 255], unit = "", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h673"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "OutputVAState"
+register = 65008
+claim = "Register 65008 of a solar controller WCM-SOL, read at f6, holds: output VA state."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 65008 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 65008" },
+]
+expect = { values = { 0 = "output off", 1 = "output on" }, read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h674"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "OperatingState"
+register = 753
+claim = "Register 753 of a solar controller WCM-SOL, read at f6, holds: solar operating state."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 753 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 753" },
+]
+expect = { values = { 0 = "stagnation", 1 = "collector frost protection", 2 = "manual mode", 3 = "emergency mode", 4 = "pump standstill protection", 5 = "lower working point being set", 6 = "curve being set", 7 = "no solar gain", 8 = "no yield", 9 = "solar gain", 10 = "re-cooling", 11 = "collector protection", 12 = "special phase of the difference control", 13 = "stabilisation", 14 = "yield", 15 = "control" }, read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h675"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SurplusBits"
+register = 5006
+claim = "Register 5006 of a solar controller WCM-SOL, read at f6, holds: solar surplus and overtemperature."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 5006 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 5006" },
+  { kind = "report", ref = "evidence/wcm-sol-identification.md", note = "a real device 42.41 broadcasts this register from f1 with 09 03, bytes 60 60; no display beside it, and no answer to a read" },
+]
+expect = { values = { 2 = "solar surplus for heating", 4 = "overtemperature heating", 512 = "solar surplus for hot water", 1024 = "overtemperature hot water" }, read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read. In the register the bits count from the low byte."
+
+[[hypothesis]]
+id = "h676"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "HeatAcceptance"
+register = 756
+claim = "Register 756 of a solar controller WCM-SOL, read at f6, holds: solar heat accepted by."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 756 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 756" },
+  { kind = "report", ref = "evidence/wcm-sol-identification.md", note = "a real device 42.41 broadcasts this register from f1 with 09 03, bytes 00 00; no display beside it, and no answer to a read" },
+]
+expect = { values = { 4 = "hot water", 8 = "heating" }, read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read. In the register the bits count from the low byte."
+
+[[hypothesis]]
+id = "h677"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "FittedSensors"
+register = 16
+claim = "Register 16 of a solar controller WCM-SOL, read at f6, holds: fitted sensors."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 16 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 16" },
+]
+expect = { values = { 1 = "sensor T1", 2 = "sensor T2", 4 = "sensor T3", 8 = "sensor B10", 16 = "sensor B11", 32 = "sensor T4" }, read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "the same value on the display or in the solar window of the vendor tool, at the same moment", level = "display" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read. In the register the bits count from the low byte."
+
+[[hypothesis]]
+id = "h678"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "OutputVAFunction"
+register = 65009
+claim = "Register 65009 of a solar controller WCM-SOL, read at f6, holds: output VA function."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 65009 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 65009, parameter 521" },
+]
+expect = { values = { 0 = "lockout", 1 = "hot-water pump", 2 = "circulation pump", 3 = "feed pump" }, read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 521 on the display or in the vendor tool", level = "installer", code = "521" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h679"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SolarTankType"
+register = 961
+claim = "Register 961 of a solar controller WCM-SOL, read at f6, holds: solar storage tank type."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 961 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 961, parameter 317" },
+]
+expect = { values = { 1 = "WA-Sol", 2 = "WES-C" }, read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 317 on the display or in the vendor tool", level = "installer", code = "317" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h680"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "CollectorCount"
+register = 729
+claim = "Register 729 of a solar controller WCM-SOL, read at f6, holds: number of collectors."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 729 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 729, parameter 319" },
+]
+expect = { range = [1, 24], unit = "", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 319 on the display or in the vendor tool", level = "installer", code = "319" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h681"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "BufferSwitchDiff"
+register = 64994
+claim = "Register 64994 of a solar controller WCM-SOL, read at f6, holds: buffer switching difference."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 64994 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 64994, parameter 821" },
+]
+expect = { range = [1, 7], unit = "K", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 821 on the display or in the vendor tool", level = "installer", code = "821" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h682"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "BufferBoost"
+register = 64995
+claim = "Register 64995 of a solar controller WCM-SOL, read at f6, holds: buffer boost."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 64995 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 64995, parameter 822" },
+]
+expect = { range = [1, 10], unit = "K", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 822 on the display or in the vendor tool", level = "installer", code = "822" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h683"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "PumpChangeoverTemp"
+register = 1729
+claim = "Register 1729 of a solar controller WCM-SOL, read at f6, holds: changeover temperature P2/P1."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1729 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1729, parameter 823" },
+]
+expect = { range = [-0.1, 30], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 823 on the display or in the vendor tool", level = "installer", code = "823" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h684"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "MinSolarFlowRate"
+register = 1730
+claim = "Register 1730 of a solar controller WCM-SOL, read at f6, holds: minimum solar flow rate."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1730 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1730, parameter 841" },
+]
+expect = { range = [0.6, 15], unit = "l/min", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 841 on the display or in the vendor tool", level = "installer", code = "841" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h685"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "MaxSolarFlowRate"
+register = 1731
+claim = "Register 1731 of a solar controller WCM-SOL, read at f6, holds: maximum solar flow rate."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1731 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1731, parameter 842" },
+]
+expect = { range = [0.6, 15], unit = "l/min", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 842 on the display or in the vendor tool", level = "installer", code = "842" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h686"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "CollectorFrostProtectionTemp"
+register = 955
+claim = "Register 955 of a solar controller WCM-SOL, read at f6, holds: collector frost protection limit."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 955 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 955, parameter 843" },
+]
+expect = { range = [-50, 5], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 843 on the display or in the vendor tool", level = "installer", code = "843" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h687"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "AntifreezeShare"
+register = 2477
+claim = "Register 2477 of a solar controller WCM-SOL, read at f6, holds: antifreeze concentration."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 2477 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 2477, parameter 844" },
+]
+expect = { values = { 0 = "30 %", 1 = "45 %" }, read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 844 on the display or in the vendor tool", level = "installer", code = "844" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h688"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "DTRMinSolarPower"
+register = 949
+claim = "Register 949 of a solar controller WCM-SOL, read at f6, holds: switch-off power of the difference control."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 949 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 949, parameter 845" },
+]
+expect = { range = [0, 150], unit = "W", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 845 on the display or in the vendor tool", level = "installer", code = "845" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h689"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "DTRSwitchOnThreshold"
+register = 951
+claim = "Register 951 of a solar controller WCM-SOL, read at f6, holds: switch-on threshold of the difference control."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 951 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 951, parameter 861" },
+]
+expect = { range = [0, 60], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 861 on the display or in the vendor tool", level = "installer", code = "861" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read. The tool gives the range in kelvin and the value in °C: the unit is open."
+
+[[hypothesis]]
+id = "h690"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "DTRSwitchOnDiff"
+register = 404
+claim = "Register 404 of a solar controller WCM-SOL, read at f6, holds: switch-on difference of the difference control."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 404 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 404, parameter 862" },
+]
+expect = { range = [1, 20], unit = "K", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 862 on the display or in the vendor tool", level = "installer", code = "862" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h691"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "DTRDiffSetpoint"
+register = 440
+claim = "Register 440 of a solar controller WCM-SOL, read at f6, holds: setpoint of the difference T3 - T2."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 440 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 440, parameter 863" },
+]
+expect = { range = [1, 20], unit = "K", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 863 on the display or in the vendor tool", level = "installer", code = "863" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h692"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "DTRSwitchOffDiff"
+register = 405
+claim = "Register 405 of a solar controller WCM-SOL, read at f6, holds: switch-off difference of the difference control."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 405 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 405, parameter 864" },
+]
+expect = { range = [1, 20], unit = "K", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 864 on the display or in the vendor tool", level = "installer", code = "864" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h693"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SolarSurplusTemp"
+register = 948
+claim = "Register 948 of a solar controller WCM-SOL, read at f6, holds: solar surplus temperature."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 948 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 948, parameter 881" },
+]
+expect = { range = [30, 85], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 881 on the display or in the vendor tool", level = "installer", code = "881" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h694"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "RecoolingFunction"
+register = 956
+claim = "Register 956 of a solar controller WCM-SOL, read at f6, holds: re-cooling function."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 956 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 956, parameter 882" },
+]
+expect = { values = { 0 = "off", 1 = "on" }, read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 882 on the display or in the vendor tool", level = "installer", code = "882" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h695"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SolarPriorityHeating"
+register = 946
+claim = "Register 946 of a solar controller WCM-SOL, read at f6, holds: solar priority over heating, 0 = off."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 946 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 946, parameter 883" },
+]
+expect = { range = [0, 20], unit = "kW", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 883 on the display or in the vendor tool", level = "installer", code = "883" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h696"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SolarPriorityDHW"
+register = 947
+claim = "Register 947 of a solar controller WCM-SOL, read at f6, holds: solar priority over hot water, 0 = off."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 947 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 947, parameter 884" },
+]
+expect = { range = [0, 20], unit = "kW", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter 884 on the display or in the vendor tool", level = "installer", code = "884" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h697"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "MinSeparatorTemp"
+register = 2555
+claim = "Register 2555 of a solar controller WCM-SOL, read at f6, holds: minimum separator temperature."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 2555 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 2555, parameter A21" },
+]
+expect = { range = [8, 78], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A21 on the display or in the vendor tool", level = "installer", code = "A21" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h698"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "MaxSeparatorTemp"
+register = 2554
+claim = "Register 2554 of a solar controller WCM-SOL, read at f6, holds: maximum separator temperature."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 2554 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 2554, parameter A22" },
+]
+expect = { range = [8, 78], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A22 on the display or in the vendor tool", level = "installer", code = "A22" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h699"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "SeparatorBoost"
+register = 65000
+claim = "Register 65000 of a solar controller WCM-SOL, read at f6, holds: separator boost."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 65000 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 65000, parameter A23" },
+]
+expect = { range = [0, 10], unit = "K", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A23 on the display or in the vendor tool", level = "installer", code = "A23" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h700"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "BurnerModulationB10"
+register = 1734
+claim = "Register 1734 of a solar controller WCM-SOL, read at f6, holds: burner modulation on B10."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1734 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1734, parameter A24" },
+]
+expect = { values = { 0 = "off", 1 = "on" }, read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A24 on the display or in the vendor tool", level = "installer", code = "A24" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h701"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "ShutdownDiff"
+register = 65001
+claim = "Register 65001 of a solar controller WCM-SOL, read at f6, holds: shutdown difference."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 65001 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 65001, parameter A25" },
+]
+expect = { range = [0, 20], unit = "K", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A25 on the display or in the vendor tool", level = "installer", code = "A25" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h702"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "StagnationCollectorTemp"
+register = 758
+claim = "Register 758 of a solar controller WCM-SOL, read at f6, holds: collector temperature for stagnation."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 758 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 758, parameter A41" },
+]
+expect = { range = [90, 150], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A41 on the display or in the vendor tool", level = "installer", code = "A41" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h703"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "MaxFlowSensorTemp"
+register = 1607
+claim = "Register 1607 of a solar controller WCM-SOL, read at f6, holds: maximum flow sensor temperature."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1607 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1607, parameter A42" },
+]
+expect = { range = [90, 150], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A42 on the display or in the vendor tool", level = "installer", code = "A42" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h704"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "MaxTankTempWASol"
+register = 1723
+claim = "Register 1723 of a solar controller WCM-SOL, read at f6, holds: maximum tank temperature, WA-Sol."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1723 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1723, parameter A43" },
+]
+expect = { range = [65, 120], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A43 on the display or in the vendor tool", level = "installer", code = "A43" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h705"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "MaxTankTempWESC"
+register = 1722
+claim = "Register 1722 of a solar controller WCM-SOL, read at f6, holds: maximum tank temperature, WES-C."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1722 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1722, parameter A44" },
+]
+expect = { range = [65, 120], unit = "°C", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A44 on the display or in the vendor tool", level = "installer", code = "A44" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h706"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "MinSolarPumpPower"
+register = 1608
+claim = "Register 1608 of a solar controller WCM-SOL, read at f6, holds: minimum solar pump power."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1608 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1608, parameter A49" },
+]
+expect = { range = [0, 100], unit = "%", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A49 on the display or in the vendor tool", level = "installer", code = "A49" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h707"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "MaxSolarPumpPower"
+register = 1609
+claim = "Register 1609 of a solar controller WCM-SOL, read at f6, holds: maximum solar pump power."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1609 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1609, parameter A50" },
+]
+expect = { range = [0, 100], unit = "%", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A50 on the display or in the vendor tool", level = "installer", code = "A50" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h708"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "FlowControlP"
+register = 1727
+claim = "Register 1727 of a solar controller WCM-SOL, read at f6, holds: flow control, P part."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1727 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1727, parameter A61" },
+]
+expect = { range = [1, 100], unit = "", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A61 on the display or in the vendor tool", level = "installer", code = "A61" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h709"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "FlowControlI"
+register = 1728
+claim = "Register 1728 of a solar controller WCM-SOL, read at f6, holds: flow control, I part."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 1728 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 1728, parameter A62" },
+]
+expect = { range = [1, 240], unit = "", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A62 on the display or in the vendor tool", level = "installer", code = "A62" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h710"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "DTRControlP"
+register = 4901
+claim = "Register 4901 of a solar controller WCM-SOL, read at f6, holds: difference control, P part."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 4901 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 4901, parameter A63" },
+]
+expect = { range = [1, 100], unit = "", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A63 on the display or in the vendor tool", level = "installer", code = "A63" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
+
+[[hypothesis]]
+id = "h711"
+status = "open"
+batch = 20
+circuits = ["wcmsol"]
+message = "DTRControlI"
+register = 4902
+claim = "Register 4902 of a solar controller WCM-SOL, read at f6, holds: difference control, I part."
+sources = [
+  { kind = "simulator", ref = "evidence/wcm-sol-window-simulated-2026-12-31.md", note = "the solar window asked f6 for register 4902 with 09 02, got the two bytes set there and showed them so" },
+  { kind = "vendor-tool", ref = "evidence/register-candidates.csv", note = "solar controller form: register 4902, parameter A64" },
+]
+expect = { range = [1, 240], unit = "", read_here = "not read here (no WCM-SOL on this bus)" }
+compare = { what = "parameter A64 on the display or in the vendor tool", level = "installer", code = "A64" }
+targets = { devices = ["WCM-SOL solar controller"], software = ["4241"], note = "any answer of a real one settles first that it has the register" }
+note = "No real WCM-SOL has answered a read."
