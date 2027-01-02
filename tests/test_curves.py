@@ -25,11 +25,11 @@ CSV_CURVE = (
 SIDECAR_CURVE_ENTRIES = """
 [[entry]]
 circuits = ["ka"]
-pattern = "Slope|Outside|Room|Flow"
+pattern = "(?P<input>Slope|Outside|Room|Flow)"
 count = 4
 menu = "settings"
 kind = "live"
-label = { en = "Curve input", fr = "Entrée de la courbe" }
+label = { en = "Curve input {input}", fr = "Entrée de la courbe {input}" }
 evidence = ["sample"]
 """
 

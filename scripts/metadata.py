@@ -95,7 +95,8 @@ check fails (exit 1) when
     hypothesis is compared at, is of a kind no tool reads yet (only compare), names a message that does not exist,
     is not read on request or is an alternate path, a field it does not have, no field of a message of several, or
     another hypothesis than the message's; its id is taken or retired, or an id below the highest is neither asked
-    nor listed in `question_ids.retired`.
+    nor listed in `question_ids.retired`;
+  - two messages of a circuit, neither a hypothesis nor an alternate path, have the same name in a language.
 
 The polling class of a message is the one a record establishes (`poll` on its entry); failing
 that, the default the owner decided for its kind (`[poll_default]`); failing that, none.
@@ -649,6 +650,21 @@ def _check_post_resolve(side, msgs, resolved, used_menus, target_langs):
     # hypotheses: level NOT_YET_CONFIRMED, read only, each with its record (scripts/hypotheses.py)
     bad += hy.check_entries(side, msgs, resolved)
     bad += questions(side, msgs, resolved)[1]
+    bad += same_names(resolved)
+    return bad
+
+
+def same_names(resolved):
+    """Two public messages of a circuit with the same name: a client that makes an entity of each refuses the whole
+    file (the Home Assistant integration). Hypotheses and alternate paths may have the name of the public message."""
+    first, bad = {}, []
+    for key, r in resolved.items():
+        if "hypothesis" in r["e"] or "alternate" in r["e"]:
+            continue
+        for lang, name in r["label"].items():
+            other = first.setdefault((key.split("/")[0], lang, name), key)
+            if other != key:
+                bad.append(f"{key}: has the {lang} name of {other}, '{name}'")
     return bad
 
 

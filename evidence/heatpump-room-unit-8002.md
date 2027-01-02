@@ -128,6 +128,8 @@ From 5.0.1: five reads of `35.w.fs1`, listed by ebusd only when the unit identif
 On the other room units `0x06b1` carries the hypothesis `SolarYieldDHWCondition` (register 1713); on `fs1` ebusd lists
 it for every software but 8002.
 
+Their names end in "(heat pump)": the unit also has the messages of a WCM-FS, and a client refuses two entities of one name.
+
 `0x06b4` is left out: it follows `0x06a7` in the trace, and nothing tells the two apart. The unit's other messages,
 writes included, are those of the WCM-FS. The installation is composed on the bench
 (`bench/profiles/heatpump-room-unit-8002.toml`).
