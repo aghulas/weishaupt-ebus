@@ -6,6 +6,7 @@ A new first number means that names or types change. Every 4.x can replace the 4
 
 ## 5.x
 
+- **5.1.0** (not released): each heating circuit says whether its room unit releases the hot water, and the modules of circuits 2 and 3 show the outputs their room unit commands. Read only. **Check**: with the integration connected directly to ebusd, update it first (2027.1.6), or it leaves `HcMode` out (pump, mixer and flow temperature of the circuits). Through the bridge, nothing to do.
 - **5.0.1** (2027-01-02): five readings for the room unit of a heat pump that identifies as software 8002 (room temperature, setpoints, hot-water setpoint), read only. Nothing else changes.
 - **5.0.0** (2027-01-02): 30 stored settings of a WTC-GB can be written through the bridge, off by default; the boiler boost offset, the input H1 of the modules and the order of two boilers too. Names and values that were wrong or bare numbers change, on gas boilers WTC-A, oil boilers WTC-OB, and in two messages between the devices. **Check**: update the bridge (2027.1.1) and the integration (2027.1.3) first, then take ebusd's files and the metadata of the same version.
 

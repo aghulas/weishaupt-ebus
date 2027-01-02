@@ -828,6 +828,12 @@ issue or a pull request. A client without texts of its own in a language shows E
 The history of every release is in
 [`CHANGELOG.md`](https://github.com/aghulas/weishaupt-ebus/blob/main/CHANGELOG.md).
 
+- **New in 5.1.0, compatible with 5.0.x:** one hidden field gets a name and one reading is added; no write is added, and nothing public is renamed, retyped or removed.
+  **Release of the hot water (`em1` to `em8`, `HcMode`, field `dhwrelease`):** on while the room unit of the circuit releases the hot water. It was the hidden field `ukn1_1`, 0 or 1; it now reads `off` or `on`.
+  It agrees with the heat demand the same unit sends (`PowerDemand`) in 242 of 242 exchanges of the test site, and with the raw telegrams of four other installations. It is not the holiday program, and it does not say that the tank is being charged; the charge itself was not watched against it.
+  **Home Assistant integration connected directly to ebusd:** install 2027.1.6 first. The versions before it compare the field names and leave the whole `HcMode` out while ebusd and the integration have different ones: pump, mixer and flow temperature of the circuits are then missing. Nothing is read wrongly. Through the bridge nothing is lost.
+  **Outputs commanded by the room unit (`em2` and `em3`, `OutputCommand`, register 2592, read on demand):** pump, mixer opening, mixer closing, and the output test of the unit, where they were watched on site.
+  It is not the state of the outputs: on the test site it stays at 0 in normal heating while a pump runs. For that, use the pump and the mixer in `HcMode`.
 - **New in 5.0.1, compatible with 5.0.0:** five readings are added for one room unit; no write is added, and nothing public is renamed, retyped or removed.
   **Room unit of a heat pump (`fs1`, software 8002; probably the remote control WP-FS):** `HpRoomTemp` (room temperature), `HpRoomSetpointTemp` (setpoint in effect), `HpRoomNormalTemp` and `HpRoomSetbackTemp` (normal and setback setpoints, P112 and P113) and `HpDHWSetpoint` (hot water, P132).
   This unit keeps these values in registers of its own; most of the readings known from a WCM-FS have no value there. ebusd lists the five only when the unit at `35` identifies as software 8002, so other installations see no change.
