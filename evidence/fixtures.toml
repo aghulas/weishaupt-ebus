@@ -102,6 +102,18 @@ readings = [
   { message = "HcMode", master = "03 00 31 9a 12 00 40", slave = "00 01 b3 2a 00 9c 04 78 10", expect = { supplyhcsettemp = 49.6, roomtemp = 18, dhwsettemp = 32.0, supplyhctemp = 42.7, outsidetemp = -100.0, boilermcboosttemp = 2.0, supplyhcmaxtemp = 60.0, supplyhcmintemp = 8.0 }, case = "no-sensor", note = "last byte 40: the hot-water setpoint in force, 32.0" },
 ]
 
+# em-hcmode: the hot-water release off, in the holidays
+[[block]]
+evidence = "em-hcmode"
+date = "2026-12-23"
+circuit = "em3"
+type = "passive"
+qq = "f0"
+where = "row"
+readings = [
+  { message = "HcMode", master = "00 00 19 33 0a 08 ff", slave = "00 00 e6 0a 00 9c 02 96 10", expect = { dhwrelease = "off", heating = "off", supplyhcsettemp = 25.2, roomtemp = 10, supplyhctemp = 10.9 }, note = "neither heating nor hot water released" },
+]
+
 # no-value-registers: a room unit WCM-FS 96.22 answers 0x8000, no value, to three
 # settings (why is open); third-party data (aghulas/weishaupt-ebus#21), the bytes worked out from the numbers its owner reported. Placed
 # before the readings of the test installation for the reason given below.

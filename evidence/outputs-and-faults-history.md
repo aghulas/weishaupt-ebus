@@ -151,5 +151,6 @@ Values of 2026-03-08 to 2026-07-12; record written on 2026-12-23. The number 57:
   mixer closing in 13 of 13, mostly just after the end of heating, 5 with a flow above the setpoint
   (11 states); 0 and 1 share the ordinary states. It looks like a state of the mixer control; no name is claimed.
   Later ([boiler-room-readings-2026-12-23.md](boiler-room-readings-2026-12-23.md)): bits 0, 1 and 2 are pump, open
-  and close in the unit's output test; the register stayed 0 in a normal heating run.
+  and close in the unit's output test; the register stayed 0 in a normal heating run. Read so, 3, 4 and 5 fit the
+  setpoints above; defined as `OutputCommand` on 2027-01-02.
 - The other values of byte 1 and bytes 5, 6 and 9 of `05 07`: not looked at here.

@@ -122,7 +122,10 @@ its module (`f0` to `52`, `70` to `51`, `09 03`):
   same on both modules.
 - **In normal running 2592 stayed `00 00`** in every telegram looked at, with pumps running and valves
   moving. The values recorded in spring ([outputs-and-faults-history.md](outputs-and-faults-history.md),
-  "Not established") are not explained by this. No definition is made from it.
+  "Not established") are not explained by this.
+  Added on 2027-01-02: read with these bits, they make sense: 3 (pump, open) with the flow below its setpoint, 5
+  (pump, close) with the flow above it, 4 (close) after the end of heating. Why a unit then commanded the outputs in normal heating, and
+  here does not, is not known. The register is defined as `OutputCommand` on `51` and `52`, read only.
 - `HcMode` does not follow outputs forced by screen 403, nor does the manager's broadcast follow
   those forced by its screen 527.
 - Screen 527 of the manager: VA starts the hot-water charging pump. The relays of MFA 1 and MFA 2 click. For MFA 2 no

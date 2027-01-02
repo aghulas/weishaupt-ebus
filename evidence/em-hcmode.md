@@ -316,3 +316,37 @@ position stay.
 
 **Not established.** One event, one number, first boiler only, burner off. Which values the byte takes
 as an "operating mode": it was 0 before and after. Whether it carries a fault of the manager itself.
+
+## Addition of 2027-01-02 — first flag bit of the room unit's part: hot water released (`DHWRelease`)
+
+The two lowest bits of the first byte say, as flags, what the first byte of the same unit's heat demand
+(`PowerDemand`, `05 07` to `f1`) says as a code. Each decoded `HcMode` of the test site's log that is kept,
+2026-12-18 to 2027-01-02, beside the last demand of the same unit, at most 12 s older:
+
+| demand, first byte | bit 0 (`DHWRelease`) | bit 1 (`Heating`) | exchanges | seen in |
+|---|---|---|---|---|
+| `00` (0) | 0 | off | 143 | the holidays |
+| `aa` (170) | 0 | on | 5 | the chimney-sweep function in the holidays |
+| `55` (85) | 1 | off | 19 | standby by the input H1 |
+| `bb` (187) | 1 | on | 75 | heating |
+
+242 of 242 agree. Raw telegrams of four other installations: `bb` with both bits set 1365 times, `55` with bit 0
+alone 16 times. One pair there, and one of 2026-11-20 at the test site, differ, in bit 1 only: the demand had just changed. The meaning is that of the vendor's service tool, window "System heat control"
+([on-site-displays-2026-11-29.md](on-site-displays-2026-11-29.md)): at 85 the release of the heating circuit is unchecked and
+that of the hot water checked, at 187 both are checked. With 85 as bit 0 alone and 187 as both, bit 0 is the release of
+the hot water. 0 and 170 fit: neither, and heating alone.
+
+Two exchanges with the bit off and one of the demands before them, raw, circuit 3, 2026-12-23 and 2026-12-25:
+
+| time | telegram | bytes |
+|---|---|---|
+| 11:18:19 | `f0` to `f1`, `05 07` | `00 ff b3 01 00 80 ff ff ff` |
+| 11:18:20 | `f0` to `52`, `50 14` | `00 00 19 33 0a 08 ff` / `00 00 e6 0a 00 9c 02 96 10` |
+| 13:18:00 | `f0` to `52`, `50 14` | `00 00 0d 1a 10 08 ff` / `00 00 80 0c 00 9c 02 96 10` |
+
+**It is not the holiday program.** The bit was 0 from 2026-12-20 to the morning of 2026-12-27, in the
+holidays, but 1 on 2026-12-28 and 12-29 with the same holidays still set.
+
+**Not established.** Why the release came back on 2026-12-27 (it was off at 04:58 and on from 12:50, a
+day of write tests). The hot-water charge itself was not watched against the bit. The other unnamed bits of the exchange were 0 throughout at
+the test site.
