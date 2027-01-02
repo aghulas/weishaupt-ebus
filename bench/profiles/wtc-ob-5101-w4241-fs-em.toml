@@ -28,6 +28,23 @@ ident = "0a 50 57 20 20 20 20 42 41 51 00"   # composed from the scan result W;4
 [[device]]
 slave = "f6"
 ident = "0a 50 57 20 20 20 20 42 41 51 00"   # composed: the same scan result as at 15
+# Composed: no answer of a WCM-SOL to these reads is on record. The registers and the bits are those its window in the vendor's
+# tool shows (evidence wcm-sol-window-simulated-2026-12-31); the values are made up, one per register, to see ebusd decode them.
+[[device.answers]]
+request = "09 02 03 29 0a 02"   # 2601, collector T1
+answer = "b3 fe"
+[[device.answers]]
+request = "09 02 03 f1 02 02"   # 753, operating state
+answer = "01 00"
+[[device.answers]]
+request = "09 02 03 8e 13 02"   # 5006: bits 1 and 10
+answer = "02 04"
+[[device.answers]]
+request = "09 02 03 f4 02 02"   # 756: bit 2
+answer = "04 00"
+[[device.answers]]
+request = "09 02 03 10 00 02"   # 16: T1, T2, T3, B10
+answer = "0f 00"
 [[device]]
 slave = "35"
 ident = "0a 50 57 20 20 20 20 27 30 ff ff"   # composed from the scan result W;2730;-
@@ -106,9 +123,15 @@ scanned = { "08" = "Kromschroeder", "15" = "Kromschroeder", "f6" = "Kromschroede
 "f6" = ""
 [run.status]
 message = "ka/Status"                         # of broadcast.csv, for any Kromschroeder device at 15 (known limit)
-[[run.finds]]                                 # 03 -> 10, the only message of the device's file
+[[run.finds]]                                 # 03 -> 10, and the 51 hypotheses of the solar window
 query = "find -f -l * -c wcmsol"
-lines = 1
+lines = 52
+[[run.finds]]                                 # none of them can be written
+query = "find -f -w -l * -c wcmsol"
+lines = 0
+[[run.finds]]                                 # hidden from a client without the level
+query = "read -f -c wcmsol CollectorTemp"
+answer = "ERR: element not found"
 [[run.finds]]                                 # nothing of the system manager can be written
 query = "find -f -w -l * -c ka"
 lines = 0
@@ -118,3 +141,31 @@ lines = 191
 [[run.finds]]
 query = "find -f -w -l * -c fs2"
 lines = 19
+
+[[run]]                                       # every level granted: the solar registers, read at f6
+scan = ""
+levels = "*"
+allowed_errors = [
+  'scan config f6: no file from kromschroeder with prefix f6 found',  # f6 answers, no file
+  'scan config f6: ERR: element not found',
+]
+scanned = { "15" = "Kromschroeder", "f6" = "Kromschroeder" }
+[run.files]
+"15" = "kromschroeder/15.w.wcmsol.SW4241.csv"
+[run.status]
+message = "ka/Status"
+[[run.finds]]
+query = "read -f -c wcmsol CollectorTemp"
+answer = "-33.3"
+[[run.finds]]
+query = "read -f -c wcmsol OperatingState"
+answer = "CollectorFrostProtection"
+[[run.finds]]                                 # surplus heating, overtemperature hot water
+query = "read -f -c wcmsol SurplusBits"
+answer = "on;off;0;off;on"
+[[run.finds]]                                 # hot water
+query = "read -f -c wcmsol HeatAcceptance"
+answer = "on;off"
+[[run.finds]]                                 # T1, T2, T3, B10
+query = "read -f -c wcmsol FittedSensors"
+answer = "on;on;on;on;off;off"

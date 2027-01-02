@@ -48,7 +48,9 @@ Not defined: no display stands beside them, and other senders broadcast 118 and 
 ## What is missing
 
 - The raw `07 04` answer (`hex 15070400`), or register 409, which would read 342.
-- Any answer of the device to a `50 22` read. The file therefore has no read; reads that `15.w.ka` offered there are gone, right or wrong.
+- Any answer of the device to a read. Reads that `15.w.ka` offered there are gone, right or wrong. From 5.0.0 the file has the 51 registers the solar window of the
+  vendor's tool shows, read with `09 02` at `f6`, as hypotheses h661 to h711 at the level `NOT_YET_CONFIRMED`
+  ([record](wcm-sol-window-simulated-2026-12-31.md)); no client sees them unless granted that level.
 - Other software versions of the WCM-SOL: they still get `15.w.ka`. ebusd does not see the type byte.
 - `ka/Status` (in `broadcast`) still decodes the status of `f1` as the manager's: its condition is the manufacturer at `15`.
 
