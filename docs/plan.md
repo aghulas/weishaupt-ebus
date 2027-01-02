@@ -1,6 +1,6 @@
 # Plan
 
-State verified on 2027-01-02 (release `weishaupt-5.0.1`). When this file and a repository disagree, the repository is right: correct this file. Release history is in `CHANGELOG.md`; earlier milestones are in [archive/](archive/).
+State verified on 2027-01-02 (release `weishaupt-5.1.0`). When this file and a repository disagree, the repository is right: correct this file. Release history is in `CHANGELOG.md`; earlier milestones are in [archive/](archive/).
 
 ## Current state
 
@@ -8,11 +8,11 @@ State verified on 2027-01-02 (release `weishaupt-5.0.1`). When this file and a r
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (`weishaupt-5.0.1`, 2027-01-02) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, access levels `install` / `NOT_YET_CONFIRMED` |
+| `aghulas/ebusd-configuration` | `weishaupt` (`weishaupt-5.1.0`, 2027-01-02) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
-| `aghulas/weishaupt2mqtt` | `v2027.1.2` (add-on `2027.1.2`) | All-in-one MQTT bridge, definitions 5.0.1, `install` & `boiler` guards |
-| `aghulas/ha-weishaupt` | `v2027.1.5` | Home Assistant integration, definitions 5.0.1 in 6 languages |
+| `aghulas/weishaupt2mqtt` | `v2027.1.3` (add-on `2027.1.3`) | All-in-one MQTT bridge, definitions 5.1.0, `install` & `boiler` guards |
+| `aghulas/ha-weishaupt` | `v2027.1.6` | Home Assistant integration, definitions 5.1.0 in 6 languages |
 
 ### Version numbers (decided 2026-12-31)
 
@@ -38,8 +38,9 @@ Also posted (2026-11): `john30/ebusd#1814` (arbitration data point) and `john30/
 
 ## Open
 
-### Candidates after 5.0.1
+### Candidates after 5.1.0
 
+- **`OutputCommand`**: why the room units left it at 0 in normal heating here and not in spring 2026 ([record](../evidence/boiler-room-readings-2026-12-23.md)); **`DHWRelease`**: a tank charge watched beside it ([record](../evidence/em-hcmode.md)).
 - **No rename**: `StorageTemp`, until its sensor is known.
 - **Field checks** ([design](archive/design-field-checks.md)): tool 4 (write trial) released in `4.13.0` / `2027.1.2`, not yet tried on real devices (first trial planned on `fs3/RoomNormalTemp`).
 - **Value lists on published numbers**: WTC-OB `P19`, `P21`, `P38`, `P40`, `P71`; `BuildingType` (`P21`) in `ga12`, `ga306`, `ga315`, `ga216`.
