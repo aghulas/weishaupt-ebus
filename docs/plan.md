@@ -13,7 +13,7 @@ Earlier milestones are archived in [plan-archive-2026-11.md](plan-archive-2026-1
 
 | Repository | Branch / tag | Content |
 |---|---|---|
-| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-4.13.1`, 2027-01-01) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
+| `aghulas/ebusd-configuration` | `weishaupt` (latest release `weishaupt-5.0.0`, 2027-01-02) | Unified `src/wolf/` + `tem/` definitions (`src/main.tsp`), `src/{fr,de,nl,pl,it}.yaml`, `metadata/weishaupt.toml`, library pin `v0.31.0-weishaupt.6`, ebusd access levels `install` / `NOT_YET_CONFIRMED` |
 | `aghulas/ebus-typespec` | `weishaupt` (`v0.31.0-weishaupt.6`); `wcrc-decorator` `75c7d58` | `@crc`, `@wcrc`, `@fills`, `BI0_3`, `BI0_4`, `BI0_5`, `BI4_2`, `BI4_4`, `BI6_2` |
 | `aghulas/ebusd` | `weishaupt` (`v26.1-weishaupt.3`); `crc` `492867d9` | Run-time `[WCRC]` register checksum + extension (`crc`, `fills`, IDs > 7 bytes) |
 | `aghulas/weishaupt2mqtt` | `v2027.1.0` (add-on `2027.1.0`) | All-in-one MQTT bridge, definitions 4.11.0, `install` access level |
@@ -74,10 +74,10 @@ work on them waits for the maintainer (`out/contacts/john30.md`, not versioned).
 
 ## Open
 
-### Definitions 5.0.0: final prepared, release candidate published 2027-01-02
+### Definitions 5.0.0: released 2027-01-02
 
-`weishaupt-5.0.0-rc.1`, a GitHub pre-release; 4.13.1 stays the Latest. Full bench 84 of 84, both clients tested against it. No add-on or integration
-carries it: theirs (2027.1.1 and 2027.1.3) come out with the final.
+Release candidate `weishaupt-5.0.0-rc.1` the same day. Full bench 84 of 84, both clients tested against the final. Next: the add-on 2027.1.1 and the integration
+2027.1.3, which carry it; no published version does yet.
 
 Changed since the candidate, for the final: four bits of the WTC-GB named, `inputh1`, `inputh2`, `mfa2` and `pump` ([record](../evidence/automat-statistics-inventory.md), two starts of 2027-01-02).
 
